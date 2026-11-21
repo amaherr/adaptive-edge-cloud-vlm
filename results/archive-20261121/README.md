@@ -23,6 +23,13 @@ G5's final status: `completed`, 80 of 80 segments valid, 14,400 of 14,400 measur
 - 265 MB, 30,825 entries;
 - SHA-256 `00bcdf31…7156` ([hash file](aws-s3-mirror-20261121.tar.gz.sha256)).
 
+**4. The derived-data tarball:** `artifacts/archive-20261121/derived-20261121.tar.gz` ([hash file](derived-20261121.tar.gz.sha256)), made on 21 November 2026.
+- 62 MB, 1,575 entries;
+- `g2v2plus-r2/`: the predictor partitions (training rows, validation inputs), the sealed validation targets and the G4 evaluation profiles, which live in WSL at `~/g2v2plus-r2/`;
+- `g2v2plus-aws-campaign-derived/`: the training oracle, task features and profiles that the reproduction commands read.
+
+All of it can be re-derived from the campaign mirror ([reproducibility guide](../../docs/reproducibility.md#3-archived-data)), but the tarball keeps the exact sealed files whose hashes the G3 records pin. After extracting, restore the seal on the validation profiles with `chmod 000` if you want the original access rules.
+
 ## Restore test
 
 The tarball was extracted to a temporary directory and both campaigns were checked against their committed checksum files:
@@ -34,10 +41,10 @@ The tarball was extracted to a temporary directory and both campaigns were check
 
 ## Off-machine copy (to do by hand)
 
-**Now essential: the AWS copy no longer exists.** Copy the tarball and the committed hash file next to it ([aws-s3-mirror-20261121.tar.gz.sha256](aws-s3-mirror-20261121.tar.gz.sha256), which names the tarball without a folder) to storage off this laptop, for example an external disk or university storage. Then verify the copy there, in the folder that holds both:
+**Now essential: the AWS copy no longer exists.** Copy both tarballs and their committed hash files ([aws-s3-mirror-20261121.tar.gz.sha256](aws-s3-mirror-20261121.tar.gz.sha256), [derived-20261121.tar.gz.sha256](derived-20261121.tar.gz.sha256), which name the tarballs without a folder) to storage off this laptop, for example an external disk or university storage. Then verify the copy there, in the folder that holds both:
 
 ```bash
-sha256sum -c aws-s3-mirror-20261121.tar.gz.sha256
+sha256sum -c aws-s3-mirror-20261121.tar.gz.sha256 derived-20261121.tar.gz.sha256
 ```
 
 ## Source identities
