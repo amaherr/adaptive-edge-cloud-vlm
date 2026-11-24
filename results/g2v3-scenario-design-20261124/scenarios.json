@@ -1,0 +1,433 @@
+{
+ "c3_multiple": 2.0187099790926863,
+ "c3_reference_crops": 9,
+ "c3_target_ratio": 5.5,
+ "candidate_cells": 296,
+ "configurations": [
+  {
+   "base": "edge/full",
+   "codec_ms": 0.0,
+   "id": "edge/full",
+   "lossless": true,
+   "option": "edge",
+   "payload_bytes": null
+  },
+  {
+   "base": "cloud/raw_image",
+   "codec_ms": 0.0,
+   "id": "cloud/raw_image",
+   "lossless": true,
+   "option": "cloud",
+   "payload_bytes": null
+  },
+  {
+   "base": "distributed/projected/synchronous",
+   "codec_ms": 0.0,
+   "id": "distributed/projected/synchronous",
+   "lossless": true,
+   "option": "split",
+   "payload_bytes": null
+  },
+  {
+   "base": "distributed/projected/int8",
+   "codec_ms": 0.0,
+   "id": "distributed/projected/int8",
+   "lossless": false,
+   "option": "split",
+   "payload_bytes": null
+  },
+  {
+   "base": "distributed/projected/int8",
+   "codec_ms": 10.0,
+   "id": "distributed/projected/compact150",
+   "lossless": false,
+   "option": "split",
+   "payload_bytes": 150000.0
+  }
+ ],
+ "gate_w1_scenarios_pass": true,
+ "negative_predictions": {
+  "N1_split_wins_multi_crop_at_C0": {
+   "exceptions": [],
+   "holds": true
+  },
+  "N2_edge_wins_long": {
+   "exceptions": [],
+   "holds": true
+  },
+  "N3_edge_wins_short_L0_C3": {
+   "cells": 20,
+   "exceptions": [],
+   "holds": true
+  },
+  "N4_L1_C3_short_contested_under_100ms": {
+   "cells": 20,
+   "exceptions": [
+    "T02-L1-C3-short-2-crop",
+    "T02-L1-C3-short-multi-crop",
+    "T04-L1-C3-short-2-crop",
+    "T04-L1-C3-short-multi-crop"
+   ],
+   "holds": false,
+   "margins_ms": [
+    1.1,
+    2.9,
+    10.9,
+    11.0,
+    15.0,
+    17.0,
+    23.0,
+    29.0,
+    47.0,
+    55.5,
+    59.0,
+    67.6,
+    78.5,
+    82.0,
+    94.1,
+    99.1,
+    113.9,
+    177.0,
+    280.8,
+    365.5
+   ]
+  }
+ },
+ "population": {
+  "2-crop": 24,
+  "multi-crop": 96
+ },
+ "predicted_evaluation_wins": {
+  "compact": {
+   "cells": 68,
+   "qualifying_wins": {
+    "cloud": 34,
+    "edge": 4,
+    "split": 2
+   },
+   "wins": {
+    "cloud": 41,
+    "edge": 11,
+    "split": 16
+   }
+  },
+  "int8": {
+   "cells": 68,
+   "qualifying_wins": {
+    "cloud": 36,
+    "edge": 8,
+    "split": 1
+   },
+   "wins": {
+    "cloud": 46,
+    "edge": 14,
+    "split": 8
+   }
+  },
+  "lossless": {
+   "cells": 68,
+   "qualifying_wins": {
+    "cloud": 36,
+    "edge": 8,
+    "split": 1
+   },
+   "wins": {
+    "cloud": 46,
+    "edge": 14,
+    "split": 8
+   }
+  }
+ },
+ "predicted_winners_int8_oracle": {
+  "cloud": 196,
+  "edge": 64,
+  "split": 36
+ },
+ "qualifying_cells_per_option": {
+  "cloud": 112,
+  "edge": 12,
+  "split": 4
+ },
+ "qualifying_split_cells": {
+  "lossless": 3,
+  "lossy": 4
+ },
+ "scenarios": {
+  "WC": {
+   "cells": 112,
+   "description": "C0, rate >= 15 Mb/s",
+   "kept": true,
+   "lossless": false,
+   "margin_ms_range": [
+    105.66782187512146,
+    1074.9263069234428
+   ],
+   "option": "cloud",
+   "oracle": "int8",
+   "predicted_wins": 112,
+   "qualifying": [
+    "E01-L0-C0-short-2-crop",
+    "E01-L0-C0-short-multi-crop",
+    "E01-L1-C0-short-2-crop",
+    "E01-L1-C0-short-multi-crop",
+    "E02-L0-C0-short-2-crop",
+    "E02-L0-C0-short-multi-crop",
+    "E02-L1-C0-short-2-crop",
+    "E02-L1-C0-short-multi-crop",
+    "E03-L0-C0-long-2-crop",
+    "E03-L0-C0-long-multi-crop",
+    "E03-L0-C0-short-2-crop",
+    "E03-L0-C0-short-multi-crop",
+    "E03-L1-C0-short-2-crop",
+    "E03-L1-C0-short-multi-crop",
+    "E04-L0-C0-long-2-crop",
+    "E04-L0-C0-long-multi-crop",
+    "E04-L0-C0-short-2-crop",
+    "E04-L0-C0-short-multi-crop",
+    "E04-L1-C0-short-2-crop",
+    "E04-L1-C0-short-multi-crop",
+    "E05-L0-C0-short-2-crop",
+    "E05-L0-C0-short-multi-crop",
+    "E05-L1-C0-short-2-crop",
+    "E05-L1-C0-short-multi-crop",
+    "E06-L0-C0-short-2-crop",
+    "E06-L0-C0-short-multi-crop",
+    "E06-L1-C0-short-2-crop",
+    "E06-L1-C0-short-multi-crop",
+    "T02-L0-C0-short-2-crop",
+    "T02-L0-C0-short-multi-crop",
+    "T02-L1-C0-short-2-crop",
+    "T02-L1-C0-short-multi-crop",
+    "T03-L0-C0-short-2-crop",
+    "T03-L0-C0-short-multi-crop",
+    "T03-L1-C0-short-2-crop",
+    "T03-L1-C0-short-multi-crop",
+    "T04-L0-C0-long-2-crop",
+    "T04-L0-C0-long-multi-crop",
+    "T04-L0-C0-short-2-crop",
+    "T04-L0-C0-short-multi-crop",
+    "T04-L1-C0-short-2-crop",
+    "T04-L1-C0-short-multi-crop",
+    "T05-L0-C0-short-2-crop",
+    "T05-L0-C0-short-multi-crop",
+    "T05-L1-C0-short-2-crop",
+    "T05-L1-C0-short-multi-crop",
+    "T06-L0-C0-long-2-crop",
+    "T06-L0-C0-long-multi-crop",
+    "T06-L0-C0-short-2-crop",
+    "T06-L0-C0-short-multi-crop",
+    "T06-L1-C0-short-2-crop",
+    "T06-L1-C0-short-multi-crop",
+    "T07-L0-C0-short-2-crop",
+    "T07-L0-C0-short-multi-crop",
+    "T07-L1-C0-short-2-crop",
+    "T07-L1-C0-short-multi-crop",
+    "T08-L0-C0-short-2-crop",
+    "T08-L0-C0-short-multi-crop",
+    "T08-L1-C0-short-2-crop",
+    "T08-L1-C0-short-multi-crop",
+    "T09-L0-C0-short-2-crop",
+    "T09-L0-C0-short-multi-crop",
+    "T09-L1-C0-short-2-crop",
+    "T09-L1-C0-short-multi-crop",
+    "T10-L0-C0-long-2-crop",
+    "T10-L0-C0-long-multi-crop",
+    "T10-L0-C0-short-2-crop",
+    "T10-L0-C0-short-multi-crop",
+    "T10-L1-C0-short-2-crop",
+    "T10-L1-C0-short-multi-crop",
+    "T11-L0-C0-long-2-crop",
+    "T11-L0-C0-long-multi-crop",
+    "T11-L0-C0-short-2-crop",
+    "T11-L0-C0-short-multi-crop",
+    "T11-L1-C0-short-2-crop",
+    "T11-L1-C0-short-multi-crop",
+    "T12-L0-C0-short-2-crop",
+    "T12-L0-C0-short-multi-crop",
+    "T12-L1-C0-short-2-crop",
+    "T12-L1-C0-short-multi-crop",
+    "T13-L0-C0-short-2-crop",
+    "T13-L0-C0-short-multi-crop",
+    "T13-L1-C0-short-2-crop",
+    "T13-L1-C0-short-multi-crop",
+    "T14-L0-C0-short-2-crop",
+    "T14-L0-C0-short-multi-crop",
+    "T14-L1-C0-short-2-crop",
+    "T14-L1-C0-short-multi-crop",
+    "V02-L0-C0-short-2-crop",
+    "V02-L0-C0-short-multi-crop",
+    "V02-L1-C0-short-2-crop",
+    "V02-L1-C0-short-multi-crop",
+    "V03-L0-C0-long-2-crop",
+    "V03-L0-C0-long-multi-crop",
+    "V03-L0-C0-short-2-crop",
+    "V03-L0-C0-short-multi-crop",
+    "V03-L1-C0-short-2-crop",
+    "V03-L1-C0-short-multi-crop",
+    "V04-L0-C0-long-2-crop",
+    "V04-L0-C0-long-multi-crop",
+    "V04-L0-C0-short-2-crop",
+    "V04-L0-C0-short-multi-crop",
+    "V04-L1-C0-short-2-crop",
+    "V04-L1-C0-short-multi-crop",
+    "V05-L0-C0-short-2-crop",
+    "V05-L0-C0-short-multi-crop",
+    "V05-L1-C0-short-2-crop",
+    "V05-L1-C0-short-multi-crop",
+    "V06-L0-C0-short-2-crop",
+    "V06-L0-C0-short-multi-crop",
+    "V06-L1-C0-short-2-crop",
+    "V06-L1-C0-short-multi-crop"
+   ],
+   "qualifying_cells": 112,
+   "qualifying_cells_task_p90_sensitivity": 112,
+   "qualifying_evaluation_cells": 28,
+   "winners": {
+    "cloud/raw_image": 112
+   }
+  },
+  "WE": {
+   "cells": 22,
+   "description": "C2 or C3, L0, short, rate <= 15 Mb/s or RTT >= 100 ms",
+   "kept": true,
+   "lossless": false,
+   "margin_ms_range": [
+    17.194880310757753,
+    687.4334500871357
+   ],
+   "option": "edge",
+   "oracle": "int8",
+   "predicted_wins": 17,
+   "qualifying": [
+    "E05-L0-C2-short-2-crop",
+    "E06-L0-C2-short-2-crop",
+    "T01-L0-C2-short-2-crop",
+    "T02-L0-C2-short-2-crop",
+    "T02-L0-C3-short-2-crop",
+    "T02-L0-C3-short-multi-crop",
+    "T12-L0-C2-short-2-crop",
+    "T13-L0-C2-short-2-crop",
+    "T14-L0-C2-short-2-crop",
+    "V01-L0-C2-short-2-crop",
+    "V05-L0-C2-short-2-crop",
+    "V06-L0-C2-short-2-crop"
+   ],
+   "qualifying_cells": 12,
+   "qualifying_cells_task_p90_sensitivity": 12,
+   "qualifying_evaluation_cells": 2,
+   "winners": {
+    "cloud/raw_image": 5,
+    "edge/full": 17
+   }
+  },
+  "WS1": {
+   "cells": 6,
+   "description": "long, L0/C3, rate >= 500 Mb/s",
+   "kept": true,
+   "lossless": true,
+   "margin_ms_range": [
+    213.48436964887924,
+    349.34119507038713
+   ],
+   "option": "split",
+   "oracle": "lossless",
+   "predicted_wins": 6,
+   "qualifying": [
+    "E04-L0-C3-long-2-crop",
+    "T10-L0-C3-long-2-crop",
+    "T11-L0-C3-long-2-crop"
+   ],
+   "qualifying_cells": 3,
+   "qualifying_cells_task_p90_sensitivity": 6,
+   "qualifying_evaluation_cells": 1,
+   "winners": {
+    "distributed/projected/synchronous": 6
+   }
+  },
+  "WS2": {
+   "cells": 14,
+   "description": "long, L0/C3, rate >= 100 Mb/s",
+   "kept": true,
+   "lossless": false,
+   "margin_ms_range": [
+    167.33843631755326,
+    358.35366812190205
+   ],
+   "option": "split",
+   "oracle": "int8",
+   "predicted_wins": 14,
+   "qualifying": [
+    "E04-L0-C3-long-2-crop",
+    "T10-L0-C3-long-2-crop",
+    "T11-L0-C3-long-2-crop",
+    "V04-L0-C3-long-2-crop"
+   ],
+   "qualifying_cells": 4,
+   "qualifying_cells_task_p90_sensitivity": 14,
+   "qualifying_evaluation_cells": 1,
+   "winners": {
+    "distributed/projected/int8": 14
+   }
+  },
+  "WS3": {
+   "cells": 7,
+   "description": "long, 2-crop, L0/C2, rate >= 100 Mb/s",
+   "kept": false,
+   "lossless": false,
+   "margin_ms_range": [
+    40.305616039472625,
+    121.7887005090588
+   ],
+   "option": "split",
+   "oracle": "int8",
+   "predicted_wins": 7,
+   "qualifying": [],
+   "qualifying_cells": 0,
+   "qualifying_cells_task_p90_sensitivity": 4,
+   "qualifying_evaluation_cells": 0,
+   "winners": {
+    "distributed/projected/int8": 7
+   }
+  },
+  "WS4": {
+   "cells": 15,
+   "description": "short, 2-crop, L1/C2, rate >= 80 Mb/s",
+   "kept": false,
+   "lossless": false,
+   "margin_ms_range": [
+    47.523394743307335,
+    53.20508717685482
+   ],
+   "option": "split",
+   "oracle": "compact",
+   "predicted_wins": 15,
+   "qualifying": [],
+   "qualifying_cells": 0,
+   "qualifying_cells_task_p90_sensitivity": 0,
+   "qualifying_evaluation_cells": 0,
+   "winners": {
+    "distributed/projected/compact150": 15
+   }
+  },
+  "WS5": {
+   "cells": 3,
+   "description": "short, 2-crop, L1/C2, rate >= 500 Mb/s",
+   "kept": false,
+   "lossless": true,
+   "margin_ms_range": [
+    16.84590418064647,
+    39.89410070518829
+   ],
+   "option": "split",
+   "oracle": "lossless",
+   "predicted_wins": 3,
+   "qualifying": [],
+   "qualifying_cells": 0,
+   "qualifying_cells_task_p90_sensitivity": 0,
+   "qualifying_evaluation_cells": 0,
+   "winners": {
+    "distributed/projected/synchronous": 3
+   }
+  }
+ }
+}

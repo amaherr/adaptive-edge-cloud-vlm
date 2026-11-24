@@ -89,6 +89,24 @@ def test_features_reject_contract_drift() -> None:
         validate_task_features({**task(), "requested_max_new_tokens": 64})
     with pytest.raises(ValueError, match="integral"):
         validate_task_features({**task(), "image_bytes": 10.5})
+    validate_task_features({**task(), "crop_count": 2})
+    with pytest.raises(ValueError, match="pinned tiling"):
+        validate_task_features({**task(), "crop_count": 3})
+    with pytest.raises(ValueError, match="forbidden"):
+        validate_task_features({**task(), "crop_class": "2-crop"})
+
+
+def test_crop_count_and_class_follow_the_pinned_tiling() -> None:
+    from adaptive_vlm.models.moondream.geometry import crop_class, crop_count
+    from adaptive_vlm.prediction.r2.features import crop_count as r2_crop_count
+
+    assert crop_count(375, 500) == r2_crop_count(500, 375) == 2
+    assert crop_count(480, 640) == r2_crop_count(640, 480) > 2
+    assert crop_class(2) == "2-crop" and crop_class(7) == "multi-crop"
+    with pytest.raises(ValueError):
+        crop_class(1)
+    with pytest.raises(ValueError):
+        crop_count(0, 10)
 
 
 def test_targets_keep_failures_and_reject_negative_accounting() -> None:

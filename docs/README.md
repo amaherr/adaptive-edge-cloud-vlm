@@ -10,7 +10,8 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | --- | --- | --- |
 | P0: protocol frozen and tagged `g2v3-protocol` | 0 | **Passed**: commit `9d06b7b`, SHA-256 `cae21858…` |
 | X1: no trace of the earlier testbed, CI green | 1 | **Passed**; enforced on every run by [test_repository_terms.py](../tests/test_repository_terms.py) |
-| W1, L1, Q1, S1, C1, R1, WR, G2v3, G5r3 | 2–10 | Not started |
+| W1: simulator reproduces the pilot's winners; every option has a scenario that clears the margin rule | 2 | **Passed**: 22 of 22 pilot evaluation winners; qualifying cells: cloud 112, edge 12, split 4 ([record](../results/g2v3-scenario-design-20261124/README.md)) |
+| L1, Q1, S1, C1, R1, WR, G2v3, G5r3 | 3–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
 
@@ -52,7 +53,11 @@ The pilot's [final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/
 
 ## Results
 
-No G2 v3 record exists yet. Each will be a folder under [`results/`](https://github.com/amaherr/adaptive-edge-cloud-vlm/tree/58d9674/results) with its own README and checksums. The pilot's records are on `main` at commit `58d9674`.
+Each G2 v3 record is a folder under [`results/`](../results/) with its own README and checksums. The pilot's records are on `main` at commit `58d9674`.
+
+| Folder | Content |
+| --- | --- |
+| [g2v3-scenario-design-20261124](../results/g2v3-scenario-design-20261124/README.md) | Phase 2: win-region simulator inputs, pilot backtest, scenario margins and gate W1 |
 
 ## Removed documents
 

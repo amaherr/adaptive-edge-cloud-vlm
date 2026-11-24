@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import math
+from typing import Literal
+
+CropClass = Literal["2-crop", "multi-crop"]
+CROP_CLASSES: tuple[CropClass, ...] = ("2-crop", "multi-crop")
 
 
 def crop_count(height: int, width: int) -> int:
@@ -12,6 +16,8 @@ def crop_count(height: int, width: int) -> int:
     Returns the global crop plus the local tiles. Images with either side at
     most 378px always give two crops.
     """
+    if height <= 0 or width <= 0:
+        raise ValueError("image dimensions must be positive")
     height, width = height - 112, width - 112
     size, maximum = 266, 12
     if height <= size or width <= size:
@@ -30,3 +36,11 @@ def crop_count(height: int, width: int) -> int:
                 h = math.floor(maximum / w)
         h, w = max(1, h), max(1, w)
     return h * w + 1
+
+
+def crop_class(crops: int) -> CropClass:
+    """The G2 v3 crop class (protocol section 3.1): exactly two crops or more."""
+
+    if crops < 2:
+        raise ValueError("the pinned tiling always gives at least two crops")
+    return "2-crop" if crops == 2 else "multi-crop"

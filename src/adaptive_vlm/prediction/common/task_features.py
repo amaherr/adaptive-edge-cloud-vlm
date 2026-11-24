@@ -15,6 +15,7 @@ from typing import Any
 
 from adaptive_vlm.data.manifest import FrozenManifest
 from adaptive_vlm.models.fake import fake_image_geometry, fake_prompt_tokens
+from adaptive_vlm.models.moondream.geometry import crop_count
 
 PINNED_QUERY_TEMPLATE = {"prefix": [1, 15381, 2], "suffix": [3]}
 
@@ -62,6 +63,7 @@ def pinned_task_features(
             "image_bytes": len(raw),
             "image_width": width,
             "image_height": height,
+            "crop_count": crop_count(height, width),
             "prompt_tokens": prompt_tokens,
             "requested_max_new_tokens": 32,
         }
@@ -80,6 +82,7 @@ def fake_task_features(
             "image_bytes": len(raw),
             "image_width": width,
             "image_height": height,
+            "crop_count": crop_count(height, width),
             "prompt_tokens": fake_prompt_tokens(item.prompt),
             "requested_max_new_tokens": 32,
         }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from adaptive_vlm.models.moondream.geometry import crop_count
 from adaptive_vlm.prediction.common.parsing import number
 from adaptive_vlm.scheduler.configuration import CONFIGURATIONS
 
@@ -28,8 +29,13 @@ TASK_KEYS = frozenset(
 )
 
 
+# G2 v3 records the pinned tiling's crop count explicitly; pilot feature
+# bundles predate it, so it is optional and checked when present.
+OPTIONAL_TASK_KEYS = frozenset({"crop_count"})
+
+
 def validate_task_features(value: dict[str, Any]) -> None:
-    if set(value) != TASK_KEYS:
+    if not TASK_KEYS <= set(value) <= TASK_KEYS | OPTIONAL_TASK_KEYS:
         raise ValueError("task snapshot contains missing or forbidden features")
     if (
         value["task_bucket"] not in TASK_BUCKETS
@@ -40,6 +46,10 @@ def validate_task_features(value: dict[str, Any]) -> None:
         n = number(value[name], name, positive=True)
         if n != int(n):
             raise ValueError("task sizes must be integral")
+    if "crop_count" in value and value["crop_count"] != crop_count(
+        int(value["image_height"]), int(value["image_width"])
+    ):
+        raise ValueError("crop_count disagrees with the pinned tiling")
 
 
 def validate_target(row: dict[str, Any], features: dict[str, Any]) -> None:

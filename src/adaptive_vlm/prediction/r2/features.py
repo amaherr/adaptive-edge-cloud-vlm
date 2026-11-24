@@ -2,49 +2,17 @@
 
 from __future__ import annotations
 
-import math
-
-# Pinned Moondream image_crops.py: 378 px crops of 14 px patches, an overlap
-# margin of 4 patches on each side, at most 12 crops.
-CROP_SIZE = 378
-PATCH = 14
-MARGIN_PATCHES = 4
-MAX_CROPS = 12
-_MARGIN_PX = 2 * PATCH * MARGIN_PATCHES  # 112
-_WINDOW_PX = (CROP_SIZE // PATCH - 2 * MARGIN_PATCHES) * PATCH  # 266
-
-
-def select_tiling(
-    height: int, width: int, crop_size: int, max_crops: int
-) -> tuple[int, int]:
-    """Exact reimplementation of the pinned model's ``select_tiling``."""
-
-    if height <= crop_size or width <= crop_size:
-        return (1, 1)
-    min_h = math.ceil(height / crop_size)
-    min_w = math.ceil(width / crop_size)
-    if min_h * min_w > max_crops:
-        ratio = math.sqrt(max_crops / (min_h * min_w))
-        return (max(1, math.floor(min_h * ratio)), max(1, math.floor(min_w * ratio)))
-    h_tiles = max(math.floor(math.sqrt(max_crops * height / width)), min_h)
-    w_tiles = max(math.floor(math.sqrt(max_crops * width / height)), min_w)
-    if h_tiles * w_tiles > max_crops:
-        if w_tiles > h_tiles:
-            w_tiles = math.floor(max_crops / h_tiles)
-        else:
-            h_tiles = math.floor(max_crops / w_tiles)
-    return (max(1, h_tiles), max(1, w_tiles))
+from adaptive_vlm.models.moondream import geometry
 
 
 def crop_count(width: int, height: int) -> int:
-    """Crops the vision encoder runs: the local tiles plus the global crop."""
+    """Crops the vision encoder runs: the local tiles plus the global crop.
 
-    if width <= 0 or height <= 0:
-        raise ValueError("image dimensions must be positive")
-    tiles = select_tiling(
-        height - _MARGIN_PX, width - _MARGIN_PX, _WINDOW_PX, MAX_CROPS
-    )
-    return tiles[0] * tiles[1] + 1
+    The pinned tiling lives in ``models.moondream.geometry``; r2 keeps its
+    (width, height) argument order.
+    """
+
+    return geometry.crop_count(height, width)
 
 
 def slow_start_transfer_ms(

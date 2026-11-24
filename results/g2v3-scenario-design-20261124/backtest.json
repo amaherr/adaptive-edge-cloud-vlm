@@ -1,0 +1,825 @@
+{
+ "cells": [
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E01-L0",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 460.3133415,
+    "distributed/projected/int8": 1400.535766,
+    "distributed/projected/prompt_first": 1997.3946649999998,
+    "distributed/projected/synchronous": 2003.21654,
+    "edge/full": 996.4609849999999
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.9907722860452451,
+    "distributed/projected/int8": -1.5750411937449318,
+    "distributed/projected/prompt_first": -1.196434024319697,
+    "distributed/projected/synchronous": -1.5140436513486788,
+    "edge/full": 3.4361261228189046
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 464.8739985165508,
+    "distributed/projected/int8": 1378.4767507523688,
+    "distributed/projected/prompt_first": 1973.4971556279934,
+    "distributed/projected/synchronous": 1972.8869671533632,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "cell_id": "E01-L0-C2",
+   "lossless": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1065.175072,
+    "distributed/projected/int8": 1703.40707,
+    "distributed/projected/prompt_first": 2307.207845,
+    "distributed/projected/synchronous": 2301.493684,
+    "edge/full": 999.608649
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.2883465020429241,
+    "distributed/projected/int8": -1.1241878752816794,
+    "distributed/projected/prompt_first": -1.1929476978701263,
+    "distributed/projected/synchronous": -0.9813714894660214,
+    "edge/full": 3.1104164855303775
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1078.8982177807452,
+    "distributed/projected/int8": 1684.257574252369,
+    "distributed/projected/prompt_first": 2279.6840621279935,
+    "distributed/projected/synchronous": 2278.907481153363,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E01-L1",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 461.06870649999996,
+    "distributed/projected/int8": 1574.6501905,
+    "distributed/projected/prompt_first": 2171.1978555,
+    "distributed/projected/synchronous": 2169.867771,
+    "edge/full": 1409.7941325000002
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.8224070974877076,
+    "distributed/projected/int8": -1.8138158749460909,
+    "distributed/projected/prompt_first": -1.3885193928972035,
+    "distributed/projected/synchronous": -1.3489647706769172,
+    "edge/full": 3.331657224702227
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 464.86056826655073,
+    "distributed/projected/int8": 1546.0889353698421,
+    "distributed/projected/prompt_first": 2141.0503522182144,
+    "distributed/projected/synchronous": 2140.5970191989377,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E01-L1-C2",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1067.373746,
+    "distributed/projected/int8": 1876.53805,
+    "distributed/projected/prompt_first": 2473.7952705,
+    "distributed/projected/synchronous": 2473.888069,
+    "edge/full": 1414.2538635
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.0784452563015505,
+    "distributed/projected/int8": -1.314563865633193,
+    "distributed/projected/prompt_first": -1.07357355309429,
+    "distributed/projected/synchronous": -1.1023350709672943,
+    "edge/full": 3.0058095060572145
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1078.8847875307451,
+    "distributed/projected/int8": 1851.8697588698424,
+    "distributed/projected/prompt_first": 2447.2372587182144,
+    "distributed/projected/synchronous": 2446.6175331989375,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E02-L0",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 352.502469,
+    "distributed/projected/int8": 889.7288205,
+    "distributed/projected/prompt_first": 1059.143962,
+    "distributed/projected/synchronous": 1059.769228,
+    "edge/full": 999.557109
+   },
+   "median_error_percent": {
+    "cloud/raw_image": -0.7140406355350436,
+    "distributed/projected/int8": -0.7042476591108707,
+    "distributed/projected/prompt_first": -0.6474362288459556,
+    "distributed/projected/synchronous": -0.7649792847838586,
+    "edge/full": 3.115733151099377
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 349.9854581300757,
+    "distributed/projected/int8": 883.462926109194,
+    "distributed/projected/prompt_first": 1052.2866802743777,
+    "distributed/projected/synchronous": 1051.6622129392863,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E02-L0-C2",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 957.3869605,
+    "distributed/projected/int8": 1192.9281795000002,
+    "distributed/projected/prompt_first": 1363.988193,
+    "distributed/projected/synchronous": 1362.3462815,
+    "edge/full": 1005.773434
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.6917492265417121,
+    "distributed/projected/int8": -0.30885596921269526,
+    "distributed/projected/prompt_first": -0.4043001437932663,
+    "distributed/projected/synchronous": -0.3423178544282553,
+    "edge/full": 2.478411774125618
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 964.0096773942699,
+    "distributed/projected/int8": 1189.243749609194,
+    "distributed/projected/prompt_first": 1358.4735867743777,
+    "distributed/projected/synchronous": 1357.682726939286,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E02-L1",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 346.96235,
+    "distributed/projected/int8": 1056.6961655,
+    "distributed/projected/prompt_first": 1227.9213585,
+    "distributed/projected/synchronous": 1227.1914535,
+    "edge/full": 1406.5156809999999
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.8674364466564248,
+    "distributed/projected/int8": -0.5319461692825284,
+    "distributed/projected/prompt_first": -0.6581432580726476,
+    "distributed/projected/synchronous": -0.6371612589737882,
+    "edge/full": 3.5725132856776622
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 349.97202788007564,
+    "distributed/projected/int8": 1051.0751107266674,
+    "distributed/projected/prompt_first": 1219.8398768645982,
+    "distributed/projected/synchronous": 1219.3722649848607,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E02-L1-C2",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 944.9556640000001,
+    "distributed/projected/int8": 1361.89578,
+    "distributed/projected/prompt_first": 1528.546483,
+    "distributed/projected/synchronous": 1529.0150680000002,
+    "edge/full": 1407.671771
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 2.0149710583955835,
+    "distributed/projected/int8": -0.3700610463256186,
+    "distributed/projected/prompt_first": -0.16484285322200573,
+    "distributed/projected/synchronous": -0.23690342174831713,
+    "edge/full": 3.487451448570994
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 963.9962471442699,
+    "distributed/projected/int8": 1356.8559342266676,
+    "distributed/projected/prompt_first": 1526.0267833645983,
+    "distributed/projected/synchronous": 1525.3927789848608,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E03-L0",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 588.541203,
+    "distributed/projected/int8": 1297.8968344999998,
+    "distributed/projected/prompt_first": 1429.0628350000002,
+    "distributed/projected/synchronous": 1427.622464,
+    "edge/full": 1001.920886
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.3298273259309763,
+    "distributed/projected/int8": -0.5330560900275576,
+    "distributed/projected/prompt_first": -0.7539076272313073,
+    "distributed/projected/synchronous": -0.6971083576748092,
+    "edge/full": 2.8724578568455463
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 596.3677847418569,
+    "distributed/projected/int8": 1290.9783163814227,
+    "distributed/projected/prompt_first": 1418.2890212890072,
+    "distributed/projected/synchronous": 1417.670388487413,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "cell_id": "E03-L0-C2",
+   "lossless": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1194.602761,
+    "distributed/projected/int8": 1596.399844,
+    "distributed/projected/prompt_first": 1726.9972645,
+    "distributed/projected/synchronous": 1729.2448915,
+    "edge/full": 1015.206482
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.3217149266283201,
+    "distributed/projected/int8": 0.02250663471142854,
+    "distributed/projected/prompt_first": -0.14599540849434595,
+    "distributed/projected/synchronous": -0.3211800156176538,
+    "edge/full": 1.526207671444266
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1210.3920040060511,
+    "distributed/projected/int8": 1596.759139881423,
+    "distributed/projected/prompt_first": 1724.475927789007,
+    "distributed/projected/synchronous": 1723.6909024874128,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E03-L1",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 582.994599,
+    "distributed/projected/int8": 1467.9972520000001,
+    "distributed/projected/prompt_first": 1598.47074,
+    "distributed/projected/synchronous": 1597.5183135000002,
+    "edge/full": 1414.2590030000001
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 2.2915744871003247,
+    "distributed/projected/int8": -0.6407880524495772,
+    "distributed/projected/prompt_first": -0.7900377407453971,
+    "distributed/projected/synchronous": -0.7597955444041145,
+    "edge/full": 3.0054351769160617
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 596.3543544918568,
+    "distributed/projected/int8": 1458.590500998896,
+    "distributed/projected/prompt_first": 1585.8422178792277,
+    "distributed/projected/synchronous": 1585.3804405329874,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E03-L1-C2",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1185.760764,
+    "distributed/projected/int8": 1768.743073,
+    "distributed/projected/prompt_first": 1897.224197,
+    "distributed/projected/synchronous": 1898.611703,
+    "edge/full": 1423.6411005
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 2.076119441918975,
+    "distributed/projected/int8": -0.24716696098144186,
+    "distributed/projected/prompt_first": -0.27382491900466627,
+    "distributed/projected/synchronous": -0.37979058359425566,
+    "edge/full": 2.3266074614754713
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1210.378573756051,
+    "distributed/projected/int8": 1764.3713244988962,
+    "distributed/projected/prompt_first": 1892.0291243792278,
+    "distributed/projected/synchronous": 1891.4009545329875,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E04-L0",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 431.3099065,
+    "distributed/projected/int8": 979.234015,
+    "distributed/projected/prompt_first": 1049.3169855,
+    "distributed/projected/synchronous": 1049.297486,
+    "edge/full": 1001.15662
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.6950475084541339,
+    "distributed/projected/int8": -0.010433614339179973,
+    "distributed/projected/prompt_first": -0.16876869157627264,
+    "distributed/projected/synchronous": -0.22642698167064976,
+    "edge/full": 2.9509889480912115
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 438.6208143238441,
+    "distributed/projected/int8": 979.1318454993968,
+    "distributed/projected/prompt_first": 1047.5460669530842,
+    "distributed/projected/synchronous": 1046.9215933737041,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "cell_id": "E04-L0-C2",
+   "lossless": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1034.1106955,
+    "distributed/projected/int8": 1278.854049,
+    "distributed/projected/prompt_first": 1351.4017855,
+    "distributed/projected/synchronous": 1348.4502954999998,
+    "edge/full": 998.3679705
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.7922973013132872,
+    "distributed/projected/int8": 0.47375382704025804,
+    "distributed/projected/prompt_first": 0.1725014705542789,
+    "distributed/projected/synchronous": 0.33310919124674293,
+    "edge/full": 3.2385524841197366
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1052.6450335880386,
+    "distributed/projected/int8": 1284.9126689993968,
+    "distributed/projected/prompt_first": 1353.7329734530842,
+    "distributed/projected/synchronous": 1352.9421073737042,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E04-L0-long",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 919.16608,
+    "distributed/projected/int8": 1472.972365,
+    "distributed/projected/prompt_first": 1538.436203,
+    "distributed/projected/synchronous": 1539.8514145,
+    "edge/full": 3423.614705
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.3447488552132314,
+    "distributed/projected/int8": 0.1892786867998545,
+    "distributed/projected/prompt_first": 0.37860220929058985,
+    "distributed/projected/synchronous": 0.23105902233167375,
+    "edge/full": 0.24370039398352691
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 931.5265553383083,
+    "distributed/projected/int8": 1475.7603877493968,
+    "distributed/projected/prompt_first": 1544.2607564530842,
+    "distributed/projected/synchronous": 1543.409380123704,
+    "edge/full": 3431.958067524563
+   },
+   "requests": 15
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E04-L1",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 434.79732,
+    "distributed/projected/int8": 1151.683892,
+    "distributed/projected/prompt_first": 1219.4128544999999,
+    "distributed/projected/synchronous": 1220.665697,
+    "edge/full": 1403.316626
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.8762850870019268,
+    "distributed/projected/int8": -0.428925151896598,
+    "distributed/projected/prompt_first": -0.35374327413201406,
+    "distributed/projected/synchronous": -0.49432466198983377,
+    "edge/full": 3.808621203413609
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 438.60738407384406,
+    "distributed/projected/int8": 1146.7440301168704,
+    "distributed/projected/prompt_first": 1215.099263543305,
+    "distributed/projected/synchronous": 1214.6316454192788,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E04-L1-C2",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1045.2731385,
+    "distributed/projected/int8": 1455.2914415,
+    "distributed/projected/prompt_first": 1523.878539,
+    "distributed/projected/synchronous": 1521.0865385000002,
+    "edge/full": 1405.701971
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.7039753120029661,
+    "distributed/projected/int8": -0.1901054183537495,
+    "distributed/projected/prompt_first": -0.17011650799915107,
+    "distributed/projected/synchronous": -0.028557157645329335,
+    "edge/full": 3.632467665428389
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1052.6316033380385,
+    "distributed/projected/int8": 1452.5248536168701,
+    "distributed/projected/prompt_first": 1521.2861700433048,
+    "distributed/projected/synchronous": 1520.6521594192789,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E04-L1-long",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 935.1856075000001,
+    "distributed/projected/int8": 1647.0581105,
+    "distributed/projected/prompt_first": 1714.7553245,
+    "distributed/projected/synchronous": 1719.1057385,
+    "edge/full": 5094.596134
+   },
+   "median_error_percent": {
+    "cloud/raw_image": -0.3927009122295348,
+    "distributed/projected/int8": -0.22376491209596208,
+    "distributed/projected/prompt_first": -0.17153301200874338,
+    "distributed/projected/synchronous": -0.4645616701675133,
+    "edge/full": -0.3228837419728134
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 931.5131250883082,
+    "distributed/projected/int8": 1643.3725723668704,
+    "distributed/projected/prompt_first": 1711.8139530433048,
+    "distributed/projected/synchronous": 1711.1194321692788,
+    "edge/full": 5078.146511364139
+   },
+   "requests": 15
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E05-L0",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 744.815306,
+    "distributed/projected/int8": 1655.7987644999998,
+    "distributed/projected/prompt_first": 1892.7061285,
+    "distributed/projected/synchronous": 1890.7819515,
+    "edge/full": 998.2882079999999
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 1.9686763686982969,
+    "distributed/projected/int8": -0.9534092739105902,
+    "distributed/projected/prompt_first": -0.8859819480345531,
+    "distributed/projected/synchronous": -0.8174579897584684,
+    "edge/full": 3.246801169195376
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 759.4783089196699,
+    "distributed/projected/int8": 1640.0122255219599,
+    "distributed/projected/prompt_first": 1875.9370938721463,
+    "distributed/projected/synchronous": 1875.3256033685523,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "cell_id": "E05-L0-C2",
+   "lossless": {
+    "match": true,
+    "measured": "edge/full",
+    "measured_tie": false,
+    "predicted": "edge/full"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1344.583862,
+    "distributed/projected/int8": 1955.5984595,
+    "distributed/projected/prompt_first": 2193.701435,
+    "distributed/projected/synchronous": 2197.026518,
+    "edge/full": 1000.9327695
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 2.1507521398367335,
+    "distributed/projected/int8": -0.5014020352903588,
+    "distributed/projected/prompt_first": -0.5277579912716592,
+    "distributed/projected/synchronous": -0.7137101215201748,
+    "edge/full": 2.97401310221401
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1373.5025281838643,
+    "distributed/projected/int8": 1945.79304902196,
+    "distributed/projected/prompt_first": 2182.1240003721464,
+    "distributed/projected/synchronous": 2181.346117368552,
+    "edge/full": 1030.7006412092835
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E05-L1",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 744.4795790000001,
+    "distributed/projected/int8": 1826.869665,
+    "distributed/projected/prompt_first": 2062.3009094999998,
+    "distributed/projected/synchronous": 2062.0186795,
+    "edge/full": 1432.9874975
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 2.0128557038190777,
+    "distributed/projected/int8": -1.0534552753968234,
+    "distributed/projected/prompt_first": -0.9121180595412383,
+    "distributed/projected/synchronous": -0.9206038856290215,
+    "edge/full": 1.6592010125939347
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 759.4648786696698,
+    "distributed/projected/int8": 1807.6244101394332,
+    "distributed/projected/prompt_first": 2043.490290462367,
+    "distributed/projected/synchronous": 2043.0356554141267,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  },
+  {
+   "all": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "cell_id": "E05-L1-C2",
+   "lossless": {
+    "match": true,
+    "measured": "cloud/raw_image",
+    "measured_tie": false,
+    "predicted": "cloud/raw_image"
+   },
+   "measured_medians_ms": {
+    "cloud/raw_image": 1364.6258685,
+    "distributed/projected/int8": 2137.1526000000003,
+    "distributed/projected/prompt_first": 2367.625245,
+    "distributed/projected/synchronous": 2373.33842,
+    "edge/full": 1415.4731044999999
+   },
+   "median_error_percent": {
+    "cloud/raw_image": 0.6494988581454011,
+    "distributed/projected/int8": -1.1111684940311213,
+    "distributed/projected/prompt_first": -0.7580611870707296,
+    "distributed/projected/synchronous": -1.0231263430974795,
+    "edge/full": 2.9170837607296014
+   },
+   "predicted_medians_ms": {
+    "cloud/raw_image": 1373.4890979338643,
+    "distributed/projected/int8": 2113.4052336394334,
+    "distributed/projected/prompt_first": 2349.677196962367,
+    "distributed/projected/synchronous": 2349.0561694141265,
+    "edge/full": 1456.7636405688645
+   },
+   "requests": 30
+  }
+ ],
+ "gate_w1_backtest_pass": true,
+ "matched": 22,
+ "matched_lossless": 22,
+ "max_abs_median_error_percent": 3.808621203413609,
+ "reproduced_percent": 100.0,
+ "reproduced_percent_lossless": 100.0,
+ "total": 22
+}

@@ -1,6 +1,14 @@
 # Reproducing the results
 
-This branch (`feature/g2v3-main-campaign`) builds the G2 v3 main campaign ([protocol](protocols/g2-v3-protocol.md)). It holds no measured records yet: each G2 v3 record will be committed under `results/` with its checksums, and this page will list the commands that regenerate its tables and figures.
+This branch (`feature/g2v3-main-campaign`) builds the G2 v3 main campaign ([protocol](protocols/g2-v3-protocol.md)). Each G2 v3 record is committed under `results/` with its checksums; this page lists the commands that regenerate it.
+
+## Phase 2: scenario design
+
+```bash
+.venv/bin/python scripts/analysis/whatif_split.py all
+```
+
+`extract` reads the pilot's committed files from `main` at `58d9674` through `git show`, plus two archived inputs that are not in the repository: the pilot's derived training profiles (`artifacts/g2v2plus-aws-campaign-derived/profiles/`) and its campaign `network_baseline.json`. Their hashes are in `pilot_inputs.json`. `backtest` and `design` need only `pilot_inputs.json` and the committed r2 calibration. Neither needs a GPU or AWS.
 
 ## The pilot study (G2 v2+, G3, G4, G5)
 
