@@ -11,7 +11,8 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | P0: protocol frozen and tagged `g2v3-protocol` | 0 | **Passed**: commit `9d06b7b`, SHA-256 `cae21858…` |
 | X1: no trace of the earlier testbed, CI green | 1 | **Passed**; enforced on every run by [test_repository_terms.py](../tests/test_repository_terms.py) |
 | W1: simulator reproduces the pilot's winners; every option has a scenario that clears the margin rule | 2 | **Passed**: 22 of 22 pilot evaluation winners; qualifying cells: cloud 112, edge 12, split 4 ([record](../results/g2v3-scenario-design-20261124/README.md)) |
-| L1, Q1, S1, C1, R1, WR, G2v3, G5r3 | 3–10 | Not started |
+| L1: lossless configurations token-identical; warm 3 MB transfers beat cold at 20 ms RTT | 3 | **Lossless part passed**: codec bit-exact on 120 real tensors (ratio 0.711); the 20 ms RTT transfer check is deferred to phase 7/8 by amendment A1 ([record](../results/g2v3-transport-20261124/README.md)) |
+| Q1, S1, C1, R1, WR, G2v3, G5r3 | 4–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
 
@@ -58,6 +59,7 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | Folder | Content |
 | --- | --- |
 | [g2v3-scenario-design-20261124](../results/g2v3-scenario-design-20261124/README.md) | Phase 2: win-region simulator inputs, pilot backtest, scenario margins and gate W1 |
+| [g2v3-transport-20261124](../results/g2v3-transport-20261124/README.md) | Phase 3: persistent transport, lossless bf16 codec ratio and times, loopback transfer checks |
 
 ## Removed documents
 

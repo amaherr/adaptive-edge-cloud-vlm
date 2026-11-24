@@ -26,10 +26,12 @@ import struct
 import sys
 from array import array
 from collections.abc import Callable
-from typing import Any
+from typing import Any, TypeVar
 
 from adaptive_vlm.timing import perf_counter_ns
 from adaptive_vlm.transport.tensors import INT8_ROWWISE, TensorPayload
+
+_T = TypeVar("_T")
 
 
 def _torch() -> Any | None:
@@ -109,8 +111,8 @@ def dequantize(
 
 
 def timed(
-    function: Callable[[TensorPayload], TensorPayload], payload: TensorPayload
-) -> tuple[TensorPayload, float]:
+    function: Callable[[TensorPayload], _T], payload: TensorPayload
+) -> tuple[_T, float]:
     started = perf_counter_ns()
     result = function(payload)
     return result, (perf_counter_ns() - started) / 1_000_000

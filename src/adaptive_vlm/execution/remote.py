@@ -10,8 +10,18 @@ from typing import Any, cast
 from adaptive_vlm.config import TransportConfig
 from adaptive_vlm.contracts import InferenceResult, MetricValue
 from adaptive_vlm.models.base import ModelMetadata
-from adaptive_vlm.transport.client import ExchangeResult, exchange_frame
-from adaptive_vlm.transport.protocol import Frame, MessageType, ProtocolError
+from adaptive_vlm.transport.client import (
+    DEFAULT_WARMUP_BYTES,
+    ConnectionPool,
+    ExchangeResult,
+    exchange_frame,
+)
+from adaptive_vlm.transport.protocol import (
+    PROTOCOL_PERSISTENT,
+    Frame,
+    MessageType,
+    ProtocolError,
+)
 
 
 class RemoteInferenceError(RuntimeError):
@@ -19,6 +29,34 @@ class RemoteInferenceError(RuntimeError):
         super().__init__(f"{code}: {message}")
         self.code = code
         self.retryable = retryable
+
+
+class RemoteExchanger:
+    """Inference exchanges of one configuration: per-request connections under
+    protocol version 1, a persistent, pre-warmed pool under version 2."""
+
+    def __init__(
+        self, transport: TransportConfig, *, warmup_bytes: int = DEFAULT_WARMUP_BYTES
+    ) -> None:
+        self._transport = transport
+        self._pool = (
+            ConnectionPool(transport, warmup_bytes=warmup_bytes)
+            if transport.protocol_version >= PROTOCOL_PERSISTENT
+            else None
+        )
+
+    @property
+    def persistent(self) -> bool:
+        return self._pool is not None
+
+    def __call__(self, frame: Frame) -> ExchangeResult:
+        if self._pool is None:
+            return exchange_frame(self._transport, frame)
+        return self._pool.exchange(frame)
+
+    def close(self) -> None:
+        if self._pool is not None:
+            self._pool.close()
 
 
 @dataclass(frozen=True)

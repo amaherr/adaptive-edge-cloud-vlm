@@ -287,4 +287,14 @@ Nothing else is allowed. Git history and existing tags are not rewritten or dele
 
 ## Amendments
 
-None.
+### A1: warm-up policy, N7 threshold and the L1 transfer check (24 November 2026, phase 3, before any G2 v3 measurement)
+
+1. **Warm-up policy** (section 4.1), the same for every configuration:
+   - protocol version 2: each configuration keeps its own persistent connection(s) for the whole sub-block (`ConnectionPool`);
+   - a new connection sends one 1 MiB warm-up transfer before its first request, and is opened during the sub-block's excluded warm-up attempt, so no measured attempt opens a connection;
+   - `TCP_NODELAY` and `SO_KEEPALIVE` on every client connection;
+   - `net.ipv4.tcp_slow_start_after_idle = 0` on both hosts. With the Linux default of 1, a connection idle for longer than its retransmission timeout restarts slow start when it next sends, and in the interleaved order each configuration is idle for seconds between its requests. The restart happens at the moment of sending, so the congestion window read before a request cannot reveal it. The setting is therefore checked at campaign preflight (gate C1) and recorded in the plan;
+   - no change to the initial congestion or receive window, and the kernel's default congestion control (`cubic`); `initcwnd`, `initrwnd` and BBR are not used.
+2. **Gate 9 evidence** (section 8): every measured attempt of a remote configuration records `network_connection_reused` (it must be true) and, on Linux, the congestion window, slow-start threshold, smoothed RTT and RTO read before sending.
+3. **N7 threshold.** `bf16-planes-zstd-v1` at zstd level 3 codes the 120 pilot short-task tensors to a median of 2,122,614 bytes (ratio 0.711, all bit-exact), saving 863,370 bytes, with 9.5 ms to encode and 2.7 ms to decode on the development host. The development-host threshold is **564 Mb/s**: `bf16_zstd` is predicted to beat the bf16 split below it. The codec times are measured again on the campaign hosts in the phase 8 pilot, before the grid is frozen, and N7 is evaluated against the threshold recomputed from those times.
+4. **Gate L1 transfer check.** "Warm 3 MB transfers beat cold ones at 20 ms RTT" needs netem, which the development host cannot run without an interactive password. The check (`scripts/network/warm_transfer_check.py --netem-delay-ms 10`) runs in the phase 7 loopback rehearsal or, at the latest, on the AWS pair before any phase 8 pilot measurement. Gate L1 is complete only when it passes.

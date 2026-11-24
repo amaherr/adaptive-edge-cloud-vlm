@@ -42,4 +42,4 @@ remote_code_sha256:
   weights.py: e47fb56bd1830cb71b7017dfbbb96ce0c66d4e328674c64091015b3e7e1eef29
 dependency_lock:
   path: requirements/model-cu128.lock
-  sha256: 96d07ba6bb6310b29d259c64652de18f4c5f72f2f0629a17844d09ffacedffbd
+  sha256: df1e97eee011cabe9876a52c2a85cbc13f0795f2313091abd77b965930858e94

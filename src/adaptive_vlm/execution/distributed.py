@@ -12,6 +12,7 @@ from adaptive_vlm.execution.base import ExecutionPolicy
 from adaptive_vlm.execution.remote import (
     HealthStatus,
     RemoteCapabilities,
+    RemoteExchanger,
     check_remote_capabilities,
     check_remote_health,
     parse_inference_response,
@@ -20,12 +21,18 @@ from adaptive_vlm.execution.remote import (
 from adaptive_vlm.models.base import ModelMetadata
 from adaptive_vlm.models.features import VisionEncoding
 from adaptive_vlm.timing import perf_counter_ns
-from adaptive_vlm.transport.client import exchange_frame
-from adaptive_vlm.transport.protocol import Frame, MessageType, ProtocolError
+from adaptive_vlm.transport.codecs import BF16_PLANES_ZSTD, get_codec
+from adaptive_vlm.transport.protocol import (
+    PROTOCOL_PERSISTENT,
+    Frame,
+    MessageType,
+    ProtocolError,
+)
 from adaptive_vlm.transport.quantization import quantize_int8_rows, timed
 from adaptive_vlm.transport.tensors import TensorPayload
 
 TensorSerializer = Callable[[object], TensorPayload]
+PAYLOAD_FORMATS = ("bf16", "int8", "bf16_zstd")
 
 
 class EdgeVisionAdapter(Protocol):
@@ -50,9 +57,18 @@ class DistributedExecutionPolicy(ExecutionPolicy):
             raise ValueError("distributed edge adapter must retain vision")
         if pipeline not in {"synchronous", "prompt_first"}:
             raise ValueError(f"unsupported distributed pipeline: {pipeline}")
-        if payload_format not in {"bf16", "int8"}:
+        if payload_format not in PAYLOAD_FORMATS:
             raise ValueError(f"unsupported payload format: {payload_format}")
+        if (
+            payload_format == "bf16_zstd"
+            and transport.protocol_version < PROTOCOL_PERSISTENT
+        ):
+            raise ValueError("the bf16_zstd payload needs protocol version 2")
         self._payload_format = payload_format
+        self._codec = (
+            get_codec(BF16_PLANES_ZSTD) if payload_format == "bf16_zstd" else None
+        )
+        self._exchange = RemoteExchanger(transport)
         self._encoder = encoder
         self._transport = transport
         self._model = model
@@ -76,6 +92,9 @@ class DistributedExecutionPolicy(ExecutionPolicy):
 
     def capabilities(self) -> RemoteCapabilities:
         return check_remote_capabilities(self._transport, self._model)
+
+    def close(self) -> None:
+        self._exchange.close()
 
     def infer(self, request: InferenceRequest) -> InferenceResult:
         started_ns = perf_counter_ns()
@@ -101,21 +120,25 @@ class DistributedExecutionPolicy(ExecutionPolicy):
         if self._payload_format == "int8":
             tensor, quantize_ms = timed(quantize_int8_rows, tensor)
 
-        metadata = {
+        metadata: dict[str, object] = {
             "prompt": request.prompt,
             "model_fingerprint": self._model.fingerprint,
             "pipeline": self._pipeline,
             **tensor.metadata(),
         }
+        payload = tensor.data
+        codec_ms: float | None = None
+        if self._codec is not None:
+            payload, codec_ms = timed(self._codec.encode, tensor)
+            metadata.update({"codec": self._codec.name, "nbytes": len(payload)})
         network_started_ns = perf_counter_ns()
-        exchange = exchange_frame(
-            self._transport,
+        exchange = self._exchange(
             Frame(
                 version=self._transport.protocol_version,
                 message_type=MessageType.TENSOR_REQUEST,
                 request_id=request.request_id,
                 metadata=metadata,
-                payload=tensor.data,
+                payload=payload,
             ),
         )
         network_round_trip_ms = (perf_counter_ns() - network_started_ns) / 1_000_000
@@ -152,16 +175,26 @@ class DistributedExecutionPolicy(ExecutionPolicy):
                 + exchange.response_wire_bytes
                 + prompt_request_bytes
                 + prompt_response_bytes,
-                "projected_payload_bytes": len(tensor.data),
+                "projected_payload_bytes": len(payload),
                 "distributed_pipeline": self._pipeline,
                 "payload_format": self._payload_format,
                 "request_metadata_and_framing_bytes": (
-                    exchange.request_wire_bytes - len(tensor.data)
+                    exchange.request_wire_bytes - len(payload)
                 ),
             }
         )
+        if self._exchange.persistent:
+            metrics.update(exchange.transport_metrics())
         if quantize_ms is not None:
             metrics["quantize_ms"] = quantize_ms
+        if codec_ms is not None:
+            metrics.update(
+                {
+                    "codec_encode_ms": codec_ms,
+                    "projected_uncoded_bytes": len(tensor.data),
+                    "codec": BF16_PLANES_ZSTD,
+                }
+            )
         return InferenceResult(
             request_id=remote.request_id,
             output_text=remote.output_text,
@@ -173,8 +206,7 @@ class DistributedExecutionPolicy(ExecutionPolicy):
         self, request: InferenceRequest
     ) -> dict[str, MetricValue]:
         started_ns = perf_counter_ns()
-        exchange = exchange_frame(
-            self._transport,
+        exchange = self._exchange(
             Frame(
                 version=self._transport.protocol_version,
                 message_type=MessageType.PROMPT_REQUEST,

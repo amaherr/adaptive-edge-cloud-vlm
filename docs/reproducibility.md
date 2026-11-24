@@ -10,6 +10,14 @@ This branch (`feature/g2v3-main-campaign`) builds the G2 v3 main campaign ([prot
 
 `extract` reads the pilot's committed files from `main` at `58d9674` through `git show`, plus two archived inputs that are not in the repository: the pilot's derived training profiles (`artifacts/g2v2plus-aws-campaign-derived/profiles/`) and its campaign `network_baseline.json`. Their hashes are in `pilot_inputs.json`. `backtest` and `design` need only `pilot_inputs.json` and the committed r2 calibration. Neither needs a GPU or AWS.
 
+## Phase 3: lossless transport
+
+```bash
+.venv-model/bin/python scripts/analysis/codec_ratio.py --output <file>          # needs a CUDA GPU and the pinned model
+.venv/bin/python scripts/network/warm_transfer_check.py --transfers 20 --output <file>
+.venv/bin/python scripts/network/warm_transfer_check.py --netem-delay-ms 10 ...  # gate L1, needs sudo tc
+```
+
 ## The pilot study (G2 v2+, G3, G4, G5)
 
 The pilot's sealed records, archived data inventory and analysis commands are on `main` at commit `58d9674`. To reproduce any pilot table or figure, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.

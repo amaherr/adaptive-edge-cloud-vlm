@@ -1,4 +1,11 @@
-"""Versioned, bounded, checksummed binary framing over stream sockets."""
+"""Versioned, bounded, checksummed binary framing over stream sockets.
+
+Protocol version 1 carries one request and its response per TCP connection.
+Version 2 (G2 v3) keeps a connection open for any number of sequential
+request/response pairs and adds a warm-up exchange, so a client can open its
+congestion window before measured requests. A version 2 tensor request may
+carry a lossless payload codec (``transport.codecs``).
+"""
 
 from __future__ import annotations
 
@@ -14,6 +21,9 @@ from typing import Any, Final
 
 from adaptive_vlm.transport.tensors import tensor_nbytes
 
+PROTOCOL_V1: Final = 1
+PROTOCOL_PERSISTENT: Final = 2
+SUPPORTED_VERSIONS: Final = frozenset({PROTOCOL_V1, PROTOCOL_PERSISTENT})
 DEFAULT_MAX_HEADER_BYTES: Final = 64 * 1024
 DEFAULT_MAX_PAYLOAD_BYTES: Final = 32 * 1024 * 1024
 MAX_REQUEST_ID_BYTES: Final = 128
@@ -40,6 +50,8 @@ class MessageType(StrEnum):
     PROMPT_REQUEST = "prompt_request"
     PROMPT_RESPONSE = "prompt_response"
     TENSOR_REQUEST = "tensor_request"
+    WARMUP_REQUEST = "warmup_request"
+    WARMUP_RESPONSE = "warmup_response"
     ERROR = "error"
 
 
@@ -141,7 +153,30 @@ def receive_frame(
 ) -> ReceivedFrame:
     """Receive exactly one frame from a fragmented stream."""
 
-    prefix = _receive_exact(connection, _LENGTH.size)
+    received = receive_frame_or_eof(
+        connection,
+        expected_version=expected_version,
+        max_header_bytes=max_header_bytes,
+        max_payload_bytes=max_payload_bytes,
+    )
+    if received is None:
+        raise PeerDisconnected("peer disconnected before a frame")
+    return received
+
+
+def receive_frame_or_eof(
+    connection: Any,
+    *,
+    expected_version: int,
+    max_header_bytes: int = DEFAULT_MAX_HEADER_BYTES,
+    max_payload_bytes: int = DEFAULT_MAX_PAYLOAD_BYTES,
+) -> ReceivedFrame | None:
+    """One frame, or None if the peer closed cleanly at a frame boundary."""
+
+    first = connection.recv(_LENGTH.size)
+    if not first:
+        return None
+    prefix = first + _receive_exact(connection, _LENGTH.size - len(first))
     (header_length,) = _LENGTH.unpack(prefix)
     if header_length == 0 or header_length > max_header_bytes:
         raise FrameTooLarge("invalid or oversized header length")
@@ -250,6 +285,7 @@ def _validate_message(frame: Frame) -> None:
             "projected_synchronous",
             "projected_prompt_first",
             "projected_int8",
+            "projected_bf16_zstd",
         }
         if (
             not paths
@@ -312,6 +348,16 @@ def _validate_message(frame: Frame) -> None:
         _require_empty_payload(frame)
     elif frame.message_type is MessageType.TENSOR_REQUEST:
         _validate_tensor_request(frame)
+    elif frame.message_type is MessageType.WARMUP_REQUEST:
+        _require_keys(metadata, set())
+        if frame.version < PROTOCOL_PERSISTENT:
+            raise ProtocolError("warm-up exchanges need protocol version 2")
+    elif frame.message_type is MessageType.WARMUP_RESPONSE:
+        _require_keys(metadata, {"received_bytes"})
+        received = _require_type(metadata, "received_bytes", int)
+        if isinstance(received, bool) or received < 0:
+            raise ProtocolError("received_bytes must be a non-negative integer")
+        _require_empty_payload(frame)
     elif frame.message_type is MessageType.ERROR:
         _require_keys(metadata, {"code", "message", "retryable"})
         _require_type(metadata, "code", str)
@@ -334,11 +380,17 @@ def _validate_tensor_request(frame: Frame) -> None:
         "nbytes",
         "pipeline",
     }
-    # Unquantized frames keep the original field set exactly.
-    _require_keys(metadata, keys | ({"quantization"} & set(metadata)))
+    # Unquantized, uncoded frames keep the original field set exactly.
+    _require_keys(metadata, keys | ({"quantization", "codec"} & set(metadata)))
     quantization = metadata.get("quantization")
     if quantization is not None and not isinstance(quantization, str):
         raise ProtocolError("tensor quantization must be a string")
+    codec = metadata.get("codec")
+    if codec is not None:
+        if frame.version < PROTOCOL_PERSISTENT:
+            raise ProtocolError("tensor codecs need protocol version 2")
+        if not isinstance(codec, str) or not codec:
+            raise ProtocolError("tensor codec must be a non-empty string")
     prompt = _require_type(metadata, "prompt", str)
     if not prompt.strip() or len(prompt) > MAX_PROMPT_CHARACTERS:
         raise ProtocolError("prompt is empty or too long")
@@ -366,7 +418,8 @@ def _validate_tensor_request(frame: Frame) -> None:
     nbytes = _require_type(metadata, "nbytes", int)
     if isinstance(nbytes, bool) or nbytes != len(frame.payload):
         raise ProtocolError("tensor nbytes does not match payload")
-    if nbytes != expected_nbytes:
+    # A coded payload is checked against the shape after decoding.
+    if codec is None and nbytes != expected_nbytes:
         raise ProtocolError("tensor shape, dtype, and nbytes are inconsistent")
     if not frame.payload:
         raise ProtocolError("tensor payload is empty")

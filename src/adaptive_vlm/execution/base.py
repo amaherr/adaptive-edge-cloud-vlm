@@ -18,3 +18,5 @@ class ExecutionPolicy(ABC):
     def infer(self, request: InferenceRequest) -> InferenceResult:
         """Execute one inference request."""
 
+    def close(self) -> None:  # noqa: B027 - optional hook with a no-op default
+        """Release connections or other resources; the default holds none."""

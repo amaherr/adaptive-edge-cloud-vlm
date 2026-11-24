@@ -1,7 +1,15 @@
-"""Sequential cloud inference server with a testable request processor."""
+"""Cloud inference server with a testable request processor.
+
+The model runs one request at a time. Protocol version 1 serves one frame per
+connection, one connection at a time. Version 2 serves each persistent
+connection in its own thread until the client closes it; model requests still
+take the processor's model lock, so they never overlap, while health,
+capability and warm-up frames are answered without waiting for the model.
+"""
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import socket
 import tempfile
@@ -13,15 +21,18 @@ from typing import Any, Literal, cast
 
 from adaptive_vlm.contracts import InferenceRequest, InferenceResult, MetricValue
 from adaptive_vlm.timing import monotonic, perf_counter_ns
+from adaptive_vlm.transport.codecs import available_codecs, get_codec
 from adaptive_vlm.transport.protocol import (
     DEFAULT_MAX_HEADER_BYTES,
     DEFAULT_MAX_PAYLOAD_BYTES,
+    PROTOCOL_PERSISTENT,
     Frame,
     MessageType,
     PeerDisconnected,
     ProtocolError,
     ReceivedFrame,
     receive_frame,
+    receive_frame_or_eof,
     send_frame,
 )
 from adaptive_vlm.transport.quantization import dequantize, timed
@@ -98,6 +109,8 @@ class CloudRequestProcessor:
             paths.append("raw_image")
         if tensor_inference_function is not None:
             paths += ["projected_synchronous", "projected_int8"]
+            if protocol_version >= PROTOCOL_PERSISTENT and available_codecs():
+                paths.append("projected_bf16_zstd")
         if prepared_tensor_inference_function is not None:
             paths.append("projected_prompt_first")
         self.supported_paths = tuple(paths)
@@ -112,6 +125,8 @@ class CloudRequestProcessor:
         self._rejected_requests = 0
         self._failed_requests = 0
         self._stats_lock = threading.Lock()
+        # Model requests never overlap, whichever connection they arrive on.
+        self._model_lock = threading.Lock()
 
     @property
     def stats(self) -> ServerStats:
@@ -169,6 +184,13 @@ class CloudRequestProcessor:
                     "paths": list(self.supported_paths),
                 },
             )
+        if frame.message_type is MessageType.WARMUP_REQUEST:
+            return Frame(
+                version=self.protocol_version,
+                message_type=MessageType.WARMUP_RESPONSE,
+                request_id=frame.request_id,
+                metadata={"received_bytes": len(frame.payload)},
+            )
         if frame.message_type not in {
             MessageType.INFERENCE_REQUEST,
             MessageType.PROMPT_REQUEST,
@@ -220,11 +242,12 @@ class CloudRequestProcessor:
                 f"Request {frame.request_id}: received {received.wire_bytes} bytes; "
                 f"{action}"
             )
-            if frame.message_type is MessageType.TENSOR_REQUEST:
-                return self._run_tensor_inference(received)
-            if frame.message_type is MessageType.PROMPT_REQUEST:
-                return self._run_prompt_prepare(received)
-            return self._run_image_inference(received)
+            with self._model_lock:
+                if frame.message_type is MessageType.TENSOR_REQUEST:
+                    return self._run_tensor_inference(received)
+                if frame.message_type is MessageType.PROMPT_REQUEST:
+                    return self._run_prompt_prepare(received)
+                return self._run_image_inference(received)
         except Exception as exc:  # The process must survive one bad model request.
             LOGGER.exception("inference request %s failed", frame.request_id)
             self._emit(f"Request {frame.request_id}: model inference failed")
@@ -257,16 +280,28 @@ class CloudRequestProcessor:
     def _run_tensor_inference(self, received: ReceivedFrame) -> Frame:
         frame = received.frame
         metadata = frame.metadata
-        tensor = TensorPayload(
-            shape=tuple(cast(list[int], metadata["shape"])),
-            dtype=cast(str, metadata["dtype"]),
-            byte_order=cast(str, metadata["byte_order"]),
-            layout=cast(str, metadata["layout"]),
-            data=frame.payload,
-            quantization=cast(str | None, metadata.get("quantization")),
-        )
         started_ns = perf_counter_ns()
         extra: dict[str, MetricValue] = {}
+        codec = cast(str | None, metadata.get("codec"))
+        if codec is not None:
+            decode_started_ns = perf_counter_ns()
+            tensor = get_codec(codec).decode(
+                frame.payload,
+                shape=tuple(cast(list[int], metadata["shape"])),
+                dtype=cast(str, metadata["dtype"]),
+                byte_order=cast(str, metadata["byte_order"]),
+            )
+            extra["codec_decode_ms"] = (perf_counter_ns() - decode_started_ns) / 1e6
+            extra["codec"] = codec
+        else:
+            tensor = TensorPayload(
+                shape=tuple(cast(list[int], metadata["shape"])),
+                dtype=cast(str, metadata["dtype"]),
+                byte_order=cast(str, metadata["byte_order"]),
+                layout=cast(str, metadata["layout"]),
+                data=frame.payload,
+                quantization=cast(str | None, metadata.get("quantization")),
+            )
         if tensor.quantization is not None:
             tensor, extra["dequantize_ms"] = timed(dequantize, tensor)
         request = TensorInferenceRequest(
@@ -428,7 +463,13 @@ class CloudRequestProcessor:
 
 
 class CloudServer:
-    """Serve one framed request per TCP connection until graceful shutdown."""
+    """Serve framed requests until graceful shutdown.
+
+    Version 1: one frame per connection, connections one at a time.
+    Version 2: each connection in its own thread, frames until the client
+    closes it or stays idle longer than ``timeout_seconds``; at most
+    ``max_connections`` at once.
+    """
 
     def __init__(
         self,
@@ -439,24 +480,40 @@ class CloudServer:
         processor: CloudRequestProcessor,
         max_header_bytes: int = DEFAULT_MAX_HEADER_BYTES,
         max_payload_bytes: int = DEFAULT_MAX_PAYLOAD_BYTES,
+        max_connections: int = 16,
     ) -> None:
         if not 0 <= port <= 65535:
             raise ValueError("port must be between 0 and 65535")
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
+        if max_connections <= 0:
+            raise ValueError("max_connections must be positive")
         self.host = host
         self.port = port
         self.timeout_seconds = timeout_seconds
         self.processor = processor
         self.max_header_bytes = max_header_bytes
         self.max_payload_bytes = max_payload_bytes
+        self.max_connections = max_connections
         self._listener: socket.socket | None = None
         self._stop = threading.Event()
         self._ready = threading.Event()
+        self._connections: set[socket.socket] = set()
+        self._connections_lock = threading.Lock()
+        self._threads: list[threading.Thread] = []
 
     @property
     def is_ready(self) -> bool:
         return self._ready.is_set()
+
+    @property
+    def persistent(self) -> bool:
+        return self.processor.protocol_version >= PROTOCOL_PERSISTENT
+
+    @property
+    def open_connections(self) -> int:
+        with self._connections_lock:
+            return len(self._connections)
 
     def start(self) -> None:
         if self._listener is not None:
@@ -491,21 +548,55 @@ class CloudServer:
                     if self._stop.is_set():
                         break
                     raise
-                with connection:
-                    connection.settimeout(self.timeout_seconds)
-                    self._serve_connection(connection)
+                connection.settimeout(self.timeout_seconds)
+                if not self.persistent:
+                    with connection:
+                        self._serve_one(connection)
+                    continue
+                self._threads = [t for t in self._threads if t.is_alive()]
+                with self._connections_lock:
+                    full = len(self._connections) >= self.max_connections
+                    if not full:
+                        self._connections.add(connection)
+                if full:
+                    LOGGER.warning("connection refused: %d open", self.max_connections)
+                    connection.close()
+                    continue
+                thread = threading.Thread(
+                    target=self._serve_persistent, args=(connection,), daemon=True
+                )
+                self._threads.append(thread)
+                thread.start()
         finally:
             listener.close()
             self._listener = None
             self._ready.clear()
+            self._close_connections()
 
     def shutdown(self) -> None:
         self._stop.set()
         listener = self._listener
         if listener is not None:
             listener.close()
+        self._close_connections()
 
-    def _serve_connection(self, connection: socket.socket) -> None:
+    def _close_connections(self) -> None:
+        with self._connections_lock:
+            connections = list(self._connections)
+        for connection in connections:
+            with contextlib.suppress(OSError):
+                connection.shutdown(socket.SHUT_RDWR)
+            connection.close()
+
+    def _send(self, connection: socket.socket, response: Frame) -> None:
+        send_frame(
+            connection,
+            response,
+            max_header_bytes=self.max_header_bytes,
+            max_payload_bytes=self.max_payload_bytes,
+        )
+
+    def _serve_one(self, connection: socket.socket) -> None:
         try:
             received = receive_frame(
                 connection,
@@ -513,12 +604,26 @@ class CloudServer:
                 max_header_bytes=self.max_header_bytes,
                 max_payload_bytes=self.max_payload_bytes,
             )
-            response = self.processor.handle(received)
-            send_frame(
-                connection,
-                response,
-                max_header_bytes=self.max_header_bytes,
-                max_payload_bytes=self.max_payload_bytes,
-            )
+            self._send(connection, self.processor.handle(received))
         except (PeerDisconnected, ProtocolError, TimeoutError, OSError) as exc:
             LOGGER.warning("connection rejected: %s", exc)
+
+    def _serve_persistent(self, connection: socket.socket) -> None:
+        try:
+            while not self._stop.is_set():
+                received = receive_frame_or_eof(
+                    connection,
+                    expected_version=self.processor.protocol_version,
+                    max_header_bytes=self.max_header_bytes,
+                    max_payload_bytes=self.max_payload_bytes,
+                )
+                if received is None:
+                    break
+                self._send(connection, self.processor.handle(received))
+        except (PeerDisconnected, ProtocolError, TimeoutError, OSError) as exc:
+            if not self._stop.is_set():
+                LOGGER.warning("connection closed: %s", exc)
+        finally:
+            with self._connections_lock:
+                self._connections.discard(connection)
+            connection.close()

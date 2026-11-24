@@ -13,6 +13,8 @@ authors = [
 ]
 dependencies = [
   "PyYAML>=6.0,<7.0",
+  # Lossless bf16 payload codec (transport.codecs, G2 v3 phase 3).
+  "zstandard>=0.23,<1",
 ]
 
 [project.optional-dependencies]
