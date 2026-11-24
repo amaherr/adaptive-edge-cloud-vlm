@@ -99,4 +99,3 @@ def write_jsonl_atomic(path: str | Path, rows: Sequence[Mapping[str, Any]]) -> N
     except BaseException:
         temporary_path.unlink(missing_ok=True)
         raise
-

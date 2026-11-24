@@ -42,4 +42,3 @@ def _optional_import(module_name: str) -> Any | None:
         return importlib.import_module(module_name)
     except ModuleNotFoundError:
         return None
-

@@ -155,4 +155,3 @@ def _json_compatible(value: Any) -> Any:
 
 def _as_json_dict(value: Mapping[str, Any]) -> dict[str, Any]:
     return cast(dict[str, Any], _json_compatible(value))
-

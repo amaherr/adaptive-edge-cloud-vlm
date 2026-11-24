@@ -1,0 +1,10 @@
+{
+  "accuracy_metric": "pending_official_vqa_evaluator",
+  "failed_answers_exported_empty": 0,
+  "manifest_sha256": "d1a5c80ab24a836d81be382e521c695684a3baaafc5e39248588058d9d83c0c5",
+  "plan_sha256": "5c532294ae796416a4c7c9a45e3cccd037d628acf5cfe76e73e3677783b0e342",
+  "predictions_sha256": "308d30de6de5625b0fcf8556bbef758d214beda9a8e23a31a8df59ea7a87d09b",
+  "question_count": 200,
+  "repetition": 0,
+  "schema_version": 1
+}

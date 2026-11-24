@@ -17,8 +17,7 @@ def compare_runs(run_dirs: list[Path], *, output: Path | None = None) -> dict[st
     if len(run_dirs) < 2:
         raise ValueError("at least two run directories are required")
     plans = [
-        json.loads((directory / "plan.json").read_text())
-        for directory in run_dirs
+        json.loads((directory / "plan.json").read_text()) for directory in run_dirs
     ]
     dataset_hashes = {plan["dataset_manifest_sha256"] for plan in plans}
     model_hashes = {plan["model_contract_sha256"] for plan in plans}
@@ -30,10 +29,12 @@ def compare_runs(run_dirs: list[Path], *, output: Path | None = None) -> dict[st
         [
             (trial["repetition"], trial["request_id"], trial["warmup"])
             for trial in plan["schedule"]
-        ] != [
+        ]
+        != [
             (trial["repetition"], trial["request_id"], trial["warmup"])
             for trial in plans[0]["schedule"]
-        ] for plan in plans[1:]
+        ]
+        for plan in plans[1:]
     ):
         raise ValueError("runs differ in trial schedule")
     modes = [plan["mode"] for plan in plans]
@@ -49,24 +50,30 @@ def compare_runs(run_dirs: list[Path], *, output: Path | None = None) -> dict[st
             "quality_scored_attempts": summary["quality_scored_attempts"],
             "quality_metric": summary["quality_metric"],
         }
-        rows = [json.loads(line) for line in
-                (directory / "requests.jsonl").read_text().splitlines()]
+        rows = [
+            json.loads(line)
+            for line in (directory / "requests.jsonl").read_text().splitlines()
+        ]
         plan = plans[modes.index(mode)]
         if any(
             row.get("plan_sha256") != plan["plan_sha256"]
             or row.get("config_sha256") != plan["config_sha256"]
             or row.get("model_contract_sha256") != plan["model_contract_sha256"]
-            or row.get("dataset_manifest_sha256") !=
-            plan["dataset_manifest_sha256"]
+            or row.get("dataset_manifest_sha256") != plan["dataset_manifest_sha256"]
             or row.get("mode") != mode
             for row in rows
         ):
             raise ValueError(f"raw results do not match plan for {mode}")
         measured = [row for row in rows if not row["warmup"]]
         failures[mode] = [
-            {"trial_id": row["trial_id"], "request_id": row["request_id"],
-             "status": row["status"], "error_type": row.get("error_type")}
-            for row in measured if row["status"] != "ok"
+            {
+                "trial_id": row["trial_id"],
+                "request_id": row["request_id"],
+                "status": row["status"],
+                "error_type": row.get("error_type"),
+            }
+            for row in measured
+            if row["status"] != "ok"
         ]
         observed: dict[tuple[int, str], dict[str, Any]] = {}
         for row in measured:
@@ -78,45 +85,47 @@ def compare_runs(run_dirs: list[Path], *, output: Path | None = None) -> dict[st
     common_pairs = set.intersection(*(set(rows) for rows in by_mode.values()))
     expected_pairs = {
         (trial["repetition"], trial["request_id"])
-        for trial in plans[0]["schedule"] if not trial["warmup"]
+        for trial in plans[0]["schedule"]
+        if not trial["warmup"]
     }
     mismatches: list[dict[str, Any]] = []
     text_mismatches: list[dict[str, Any]] = []
     matched = 0
     for repetition, request_id in sorted(common_pairs):
-        request_rows = {
-            mode: by_mode[mode][(repetition, request_id)] for mode in modes
-        }
+        request_rows = {mode: by_mode[mode][(repetition, request_id)] for mode in modes}
         if any(row["status"] != "ok" for row in request_rows.values()):
             continue
-        tokens = {
-            mode: row["output_token_ids"] for mode, row in request_rows.items()
-        }
+        tokens = {mode: row["output_token_ids"] for mode, row in request_rows.items()}
         outputs = {mode: row["output_text"] for mode, row in request_rows.items()}
         if len(set(outputs.values())) != 1:
             text_mismatches.append(
-                {"request_id": request_id, "repetition": repetition,
-                 "outputs": outputs}
+                {"request_id": request_id, "repetition": repetition, "outputs": outputs}
             )
         if len({tuple(value) for value in tokens.values()}) == 1:
             matched += 1
         else:
             reference_tokens = tokens[modes[0]]
             mismatches.append(
-                {"request_id": request_id, "repetition": repetition,
-                 "tokens": tokens,
-                 "outputs": outputs,
-                 "first_differing_token_index": {
-                     mode: next(
-                         (
-                             index for index, pair in enumerate(
-                                 zip_longest(reference_tokens, mode_tokens)
-                             ) if pair[0] != pair[1]
-                         ),
-                         None,
-                     )
-                     for mode, mode_tokens in tokens.items() if mode != modes[0]
-                 }}
+                {
+                    "request_id": request_id,
+                    "repetition": repetition,
+                    "tokens": tokens,
+                    "outputs": outputs,
+                    "first_differing_token_index": {
+                        mode: next(
+                            (
+                                index
+                                for index, pair in enumerate(
+                                    zip_longest(reference_tokens, mode_tokens)
+                                )
+                                if pair[0] != pair[1]
+                            ),
+                            None,
+                        )
+                        for mode, mode_tokens in tokens.items()
+                        if mode != modes[0]
+                    },
+                }
             )
     report = {
         "schema_version": 1,
@@ -131,8 +140,10 @@ def compare_runs(run_dirs: list[Path], *, output: Path | None = None) -> dict[st
         "quality_by_mode": quality_by_mode,
         "failures": failures,
         "complete_and_equal": (
-            common_pairs == expected_pairs and matched == len(expected_pairs)
-            and not mismatches and not text_mismatches
+            common_pairs == expected_pairs
+            and matched == len(expected_pairs)
+            and not mismatches
+            and not text_mismatches
             and not any(failures.values())
         ),
     }

@@ -15,6 +15,8 @@ dependencies = [
   "PyYAML>=6.0,<7.0",
   # Lossless bf16 payload codec (transport.codecs, G2 v3 phase 3).
   "zstandard>=0.23,<1",
+  # Lossy payload codecs: PCA, pooling, int4 (G2 v3 phase 4).
+  "numpy>=2.0,<3",
 ]
 
 [project.optional-dependencies]
@@ -33,7 +35,7 @@ adaptive-vlm = "adaptive_vlm.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-adaptive_vlm = ["py.typed"]
+adaptive_vlm = ["py.typed", "transport/codecs/data/*.npz"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"

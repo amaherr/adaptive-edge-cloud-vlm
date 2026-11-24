@@ -26,4 +26,3 @@ class ModelAdapter(ABC):
     @abstractmethod
     def generate(self, request: InferenceRequest) -> InferenceResult:
         """Generate a deterministic response for one request."""
-

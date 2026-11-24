@@ -1,0 +1,316 @@
+{
+ "accuracy_percent": {
+  "lowercased": {
+   "int4": 79.35,
+   "int8": 79.7,
+   "jpeg30": 79.8,
+   "jpeg50": 81.65,
+   "jpeg75": 79.0,
+   "lossless": 79.2,
+   "pca128-int8": 72.25,
+   "pca256": 76.95,
+   "pca256-int4": 76.4,
+   "pca256-int8-zstd": 77.6,
+   "pca512": 78.3,
+   "pca512-int4-zstd": 77.8,
+   "pool196": 71.95,
+   "pool196-pca256-int8": 69.7,
+   "pool196-pca512-int8": 71.05
+  },
+  "unchanged": {
+   "int4": 56.35,
+   "int8": 56.7,
+   "jpeg30": 58.3,
+   "jpeg50": 58.15,
+   "jpeg75": 57.0,
+   "lossless": 56.7,
+   "pca128-int8": 52.75,
+   "pca256": 55.95,
+   "pca256-int4": 55.4,
+   "pca256-int8-zstd": 56.6,
+   "pca512": 56.3,
+   "pca512-int4-zstd": 56.3,
+   "pool196": 52.95,
+   "pool196-pca256-int8": 50.7,
+   "pool196-pca512-int8": 51.55
+  }
+ },
+ "best_compact": null,
+ "dataset_manifest_sha256": "d1a5c80ab24a836d81be382e521c695684a3baaafc5e39248588058d9d83c0c5",
+ "jpeg_control": null,
+ "kept_compact": [],
+ "lossless_payload_bytes": {
+  "bf16": 2985984
+ },
+ "pca_basis_sha256": "4d389e43887b26b90bbb8afb64820f042121acf444923380f228a9dda9c81b41",
+ "rule": "docs/protocols/g2-v3-protocol.md amendment A2",
+ "schema_version": 1,
+ "variants": {
+  "int4": {
+   "accuracy_drop_pp": {
+    "lowercased": -0.14999999999999147,
+    "unchanged": 0.3500000000000014
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": true,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": true
+   },
+   "identical_share": 0.98,
+   "passes": true,
+   "payload_bytes": {
+    "decode_ms_median": 4.396068,
+    "encode_ms_median": 9.0552805,
+    "max": 839812,
+    "median": 839812.0
+   }
+  },
+  "int8": {
+   "accuracy_drop_pp": {
+    "lowercased": -0.5,
+    "unchanged": 0.0
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": true,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": true
+   },
+   "identical_share": 0.985,
+   "passes": true,
+   "payload_bytes": {
+    "decode_ms_median": 1.58477,
+    "encode_ms_median": 5.9108475,
+    "max": 1494450,
+    "median": 1494450.0
+   }
+  },
+  "jpeg30": {
+   "accuracy_drop_pp": {
+    "lowercased": -0.5999999999999943,
+    "unchanged": -1.5999999999999943
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": true,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false
+   },
+   "identical_share": 0.905,
+   "passes": false,
+   "payload_bytes": {
+    "max": 56511,
+    "median": 22436.5
+   }
+  },
+  "jpeg50": {
+   "accuracy_drop_pp": {
+    "lowercased": -2.450000000000003,
+    "unchanged": -1.4499999999999957
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": true,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false
+   },
+   "identical_share": 0.905,
+   "passes": false,
+   "payload_bytes": {
+    "max": 79815,
+    "median": 31140.5
+   }
+  },
+  "jpeg75": {
+   "accuracy_drop_pp": {
+    "lowercased": 0.20000000000000284,
+    "unchanged": -0.29999999999999716
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": true,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false
+   },
+   "identical_share": 0.91,
+   "passes": false,
+   "payload_bytes": {
+    "max": 117242,
+    "median": 45987.0
+   }
+  },
+  "pca128-int8": {
+   "accuracy_drop_pp": {
+    "lowercased": 6.950000000000003,
+    "unchanged": 3.950000000000003
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": false,
+    "identical_at_least_95pct": false,
+    "payload_at_most_150000_bytes": true
+   },
+   "identical_share": 0.73,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 6.151167,
+    "encode_ms_median": 9.577528000000001,
+    "max": 94774,
+    "median": 94774.0
+   }
+  },
+  "pca256": {
+   "accuracy_drop_pp": {
+    "lowercased": 2.25,
+    "unchanged": 0.75
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false
+   },
+   "identical_share": 0.865,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 7.9599104999999994,
+    "encode_ms_median": 10.9963655,
+    "max": 373252,
+    "median": 373252.0
+   }
+  },
+  "pca256-int4": {
+   "accuracy_drop_pp": {
+    "lowercased": 2.799999999999997,
+    "unchanged": 1.3000000000000043
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": false,
+    "identical_at_least_95pct": false,
+    "payload_at_most_150000_bytes": true
+   },
+   "identical_share": 0.855,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 7.897249,
+    "encode_ms_median": 10.8694565,
+    "max": 104980,
+    "median": 104980.0
+   }
+  },
+  "pca256-int8-zstd": {
+   "accuracy_drop_pp": {
+    "lowercased": 1.6000000000000085,
+    "unchanged": 0.10000000000000142
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false,
+    "payload_at_most_150000_bytes": false
+   },
+   "identical_share": 0.865,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 7.731173999999999,
+    "encode_ms_median": 10.600629,
+    "max": 151047,
+    "median": 145165.5
+   }
+  },
+  "pca512": {
+   "accuracy_drop_pp": {
+    "lowercased": 0.9000000000000057,
+    "unchanged": 0.4000000000000057
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": true,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false
+   },
+   "identical_share": 0.895,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 10.515231,
+    "encode_ms_median": 12.7069895,
+    "max": 746500,
+    "median": 746500.0
+   }
+  },
+  "pca512-int4-zstd": {
+   "accuracy_drop_pp": {
+    "lowercased": 1.4000000000000057,
+    "unchanged": 0.4000000000000057
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": true,
+    "identical_at_least_95pct": false,
+    "payload_at_most_150000_bytes": false
+   },
+   "identical_share": 0.9,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 10.448540999999999,
+    "encode_ms_median": 13.918751499999999,
+    "max": 192662,
+    "median": 192220.0
+   }
+  },
+  "pool196": {
+   "accuracy_drop_pp": {
+    "lowercased": 7.25,
+    "unchanged": 3.75
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": false,
+    "identical_at_least_95pct": false
+   },
+   "identical_share": 0.745,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 4.00388,
+    "encode_ms_median": 6.8702895,
+    "max": 802820,
+    "median": 802820.0
+   }
+  },
+  "pool196-pca256-int8": {
+   "accuracy_drop_pp": {
+    "lowercased": 9.5,
+    "unchanged": 6.0
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": false,
+    "identical_at_least_95pct": false,
+    "payload_at_most_150000_bytes": true
+   },
+   "identical_share": 0.715,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 5.162094,
+    "encode_ms_median": 8.930657,
+    "max": 50572,
+    "median": 50572.0
+   }
+  },
+  "pool196-pca512-int8": {
+   "accuracy_drop_pp": {
+    "lowercased": 8.150000000000006,
+    "unchanged": 5.150000000000006
+   },
+   "checks": {
+    "accuracy_lowercased_within_1pp": false,
+    "accuracy_unchanged_within_1pp": false,
+    "identical_at_least_95pct": false,
+    "payload_at_most_150000_bytes": true
+   },
+   "identical_share": 0.725,
+   "passes": false,
+   "payload_bytes": {
+    "decode_ms_median": 6.4364025,
+    "encode_ms_median": 9.3046735,
+    "max": 100748,
+    "median": 100748.0
+   }
+  }
+ }
+}

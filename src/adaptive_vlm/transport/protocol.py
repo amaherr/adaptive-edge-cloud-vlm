@@ -286,6 +286,7 @@ def _validate_message(frame: Frame) -> None:
             "projected_prompt_first",
             "projected_int8",
             "projected_bf16_zstd",
+            "projected_lossy",
         }
         if (
             not paths

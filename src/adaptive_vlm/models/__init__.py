@@ -14,4 +14,3 @@ __all__ = [
     "ProjectedVisionFeatures",
     "VisionEncoding",
 ]
-

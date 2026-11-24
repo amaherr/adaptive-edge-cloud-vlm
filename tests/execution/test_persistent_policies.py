@@ -112,7 +112,11 @@ def test_cloud_policy_reuses_one_warm_connection(
     assert second.metrics["network_connection_reused"] is True
     assert second.metrics["network_connection_requests"] == 2
     assert second.metrics["network_connect_ms"] == 0.0
-    assert policy.capabilities().paths >= {"raw_image", "projected_bf16_zstd"}
+    assert policy.capabilities().paths >= {
+        "raw_image",
+        "projected_bf16_zstd",
+        "projected_lossy",
+    }
 
 
 def test_bf16_zstd_split_delivers_the_exact_tensor(
@@ -156,3 +160,31 @@ def test_bf16_zstd_needs_protocol_version_2() -> None:
             model=MODEL,
             payload_format="bf16_zstd",
         )
+
+
+def test_lossy_split_delivers_the_codec_reconstruction(
+    served: tuple[TransportConfig, _Model], tmp_path: Path
+) -> None:
+    from adaptive_vlm.transport.codecs import get_codec
+
+    transport, model = served
+    image = tmp_path / "image.jpg"
+    image.write_bytes(b"jpeg bytes")
+    name = "lossy-pool196-pca128-int8-v1"
+    policy = DistributedExecutionPolicy(
+        encoder=_Encoder(),
+        transport=transport,
+        model=MODEL,
+        tensor_serializer=_bf16_payload,
+        payload_format=name,
+    )
+    result = policy.infer(InferenceRequest("lossy", image, "q"))
+    policy.close()
+    codec = get_codec(name)
+    original = _bf16_payload(None)
+    expected = codec.decode(
+        codec.encode(original), shape=SHAPE, dtype="bfloat16", byte_order="little"
+    )
+    assert model.tensors == [expected]
+    assert result.metrics["codec"] == name
+    assert result.metrics["projected_payload_bytes"] == 4 + 196 * 128 + 2 * 196

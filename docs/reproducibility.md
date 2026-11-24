@@ -18,6 +18,10 @@ This branch (`feature/g2v3-main-campaign`) builds the G2 v3 main campaign ([prot
 .venv/bin/python scripts/network/warm_transfer_check.py --netem-delay-ms 10 ...  # gate L1, needs sudo tc
 ```
 
+## Phase 4: lossy codec screen
+
+The commands are in the [phase 4 record](../results/g2v3-lossy-codecs-20261124/README.md). The `vision` and `text` steps need a CUDA GPU and the pinned model; `score` needs the official evaluator under PyPy 2.7.
+
 ## The pilot study (G2 v2+, G3, G4, G5)
 
 The pilot's sealed records, archived data inventory and analysis commands are on `main` at commit `58d9674`. To reproduce any pilot table or figure, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.

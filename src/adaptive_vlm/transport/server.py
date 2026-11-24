@@ -21,7 +21,11 @@ from typing import Any, Literal, cast
 
 from adaptive_vlm.contracts import InferenceRequest, InferenceResult, MetricValue
 from adaptive_vlm.timing import monotonic, perf_counter_ns
-from adaptive_vlm.transport.codecs import available_codecs, get_codec
+from adaptive_vlm.transport.codecs import (
+    available_codecs,
+    get_codec,
+    lossy_codecs_available,
+)
 from adaptive_vlm.transport.protocol import (
     DEFAULT_MAX_HEADER_BYTES,
     DEFAULT_MAX_PAYLOAD_BYTES,
@@ -111,6 +115,8 @@ class CloudRequestProcessor:
             paths += ["projected_synchronous", "projected_int8"]
             if protocol_version >= PROTOCOL_PERSISTENT and available_codecs():
                 paths.append("projected_bf16_zstd")
+            if protocol_version >= PROTOCOL_PERSISTENT and lossy_codecs_available():
+                paths.append("projected_lossy")
         if prepared_tensor_inference_function is not None:
             paths.append("projected_prompt_first")
         self.supported_paths = tuple(paths)

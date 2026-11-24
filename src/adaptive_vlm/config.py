@@ -185,9 +185,7 @@ def load_experiment_config(path: str | Path) -> ExperimentConfig:
             _required_mapping(root, "dataset", "experiment"), base_dir
         ),
         runtime=_parse_runtime(_required_mapping(root, "runtime", "experiment")),
-        transport=_parse_transport(
-            _required_mapping(root, "transport", "experiment")
-        ),
+        transport=_parse_transport(_required_mapping(root, "transport", "experiment")),
         artifacts_dir=_resolve_reference(
             base_dir, _required(root, "artifacts_dir", str, "experiment")
         ),
@@ -229,9 +227,7 @@ def _parse_model(data: Mapping[str, Any]) -> ModelConfig:
     if temperature != 0.0:
         raise ConfigError("model.generation.temperature must be 0 for greedy decoding")
 
-    revision = _non_empty(
-        _required(data, "revision", str, context), "model.revision"
-    )
+    revision = _non_empty(_required(data, "revision", str, context), "model.revision")
     if revision.lower() in {"main", "master", "latest"}:
         raise ConfigError("model.revision must be pinned, not a moving reference")
     artifact_sha256 = _required(data, "artifact_sha256", str, context).lower()
@@ -263,9 +259,7 @@ def _parse_model(data: Mapping[str, Any]) -> ModelConfig:
             "model.preprocessing_backend",
         ),
         trust_remote_code=_required(data, "trust_remote_code", bool, context),
-        max_new_tokens=_positive_int(
-            generation, "max_new_tokens", "model.generation"
-        ),
+        max_new_tokens=_positive_int(generation, "max_new_tokens", "model.generation"),
         do_sample=do_sample,
         temperature=temperature,
         batch_size=batch_size,
@@ -341,18 +335,14 @@ def _parse_dataset(data: Mapping[str, Any], base_dir: Path) -> DatasetConfig:
 
 def _parse_runtime(data: Mapping[str, Any]) -> RuntimeConfig:
     context = "experiment.runtime"
-    _reject_unknown(
-        data, {"seed", "warmup_requests", "measured_repetitions"}, context
-    )
+    _reject_unknown(data, {"seed", "warmup_requests", "measured_repetitions"}, context)
     seed = _required(data, "seed", int, context)
     if seed < 0:
         raise ConfigError(f"{context}.seed must be non-negative")
     return RuntimeConfig(
         seed=seed,
         warmup_requests=_non_negative_int(data, "warmup_requests", context),
-        measured_repetitions=_positive_int(
-            data, "measured_repetitions", context
-        ),
+        measured_repetitions=_positive_int(data, "measured_repetitions", context),
     )
 
 
@@ -455,9 +445,7 @@ def _enum_value(enum_type: type[EnumT], value: str, field: str) -> EnumT:
         raise ConfigError(f"{field} must be one of: {choices}") from exc
 
 
-def _reject_unknown(
-    data: Mapping[str, Any], allowed: set[str], context: str
-) -> None:
+def _reject_unknown(data: Mapping[str, Any], allowed: set[str], context: str) -> None:
     unknown = sorted(set(data) - allowed)
     if unknown:
         raise ConfigError(f"Unknown field(s) in {context}: {', '.join(unknown)}")

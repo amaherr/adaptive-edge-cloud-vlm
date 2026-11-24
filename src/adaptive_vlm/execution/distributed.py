@@ -33,6 +33,8 @@ from adaptive_vlm.transport.tensors import TensorPayload
 
 TensorSerializer = Callable[[object], TensorPayload]
 PAYLOAD_FORMATS = ("bf16", "int8", "bf16_zstd")
+# A lossy codec travels by its registry name, e.g. "lossy-pca256-int4-v1".
+LOSSY_PREFIX = "lossy-"
 
 
 class EdgeVisionAdapter(Protocol):
@@ -57,16 +59,18 @@ class DistributedExecutionPolicy(ExecutionPolicy):
             raise ValueError("distributed edge adapter must retain vision")
         if pipeline not in {"synchronous", "prompt_first"}:
             raise ValueError(f"unsupported distributed pipeline: {pipeline}")
-        if payload_format not in PAYLOAD_FORMATS:
+        coded = payload_format == "bf16_zstd" or payload_format.startswith(LOSSY_PREFIX)
+        if payload_format not in PAYLOAD_FORMATS and not coded:
             raise ValueError(f"unsupported payload format: {payload_format}")
-        if (
-            payload_format == "bf16_zstd"
-            and transport.protocol_version < PROTOCOL_PERSISTENT
-        ):
-            raise ValueError("the bf16_zstd payload needs protocol version 2")
+        if coded and transport.protocol_version < PROTOCOL_PERSISTENT:
+            raise ValueError(f"the {payload_format} payload needs protocol version 2")
         self._payload_format = payload_format
         self._codec = (
-            get_codec(BF16_PLANES_ZSTD) if payload_format == "bf16_zstd" else None
+            get_codec(
+                BF16_PLANES_ZSTD if payload_format == "bf16_zstd" else payload_format
+            )
+            if coded
+            else None
         )
         self._exchange = RemoteExchanger(transport)
         self._encoder = encoder
@@ -192,7 +196,7 @@ class DistributedExecutionPolicy(ExecutionPolicy):
                 {
                     "codec_encode_ms": codec_ms,
                     "projected_uncoded_bytes": len(tensor.data),
-                    "codec": BF16_PLANES_ZSTD,
+                    "codec": self._codec.name if self._codec else "",
                 }
             )
         return InferenceResult(

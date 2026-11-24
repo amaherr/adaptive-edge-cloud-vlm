@@ -128,9 +128,7 @@ class MoondreamAdapter(ModelAdapter):
         )
         _verify_file(weights_path, str(weights["sha256"]), "model weights")
 
-        tokenizer_manifest = cast(
-            Mapping[str, Any], manifest["tokenizer_dependency"]
-        )
+        tokenizer_manifest = cast(Mapping[str, Any], manifest["tokenizer_dependency"])
         tokenizer_path = Path(
             runtime.hf_hub_download(
                 repo_id=str(tokenizer_manifest["repository"]),
@@ -235,9 +233,7 @@ class MoondreamAdapter(ModelAdapter):
             self._synchronize_all()
             metrics.update(
                 {
-                    "edge_vision_end_to_end_ms": (
-                        perf_counter_ns() - started_ns
-                    )
+                    "edge_vision_end_to_end_ms": (perf_counter_ns() - started_ns)
                     / 1_000_000,
                     "projected_visual_tokens": projected.shape[0],
                     "projected_hidden_size": projected.shape[1],
@@ -297,9 +293,7 @@ class MoondreamAdapter(ModelAdapter):
                 "image_prefill_ms": image_prefill.elapsed_ms,
                 "language_generation_ms": generation.elapsed_ms,
                 **trace.metrics(),
-                "cloud_text_end_to_end_ms": (
-                    perf_counter_ns() - started_ns
-                )
+                "cloud_text_end_to_end_ms": (perf_counter_ns() - started_ns)
                 / 1_000_000,
                 "projected_visual_tokens": text_features.shape[0],
                 "projected_hidden_size": text_features.shape[1],
@@ -505,8 +499,7 @@ class MoondreamAdapter(ModelAdapter):
             ),
             "projected_tensor_max_abs_difference": max_difference,
             "token_ids_equal": (
-                reference.result.output_token_ids
-                == candidate.result.output_token_ids
+                reference.result.output_token_ids == candidate.result.output_token_ids
             ),
             "text_equal": reference.result.output_text == candidate.result.output_text,
         }
@@ -553,9 +546,7 @@ class MoondreamAdapter(ModelAdapter):
             "vision_total_ms": total.elapsed_ms,
             "vision_encoder_ms": encoder_ms,
             "projection_ms": projector_ms,
-            "vision_other_ms": max(
-                0.0, total.elapsed_ms - encoder_ms - projector_ms
-            ),
+            "vision_other_ms": max(0.0, total.elapsed_ms - encoder_ms - projector_ms),
         }
         return features, metrics
 
@@ -589,9 +580,13 @@ class MoondreamAdapter(ModelAdapter):
 
     @staticmethod
     def _validate_prepared_prompt(value: object) -> tuple[int, ...]:
-        if not isinstance(value, tuple) or not value or any(
-            not isinstance(token, int) or isinstance(token, bool) or token < 0
-            for token in value
+        if (
+            not isinstance(value, tuple)
+            or not value
+            or any(
+                not isinstance(token, int) or isinstance(token, bool) or token < 0
+                for token in value
+            )
         ):
             raise ValueError("prepared prompt must contain non-negative token IDs")
         return value

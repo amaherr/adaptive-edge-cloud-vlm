@@ -40,7 +40,7 @@ def test_registry_reports_a_missing_library(monkeypatch: pytest.MonkeyPatch) -> 
         return real(name, *args)
 
     monkeypatch.setattr(importlib, "import_module", missing)
-    with pytest.raises(CodecUnavailable, match="zstandard"):
+    with pytest.raises(CodecUnavailable, match="library missing"):
         get_codec(BF16_PLANES_ZSTD)
     assert available_codecs() == ()
 

@@ -39,4 +39,3 @@ def configure_logging(level: str = "INFO", *, json_output: bool = True) -> None:
     root.handlers.clear()
     root.addHandler(handler)
     root.setLevel(level.upper())
-

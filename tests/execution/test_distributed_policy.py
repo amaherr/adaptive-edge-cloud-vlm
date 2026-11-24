@@ -151,12 +151,14 @@ def test_synchronous_distributed_policy_sends_projected_tensor_only(
     assert result.metrics["server_model_language_generation_ms"] == 4.0
     assert result.metrics["projected_payload_bytes"] == 2_985_984
     assert result.metrics["request_metadata_and_framing_bytes"] > 0
-    assert result.metrics["total_request_wire_bytes"] == result.metrics[
-        "request_wire_bytes"
-    ]
-    assert result.metrics["server_request_wire_bytes"] == result.metrics[
-        "request_wire_bytes"
-    ]
+    assert (
+        result.metrics["total_request_wire_bytes"]
+        == result.metrics["request_wire_bytes"]
+    )
+    assert (
+        result.metrics["server_request_wire_bytes"]
+        == result.metrics["request_wire_bytes"]
+    )
     assert result.metrics["network_round_trip_ms"] >= sum(
         result.metrics[name]
         for name in ("network_connect_ms", "network_send_ms", "network_receive_ms")
