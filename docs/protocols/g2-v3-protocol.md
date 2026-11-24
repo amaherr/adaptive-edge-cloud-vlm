@@ -298,3 +298,24 @@ Nothing else is allowed. Git history and existing tags are not rewritten or dele
 2. **Gate 9 evidence** (section 8): every measured attempt of a remote configuration records `network_connection_reused` (it must be true) and, on Linux, the congestion window, slow-start threshold, smoothed RTT and RTO read before sending.
 3. **N7 threshold.** `bf16-planes-zstd-v1` at zstd level 3 codes the 120 pilot short-task tensors to a median of 2,122,614 bytes (ratio 0.711, all bit-exact), saving 863,370 bytes, with 9.5 ms to encode and 2.7 ms to decode on the development host. The development-host threshold is **564 Mb/s**: `bf16_zstd` is predicted to beat the bf16 split below it. The codec times are measured again on the campaign hosts in the phase 8 pilot, before the grid is frozen, and N7 is evaluated against the threshold recomputed from those times.
 4. **Gate L1 transfer check.** "Warm 3 MB transfers beat cold ones at 20 ms RTT" needs netem, which the development host cannot run without an interactive password. The check (`scripts/network/warm_transfer_check.py --netem-delay-ms 10`) runs in the phase 7 loopback rehearsal or, at the latest, on the AWS pair before any phase 8 pilot measurement. Gate L1 is complete only when it passes.
+
+### A2: lossy codec candidates and the phase 4 quality screen (24 November 2026, before any lossy codec was implemented or run)
+
+1. **Tensor layout.** The 729 projected tokens are a row-major 27 × 27 grid, and the language model's attention mask fixes the image prefix at 1 + 729 positions. A codec that sends fewer tokens must therefore restore 729 on the cloud: pooled tokens are replicated back to the cells they cover.
+2. **Building blocks.**
+   - `pca<k>`: projection onto the top `k` principal components (of 512 stored) of the projected features, then reconstruction. Mean and basis are fitted once, in float32, on the 60 pilot short-task training images (43,740 vectors). They are stored in the repository and bound by SHA-256.
+   - `pool196`: 2 × 2 average pooling of the 27 × 27 grid with ceiling at the edges (14 × 14 = 196 tokens).
+   - `int8`: per-row symmetric with one fp16 scale per row (the pilot's int8). `int4`: per-group symmetric, groups of 32 values along each row, one fp16 scale per group.
+   - `zstd`: lossless zstd (level 3) over the coded bytes. It does not change quality and is applied only where a candidate's size requires it.
+3. **Compact candidates** (at most 150,000 bytes for every request, zstd included where named): `pca128-int8`, `pca256-int4`, `pca256-int8-zstd`, `pca512-int4-zstd`, `pool196-pca512-int8`, `pool196-pca256-int8`.
+4. **Diagnostics, never admitted as compact:** `int8` (the pilot's), `int4`, `pool196`, `pca256`, `pca512`. They show what each building block costs on its own.
+5. **`cloud/jpeg_lossy` candidates:** the image re-encoded with Pillow at JPEG quality 75, 50 and 30, same pixel size, sent through the unchanged cloud path. The control is the lowest quality that passes the quality criteria.
+6. **Screen data.** The pilot's 200-question calibration set with prompt P1 (`data/manifests/prompt_calibration/p1.jsonl`). It is disjoint from the PCA fitting images and, by section 3.1, from every G2 v3 request. Each answer is scored with the pinned official evaluator (GT-Vision-Lab/VQA `a013f00`, PyPy 2.7), unchanged and lowercased, against lossless on the same device.
+7. **Selection rule.** A candidate passes if:
+   - its official VQA accuracy is within 1.0 pp of lossless, unchanged and lowercased;
+   - at least 95% of its answers are identical to lossless after stripping whitespace and case-folding;
+   - for a compact candidate, every coded payload is at most 150,000 bytes.
+
+   Passing compact candidates are ranked by median payload size, then by identical-answer share. The first is the "best phase 4 codec" and the second the optional eighth configuration (section 4.1). If none passes, the compact scenario WS4 is dropped, and the int8 and lossless long-task scenarios carry the split.
+8. **Confirmation.** Section 9's gate Q1 is applied again to the kept codecs and the JPEG control on the G2 v3 calibration set and validation requests, once phase 6 has built them. A codec that fails there is dropped before the phase 8 pilot.
+
