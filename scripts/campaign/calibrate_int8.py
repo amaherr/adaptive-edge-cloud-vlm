@@ -85,7 +85,6 @@ def run(args: argparse.Namespace) -> None:
         vision_device=args.device,
         text_device=args.device,
         offline=True,
-        weight_residency=args.residency,
     )
     plans = {}
     for variant in ("lossless", "int8"):
@@ -216,9 +215,6 @@ def main() -> None:
     run_parser.add_argument("--config", type=Path, default=CONFIG)
     run_parser.add_argument("--cache-dir", type=Path, default=ROOT / ".model-cache")
     run_parser.add_argument("--device", default="cuda:0")
-    run_parser.add_argument(
-        "--residency", choices=("resident", "swap"), default="resident"
-    )
     score_parser = sub.add_parser("score")
     score_parser.add_argument("--short", type=Path, required=True)
     score_parser.add_argument(

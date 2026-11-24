@@ -10,7 +10,7 @@
     "uplink_bps": null
   },
   "edge_memory_budget_mib": null,
-  "host_pair_id": "wsl-single-host-cpu-loopback",
+  "host_pair_id": "single-host-cpu-loopback",
   "model_contract_sha256": "e7ef01806bfa51ee6cedb15a3331598bc4713ff8a7538fb041fd3d0aaf294aa1",
   "placement_profiles": {
     "cloud/raw_image": {

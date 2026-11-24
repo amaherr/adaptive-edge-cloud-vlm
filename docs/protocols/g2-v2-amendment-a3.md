@@ -10,7 +10,7 @@ Section 9 ("Isolation") keeps two kinds of cells closed:
 - the **validation cells** (V01–V05), opened once for G3;
 - the **evaluation cells** (E01–E05), sealed until the selector is frozen for G4.
 
-On 19–20 November, while the campaign record ([results/aws-campaign-20261119](../../results/aws-campaign-20261119/README.md)) was being written, aggregates over **all 98 cells**, including V and E, were computed and read. The source was the per-sub-block `validation_report.json` medians.
+On 19–20 November, while the campaign record ([results/aws-campaign-20261119](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/README.md)) was being written, aggregates over **all 98 cells**, including V and E, were computed and read. The source was the per-sub-block `validation_report.json` medians.
 
 **Exposed (cell-level aggregates only):**
 - for every cell and configuration, the mean of the two repetitions' median end-to-end latencies;
@@ -28,7 +28,7 @@ On 19–20 November, while the campaign record ([results/aws-campaign-20261119](
 ## 2. Why the damage is limited
 
 **The structure was predicted before the run.**
-- The phase E winner estimate ([winners.json](../../results/aws-phase-e-20261118/winners.json)) was committed in `6e9b88a` on 18 November, before any reference, pilot or campaign run.
+- The phase E winner estimate ([winners.json](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/winners.json)) was committed in `6e9b88a` on 18 November, before any reference, pilot or campaign run.
 - It already modelled latency as:
   - an unshaped per-configuration profile;
   - plus a fitted network term in RTT and payload over rate;

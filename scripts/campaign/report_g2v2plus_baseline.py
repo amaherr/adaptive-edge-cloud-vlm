@@ -10,7 +10,7 @@ Steps:
 
 - ``tables``: crossover, paired load effects with bootstrap CIs, split
   inference anatomy, int8 gain, the ``prompt_first`` null result, static
-  policies, the long task, and the hardware comparison with physical G2;
+  policies and the long task;
 - ``gates``: section 8 validity evidence for all 196 sub-blocks;
 - ``figures``: the crossover map and latency against link rate (SVG).
 
@@ -551,73 +551,6 @@ def static_policies(
     }
 
 
-def hardware_comparison(
-    rows: list[dict[str, Any]], physical_stage_summary: Path
-) -> dict[str, Any]:
-    """Stage times on AWS (training L0/C0 short cells) against physical G2."""
-
-    unloaded = [
-        r
-        for r in rows
-        if r["task"] == "short" and r["load_level"] == "L0" and r["cloud_load"] == "C0"
-    ]
-
-    def aws(configuration: str, key: str) -> float:
-        return round(
-            median(
-                float(r["metrics"][key])
-                for r in unloaded
-                if r["configuration_id"] == configuration and key in r["metrics"]
-            ),
-            1,
-        )
-
-    with physical_stage_summary.open(encoding="utf-8") as handle:
-        physical = list(csv.DictReader(handle))
-
-    def phys(mode: str, column: str) -> float:
-        values = [float(r[column]) for r in physical if r["mode"] == mode]
-        return round(sum(values) / len(values), 1)
-
-    pairs = {
-        "edge vision encoder, vision-only resident (split path)": (
-            phys("distributed", "vision_encoder_ms"),
-            aws(SYNC, "vision_encoder_ms"),
-        ),
-        "edge vision encoder, full model (edge/full)": (
-            phys("edge", "vision_encoder_ms"),
-            aws(EDGE, "vision_encoder_ms"),
-        ),
-        "edge image prefill (edge/full)": (
-            phys("edge", "image_prefill_ms"),
-            aws(EDGE, "image_prefill_ms"),
-        ),
-        "cloud image encode and prefill": (
-            phys("cloud", "cloud_image_encode_and_prefill_ms"),
-            aws(CLOUD, "server_model_image_encode_and_prefill_ms"),
-        ),
-        "cloud prompt prefill": (
-            phys("cloud", "prompt_prefill_ms"),
-            aws(CLOUD, "server_model_prompt_prefill_ms"),
-        ),
-    }
-    return {
-        "note": (
-            "Physical values are means over N1-N9 from the physical G2 stage summary "
-            "(verbose-answer prompt, swap-free resident edge spilling to shared "
-            "memory); AWS values are medians over the training L0/C0 short cells."
-        ),
-        "stages": {
-            name: {
-                "physical_ms": p,
-                "aws_ms": a,
-                "physical_over_aws": round(p / a, 2),
-            }
-            for name, (p, a) in pairs.items()
-        },
-    }
-
-
 def long_task(summary: dict[str, Any]) -> list[dict[str, Any]]:
     return [r for r in crossover(summary) if r["task"] == "long"]
 
@@ -629,7 +562,11 @@ def long_task(summary: dict[str, Any]) -> list[dict[str, Any]]:
 def gate_evidence(campaign: Path) -> dict[str, Any]:
     plan = json.loads((campaign / "campaign_plan.json").read_text())
     settings = plan["settings"]
-    limit = settings["edge_dedicated_limit_mib"] - settings["spill_margin_mib"]
+    # Pilot plans name the edge memory limit edge_dedicated_limit_mib.
+    memory_limit = settings.get(
+        "edge_memory_limit_mib", settings.get("edge_dedicated_limit_mib")
+    )
+    limit = memory_limit - settings["spill_margin_mib"]
     baseline = json.loads((campaign / "network_baseline.json").read_text())[
         "echo_median_rtt_ms"
     ]
@@ -1112,11 +1049,6 @@ def main() -> None:
         required=True,
         help="training oracle folder (oracle-training)",
     )
-    parser.add_argument(
-        "--physical-stage-summary",
-        type=Path,
-        default=Path("results/physical-g2-20261110/analysis/stage_summary.csv"),
-    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -1153,7 +1085,6 @@ def main() -> None:
         _write_csv(args.output / "prompt_first_vs_synchronous.csv", first)
         policies, policies_summary = static_policies(summary, attempts)
         _write_csv(args.output / "static_policies.csv", policies)
-        hardware = hardware_comparison(rows, args.physical_stage_summary)
         unloaded_gain = [
             r for r in int8_gain if r["edge_load"] == "L0" and r["cloud_load"] == "C0"
         ]
@@ -1191,7 +1122,6 @@ def main() -> None:
             },
             "static_policies": policies_summary,
             "long_task": long_task(summary),
-            "hardware": hardware,
         }
         (args.output / "baseline_summary.json").write_text(
             json.dumps(result, indent=1, sort_keys=True) + "\n"

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "campaign_id": "physical-vqa-v2-pilot",
+  "campaign_id": "vqa-v2-pilot",
   "task": "long",
   "task_bucket": "vqa-long-answer-32-token-budget",
   "template_id": "E1",

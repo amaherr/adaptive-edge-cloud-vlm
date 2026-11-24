@@ -1,13 +1,12 @@
-"""Per-request resource-state snapshots for G2 v2 (protocol section 7).
+"""Per-request resource-state snapshots (G2 v2 protocol section 7).
 
-Three sources, all read outside the timed region:
+Sources, all read outside the timed region:
 
 * ``NvmlReader``: GPU clocks, temperature, power, utilization, memory and
   clock-event reasons through the NVIDIA management library (ctypes, no extra
-  dependency). Unsupported queries (common under WSL) are recorded as None.
-* ``WindowsGpuCounterSampler``: the Windows ``GPU Adapter Memory`` counters,
-  sampled continuously by ``powershell.exe`` because one read takes ~1.4 s.
-  Shared usage on the CUDA adapter is what reveals a spill into system memory.
+  dependency). Unsupported queries (a vGPU reports no temperature or power)
+  are recorded as None.
+* ``host_memory_snapshot``: Linux available memory and swap use.
 * ``CachedSampler``: polls a snapshot function in a background thread so a
   server can attach the latest state to each response without adding latency.
 
@@ -17,13 +16,11 @@ Snapshots are flat ``{name: scalar}`` mappings so they fit request metrics.
 from __future__ import annotations
 
 import ctypes
-import json
-import shutil
 import subprocess
 import sys
 import threading
 import time
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from typing import Any
 
 from adaptive_vlm.contracts import MetricValue
@@ -127,9 +124,9 @@ class NvmlReader:
 def nvml_usable(index: int = 0, *, timeout: float = 30.0) -> bool:
     """Probe NVML once in a throwaway process before using it in-process.
 
-    The physical cloud host's WSL NVML library segfaults on some queries
-    (``scripts/campaign/run_physical_cloud_gpu.py``); a crash in the probe
-    cannot take down the inference server or benchmark that asked.
+    Some NVML builds crash the calling process on unsupported queries; probing
+    in a child first means a crash cannot take down the inference server or
+    benchmark that asked.
     """
 
     code = (
@@ -170,138 +167,6 @@ def host_memory_snapshot(path: str = "/proc/meminfo") -> Snapshot:
         "host_memory_available_mib": fields.get("MemAvailable", 0) / 1024,
         "host_swap_used_mib": swap_used / 1024,
     }
-
-
-def select_cuda_adapter(adapters: Mapping[str, Mapping[str, float]]) -> str | None:
-    """The CUDA adapter is the only one with dedicated usage (iGPU has none)."""
-
-    in_use = {
-        name: values.get("dedicated_bytes", 0.0)
-        for name, values in adapters.items()
-        if values.get("dedicated_bytes", 0.0) > 0
-    }
-    if not in_use:
-        return None
-    return max(in_use, key=lambda name: in_use[name])
-
-
-_COUNTER_SCRIPT = r"""
-$counters = @(
-  '\GPU Adapter Memory(*)\Dedicated Usage',
-  '\GPU Adapter Memory(*)\Shared Usage'
-)
-Get-Counter -Counter $counters -SampleInterval 1 -Continuous `
-  -ErrorAction SilentlyContinue |
-  ForEach-Object {
-    $adapters = @{}
-    foreach ($c in $_.CounterSamples) {
-      $kind = 'shared_bytes'
-      if ($c.Path -like '*dedicated usage') { $kind = 'dedicated_bytes' }
-      $name = $c.InstanceName
-      if (-not $adapters.ContainsKey($name)) { $adapters[$name] = @{} }
-      $adapters[$name][$kind] = $c.CookedValue
-    }
-    $t = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 1000.0
-    $sample = @{ unix_s = $t; adapters = $adapters }
-    [Console]::Out.WriteLine(($sample | ConvertTo-Json -Compress -Depth 4))
-    [Console]::Out.Flush()
-  }
-"""
-
-
-class WindowsGpuCounterSampler:
-    """Continuously sample Windows GPU adapter memory through powershell.exe."""
-
-    def __init__(
-        self,
-        *,
-        command: list[str] | None = None,
-        clock: Callable[[], float] = time.time,
-    ) -> None:
-        if command is None:
-            executable = shutil.which("powershell.exe")
-            if executable is None:
-                raise FileNotFoundError("powershell.exe is not reachable from here")
-            command = [executable, "-NoProfile", "-Command", _COUNTER_SCRIPT]
-        self._command = command
-        self._clock = clock
-        self._latest: dict[str, Any] | None = None
-        self._lock = threading.Lock()
-        self._process: subprocess.Popen[str] | None = None
-        self._thread: threading.Thread | None = None
-        self.samples = 0
-
-    def start(self) -> None:
-        self._process = subprocess.Popen(
-            self._command,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            text=True,
-        )
-        self._thread = threading.Thread(target=self._read, daemon=True)
-        self._thread.start()
-
-    def _read(self) -> None:
-        assert self._process is not None and self._process.stdout is not None
-        for line in self._process.stdout:
-            try:
-                sample = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(sample, dict) and isinstance(sample.get("adapters"), dict):
-                with self._lock:
-                    self._latest = sample
-                    self.samples += 1
-
-    def wait_for_sample(self, timeout: float = 15.0) -> bool:
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            with self._lock:
-                if self._latest is not None:
-                    return True
-            time.sleep(0.05)
-        return False
-
-    def snapshot(self) -> Snapshot:
-        with self._lock:
-            sample = self._latest
-        if sample is None:
-            return {"windows_gpu_sample_age_s": None}
-        adapters: dict[str, dict[str, float]] = {
-            str(name): {
-                kind: float(value)
-                for kind, value in values.items()
-                if isinstance(value, (int, float))
-            }
-            for name, values in sample["adapters"].items()
-            if isinstance(values, dict)
-        }
-        chosen = select_cuda_adapter(adapters)
-        values = adapters.get(chosen, {}) if chosen else {}
-        return {
-            "windows_gpu_sample_age_s": self._clock() - float(sample["unix_s"]),
-            "windows_gpu_adapter": chosen,
-            "windows_gpu_dedicated_mib": (
-                values["dedicated_bytes"] / _MIB
-                if "dedicated_bytes" in values
-                else None
-            ),
-            "windows_gpu_shared_mib": (
-                values["shared_bytes"] / _MIB if "shared_bytes" in values else None
-            ),
-        }
-
-    def stop(self) -> None:
-        if self._process is not None and self._process.poll() is None:
-            self._process.terminate()
-            try:
-                self._process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self._process.kill()
-                self._process.wait()
-        if self._thread is not None:
-            self._thread.join(timeout=5)
 
 
 class CachedSampler:

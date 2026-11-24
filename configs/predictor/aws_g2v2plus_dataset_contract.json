@@ -8,7 +8,7 @@
   "template_source_sha256": "ee7707c9b4d091dd6d3441ceebc54a36be4023e97d0504e59b5ea7d71147854b",
   "host_pair_id": "edge-g6f-2xlarge-l4-6q-cloud-g6-xlarge-l4-v1",
   "cloud_device": "cuda",
-  "correctness_protocol": "physical-heterogeneous-v2",
+  "correctness_protocol": "heterogeneous-v3",
   "same_device_reference_evidence": {
     "short": "/artifacts/g2v2/reference/bundle/index.json",
     "long": "/artifacts/g2v2/reference-long/bundle/index.json"

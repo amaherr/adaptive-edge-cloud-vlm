@@ -1,6 +1,6 @@
 # Usage guide
 
-How to install the project, run each execution path on one machine or on two hosts, and use every command of the `adaptive-vlm` CLI. The campaign procedures are in the runbooks ([AWS](runbooks/aws-campaign.md), [physical pair](runbooks/physical-campaign.md)); regenerating the thesis results from the archived data is in [Reproducing the results](reproducibility.md).
+How to install the project, run each execution path on one machine or on two hosts, and use every command of the `adaptive-vlm` CLI. The campaign procedure is in the [AWS campaign runbook](runbooks/aws-campaign.md); regenerating results is in [Reproducing the results](reproducibility.md).
 
 Many commands below belong to the **local prototype**: the first, single-machine version of the system, with three configurations, CPU or loopback hosts and the schema-1 predictor. They still work and are tested. The AWS campaigns use `interleaved-benchmark`, the campaign supervisor and the r2 pipeline instead (see [Interleaved placements](#interleaved-placements-g2-v2-g2-v2-and-g5)).
 
@@ -55,13 +55,13 @@ On one machine, the cloud role is a separate server process bound to `127.0.0.1:
 - Each run writes `plan.json`, `run_manifest.json`, fsynced `requests.jsonl`, and `summary.json` to its unique run directory. The run manifest includes resolved config, dataset/dependency hashes, Git state, host/Python/GPU inventory, and seed. Raw rows include config/model/dataset/image hashes, output tokens, timings, bytes, status, and any error.
 - The runner preserves failed and out-of-memory attempts in the denominator, but excludes their latency from successful-latency summaries. Summaries provide median, p95, IQR, mean, failure rate, wire bytes where relevant, and scored-task counts. `--resume` accepts only the original plan and skips already recorded trials.
 - `compare-runs` verifies provenance and compares **every measured request/repetition pair** across policies. It reports exact-token and decoded-text mismatches, first divergent token, failures, and per-policy task scores.
-- Per-request metrics include client-observed end-to-end time, available vision/projector/prefill/generation stage times, process RSS/CUDA memory, and exact application-layer wire bytes. The adaptive path also records bounded live health/capability probes and selection overhead. Application bytes, socket-send rate, and localhost timings are not physical link throughput or one-way delay.
+- Per-request metrics include client-observed end-to-end time, available vision/projector/prefill/generation stage times, process RSS/CUDA memory, and exact application-layer wire bytes. The adaptive path also records bounded live health/capability probes and selection overhead. Application bytes, socket-send rate, and localhost timings are not real link throughput or one-way delay.
 
 The synthetic fixture quality score is case-insensitive exact match after trimming whitespace. It is only a correctness diagnostic. The VQA importer accepts local VQA v2 validation files and preserves ten annotator answers, but the runner's VQA consensus normalization is provisional: use the [official VQA evaluation procedure](https://visualqa.org/evaluation.html) before reporting public-dataset accuracy.
 
 ## Setup
 
-Run commands from the repository root. The model environment and lock target Linux or WSL with Python 3.11 and CUDA 12.8 PyTorch; the dependency-light development environment also works with Python 3.12. The model weights are **not** committed: the first run downloads about 3.9 GB. A 4 GiB GPU cannot hold the full BF16 model resident; use `--edge-residency swap` there, or the CPU for exact reference runs.
+Run commands from the repository root. The model environment and lock target Linux with Python 3.11 and CUDA 12.8 PyTorch; the dependency-light development environment also works with Python 3.12. The model weights are **not** committed: the first run downloads about 3.9 GB. The full BF16 model needs about 5 GiB of GPU memory resident; use the CPU for exact reference runs on smaller GPUs.
 
 ### 1. Development environment
 
@@ -83,7 +83,7 @@ python3.11 -m venv .venv-model
 .venv-model/bin/python -m pip install -r requirements/model-cu128.lock
 ~~~
 
-The lock includes an editable install of this package and pinned PyTorch, Transformers, Hugging Face Hub, Safetensors, Pillow, NumPy, and psutil versions. Use a Linux/WSL machine for the CUDA lock. Check `nvidia-smi` and PyTorch CUDA visibility separately if using a GPU; CPU execution does not require CUDA visibility.
+The lock includes an editable install of this package and pinned PyTorch, Transformers, Hugging Face Hub, Safetensors, Pillow, NumPy, and psutil versions. Use a Linux machine for the CUDA lock. Check `nvidia-smi` and PyTorch CUDA visibility separately if using a GPU; CPU execution does not require CUDA visibility.
 
 For the **first** model run, omit `--offline` so the exact pinned weights, tokenizer, and remote code can populate `.model-cache`. This downloads a multi-gigabyte checkpoint and verifies it against [the artifact manifest](../configs/model/moondream2_artifact.yaml):
 
@@ -96,7 +96,7 @@ For the **first** model run, omit `--offline` so the exact pinned weights, token
   --prompt "Describe this image." --output-dir artifacts/first-model-run
 ~~~
 
-After the cache is populated, add `--offline` to require local artifacts only. A model server or split client on a different PC needs its own verified local cache. The baseline templates are valid for one-off inference, but their pending dataset/cloud fields are **not** ready for a physical benchmark.
+After the cache is populated, add `--offline` to require local artifacts only. A model server or split client on a different PC needs its own verified local cache. The baseline templates are valid for one-off inference, but their pending dataset/cloud fields are **not** ready for a two-host benchmark.
 
 ### 3. Configuration files
 
@@ -110,7 +110,7 @@ Every experiment YAML references a model file and edge/cloud hardware inventorie
 | [`local_distributed.yaml`](../configs/experiments/local_distributed.yaml) | Real localhost text-only server and vision client. |
 | [`fake_benchmark.yaml`](../configs/experiments/fake_benchmark.yaml) | Fast benchmark-runner checks without a VLM; edge or fake cloud. |
 | [`local_campaign.yaml`](../configs/experiments/local_campaign.yaml) | Shared real-model correctness/benchmark config for `--mode edge`, `cloud`, or `distributed`. |
-| [`baseline_edge.yaml`](../configs/experiments/baseline_edge.yaml), [`baseline_cloud.yaml`](../configs/experiments/baseline_cloud.yaml), [`baseline_distributed.yaml`](../configs/experiments/baseline_distributed.yaml) | Physical-host templates with pending dataset/cloud details; copy and fill before physical experiments. |
+| [`baseline_edge.yaml`](../configs/experiments/baseline_edge.yaml), [`baseline_cloud.yaml`](../configs/experiments/baseline_cloud.yaml), [`baseline_distributed.yaml`](../configs/experiments/baseline_distributed.yaml) | Two-host templates with pending dataset/cloud details; copy and fill before two-host experiments. |
 
 The one-off server commands require an experiment file whose YAML `mode` matches the server role. In contrast, `benchmark --mode` selects the policy independently of the YAML `mode`, allowing all three runs to share the exact same resolved model/data/generation configuration. Remote server and benchmark files must still agree on model contract, address, port, and protocol. `configs/hardware/local_model_cloud.yaml` describes the **same host** acting as cloud, not a second PC.
 
@@ -236,14 +236,14 @@ For a fast 100-request storage and scheduling run without Moondream, use `fake_b
 
 `interleaved-benchmark` is the measurement command of every campaign since G2 v2. For each request it runs every selected placement back to back, in a seeded random order, so slow drift affects all placements alike.
 - **Placements:** `--placements` chooses among `edge`, `cloud`, `distributed`, `distributed_prompt_first` and `distributed_int8` (default: the first three). The `--adaptive-*` options add the G5 adaptive policy as a sixth placement.
-- **One edge model** serves `edge/full` and the vision half of every split placement. Before each timed request the needed stage is activated outside the timer, and its cost is recorded as `stage_prepare_ms`. `--edge-residency swap` keeps the weights in pinned host memory for GPUs that can't hold the model (not supported on the AWS vGPU, which runs `resident`).
+- **One edge model** serves `edge/full` and the vision half of every split placement. Before each timed request the needed stage is activated outside the timer, and its cost is recorded as `stage_prepare_ms`. Weights stay resident, so the preparation costs nothing.
 - **Output:** one run directory per placement under `--run-dir`, each accepted by `profile-runs`, plus the global order in `interleave.json`.
 - **Loads:** `--edge-load-config` and `--edge-load-level` run the edge GPU load generator, as a separate supervised process or, with `"generator": "in_process"` (the AWS levels, amendment A2a-3), on its own CUDA stream inside the benchmark; `--cloud-load-level` only records the cloud level, which the campaign supervisor drives on the cloud.
 - **Failures:** if the local CUDA context fails, the attempt is recorded and the command exits with code 75 so a supervisor can resume it with `--resume` (76: the edge load failed). Core dumps are disabled.
 
 ~~~bash
 # Start adaptive-server (fake or Moondream) first; then:
-.venv-model/bin/adaptive-vlm interleaved-benchmark   --config configs/experiments/aws_vqa_v2.yaml   --run-dir artifacts/example-interleaved   --split configs/evaluation/physical_vqa_split_v2.json --split-name training   --placements edge cloud distributed distributed_prompt_first distributed_int8   --order-seed 5113 --repetition-indices 0   --artifact-manifest configs/model/moondream2_artifact.yaml   --cache-dir .model-cache --offline --edge-residency resident
+.venv-model/bin/adaptive-vlm interleaved-benchmark   --config configs/experiments/aws_vqa_v2.yaml   --run-dir artifacts/example-interleaved   --split configs/evaluation/vqa_split_v2.json --split-name training   --placements edge cloud distributed distributed_prompt_first distributed_int8   --order-seed 5113 --repetition-indices 0   --artifact-manifest configs/model/moondream2_artifact.yaml   --cache-dir .model-cache --offline
 ~~~
 
 In the campaigns, `scripts/campaign/run_g2v2_campaign.py` builds these commands per sub-block from the grid and settings, shapes the link and drives the loads; see the [AWS campaign runbook](runbooks/aws-campaign.md). To try the whole supervisor locally with fake hosts and injected faults:
@@ -267,7 +267,7 @@ The fixed-policy benchmark now records trial start time, exact model prompt-toke
   --output-dir artifacts/example-profile
 ~~~
 
-Inspect `artifacts/example-profile/summary.json` for coverage/failures and `profile.jsonl` for each warmup, measured success, and failure. The [schema note](design/profile-format.md) defines timing boundaries, null reasons, residuals, and units. The [split inspection](design/split-boundary.md) documents candidate graph boundaries that remain inactive. The supplied specification labels the local loopback network as uncontrolled; it cannot support physical-network crossover claims.
+Inspect `artifacts/example-profile/summary.json` for coverage/failures and `profile.jsonl` for each warmup, measured success, and failure. The [schema note](design/profile-format.md) defines timing boundaries, null reasons, residuals, and units. The [split inspection](design/split-boundary.md) documents candidate graph boundaries that remain inactive. The supplied specification labels the local loopback network as uncontrolled; it cannot support controlled-network crossover claims.
 
 ### Prototype predictor calibration (schema 1)
 
@@ -341,7 +341,7 @@ The repository does not redistribute VQA questions, answers, or COCO images. Onc
 
 Set a copied experiment YAML's `dataset.manifest_path` and `dataset.revision` to the new file and exact revision. The importer samples paired question/annotation IDs with a seed, stores ten human answers and image hashes, and refuses to overwrite an existing manifest. See the [official VQA data format](https://visualqa.org/download.html). Before thesis-quality claims, run the official evaluator: the in-run VQA consensus score lacks full official answer normalization.
 
-The physical v1 campaign already freezes 100 official validation requests in `data/manifests/physical_vqa_v1.jsonl`, with a disjoint split in `configs/evaluation/physical_vqa_split_v1.json` and experiment config `configs/experiments/physical_vqa_v1.yaml`. Its [dataset protocol](physical-testbed/vqa-dataset.md) records source hashes and edge setup. `scripts/vqa/fetch_vqa_subset_images.py` fetches only the seeded image subset from the official COCO bucket; source files remain ignored under `data/raw/`.
+The campaign manifests are built by the protocol's own rules (G2 v3 protocol section 3) and record their source hashes. `scripts/vqa/fetch_vqa_subset_images.py` fetches only the seeded image subset from the official COCO bucket; source files remain ignored under `data/raw/`.
 
 ### Prototype paired evaluation
 
@@ -391,7 +391,7 @@ The parser and command routing live in `cli.py`; command execution lives in [`co
 | `distributed-server` | `--config PATH --artifact-manifest PATH` | `--cache-dir` (`.model-cache`), `--device` (`cpu`), `--offline`, `--bind-host HOST`, `-v/--verbose`. |
 | `distributed-infer` | `--config PATH --artifact-manifest PATH --image PATH --prompt TEXT` | `--cache-dir` (`.model-cache`), `--request-id` (`distributed-0001`), `--vision-device` (`cpu`), `--pipeline` (`synchronous` or `prompt_first`), `--offline`, `--output-dir PATH`, `-v/--verbose`. |
 | `benchmark` | `--config PATH --mode edge\|cloud\|distributed --run-dir PATH` | `--manifest PATH` (config dataset path), `--artifact-manifest PATH` (required for real edge/distributed), `--cache-dir` (`.model-cache`), `--vision-device` (`cpu`), `--text-device` (`cpu`), `--offline`, `--warmups N` and `--repetitions N` (config values), `--pipeline` (`synchronous` or `prompt_first`), `--resume`, `-v/--verbose`. |
-| `interleaved-benchmark` | `--config PATH --run-dir PATH --order-seed N` | `--split PATH --split-name NAME` (default: all manifest IDs), `--placements` (any of `edge cloud distributed distributed_prompt_first distributed_int8`; default the first three), `--manifest PATH`, `--repetition-indices N…` (all configured), `--warmups N` (config), `--edge-device` (`cuda:0`), `--edge-residency` (`resident` or `swap`), `--artifact-manifest PATH`, `--cache-dir`, `--offline`, `--resume`, `--max-consecutive-failures N`, `--resource-state` (edge NVML, host memory and Windows GPU counters in every record), `--edge-load-config PATH --edge-load-level L1` (run the edge load generator; `L0` = none), `--cloud-load-level C0\|C2` (recorded only), and the G5 adaptive placement: `--adaptive-calibration PATH --adaptive-sensing PATH --adaptive-features PATH` with `--adaptive-network-probe PATH` (the sub-block's `network_pre.json`) or `--adaptive-network fixed:<bps>:<ms>`, and `--adaptive-edge-probe torch\|fixed:<ms>`. Exit code 75: the local CUDA context failed; 76: the load generator failed. Resume after either. |
+| `interleaved-benchmark` | `--config PATH --run-dir PATH --order-seed N` | `--split PATH --split-name NAME` (default: all manifest IDs), `--placements` (any of `edge cloud distributed distributed_prompt_first distributed_int8`; default the first three), `--manifest PATH`, `--repetition-indices N…` (all configured), `--warmups N` (config), `--edge-device` (`cuda:0`), `--artifact-manifest PATH`, `--cache-dir`, `--offline`, `--resume`, `--max-consecutive-failures N`, `--resource-state` (edge NVML and host memory in every record), `--edge-load-config PATH --edge-load-level L1` (run the edge load generator; `L0` = none), `--cloud-load-level C0\|C2` (recorded only), and the G5 adaptive placement: `--adaptive-calibration PATH --adaptive-sensing PATH --adaptive-features PATH` with `--adaptive-network-probe PATH` (the sub-block's `network_pre.json`) or `--adaptive-network fixed:<bps>:<ms>`, and `--adaptive-edge-probe torch\|fixed:<ms>`. Exit code 75: the local CUDA context failed; 76: the load generator failed. Resume after either. |
 | `compare-runs` | At least two `RUN_DIR` paths | `--output PATH` saves comparison JSON; comparison is always printed. |
 | `profile-runs` | Completed matching `RUN_DIR` paths | `--specification PATH --output-dir PATH`; validates raw trials, hashes and coverage and writes versioned profile rows. |
 | `calibrate-predictor` | `--profile PATH --split PATH --output-dir PATH` | Fits only frozen training rows and writes a calibration, held-out evaluation and per-trial predictions. |
@@ -409,10 +409,10 @@ The parser and command routing live in `cli.py`; command execution lives in [`co
 
 ## Using a separate cloud machine
 
-These are the manual steps for a second Linux or WSL machine as the cloud, with the one-off and fixed-policy commands. They were followed for the physical pair ([hosts and baseline](physical-testbed/hosts-and-baseline.md)); the unattended campaigns automate them ([physical](runbooks/physical-campaign.md) and [AWS](runbooks/aws-campaign.md) runbooks). `adaptive-server` can replace both `cloud-server` and `distributed-server`, since it serves every remote configuration.
+These are the manual steps for a second Linux machine as the cloud, with the one-off and fixed-policy commands. The unattended campaign automates them ([AWS runbook](runbooks/aws-campaign.md)). `adaptive-server` can replace both `cloud-server` and `distributed-server`, since it serves every remote configuration.
 
 1. Check out the same Git commit on both PCs. Install the pinned model environment on the cloud; install it on the edge as well for `edge` and `distributed`. Place and verify the pinned artifact in each host's local cache before using `--offline`. The split loader still needs RAM for a transient full checkpoint on **both** hosts.
-2. Record the cloud PC's actual OS, CPU, RAM, GPU/VRAM, driver, and software in a new `configs/hardware/*.yaml` file with `status: verified`. Do not label [`cloud_pending.yaml`](../configs/hardware/cloud_pending.yaml) or [`local_model_cloud.yaml`](../configs/hardware/local_model_cloud.yaml) as a physical machine.
+2. Record the cloud PC's actual OS, CPU, RAM, GPU/VRAM, driver, and software in a new `configs/hardware/*.yaml` file with `status: verified`. Do not label [`cloud_pending.yaml`](../configs/hardware/cloud_pending.yaml) or [`local_model_cloud.yaml`](../configs/hardware/local_model_cloud.yaml) as a two-host cloud.
 3. Copy the cloud and distributed experiment files into site-specific YAMLs. Point `cloud_hardware_config` at the verified inventory and set `transport.host` to the cloud address reachable from the edge (same port, timeout, and protocol on both machines). Keep `model_config`, generation settings, request manifest/revision, and seed aligned. The server YAML must use `mode: cloud` for `cloud-server` or `mode: distributed` for `distributed-server`. Keep a single shared benchmark YAML for all three client-side `--mode` selections.
 4. Restrict inbound TCP to the edge host on a trusted network, or use a protected VPN/SSH tunnel. The transport has integrity checks but **no encryption or authentication**. Never expose port 5050 directly to the public internet. If the cloud must listen on an interface other than its client-reachable address, pass `--bind-host` appropriately (for example `0.0.0.0` only behind a restrictive firewall).
 5. For all-cloud, start `cloud-server` on the cloud with the site cloud YAML, `--artifact-manifest`, and `--device cpu` or a suitable GPU. Wait for readiness and matching model fingerprint, then run `cloud-infer` or `benchmark --mode cloud` on the edge with the site benchmark YAML. Only the cloud needs the full model for this policy.

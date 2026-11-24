@@ -4,7 +4,7 @@ How the two AWS campaigns were run, and how to run one again: G2 v2+ (the static
 
 To **regenerate the thesis tables and figures** from the archived data you need none of this: see [Reproducing the results](../reproducibility.md). This runbook is for collecting new measurements.
 
-> **State since 21 November 2026: nothing exists on AWS.** Every stack was destroyed after the archive was verified, including the retained stack (artifact bucket, ECR repository, budget, data volumes), the host image and the Terraform state bucket. The raw data now lives only in the local mirror and its backup tarball ([archive record](../../results/archive-20261121/README.md)). A new run starts from step 1 with a fresh `bootstrap` state bucket, and the campaign images must be rebuilt, which gives new digests.
+> **State since 21 November 2026: nothing exists on AWS.** Every stack was destroyed after the archive was verified, including the retained stack (artifact bucket, ECR repository, budget, data volumes), the host image and the Terraform state bucket. The raw data now lives only in the local mirror and its backup tarball ([archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md)). A new run starts from step 1 with a fresh `bootstrap` state bucket, and the campaign images must be rebuilt, which gives new digests.
 
 Related documents:
 - [Container runtime contract](../design/container-runtime.md): the image, the services and their permissions.
@@ -28,7 +28,7 @@ Both run one AMI (Ubuntu 22.04, GRID driver 580.159.03, Docker, NVIDIA Container
 | --- | --- | --- |
 | Placement | One availability zone (us-east-1d), one private subnet | Both instance types had capacity there; same-AZ traffic keeps the unshaped RTT at 0.2–0.25 ms, so netem sets the conditions |
 | Edge instance | `g6f.2xlarge` (¼ L4 vGPU), accepted on fit and stability (three 100-request runs: median CV 0.05%, p90/median ≤ 1.10) | A real capability gap: the cloud is about 4× faster per request than the edge |
-| Edge residency | Resident | The model fits (peak 4,781 MiB of 6,144); swap residency does not work on the GRID vGPU |
+| Edge residency | Resident | The model fits (peak 4,781 MiB of 6,144) |
 | Edge load | In-process generator on its own CUDA stream (A2a-3) | A second CUDA process does not fit next to the resident model |
 | Remote control | SSM `send-command` behind the same runner interface as SSH | No SSH keys, no inbound ports; the edge role may only command the instance tagged `Role=cloud` |
 | Supervisor | An orchestrator container on the edge with `NET_ADMIN` | It shapes the host interface and runs the benchmark on the GPU in one place |
@@ -113,10 +113,10 @@ The main fields:
 
 | Field | Meaning |
 | --- | --- |
-| `platform: aws-linux` | NVML spill gate instead of the Windows counter; no PowerShell sampler or WSL keepalive |
+| `platform: aws-linux` | NVML edge-memory gate; source identity from the image digest |
 | `cloud_access` | `{"kind": "ssm", "instance_id": …}`: cloud control through SSM |
-| `shaping: classified` | Netem on experiment traffic only (peer IP and ports 5050–5052) |
-| `edge_residency: resident` | The model stays on the edge GPU (swap residency does not work on the GRID vGPU) |
+| `mode: remote` | Two hosts; netem on experiment traffic only (peer IP and ports 5050–5052, from `edge_address`) |
+| `edge_memory_limit_mib`, `spill_margin_mib` | The L0 edge-memory gate: NVML used memory must stay this far below the limit |
 | `checkpoint.s3_uri` | Every valid sub-block is copied here with a SHA-256 receipt |
 | `heartbeat` | The watchdog heartbeat on both hosts |
 | `max_restarts_per_subblock`, `max_subblock_attempts`, `max_failure_rate`, `stall_seconds` | Recovery limits (below) |
@@ -135,10 +135,10 @@ Before any campaign, on the workstation:
 The loopback rehearsal runs the full supervisor with fake hosts and injected faults (kill and resume, a killed load worker, a cloud worker killed mid sub-block); every check must be `true`. Use `g2v2plus_loopback_rehearsal.json` for the static grid.
 
 On AWS:
-- **G2 v2+ calibration (phase E, done once):** edge load L1, cloud load C2, int8 quality and the winner estimate. Results and commands: [phase E record](../../results/aws-phase-e-20261118/README.md).
+- **G2 v2+ calibration (phase E, done once):** edge load L1, cloud load C2, int8 quality and the winner estimate. Results and commands: [phase E record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md).
 - **G5 edge-probe calibration (A4, A4a):** inside the image on the edge, `scripts/campaign/calibrate_edge_probe.py --edge-load-config configs/edge_load/aws_levels_v1.json --level L1 --device cuda:0 --samples 60 --sensing-template configs/g5/sensing_template.json --output /artifacts/g5/edge_probe_calibration.json --sensing-output /artifacts/g5/sensing.json`. It writes the threshold into the sensing file and reports go or no-go.
 - **Pilot:** run the pilot settings exactly like a campaign (step 6), then apply the go/no-go rules of the protocol (A2b rule 9 for G2 v2+, A4 section 5 for G5). A no-go needs a dated amendment before anything else is collected. Pilot data is never campaign data.
-- **Freeze:** pin the image digest, the protocol and amendment hashes, the reference bundle and (G5) the sensing file. The G5 freeze record is [`results/g5-aws-20261120/freeze/g5_freeze.json`](../../results/g5-aws-20261120/freeze/g5_freeze.json).
+- **Freeze:** pin the image digest, the protocol and amendment hashes, the reference bundle and (G5) the sensing file. The G5 freeze record is [`results/g5-aws-20261120/freeze/g5_freeze.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/g5-aws-20261120/freeze/g5_freeze.json).
 
 ## 6. Run a session
 
@@ -190,7 +190,7 @@ Never delete lock files, `shaping_active.json`, journals or `invalid/` to force 
 
 ## 9. After the run
 
-1. **Copy the data volumes to S3** (`cloud-v1/{edge,cloud}/ebs-final/`), then **mirror the bucket** to `artifacts/aws-s3-mirror/` and verify every object by key, size and MD5. The [archive record](../../results/archive-20261121/README.md) shows the result for both campaigns.
+1. **Copy the data volumes to S3** (`cloud-v1/{edge,cloud}/ebs-final/`), then **mirror the bucket** to `artifacts/aws-s3-mirror/` and verify every object by key, size and MD5. The [archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md) shows the result for both campaigns.
 2. **Derive and analyse:** the commands per table are in [Reproducing the results](../reproducibility.md).
 3. **Commit the record** under `results/<campaign>-<date>/` with `SHA256SUMS`, and tag the campaign commit.
 4. **Tear down:** plan `-destroy` in `cloud-v1`, review, apply. The retained stack, the host image and the state bucket carry `prevent_destroy`: to remove them, verify the local mirror and an off-machine backup first, empty the versioned buckets and ECR, lift the protection locally (never in a commit), and destroy through reviewed plans.

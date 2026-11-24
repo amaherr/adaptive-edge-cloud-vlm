@@ -7,7 +7,7 @@
   "split_path": "../evaluation/pilot_split_v2.json",
   "experiment_config_path": "../experiments/aws_vqa_v2.yaml",
   "edge_load_levels_path": "../edge_load/aws_levels_v1.json",
-  "correctness_protocol": "physical-heterogeneous-v2",
+  "correctness_protocol": "heterogeneous-v3",
   "cloud_host": "10.42.1.20",
   "edge_interface": "enp39s0",
   "iperf_port": 5051,

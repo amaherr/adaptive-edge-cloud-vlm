@@ -4,9 +4,11 @@
 
 A vision–language model (VLM) can answer an image question entirely on the edge, entirely in the cloud, or split between them: the edge encodes the image and sends the visual features, and the cloud runs the language model. Which of these is fastest depends on the link, on how busy each side is, and on the request itself. This project builds and evaluates a system that **senses the current state, predicts the latency of every configuration, and runs the fastest one, per request**, with the same model and the same answers in every configuration.
 
-The system is evaluated on [Moondream2](https://huggingface.co/vikhyatk/moondream2) with VQA v2 questions, first on a physical laptop/PC pair and then on a two-VM AWS testbed with emulated network conditions and controlled GPU load. Every experiment follows a protocol frozen before its data was collected.
+The system is evaluated on [Moondream2](https://huggingface.co/vikhyatk/moondream2) with VQA v2 questions on a two-VM AWS testbed with emulated network conditions and controlled GPU load. Every experiment follows a protocol frozen before its data was collected.
 
-## Key results
+**This branch (`feature/g2v3-main-campaign`) prepares G2 v3, the main campaign** ([protocol](docs/protocols/g2-v3-protocol.md)). It declares realistic scenarios in which each option (edge, cloud and split) should win, and tests whether the adaptive policy chooses correctly among them. The results below are from the **pilot study**, G2 v2+ and the evaluations built on it; their records are on `main` at commit `58d9674`.
+
+## Pilot results (G2 v2+)
 
 | Gate | Question | Result |
 | --- | --- | --- |
@@ -15,9 +17,9 @@ The system is evaluated on [Moondream2](https://huggingface.co/vikhyatk/moondrea
 | **G4** offline selection | Does selecting by prediction approach the measured oracle? | Median relative regret **0.00%**; **42.6 ms** faster than the best static configuration |
 | **G5** live adaptation | Does the full system pay off under changing conditions? | **118 ms (11.5%) faster** than always-cloud (95% CI 95–143 ms), **2.2%** median regret against the per-request hindsight oracle, **identical answer quality** (70.67% official VQA accuracy), 15.9 ms median decision overhead |
 
-![G5 traces: latency of each policy and the adaptive choice over the trace segments](results/final-analysis-20261121/g5_traces.svg)
+![G5 traces: latency of each policy and the adaptive choice over the trace segments](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/final-analysis-20261121/g5_traces.svg?raw=true)
 
-*G5: the adaptive policy against always-cloud, always-edge and the per-request oracle, per trace segment. It stays with the cloud while the cloud is idle and moves to the edge when the cloud is loaded.* Details: [final analysis](results/final-analysis-20261121/README.md).
+*G5: the adaptive policy against always-cloud, always-edge and the per-request oracle, per trace segment. It stays with the cloud while the cloud is idle and moves to the edge when the cloud is loaded.* Details: [final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/final-analysis-20261121/README.md).
 
 ## How it works
 
@@ -53,15 +55,15 @@ flowchart LR
 
 ## Experimental setup
 
-| | Physical pair (G2, November 2026) | AWS pair (G2 v2+ and G5) |
+| | Pilot: G2 v2+ and G5 (November 2026) | Main campaign: G2 v3 (declared, not yet run) |
 | --- | --- | --- |
-| Edge | Laptop, RTX 3050 (4 GiB) | `g6f.2xlarge`: ¼ NVIDIA L4 vGPU (6 GiB) |
-| Cloud | PC, RTX 2070 SUPER | `g6.xlarge`: NVIDIA L4 (24 GiB) |
-| Network | University LAN with `tc netem`, nine blocks | Same VPC, classified `tc netem` on experiment traffic: 5–200 Mb/s, 5–150 ms added RTT, 22 conditions split into training (T01–T12), validation (V01–V05) and evaluation (E01–E05) |
-| Loads | — | Edge GPU load L0/L1, cloud GPU load C0/C2 |
-| Data | 100 VQA v2 val2014 questions | 120 short-answer VQA v2 questions (60/30/30 by split), plus a 60-request long-answer task (32-token answers, timed only) |
+| Edge | `g6f.2xlarge`: ¼ NVIDIA L4 vGPU (6 GiB) | Same |
+| Cloud | `g6.xlarge`: NVIDIA L4 (24 GiB) | Same |
+| Network | Same VPC, classified `tc netem` on experiment traffic: 5–200 Mb/s, 5–150 ms added RTT, 22 conditions split into training (T01–T12), validation (V01–V05) and evaluation (E01–E05) | 26 conditions up to 1 Gb/s, on persistent, pre-warmed connections |
+| Loads | Edge GPU load L0/L1, cloud GPU load C0/C2 | Adds a heavier cloud load C3 (defined by its slowdown target) and a multi-tenant cloud load Q |
+| Data | 120 short-answer VQA v2 questions (60/30/30 by split), plus a 60-request long-answer task (32-token answers, timed only) | A new 80-question manifest, 50/50 two-crop and multi-crop in every split, plus a long task |
 
-The AWS edge is a virtual, resource-constrained GPU, not a physical edge device, and the network is emulated; the thesis reports results for this pair and these conditions. The design, its gates and every amendment are in the [protocol](docs/protocols/g2-v2-protocol.md).
+The AWS edge is a virtual, resource-constrained GPU, and the network is emulated; the thesis reports results for this pair and these conditions. The pilot's design, its gates and every amendment are in the [G2 v2 protocol](docs/protocols/g2-v2-protocol.md); the main campaign's are in the [G2 v3 protocol](docs/protocols/g2-v3-protocol.md).
 
 ## Repository layout
 
@@ -71,9 +73,9 @@ src/adaptive_vlm/
   execution/       Edge, cloud and split execution policies
   transport/       Versioned framed TCP protocol, tensor payloads, int8 quantisation
   scheduler/       Configuration space, selector, live sensing
-  prediction/      v1 (prototype), v2 (physical r1), r2 (AWS: models, G4, live policy, G5 analysis)
+  prediction/      v1 (prototype), common (shared parsing, contracts, campaign data), r2 (models, G4, live policy, G5 analysis)
   benchmark/       Fixed, interleaved and adaptive runners; edge and cloud load generators
-  campaign/        Grids, sub-block gates, supervisor, SSM/SSH runners, shaping, S3 checkpoints
+  campaign/        Grids, sub-block gates, supervisor, SSM runner, classified shaping, S3 checkpoints
   evaluation/      Prototype oracle, trace replay and paired analyses
   data/            Manifests, VQA v2 import and prediction export
   commands/, cli.py  The adaptive-vlm command-line interface
@@ -82,7 +84,7 @@ configs/           Model, hardware, experiments, grids, campaign settings, loads
 container/         Application image and Compose services
 infra/             Terraform stacks, cloud-init and host scripts for AWS
 data/manifests/    Frozen request manifests (images and VQA files are not redistributed)
-results/           Committed campaign records, analyses and checksums
+results/           Committed campaign records, analyses and checksums (G2 v3; the pilot's are on main)
 docs/              Protocol, specifications, design, runbooks, history
 tests/             CPU-only test suite
 ```
@@ -110,20 +112,19 @@ Every thesis table and figure can be regenerated from the archived campaign data
 | Topic | Where |
 | --- | --- |
 | Status of every gate, and an index of all documents | [docs/README.md](docs/README.md) |
-| Experimental protocol and amendments (frozen) | [docs/protocols/](docs/protocols/g2-v2-protocol.md) |
+| Experimental protocols | [G2 v3](docs/protocols/g2-v3-protocol.md) (main campaign), [G2 v2 and amendments](docs/protocols/g2-v2-protocol.md) (pilot) |
 | Predictor and selector specifications | [r2](docs/predictor-v2/r2-specification.md), [G4](docs/predictor-v2/g4-specification.md) |
 | Design of the adaptive runtime, selector and container | [docs/design/](docs/README.md#design) |
 | Results by campaign | [results/](docs/README.md#results) |
 
-## Results at a glance
+## Pilot records (on `main` at `58d9674`)
 
 | Record | What it contains |
 | --- | --- |
-| [G2 v2+ campaign](results/aws-campaign-20261119/README.md) | The 43,200-request baseline, its [report](results/aws-campaign-20261119/baseline/README.md) (crossover map, load effects, why split loses), [G3](results/aws-campaign-20261119/predictor_r2/README.md) and [G4](results/aws-campaign-20261119/g4/README.md) |
-| [G5](results/g5-aws-20261120/README.md) | The live adaptive policy on 80 trace segments (14,400 requests) |
-| [Final analysis](results/final-analysis-20261121/README.md) | Thesis tables and figures: paired comparisons by load state, bytes, overhead, stability, quality |
-| [Physical G2](results/physical-g2-20261110/README.md) | The real-hardware baseline: 8,100 requests on the laptop/PC pair |
-| [Archive](results/archive-20261121/README.md) | Raw data inventory, verification and restore test |
+| [G2 v2+ campaign](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/README.md) | The 43,200-request baseline, its [report](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/baseline/README.md) (crossover map, load effects, why split loses), [G3](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/predictor_r2/README.md) and [G4](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/g4/README.md) |
+| [G5](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/g5-aws-20261120/README.md) | The live adaptive policy on 80 trace segments (14,400 requests) |
+| [Final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/final-analysis-20261121/README.md) | Thesis tables and figures: paired comparisons by load state, bytes, overhead, stability, quality |
+| [Archive](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md) | Raw data inventory, verification and restore test |
 
 ## Limitations
 

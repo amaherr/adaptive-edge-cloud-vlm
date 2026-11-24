@@ -1,9 +1,8 @@
-"""NVML reader, host memory, Windows counter sampler and cached sampler."""
+"""NVML reader, host memory and cached sampler."""
 
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -13,10 +12,8 @@ from adaptive_vlm.resource_state import (
     CachedSampler,
     NvmlReader,
     NvmlUnavailable,
-    WindowsGpuCounterSampler,
     combine,
     host_memory_snapshot,
-    select_cuda_adapter,
 )
 
 
@@ -111,48 +108,6 @@ def test_host_memory_snapshot(tmp_path: Path) -> None:
         "host_swap_used_mib": 1000.0,
     }
     assert host_memory_snapshot(str(tmp_path / "missing")) == {}
-
-
-def test_cuda_adapter_is_the_one_with_dedicated_usage() -> None:
-    adapters = {
-        "igpu": {"dedicated_bytes": 0.0, "shared_bytes": 4.6e8},
-        "nvidia": {"dedicated_bytes": 3.2e9, "shared_bytes": 2.6e5},
-    }
-    assert select_cuda_adapter(adapters) == "nvidia"
-    assert select_cuda_adapter({"igpu": {"dedicated_bytes": 0.0}}) is None
-
-
-def test_windows_sampler_reads_streamed_samples(tmp_path: Path) -> None:
-    script = tmp_path / "emit.py"
-    sample = {
-        "unix_s": 1000.0,
-        "adapters": {
-            "igpu": {"dedicated_bytes": 0, "shared_bytes": 465_772_544},
-            "nvidia": {"dedicated_bytes": 3_355_443_200, "shared_bytes": 838_860_800},
-        },
-    }
-    script.write_text(
-        "import json, sys, time\n"
-        "print('not json', flush=True)\n"
-        f"print(json.dumps({sample!r}), flush=True)\n"
-        "time.sleep(30)\n"
-    )
-    sampler = WindowsGpuCounterSampler(
-        command=[sys.executable, str(script)], clock=lambda: 1002.5
-    )
-    assert sampler.snapshot() == {"windows_gpu_sample_age_s": None}
-    sampler.start()
-    try:
-        assert sampler.wait_for_sample(timeout=20)
-        assert sampler.snapshot() == {
-            "windows_gpu_sample_age_s": 2.5,
-            "windows_gpu_adapter": "nvidia",
-            "windows_gpu_dedicated_mib": 3200.0,
-            "windows_gpu_shared_mib": 800.0,
-        }
-        assert sampler.samples == 1
-    finally:
-        sampler.stop()
 
 
 def test_cached_sampler_returns_latest_with_age_and_survives_errors() -> None:

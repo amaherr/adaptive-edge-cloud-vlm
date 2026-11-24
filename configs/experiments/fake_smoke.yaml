@@ -2,7 +2,7 @@ schema_version: 1
 name: chunk1-infrastructure-smoke
 mode: edge
 model_config: ../model/fake.yaml
-edge_hardware_config: ../hardware/edge_rtx3050.yaml
+edge_hardware_config: ../hardware/local_edge.yaml
 cloud_hardware_config: ../hardware/local_test_cloud.yaml
 dataset:
   manifest_path: ../../tests/fixtures/smoke_manifest.jsonl

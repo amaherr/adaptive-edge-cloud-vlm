@@ -259,7 +259,7 @@ def evaluate_oracle(
         "bootstrap_intervals_descriptive_only": len(paired) < 10,
         "local_regret_target_met": bool(paired) and median(regrets_fraction) <= 0.10,
         "full_g4_gate_evaluable": (
-            specification["evidence_scope"] == "physical-controlled"
+            specification["evidence_scope"] == "controlled-testbed"
             and specification["safety_evidence_verified"]
             and len(paired) >= 10
             and len(records) == len(paired)

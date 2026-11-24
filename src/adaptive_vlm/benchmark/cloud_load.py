@@ -3,7 +3,7 @@
 The C1 competitor is the edge-load worker (``edge_load_worker``) running on
 the cloud GPU (amendment A2a rule 6). The supervisor sends one short control
 command per sub-block through its cloud runner (SSM into the inference
-container on AWS, SSH on the physical pair, a local shell in rehearsals)::
+container on AWS, a local shell in rehearsals)::
 
     python -m adaptive_vlm.benchmark.cloud_load start --level C1 \\
         --working-set-mib 512 --busy-ms 10 --idle-ms 10

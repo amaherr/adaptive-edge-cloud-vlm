@@ -1,4 +1,4 @@
-"""Measure independent WSL-to-WSL application RTT with sequential byte echoes."""
+"""Measure independent host-to-host application RTT with sequential byte echoes."""
 
 from __future__ import annotations
 

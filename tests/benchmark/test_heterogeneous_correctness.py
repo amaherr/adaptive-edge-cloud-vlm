@@ -1,4 +1,4 @@
-"""Fail-closed checks for the explicitly selected physical v2 criterion."""
+"""Fail-closed checks for the explicitly selected heterogeneous-GPU criterion."""
 
 from __future__ import annotations
 

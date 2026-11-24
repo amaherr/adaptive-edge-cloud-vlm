@@ -1,6 +1,6 @@
 # Component predictor format (schema version 1)
 
-> **Local prototype (October 2026).** This specification belongs to the local CPU/loopback prototype (three configurations, schema-1 predictor); the commands still work. The AWS campaigns use Predictor V2: [r1](../predictor-v2/specification.md) on the physical pair and [r2](../predictor-v2/r2-specification.md) on AWS.
+> **Local prototype (October 2026).** This specification belongs to the local CPU/loopback prototype (three configurations, schema-1 predictor); the commands still work. The AWS campaigns use Predictor V2 [r2](../predictor-v2/r2-specification.md).
 
 `adaptive-vlm calibrate-predictor` reads a `profile-runs` `profile.jsonl` and a frozen train/holdout specification. It verifies the profile SHA-256 in the specification, exact model/dataset/host identity, disjoint request IDs, and enough successful training rows for all three baseline configurations. Warmups and failed trials do not fit coefficients; held-out request IDs and declared held-out network buckets never enter fitting. The command writes a hash-identified `calibration.json`, `evaluation.json`, `environment.json`, and one `predictions.jsonl` row per held-out attempt. It refuses an existing output directory.
 
@@ -22,7 +22,7 @@ For cloud, predicted request bytes are image bytes plus the training median fram
 
 `transport_ms = fitted_intercept_ms + fitted_rtt_coefficient × RTT_ms + 8000 × request_wire_bytes / uplink_bps + 8000 × response_wire_bytes / downlink_bps`
 
-The RTT coefficient is fitted from median transport residuals across measured RTT conditions after removing both transfer terms, constrained to be nonnegative. Predictions are valid only inside the measured bandwidth and RTT bounds. A single uncontrolled loopback bucket instead uses its observed median `network_exchange_ms - server_processing_ms`; it has no calibrated physical transfer coefficient. The standalone `transfer_ms` function verifies units and monotonicity.
+The RTT coefficient is fitted from median transport residuals across measured RTT conditions after removing both transfer terms, constrained to be nonnegative. Predictions are valid only inside the measured bandwidth and RTT bounds. A single uncontrolled loopback bucket instead uses its observed median `network_exchange_ms - server_processing_ms`; it has no calibrated network transfer coefficient. The standalone `transfer_ms` function verifies units and monotonicity.
 
 `lower_ms` and `upper_ms` are total prediction ± the 90th percentile absolute **training** residual. Their held-out coverage is reported, but these intervals are not statistically calibrated on independent data. The constant-policy comparison is the training median observed total for each configuration.
 

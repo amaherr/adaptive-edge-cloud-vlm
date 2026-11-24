@@ -45,7 +45,6 @@ from adaptive_vlm.process import exit_with_parent, terminate_on_sigterm
 from adaptive_vlm.progress import ProgressReporter
 from adaptive_vlm.resource_state import (
     Snapshot,
-    WindowsGpuCounterSampler,
     combine,
     gpu_state_source,
     host_memory_snapshot,
@@ -131,9 +130,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
                     text_device=args.edge_device,
                     offline=args.offline,
                     components="full" if "edge" in placements else "vision",
-                    weight_residency=(
-                        args.edge_residency if "edge" in placements else "resident"
-                    ),
                 )
 
     policies: dict[str, ExecutionPolicy] = {}
@@ -173,7 +169,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
                 "remote" if spec.mode is ExecutionMode.CLOUD else args.edge_device
             ),
             "text_device": args.edge_device if is_edge else "remote",
-            "weight_residency": args.edge_residency if is_edge else "resident",
             "shared_edge_adapter": edge_uses_gpu
             and spec.mode is not ExecutionMode.CLOUD,
             "pipeline": spec.pipeline or "synchronous",
@@ -197,19 +192,9 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
         else None
     )
     sources: list[Callable[[], Snapshot]] = []
-    windows: WindowsGpuCounterSampler | None = None
     if args.resource_state:
         index = _device_index(args.edge_device)
         sources += [gpu_state_source(index), host_memory_snapshot]
-        try:
-            windows = WindowsGpuCounterSampler()
-        except FileNotFoundError:
-            progress.info("powershell.exe unreachable: no Windows GPU counters")
-        else:
-            windows.start()
-            if not windows.wait_for_sample():
-                progress.info("Windows GPU counters produced no sample yet")
-            sources.append(windows.snapshot)
     if generator is not None:
         sources.append(generator.snapshot)
     state_probe = combine(*sources, prefix="edge_") if sources else None
@@ -263,8 +248,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
         if generator is not None:
             final = generator.stop()
             progress.info(f"Edge load stopped: {json.dumps(final, sort_keys=True)}")
-        if windows is not None:
-            windows.stop()
     print(json.dumps(summary["placements"], indent=2, sort_keys=True))
     return 0
 
@@ -352,7 +335,7 @@ def _adaptive_runner(
 
 
 def add_interleaved_parser(
-    subcommands: Any, add_edge_residency: Any
+    subcommands: Any,
 ) -> argparse.ArgumentParser:
     parser: argparse.ArgumentParser = subcommands.add_parser(
         "interleaved-benchmark",
@@ -381,7 +364,6 @@ def add_interleaved_parser(
     parser.add_argument("--artifact-manifest", type=Path)
     parser.add_argument("--cache-dir", type=Path, default=Path(".model-cache"))
     parser.add_argument("--edge-device", default="cuda:0")
-    add_edge_residency(parser)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--max-consecutive-failures", type=int, default=0)
@@ -389,8 +371,7 @@ def add_interleaved_parser(
         "--resource-state",
         action="store_true",
         help=(
-            "Record edge GPU (NVML), host memory and Windows GPU shared-memory "
-            "state before every timed request"
+            "Record edge GPU (NVML) and host memory state before every timed request"
         ),
     )
     parser.add_argument(

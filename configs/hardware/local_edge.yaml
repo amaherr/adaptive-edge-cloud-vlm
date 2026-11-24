@@ -1,0 +1,12 @@
+host_id: local-edge
+role: edge
+status: verified
+operating_system: Linux (single development host)
+cpu: development host CPU
+ram_gib: 7.637
+gpu: development host CUDA GPU
+gpu_vram_mib: 4096
+notes: >-
+  Edge role on the single development host, used by the fake-model fixtures,
+  the local prototype and loopback rehearsals. It is not a reported testbed;
+  the AWS edge is aws_edge_g6f_2xlarge.yaml.

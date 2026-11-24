@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from adaptive_vlm.evaluation.measured_oracle import build_measured_oracle
-from adaptive_vlm.prediction.v2.dataset.campaign_v2 import (
+from adaptive_vlm.prediction.common.campaign_data import (
     prepare_campaign_partitions,
     profile_campaign,
     write_feature_bundle,

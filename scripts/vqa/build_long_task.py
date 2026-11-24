@@ -21,8 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SHORT_MANIFEST = ROOT / "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl"
 SELECTION = ROOT / "data/manifests/physical_vqa_v2/physical_vqa_v2.selection.json"
-SHORT_SPLIT = ROOT / "configs/evaluation/physical_vqa_split_v2.json"
-SHORT_CONFIG = ROOT / "configs/experiments/physical_vqa_v2.yaml"
+SHORT_SPLIT = ROOT / "configs/evaluation/vqa_split_v2.json"
+SHORT_CONFIG = ROOT / "configs/experiments/aws_vqa_v2.yaml"
 SHORT_SUFFIX = " Answer with a single word or phrase."
 COUNTS = {"training": (30, 6), "validation": (15, 3), "evaluation": (15, 3)}
 SEED = 3907
@@ -44,8 +44,8 @@ def main() -> None:
     args = parser.parse_args()
     # A template may ignore the question (E1 is a detailed-description task).
     manifest = ROOT / "data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl"
-    split_path = ROOT / "configs/evaluation/physical_vqa_split_v2_long.json"
-    config_path = ROOT / "configs/experiments/physical_vqa_v2_long.yaml"
+    split_path = ROOT / "configs/evaluation/vqa_split_v2_long.json"
+    config_path = ROOT / "configs/experiments/aws_vqa_v2_long.yaml"
     for path in (manifest, split_path, config_path):
         if path.exists():
             raise FileExistsError(f"refusing to overwrite {path}")
@@ -91,7 +91,7 @@ def main() -> None:
     conditions = json.loads(args.conditions.read_text())
     split = {
         "schema_version": 2,
-        "campaign_id": "physical-vqa-v2",
+        "campaign_id": "vqa-v2",
         "task": "long",
         "task_bucket": "vqa-long-answer-32-token-budget",
         "template_id": args.template_id,
@@ -123,7 +123,7 @@ def main() -> None:
         "revision: vqa-v2-val2014-physical-v2\n",
         "revision: vqa-v2-val2014-physical-v2-long\n",
     )
-    text = text.replace("name: physical-vqa-v2", "name: physical-vqa-v2-long", 1)
+    text = text.replace("name: aws-vqa-v2", "name: aws-vqa-v2-long", 1)
     config_path.write_text(text, newline="\n")
     print(
         json.dumps(

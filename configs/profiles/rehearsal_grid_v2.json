@@ -7,7 +7,7 @@
   "split_path": "../evaluation/rehearsal_split_v2.json",
   "experiment_config_path": "../experiments/fake_g2v2_rehearsal.yaml",
   "edge_load_levels_path": "../edge_load/levels_v1.json",
-  "correctness_protocol": "physical-heterogeneous-v2",
+  "correctness_protocol": "heterogeneous-v3",
   "cloud_host": "127.0.0.1",
   "edge_interface": "eth0",
   "iperf_port": 5051,

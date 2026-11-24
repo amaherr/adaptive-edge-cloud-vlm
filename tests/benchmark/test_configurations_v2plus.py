@@ -44,7 +44,7 @@ def _config_text(tmp_path: Path) -> str:
 name: interleaved-fake-v2plus
 mode: distributed
 model_config: {model_yaml.as_posix()}
-edge_hardware_config: {(ROOT / "configs/hardware/edge_rtx3050.yaml").as_posix()}
+edge_hardware_config: {(ROOT / "configs/hardware/local_edge.yaml").as_posix()}
 cloud_hardware_config: {(ROOT / "configs/hardware/local_test_cloud.yaml").as_posix()}
 dataset:
   manifest_path: {(ROOT / "data/manifests/correctness.jsonl").as_posix()}

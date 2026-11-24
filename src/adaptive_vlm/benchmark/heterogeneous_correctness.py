@@ -15,9 +15,9 @@ from typing import Any
 from adaptive_vlm import timing
 from adaptive_vlm.benchmark.runner import make_schedule
 from adaptive_vlm.data.manifest import FrozenManifest
-from adaptive_vlm.models.moondream import adapter, artifact, residency
+from adaptive_vlm.models.moondream import adapter, artifact
 
-PROTOCOL = "physical-heterogeneous-v2"
+PROTOCOL = "heterogeneous-v3"
 # Which reference each placement's outputs must equal. prompt_first runs the
 # synchronous arithmetic; int8 is lossy and has its own control (A2a rule 8).
 REFERENCE_FOR = {
@@ -55,7 +55,6 @@ def implementation_hashes() -> dict[str, str]:
     for name, module in (
         ("src/adaptive_vlm/models/moondream/adapter.py", adapter),
         ("src/adaptive_vlm/models/moondream/artifact.py", artifact),
-        ("src/adaptive_vlm/models/moondream/residency.py", residency),
         ("src/adaptive_vlm/timing.py", timing),
     ):
         filename = module.__file__
@@ -222,7 +221,7 @@ def verify_reference_evidence(
             raise ValueError("incomplete reference runtime versions")
     hosts = index.get("hosts", {})
     if set(hosts) != {"edge", "cloud"}:
-        raise ValueError("reference evidence requires both physical GPUs")
+        raise ValueError("reference evidence requires both the edge and cloud GPUs")
     expected_ids = [item.request_id for item in manifest.items]
     images = {item.request_id: item.image_sha256 for item in manifest.items}
     devices: dict[str, str] = {}

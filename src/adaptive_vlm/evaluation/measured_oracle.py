@@ -25,9 +25,9 @@ from statistics import median
 from typing import Any
 
 from adaptive_vlm.artifacts import write_json_atomic
+from adaptive_vlm.prediction.common.campaign_data import campaign_grid
+from adaptive_vlm.prediction.common.parsing import digest, strict_json
 from adaptive_vlm.prediction.v1.calibration import percentile
-from adaptive_vlm.prediction.v2.dataset.campaign_v2 import _campaign_grid
-from adaptive_vlm.prediction.v2.dataset.parsing import digest, strict_json
 from adaptive_vlm.scheduler.configuration import ConfigurationId
 
 LOSSY = frozenset({ConfigurationId.DISTRIBUTED_INT8.value})
@@ -69,7 +69,7 @@ def build_measured_oracle(
         raise ValueError("evaluation cells are sealed; pass unseal_evaluation")
     if output.exists():
         raise FileExistsError("refusing to overwrite oracle tables")
-    _, grid = _campaign_grid(campaign)
+    _, grid = campaign_grid(campaign)
     configurations = grid.configurations
     index = strict_json((profiles / "profiles_index.json").read_bytes())
     attempts: list[dict[str, Any]] = []

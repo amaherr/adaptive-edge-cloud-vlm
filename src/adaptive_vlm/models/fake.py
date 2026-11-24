@@ -120,7 +120,7 @@ class FakeModelAdapter(ModelAdapter):
         return self._metadata
 
     def activate_stage(self, stage: Literal["vision", "text"]) -> float:
-        """Record stage changes the way swap residency would, at no cost."""
+        """Record stage changes so tests can check preparation order; no cost."""
 
         if stage not in ("vision", "text"):
             raise ValueError(f"unknown stage: {stage}")

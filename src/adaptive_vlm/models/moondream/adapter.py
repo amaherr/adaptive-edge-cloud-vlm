@@ -23,12 +23,6 @@ from adaptive_vlm.models.moondream.artifact import (
     _validate_model_config,
     _verify_file,
 )
-from adaptive_vlm.models.moondream.residency import (
-    WeightResidency,
-    _enable_swap_residency,
-    _StageSwapper,
-    _validate_weight_residency,
-)
 from adaptive_vlm.timing import perf_counter_ns
 from adaptive_vlm.transport.tensors import TensorInferenceRequest
 
@@ -74,7 +68,6 @@ class MoondreamAdapter(ModelAdapter):
         vision_device: str,
         text_device: str,
         component_role: ComponentRole = "full",
-        swapper: _StageSwapper | None = None,
     ) -> None:
         self._model = model
         self._core = model.model
@@ -83,7 +76,6 @@ class MoondreamAdapter(ModelAdapter):
         self._vision_device = str(runtime.torch.device(vision_device))
         self._text_device = str(runtime.torch.device(text_device))
         self._component_role = component_role
-        self._swapper = swapper
         self._process = runtime.psutil.Process()
         self._lock = threading.RLock()
         self._metadata = ModelMetadata(
@@ -103,23 +95,15 @@ class MoondreamAdapter(ModelAdapter):
         text_device: str = "cpu",
         offline: bool = True,
         components: ComponentRole = "full",
-        weight_residency: WeightResidency = "resident",
     ) -> Self:
         """Load the pinned model, then retain only the requested components.
 
-        ``weight_residency="swap"`` keeps a full model's vision and text weights
-        in pinned host memory and copies only the executing stage to the GPU.
-        It is for one CUDA device that cannot hold both stages; numerics match
-        the resident path because the same kernels run on the same device.
+        Weights stay resident on their devices for the life of the adapter.
         """
 
         _validate_model_config(config)
         if components not in {"full", "vision", "text"}:
             raise ValueError(f"unsupported component role: {components}")
-        _validate_weight_residency(
-            weight_residency, components, vision_device, text_device
-        )
-        swap = weight_residency == "swap"
         cache_path = Path(cache_dir).expanduser().resolve()
         cache_path.mkdir(parents=True, exist_ok=True)
         os.environ["HF_HOME"] = str(cache_path)
@@ -163,13 +147,12 @@ class MoondreamAdapter(ModelAdapter):
         )
 
         torch = runtime.torch
-        load_device = "cpu" if swap else text_device
         model = runtime.auto_model.from_pretrained(
             config.model_id,
             revision=config.revision,
             trust_remote_code=config.trust_remote_code,
             torch_dtype=torch.bfloat16,
-            device_map={"": str(torch.device(load_device))},
+            device_map={"": str(torch.device(text_device))},
             low_cpu_mem_usage=True,
             cache_dir=hub_cache,
             local_files_only=offline,
@@ -180,11 +163,7 @@ class MoondreamAdapter(ModelAdapter):
         # Caches must follow the text model, while the vision module may later
         # move independently to the edge GPU.
         model._setup_caches()
-        swapper = None
-        if swap:
-            swapper = _enable_swap_residency(model.model, torch, text_device)
-        else:
-            model.model.vision.to(torch.device(vision_device))
+        model.model.vision.to(torch.device(vision_device))
 
         adapter = cls(
             model=model,
@@ -192,7 +171,6 @@ class MoondreamAdapter(ModelAdapter):
             runtime=runtime,
             vision_device=vision_device,
             text_device=text_device,
-            swapper=swapper,
         )
         adapter._retain_components(components)
         return adapter
@@ -215,31 +193,24 @@ class MoondreamAdapter(ModelAdapter):
 
         return self._component_role
 
-    @property
-    def weight_residency(self) -> WeightResidency:
-        """Report whether stage weights stay on the device or are swapped in."""
-
-        return "swap" if self._swapper is not None else "resident"
-
     def activate_stage(self, stage: Literal["vision", "text"]) -> float:
         """Make one stage device-resident ahead of a request; return its cost.
 
         Interleaved benchmarks call this outside the timed region so each request
         starts from the state a run of same-placement requests leaves behind.
-        Resident adapters already hold every retained stage and return 0.0.
+        Weights are resident, so every retained stage is ready and this
+        returns 0.0; the hook keeps ``stage_prepare_ms`` uniform across rows.
         """
 
         if stage not in ("vision", "text"):
             raise ValueError(f"unknown stage: {stage}")
-        return self._activate_stage(stage)
+        return 0.0
 
     def retain_only(self, role: Literal["vision", "text"]) -> None:
         """Irreversibly release the opposite stage after a full-model check."""
 
         if self._component_role != "full":
             raise RuntimeError("components can only be pruned from a full adapter")
-        if self._swapper is not None:
-            raise RuntimeError("swap residency adapters cannot be pruned")
         self._retain_components(role)
 
     def generate(self, request: InferenceRequest) -> InferenceResult:
@@ -301,7 +272,6 @@ class MoondreamAdapter(ModelAdapter):
             rss_before = self._rss_mib()
             self._synchronize_all()
             started_ns = perf_counter_ns()
-            swap_metrics = self._swap_metrics("swap_to_text_ms", "text")
             transferred = measure_call(
                 lambda: projected.tensor.to(self._text_device),
                 synchronize=self._synchronizer(self._text_device),
@@ -338,7 +308,6 @@ class MoondreamAdapter(ModelAdapter):
                 "projected_target_device": text_features.device,
                 "projected_nbytes": text_features.nbytes,
                 "output_tokens": len(token_ids),
-                **swap_metrics,
                 **self._memory_metrics(rss_before),
             }
             return InferenceResult(
@@ -397,7 +366,6 @@ class MoondreamAdapter(ModelAdapter):
             image_width, image_height = image.size
 
             projected, metrics = self._encode_projected(image)
-            metrics.update(self._swap_metrics("swap_to_text_ms", "text"))
             transferred = measure_call(
                 lambda: projected.tensor.to(self._text_device),
                 synchronize=self._synchronize_all,
@@ -454,11 +422,6 @@ class MoondreamAdapter(ModelAdapter):
         self._require_component("full")
         if self._vision_device != self._text_device:
             raise ValueError("monolithic execution requires one shared device")
-        if self._swapper is not None:
-            raise RuntimeError(
-                "monolithic execution needs both stages resident; "
-                "use the decomposed path with swap residency"
-            )
 
         with self._lock, self._runtime.torch.inference_mode():
             self._validate_request(request)
@@ -551,7 +514,6 @@ class MoondreamAdapter(ModelAdapter):
     def _encode_projected(
         self, image: Any
     ) -> tuple[ProjectedVisionFeatures, dict[str, MetricValue]]:
-        swap_metrics = self._swap_metrics("swap_to_vision_ms", "vision")
         encoder_ms = 0.0
         projector_ms = 0.0
         original_encoder = self._core._vis_enc
@@ -594,27 +556,10 @@ class MoondreamAdapter(ModelAdapter):
             "vision_other_ms": max(
                 0.0, total.elapsed_ms - encoder_ms - projector_ms
             ),
-            **swap_metrics,
         }
         return features, metrics
 
-    def _activate_stage(self, stage: str) -> float:
-        """Swap a stage's weights onto the device; no-op for resident weights."""
-
-        if self._swapper is None:
-            return 0.0
-        return self._swapper.activate(stage)
-
-    def _swap_metrics(self, key: str, stage: str) -> dict[str, MetricValue]:
-        """Activate a stage and report its swap cost only under swap residency."""
-
-        elapsed_ms = self._activate_stage(stage)
-        if self._swapper is None:
-            return {}
-        return {key: elapsed_ms, "weight_residency": "swap"}
-
     def _prefill_projected(self, projected: Any) -> int:
-        self._activate_stage("text")
         torch = self._runtime.torch
         bos = torch.tensor(
             [[self._core.config.tokenizer.bos_id]],
@@ -674,7 +619,6 @@ class MoondreamAdapter(ModelAdapter):
         *,
         prepared_prompt_ids: tuple[int, ...] | None = None,
     ) -> _GenerationTrace:
-        self._activate_stage("text")
         torch = self._runtime.torch
         tokenizer_config = self._core.config.tokenizer
         prepare_started_ns = perf_counter_ns()

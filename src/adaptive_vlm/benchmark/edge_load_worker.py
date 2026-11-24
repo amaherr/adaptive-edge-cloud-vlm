@@ -19,7 +19,6 @@ import argparse
 import importlib
 import json
 import os
-import platform
 import signal
 import tempfile
 import time
@@ -62,10 +61,6 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("working set must be positive; busy and idle non-negative")
 
     torch: Any = importlib.import_module("torch")  # Model environment only.
-    if "microsoft" in platform.release().lower():
-        # WSL's NVML device count crashes CUDA initialization in a second
-        # process on the same GPU; fall back to the CUDA runtime's count.
-        torch.cuda._device_count_nvml = lambda: -1
 
     stopping = False
 

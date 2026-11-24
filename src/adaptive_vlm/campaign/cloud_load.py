@@ -1,7 +1,7 @@
 """Supervisor side of the cloud load (C1): drive the cloud control command.
 
 Every call goes through the cloud runner (SSM into the inference container on
-AWS, SSH on the physical pair, a local shell in loopback rehearsals) and runs
+AWS, a local shell in loopback rehearsals) and runs
 ``python -m adaptive_vlm.benchmark.cloud_load``, which prints one JSON
 object. The supervisor reaps before every sub-block (C0 and C1), starts the
 level after shaping and before the benchmark of a C1 sub-block, and stops it

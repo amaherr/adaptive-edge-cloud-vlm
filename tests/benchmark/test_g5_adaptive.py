@@ -361,7 +361,7 @@ def test_cli_adaptive_placement_over_real_loopback(tmp_path: Path) -> None:
 name: g5-fake-loopback
 mode: distributed
 model_config: {model_yaml.as_posix()}
-edge_hardware_config: {(ROOT / "configs/hardware/edge_rtx3050.yaml").as_posix()}
+edge_hardware_config: {(ROOT / "configs/hardware/local_edge.yaml").as_posix()}
 cloud_hardware_config: {(ROOT / "configs/hardware/local_test_cloud.yaml").as_posix()}
 dataset:
   manifest_path: {(ROOT / "data/manifests/correctness.jsonl").as_posix()}
@@ -477,14 +477,6 @@ def test_aws_g5_grids_load_with_the_frozen_inputs() -> None:
         hashlib.sha256(calibration.read_bytes()).hexdigest()
         == grid.adaptive["calibration_sha256"]
     )
-    marker = json.loads(
-        (
-            ROOT
-            / "results/aws-campaign-20261119/predictor_r2/validation"
-            / "model_freeze_marker.json"
-        ).read_text()
-    )
-    assert grid.adaptive["calibration_sha256"] == marker["calibration_sha256"]
     features = grid.resolve_adaptive("features_path")
     assert (
         hashlib.sha256(features.read_bytes()).hexdigest()

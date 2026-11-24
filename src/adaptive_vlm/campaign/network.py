@@ -197,110 +197,6 @@ def _run(command: Sequence[str]) -> str:
     return result.stdout
 
 
-def ssh_runner(target: str, *, timeout: float = 90) -> Runner:
-    """Run a command on the cloud Linux host over key-based SSH."""
-
-    from adaptive_vlm.campaign.remote import SshRunner
-
-    return SshRunner(target, timeout=timeout)
-
-
-class PhysicalNetwork:
-    """Shape both hosts' egress with netem and probe the live path."""
-
-    controlled = True
-
-    def __init__(
-        self,
-        *,
-        edge_interface: str,
-        cloud_interface: str,
-        cloud_host: str,
-        iperf_port: int,
-        echo_port: int,
-        limit_packets: int,
-        echo_script: Path,
-        local: Runner | None = None,
-        remote: Runner,
-    ) -> None:
-        self.edge_interface = edge_interface
-        self.cloud_interface = cloud_interface
-        self.cloud_host = cloud_host
-        self.iperf_port = iperf_port
-        self.echo_port = echo_port
-        self.limit_packets = limit_packets
-        self.echo_script = echo_script
-        self.local = local or _run
-        self.remote = remote
-
-    def _peers(self) -> tuple[tuple[str, Runner, str], ...]:
-        return (
-            ("edge", self.local, self.edge_interface),
-            ("cloud", self.remote, self.cloud_interface),
-        )
-
-    def qdiscs(self) -> dict[str, QdiscState]:
-        return {
-            name: parse_qdisc(run(show_command(interface)))
-            for name, run, interface in self._peers()
-        }
-
-    def apply(self, *, rate_mbps: float, delay_ms: float, owned: bool) -> None:
-        """Replace both root qdiscs; refuse to overwrite a foreign qdisc."""
-
-        for name, state in self.qdiscs().items():
-            if not is_default_qdisc(state) and not (owned and state.kind == "netem"):
-                raise RuntimeError(
-                    f"unexpected {name} qdisc; inspect first: {state.raw}"
-                )
-        for _, run, interface in self._peers():
-            run(
-                netem_command(
-                    interface,
-                    rate_mbps=rate_mbps,
-                    delay_ms=delay_ms,
-                    limit_packets=self.limit_packets,
-                )
-            )
-
-    def verify(self, *, rate_mbps: float, delay_ms: float) -> dict[str, QdiscState]:
-        states = self.qdiscs()
-        for (_, _, interface), state in zip(
-            self._peers(), states.values(), strict=True
-        ):
-            check_netem(
-                state,
-                interface=interface,
-                rate_mbps=rate_mbps,
-                delay_ms=delay_ms,
-                limit_packets=self.limit_packets,
-            )
-        return states
-
-    def clear(self) -> list[str]:
-        """Remove netem from both hosts; return per-host errors."""
-
-        errors = []
-        for name, run, interface in self._peers():
-            try:
-                if parse_qdisc(run(show_command(interface))).kind == "netem":
-                    run(delete_command(interface))
-                if parse_qdisc(run(show_command(interface))).kind == "netem":
-                    raise RuntimeError("netem remains after cleanup")
-            except Exception as exc:
-                errors.append(f"{name}: {exc}")
-        return errors
-
-    def measure(self) -> dict[str, Any]:
-        return measure_network(
-            self.cloud_host,
-            self.iperf_port,
-            self.echo_port,
-            echo_script=self.echo_script,
-            run=self.local,
-        )
-
-
 class LoopbackNetwork:
     """Rehearsal stand-in: no shaping, no probes; records an uncontrolled path."""
 
@@ -400,24 +296,59 @@ def classified_commands(
     return commands
 
 
-class ClassifiedNetwork(PhysicalNetwork):
-    """Shape only edge-cloud experiment traffic; management traffic is untouched.
+class ClassifiedNetwork:
+    """Shape only edge-cloud experiment traffic on both hosts' egress.
 
-    Used on AWS, where SSM, S3 and administration share the interface with
-    the experiment. Drop accounting reads the netem child's counters.
+    SSM, S3 and administration share the interface with the experiment, so
+    netem sits under a classifier on the peer address and the experiment
+    ports, and management traffic is untouched. Drop accounting reads the
+    netem child's counters.
     """
+
+    controlled = True
 
     def __init__(
         self,
         *,
+        edge_interface: str,
+        cloud_interface: str,
+        cloud_host: str,
+        iperf_port: int,
+        echo_port: int,
+        limit_packets: int,
+        echo_script: Path,
         edge_address: str,
+        remote: Runner,
+        local: Runner | None = None,
         privilege: Sequence[str] = ("sudo", "-n"),
-        **kwargs: Any,
     ) -> None:
-        super().__init__(**kwargs)
+        self.edge_interface = edge_interface
+        self.cloud_interface = cloud_interface
+        self.cloud_host = cloud_host
+        self.iperf_port = iperf_port
+        self.echo_port = echo_port
+        self.limit_packets = limit_packets
+        self.echo_script = echo_script
+        self.local = local or _run
+        self.remote = remote
         self.edge_address = edge_address
         self.privilege = tuple(privilege)
         self.ports = (5050, self.iperf_port, self.echo_port)
+
+    def _peers(self) -> tuple[tuple[str, Runner, str], ...]:
+        return (
+            ("edge", self.local, self.edge_interface),
+            ("cloud", self.remote, self.cloud_interface),
+        )
+
+    def measure(self) -> dict[str, Any]:
+        return measure_network(
+            self.cloud_host,
+            self.iperf_port,
+            self.echo_port,
+            echo_script=self.echo_script,
+            run=self.local,
+        )
 
     def _all(self) -> dict[str, list[tuple[str, str, QdiscState]]]:
         return {

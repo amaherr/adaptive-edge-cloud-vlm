@@ -114,7 +114,7 @@ def _experiment_with_model(model_path: Path) -> dict[str, object]:
         "name": "test",
         "mode": "edge",
         "model_config": str(model_path),
-        "edge_hardware_config": str(ROOT / "configs/hardware/edge_rtx3050.yaml"),
+        "edge_hardware_config": str(ROOT / "configs/hardware/local_edge.yaml"),
         "cloud_hardware_config": str(
             ROOT / "configs/hardware/cloud_pending.yaml"
         ),

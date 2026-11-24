@@ -394,7 +394,7 @@ def test_cli_interleaves_fake_placements_over_real_loopback(tmp_path: Path) -> N
 name: interleaved-fake-loopback
 mode: distributed
 model_config: {model_yaml.as_posix()}
-edge_hardware_config: {(ROOT / "configs/hardware/edge_rtx3050.yaml").as_posix()}
+edge_hardware_config: {(ROOT / "configs/hardware/local_edge.yaml").as_posix()}
 cloud_hardware_config: {(ROOT / "configs/hardware/local_test_cloud.yaml").as_posix()}
 dataset:
   manifest_path: {(ROOT / "data/manifests/correctness.jsonl").as_posix()}
@@ -568,24 +568,10 @@ def test_cli_runs_edge_load_and_resource_state_hooks(
         def snapshot(self) -> dict[str, Any]:
             return {"gpu_temperature_c": 48}
 
-    class FakeWindows:
-        def start(self) -> None:
-            events.append("windows")
-
-        def wait_for_sample(self) -> bool:
-            return True
-
-        def snapshot(self) -> dict[str, Any]:
-            return {"windows_gpu_shared_mib": 12.0}
-
-        def stop(self) -> None:
-            events.append("windows-stop")
-
     monkeypatch.setattr(command, "make_generator", FakeGenerator)
     monkeypatch.setattr(
         command, "gpu_state_source", lambda index: FakeReader(index).snapshot
     )
-    monkeypatch.setattr(command, "WindowsGpuCounterSampler", FakeWindows)
     levels = tmp_path / "levels.json"
     levels.write_text(
         json.dumps(
@@ -622,19 +608,17 @@ def test_cli_runs_edge_load_and_resource_state_hooks(
     state = rows[0]["resource_state"]
     assert {
         "edge_gpu_temperature_c": 48,
-        "edge_windows_gpu_shared_mib": 12.0,
         "edge_load_level": "L1",
         "edge_load_alive": True,
     }.items() <= state.items()
     assert set(state) - {
         "edge_gpu_temperature_c",
-        "edge_windows_gpu_shared_mib",
         "edge_load_level",
         "edge_load_alive",
     } <= {"edge_host_memory_available_mib", "edge_host_swap_used_mib"}
-    assert events[0] == "windows" and events[1] == "start:L1:in_process"
+    assert events[0] == "start:L1:in_process"
     assert events.count("check") == len(rows)
-    assert events[-2:] == ["stop", "windows-stop"]
+    assert events[-1] == "stop"
     plan = json.loads((tmp_path / "run" / "edge" / "plan.json").read_text())
     assert plan["conditions"]["edge_load_level"] == "L1"
     unknown = [*argv[:-1], "L9"]

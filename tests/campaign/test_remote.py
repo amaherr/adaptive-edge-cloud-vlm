@@ -1,4 +1,4 @@
-"""Remote command runners: SSM through a fake AWS CLI, SSH quoting, settings."""
+"""Remote command runners: SSM through a fake AWS CLI, local runs, settings."""
 
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ import pytest
 from adaptive_vlm.campaign.remote import (
     LocalRunner,
     RemoteCommandError,
-    SshRunner,
     SsmRunner,
     runner_from_settings,
 )
@@ -96,20 +95,6 @@ def test_ssm_times_out_and_surfaces_cli_errors() -> None:
         _runner(broken)(["true"])
 
 
-def test_ssh_quotes_the_remote_command() -> None:
-    seen: list[list[str]] = []
-
-    def execute(argv: list[str], timeout: float) -> Any:
-        seen.append(argv)
-        return _done("ok")
-
-    assert SshRunner("edge@cloud", execute=execute)(["echo", "a b;c"]) == "ok"
-    assert seen[0][-2:] == ["edge@cloud", "echo 'a b;c'"]
-    failing = SshRunner("edge@cloud", execute=lambda argv, t: _done("", 255, "refused"))
-    with pytest.raises(RemoteCommandError, match="refused"):
-        failing(["true"])
-
-
 def test_local_runner_and_timeout() -> None:
     assert LocalRunner()(["echo", "hello"]).strip() == "hello"
 
@@ -126,14 +111,10 @@ def test_runner_from_settings() -> None:
     )
     assert isinstance(ssm, SsmRunner) and ssm.instance_id == "i-1"
     assert isinstance(
-        runner_from_settings({"cloud_access": {"kind": "ssh", "target": "a@b"}}),
-        SshRunner,
-    )
-    assert isinstance(runner_from_settings({"cloud_ssh": "a@b"}), SshRunner)
-    assert isinstance(
         runner_from_settings({"cloud_access": {"kind": "local"}}), LocalRunner
     )
-    with pytest.raises(ValueError, match="unknown"):
-        runner_from_settings({"cloud_access": {"kind": "telnet"}})
+    for kind in ("ssh", "telnet"):
+        with pytest.raises(ValueError, match="unknown"):
+            runner_from_settings({"cloud_access": {"kind": kind}})
     with pytest.raises(ValueError, match="cloud_access"):
         runner_from_settings({})

@@ -2,7 +2,7 @@ schema_version: 1
 name: chunk6-fake-runner-smoke
 mode: edge
 model_config: ../model/fake.yaml
-edge_hardware_config: ../hardware/edge_rtx3050.yaml
+edge_hardware_config: ../hardware/local_edge.yaml
 cloud_hardware_config: ../hardware/local_test_cloud.yaml
 dataset:
   manifest_path: ../../data/manifests/correctness.jsonl

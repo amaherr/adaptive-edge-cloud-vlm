@@ -39,10 +39,6 @@ def run_fixed_benchmark_command(args: argparse.Namespace) -> int:
         raise ConfigError("distributed benchmark requires the Moondream2 adapter")
     if mode is not ExecutionMode.EDGE and config.cloud.status == "pending":
         raise ConfigError("remote benchmark requires declared cloud hardware")
-    if args.edge_residency != "resident" and (
-        mode is not ExecutionMode.EDGE or config.model.adapter != "moondream2"
-    ):
-        raise ConfigError("--edge-residency swap applies only to Moondream edge runs")
     payload = getattr(args, "payload", "bf16")
     if payload != "bf16" and mode is not ExecutionMode.DISTRIBUTED:
         raise ConfigError("--payload applies only to distributed runs")
@@ -53,7 +49,6 @@ def run_fixed_benchmark_command(args: argparse.Namespace) -> int:
         "mode": mode.value,
         "vision_device": args.vision_device,
         "text_device": args.text_device,
-        "weight_residency": args.edge_residency,
         "pipeline": args.pipeline,
         "payload": payload,
         "remote": f"{config.transport.host}:{config.transport.port}",
@@ -90,7 +85,6 @@ def run_fixed_benchmark_command(args: argparse.Namespace) -> int:
                     vision_device=args.vision_device,
                     text_device=args.text_device,
                     offline=args.offline,
-                    weight_residency=args.edge_residency,
                 )
             policy = LocalExecutionPolicy(adapter)
     elif mode is ExecutionMode.CLOUD:

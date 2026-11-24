@@ -1,6 +1,6 @@
-"""Same-device correctness reference for a campaign manifest (G2 and G2 v2).
+"""Same-device correctness reference for a campaign manifest.
 
-The heterogeneous-GPU correctness protocol (``physical-heterogeneous-v2``)
+The heterogeneous-GPU correctness protocol (``heterogeneous-v3``)
 compares each placement's outputs with per-GPU references instead of across
 GPUs. Its evidence bundle, checked by ``verify_reference_evidence``, needs:
 

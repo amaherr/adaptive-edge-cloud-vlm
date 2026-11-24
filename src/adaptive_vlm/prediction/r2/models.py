@@ -12,6 +12,7 @@ from collections.abc import Callable, Iterable, Sequence
 from statistics import mean, median
 from typing import Any
 
+from adaptive_vlm.prediction.common.regression import solve
 from adaptive_vlm.prediction.r2.features import network_phi_ms
 from adaptive_vlm.prediction.r2.units import (
     CLOUD,
@@ -22,7 +23,6 @@ from adaptive_vlm.prediction.r2.units import (
     Unit,
     UnitInputs,
 )
-from adaptive_vlm.prediction.v2.calibration.regression import _solve
 
 SCHEMA = "predictor-v2-r2"
 INITIAL_WINDOWS_KIB = (16, 32, 48, 64, 96, 128, 192, 256)
@@ -78,7 +78,7 @@ def least_squares(rows: Sequence[Sequence[float]], ys: Sequence[float]) -> list[
     vector = [
         sum(r[i] * y for r, y in zip(rows, ys, strict=True)) for i in range(width)
     ]
-    solved = _solve(matrix, vector)
+    solved = solve(matrix, vector)
     if solved is None:
         raise ValueError("singular least-squares system")
     return solved

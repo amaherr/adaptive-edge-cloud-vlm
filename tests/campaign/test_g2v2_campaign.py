@@ -1,4 +1,4 @@
-"""G2 v2 grid, netem control, sub-block gates and the loopback supervisor."""
+"""Campaign grid, netem control, sub-block gates and the loopback supervisor."""
 
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ import pytest
 from adaptive_vlm.campaign.grid import check_split, load_grid
 from adaptive_vlm.campaign.network import (
     LoopbackNetwork,
-    PhysicalNetwork,
     check_netem,
     measurement_failures,
     netem_command,
@@ -29,7 +28,7 @@ from adaptive_vlm.models.fake import FakeModelAdapter
 from adaptive_vlm.transport.server import CloudRequestProcessor, CloudServer
 
 ROOT = Path(__file__).resolve().parents[2]
-GRID = ROOT / "configs/profiles/physical_network_grid_v2.json"
+GRID = ROOT / "configs/profiles/aws_network_grid_v2plus.json"
 REHEARSAL_GRID = ROOT / "configs/profiles/rehearsal_grid_v2.json"
 NETEM = (
     "qdisc netem 8001: root refcnt 2 limit 10000 delay 10ms rate 45Mbit\n"
@@ -43,30 +42,28 @@ NETEM = (
 
 def test_grid_matches_the_protocol_counts_and_order_rules() -> None:
     grid = load_grid(GRID)
-    split = json.loads(
-        (ROOT / "configs/evaluation/physical_vqa_split_v2.json").read_text()
-    )
+    split = json.loads((ROOT / "configs/evaluation/vqa_split_v2.json").read_text())
     check_split(grid, split)
     check_split(grid, grid.load_split("long"), "long")
-    assert len(grid.cells()) == 48  # 34 short-answer + 14 long-answer cells
+    assert len(grid.cells()) == 54  # 44 short-answer (L0, L1) + 10 long-answer
     order = grid.execution_order()
-    assert len(order) == 144 == len({b.subblock_id for b in order})
+    assert len(order) == 196 == len({b.subblock_id for b in order})
     assert all(a.cell_id != b.cell_id for a, b in itertools.pairwise(order))
-    assert sum(b.task == "long" for b in order) == 42
-    assert grid.expected_attempts() == {"measured": 17550, "warmups": 432}
+    assert sum(b.task == "long" for b in order) == 20
+    assert grid.expected_attempts() == {"measured": 43200, "warmups": 980}
     short_only = {
         "measured": sum(
-            len(split[f"{b.condition.split}_request_ids"]) * 3
+            len(split[f"{b.condition.split}_request_ids"]) * len(grid.configurations)
             for b in order
             if b.task == "short"
         )
     }
-    assert short_only == {"measured": 14580}
+    assert short_only == {"measured": 40800}
     assert [b.subblock_id for b in order] == [
         b.subblock_id for b in load_grid(GRID).execution_order()
     ]
     seeds = {grid.subblock_seed(b) for b in order}
-    assert len(seeds) == 144
+    assert len(seeds) == 196
     t04 = grid.conditions["T04"]
     assert (t04.rate_mbps, t04.egress_delay_ms) == (45, 10)
 
@@ -100,9 +97,7 @@ def test_grid_rejects_invalid_definitions(
 
 def test_split_and_grid_must_agree_on_conditions() -> None:
     grid = load_grid(GRID)
-    split = json.loads(
-        (ROOT / "configs/evaluation/physical_vqa_split_v2.json").read_text()
-    )
+    split = json.loads((ROOT / "configs/evaluation/vqa_split_v2.json").read_text())
     with pytest.raises(ValueError, match="disagree"):
         check_split(grid, {**split, "validation_network_condition_ids": ["V01"]})
     with pytest.raises(ValueError, match="no evaluation"):
@@ -164,52 +159,6 @@ def test_measurement_tolerances_follow_g2() -> None:
     assert len(failures) == 2
 
 
-class FakeHost:
-    def __init__(self, qdisc: str = "qdisc mq 0: root") -> None:
-        self.qdisc = qdisc
-        self.commands: list[list[str]] = []
-
-    def __call__(self, command: Any) -> str:
-        command = list(command)
-        self.commands.append(command)
-        if "replace" in command:
-            self.qdisc = NETEM.format(dropped=0)
-        elif "del" in command:
-            self.qdisc = "qdisc mq 0: root"
-        return self.qdisc
-
-
-def _physical(edge: FakeHost, cloud: FakeHost) -> PhysicalNetwork:
-    return PhysicalNetwork(
-        edge_interface="eth0",
-        cloud_interface="eth1",
-        cloud_host="10.0.0.2",
-        iperf_port=5051,
-        echo_port=5052,
-        limit_packets=10000,
-        echo_script=ROOT / "scripts/network/tcp_rtt_probe.py",
-        local=edge,
-        remote=cloud,
-    )
-
-
-def test_physical_network_shapes_verifies_and_clears_both_hosts() -> None:
-    edge, cloud = FakeHost(), FakeHost()
-    network = _physical(edge, cloud)
-    network.apply(rate_mbps=45, delay_ms=10, owned=False)
-    states = network.verify(rate_mbps=45, delay_ms=10)
-    assert {name: s.dropped for name, s in states.items()} == {"edge": 0, "cloud": 0}
-    assert any("eth1" in c for c in cloud.commands if "replace" in c)
-    assert network.clear() == []
-    assert edge.qdisc.startswith("qdisc mq") and cloud.qdisc.startswith("qdisc mq")
-
-
-def test_physical_network_refuses_a_foreign_qdisc() -> None:
-    network = _physical(FakeHost("qdisc htb 1: root"), FakeHost())
-    with pytest.raises(RuntimeError, match="unexpected edge qdisc"):
-        network.apply(rate_mbps=45, delay_ms=10, owned=False)
-
-
 # -- loopback sub-blocks and supervisor ---------------------------------------
 
 
@@ -243,13 +192,12 @@ def fake_server() -> Iterator[None]:
 
 @pytest.fixture
 def fake_edge(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
-    """Stand-ins for NVML, Windows counters and the GPU load worker."""
+    """Stand-ins for NVML and the GPU load worker."""
 
     import adaptive_vlm.commands.interleaved as command
 
     state: dict[str, Any] = {
         "used": 3000.0,
-        "dedicated": 3200.0,
         "load_alive": True,
         "starts": 0,
     }
@@ -260,19 +208,6 @@ def fake_edge(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
 
         def snapshot(self) -> dict[str, Any]:
             return {"gpu_temperature_c": 55, "gpu_memory_used_mib": state["used"]}
-
-    class Windows:
-        def start(self) -> None:
-            pass
-
-        def wait_for_sample(self) -> bool:
-            return True
-
-        def snapshot(self) -> dict[str, Any]:
-            return {"windows_gpu_dedicated_mib": state["dedicated"]}
-
-        def stop(self) -> None:
-            pass
 
     class Generator:
         def __init__(self, level: Any, *, directory: Path, device: str) -> None:
@@ -293,7 +228,6 @@ def fake_edge(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     monkeypatch.setattr(
         command, "gpu_state_source", lambda index: Reader(index).snapshot
     )
-    monkeypatch.setattr(command, "WindowsGpuCounterSampler", Windows)
     monkeypatch.setattr(command, "make_generator", Generator)
     return state
 
@@ -344,10 +278,10 @@ def test_loopback_rehearsal_runs_every_subblock_and_skips_finished_ones(
     again.execute(preflight_only=False)
 
 
-def test_spill_makes_an_l0_subblock_invalid_and_it_is_rerun(
+def test_edge_memory_pressure_makes_an_l0_subblock_invalid_and_it_is_rerun(
     tmp_path: Path, fake_server: None, fake_edge: dict[str, Any]
 ) -> None:
-    fake_edge["dedicated"] = 3950.0
+    fake_edge["used"] = 6100.0
     supervisor = _supervisor(tmp_path, require_spill_evidence=True)
     with pytest.raises(RuntimeError, match="stayed invalid after 2 attempts"):
         supervisor.execute(preflight_only=False)
@@ -357,7 +291,7 @@ def test_spill_makes_an_l0_subblock_invalid_and_it_is_rerun(
         (tmp_path / "campaign/subblocks" / invalid[0].name.rsplit("-", 1)[0]
          / "validation_report.json").read_text()
     )  # fmt: skip
-    assert "edge spill" in report["reasons"][0]
+    assert "edge memory" in report["reasons"][0]
     status = json.loads((tmp_path / "campaign/status.json").read_text())
     assert status["state"] == "failed"
 
@@ -426,18 +360,14 @@ def test_dead_load_generator_and_netem_drops_invalidate(
 
 
 def test_settings_validation(tmp_path: Path) -> None:
-    base = json.loads(
-        (ROOT / "configs/campaigns/g2v2_physical.example.json").read_text()
-    )
+    base = json.loads((ROOT / "configs/campaigns/g2v2_aws.example.json").read_text())
     path = tmp_path / "settings.json"
     path.write_text(json.dumps(base))
-    with pytest.raises(ValueError, match="cloud_ssh"):
+    with pytest.raises(ValueError, match="cloud_access"):
         load_settings(path, ROOT)
     filled = {
         **base,
-        "cloud_ssh": "edge@cloud",
-        "cloud_repo": "/repo",
-        "cloud_python": "/repo/.venv-model/bin/python",
+        "cloud_access": {"kind": "ssm", "instance_id": "i-0abc", "region": "r"},
         "same_device_reference_evidence": "artifacts/reference/index.json",
     }
     path.write_text(json.dumps({**filled, "allow_dirty_tree": True}))
@@ -446,11 +376,18 @@ def test_settings_validation(tmp_path: Path) -> None:
     path.write_text(json.dumps({**filled, "stall_seconds": 60}))
     with pytest.raises(ValueError, match="stall_seconds"):
         load_settings(path, ROOT)
+    path.write_text(json.dumps({**filled, "platform": "loopback"}))
+    with pytest.raises(ValueError, match="campaign image"):
+        load_settings(path, ROOT)
+    without_address = {k: v for k, v in filled.items() if k != "edge_address"}
+    path.write_text(json.dumps(without_address))
+    with pytest.raises(ValueError, match="edge_address"):
+        load_settings(path, ROOT)
     path.write_text(json.dumps(filled))
     settings = load_settings(path, ROOT)
-    assert settings["python"].endswith(".venv-model/bin/python")
+    assert settings["python"] == "/usr/local/bin/python"
     assert settings["max_subblock_attempts"] == 2
-    path.write_text(json.dumps({**filled, "mode": "remote"}))
+    path.write_text(json.dumps({**filled, "mode": "two-host"}))
     with pytest.raises(ValueError, match="mode"):
         load_settings(path, ROOT)
 
@@ -482,7 +419,7 @@ REHEARSAL_CONTRACT = ROOT / "configs/predictor/rehearsal_dataset_contract.json"
 
 
 def _derived(tmp_path: Path) -> tuple[Path, Path, Path]:
-    from adaptive_vlm.prediction.v2.dataset.campaign_v2 import (
+    from adaptive_vlm.prediction.common.campaign_data import (
         profile_campaign,
         write_feature_bundle,
     )
@@ -500,7 +437,7 @@ def test_rehearsal_produces_partitions_and_oracle_without_edits(
     tmp_path: Path, fake_server: None, fake_edge: dict[str, Any]
 ) -> None:
     from adaptive_vlm.evaluation.measured_oracle import build_measured_oracle
-    from adaptive_vlm.prediction.v2.dataset.campaign_v2 import (
+    from adaptive_vlm.prediction.common.campaign_data import (
         EDGE_STATE_KEYS,
         prepare_campaign_partitions,
     )
@@ -563,7 +500,7 @@ def test_partitions_reject_a_mixed_split_row(
 ) -> None:
     import hashlib
 
-    from adaptive_vlm.prediction.v2.dataset.campaign_v2 import (
+    from adaptive_vlm.prediction.common.campaign_data import (
         prepare_campaign_partitions,
     )
 
@@ -594,10 +531,10 @@ def test_partitions_reject_a_mixed_split_row(
         )
 
 
-def test_partitions_refuse_changed_profiles_and_uncontrolled_physical_contract(
+def test_partitions_refuse_changed_profiles_and_an_uncontrolled_campaign(
     tmp_path: Path, fake_server: None, fake_edge: dict[str, Any]
 ) -> None:
-    from adaptive_vlm.prediction.v2.dataset.campaign_v2 import (
+    from adaptive_vlm.prediction.common.campaign_data import (
         prepare_campaign_partitions,
         profile_campaign,
     )
@@ -614,11 +551,11 @@ def test_partitions_refuse_changed_profiles_and_uncontrolled_physical_contract(
             output=derived / "partitions",
             sealed_root=tmp_path / "sealed",
         )
-    with pytest.raises(ValueError, match="physical"):
+    with pytest.raises(ValueError, match="controlled two-host"):
         profile_campaign(
             campaign=campaign,
-            contract_path=ROOT / "configs/predictor/g2v2_dataset_contract.json",
-            output=derived / "physical-profiles",
+            contract_path=ROOT / "configs/predictor/aws_g2v2plus_dataset_contract.json",
+            output=derived / "controlled-profiles",
         )
 
 
@@ -827,7 +764,7 @@ def test_classified_network_refuses_a_foreign_root_and_missing_filters() -> None
         network.verify(rate_mbps=45, delay_ms=10)
 
 
-def test_linux_spill_gate_uses_nvml_memory(
+def test_edge_memory_gate_uses_nvml_memory(
     tmp_path: Path, fake_server: None, fake_edge: dict[str, Any]
 ) -> None:
     grid = load_grid(REHEARSAL_GRID)
@@ -838,8 +775,8 @@ def test_linux_spill_gate_uses_nvml_memory(
         **_block_args(tmp_path),
         "block": block,
         "gates": Gates(
-            spill_metric="edge_gpu_memory_used_mib",
-            edge_dedicated_limit_mib=4000,
+            memory_metric="edge_gpu_memory_used_mib",
+            edge_memory_limit_mib=4000,
             spill_margin_mib=128,
         ),
     }
@@ -858,16 +795,16 @@ def test_linux_spill_gate_uses_nvml_memory(
 
 
 def test_edge_state_inputs_follow_the_platform() -> None:
-    from adaptive_vlm.prediction.v2.dataset.campaign_v2 import (
+    from adaptive_vlm.prediction.common.campaign_data import (
         EDGE_STATE_KEYS,
         edge_state_keys,
     )
 
-    physical = edge_state_keys({"settings": {}})
-    assert physical == EDGE_STATE_KEYS
+    loopback = edge_state_keys({"settings": {}})
+    assert loopback == EDGE_STATE_KEYS
     aws = edge_state_keys({"settings": {"platform": "aws-linux"}})
     assert "edge_gpu_memory_used_mib" in aws and "edge_load_duty" in aws
     assert not {k for k in aws if "temperature" in k or "power" in k}
-    assert not {k for k in aws if "windows" in k or "event_reasons" in k}
+    assert not {k for k in aws if "event_reasons" in k}
     with pytest.raises(ValueError, match="platform"):
         edge_state_keys({"settings": {"platform": "mars"}})

@@ -25,7 +25,7 @@ def main() -> None:
         )
     # The frozen source manifest remains untouched. Use only training IDs for
     # diagnostic acceptance so final-evaluation requests stay unexamined.
-    split_path = ROOT / "configs/evaluation/physical_vqa_split_v2.json"
+    split_path = ROOT / "configs/evaluation/vqa_split_v2.json"
     split = json.loads(split_path.read_text())
     original = ROOT / "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl"
     source_rows = [json.loads(line) for line in original.read_text().splitlines()]

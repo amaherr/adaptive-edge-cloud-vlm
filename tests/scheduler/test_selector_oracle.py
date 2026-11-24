@@ -242,7 +242,7 @@ def test_predictor_ranking_counts_repetition_blocks() -> None:
     assert result["paired_conditions"] == 3
 
 
-def test_full_gate_requires_physical_blocks_and_safety_evidence() -> None:
+def test_full_gate_requires_controlled_blocks_and_safety_evidence() -> None:
     rows = [
         dict(row, section="network_holdout", condition_block_id=str(block))
         for block in range(10)
@@ -251,7 +251,7 @@ def test_full_gate_requires_physical_blocks_and_safety_evidence() -> None:
     ]
     specification = dict(
         _specification(),
-        evidence_scope="physical-controlled",
+        evidence_scope="controlled-testbed",
         sections=["network_holdout"],
         holdout_request_ids=["a"],
     )

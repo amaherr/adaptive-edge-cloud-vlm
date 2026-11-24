@@ -1,4 +1,4 @@
-"""One G2 v2 sub-block: verify shaping, probe, run, re-probe, validate.
+"""One campaign sub-block: verify shaping, probe, run, re-probe, validate.
 
 The validity gates are the protocol's section 8:
 
@@ -6,8 +6,9 @@ The validity gates are the protocol's section 8:
    dropped a packet during the sub-block;
 2. (campaign preflight) the heterogeneous-correctness reference is verified;
 3. every planned attempt has a record, at most ``max_failure_rate`` failed;
-4. at L0 the edge never spills: Windows dedicated usage on the CUDA adapter
-   stays ``spill_margin_mib`` below its maximum at every request snapshot;
+4. at L0 the edge never runs short of GPU memory: NVML used memory stays
+   ``spill_margin_mib`` below ``edge_memory_limit_mib`` at every request
+   snapshot, and no attempt runs out of memory;
 5. at L1/L2 the load generator was alive at the first and last measured
    request snapshots;
 6. (G2 v2+, amendment A2a rule 7) in a C1 sub-block every successful cloud
@@ -50,14 +51,13 @@ class Network(Protocol):
 @dataclass(frozen=True)
 class Gates:
     max_failure_rate: float = 0.01
-    edge_dedicated_limit_mib: float = 3960.0
+    edge_memory_limit_mib: float = 6144.0
     spill_margin_mib: float = 128.0
     require_spill_evidence: bool = True
-    # Which snapshot field shows edge GPU memory pressure at L0. On Windows/WSL
-    # a spill shows as WDDM dedicated usage reaching the adapter maximum; on
-    # Linux there is no spill, only NVML used memory approaching the usable
-    # limit, followed by CUDA OOM (counted as a failure either way).
-    spill_metric: str = "edge_windows_gpu_dedicated_mib"
+    # The snapshot field that shows edge GPU memory pressure at L0: NVML used
+    # memory approaching the usable limit, followed by CUDA OOM (counted as a
+    # failure either way).
+    memory_metric: str = "edge_gpu_memory_used_mib"
     cloud_load_max_age_s: float = 5.0
 
 
@@ -368,19 +368,16 @@ def run_subblock(
         )
     ]
     if block.load_level == NO_LOAD:
-        limit = gates.edge_dedicated_limit_mib - gates.spill_margin_mib
-        dedicated = [s.get(gates.spill_metric) for s in snapshots]
-        if any(value is None for value in dedicated):
+        limit = gates.edge_memory_limit_mib - gates.spill_margin_mib
+        used = [s.get(gates.memory_metric) for s in snapshots]
+        if any(value is None for value in used):
             if gates.require_spill_evidence:
                 reasons.append(
-                    f"edge spill not verifiable: missing {gates.spill_metric}"
+                    f"edge memory not verifiable: missing {gates.memory_metric}"
                 )
-        elif (
-            dedicated
-            and (peak := max(float(v) for v in dedicated if v is not None)) >= limit
-        ):
+        elif used and (peak := max(float(v) for v in used if v is not None)) >= limit:
             reasons.append(
-                f"edge spill: {gates.spill_metric} reached {peak:.0f} MiB "
+                f"edge memory: {gates.memory_metric} reached {peak:.0f} MiB "
                 f"(limit {limit:.0f})"
             )
         oom = sum(

@@ -1,6 +1,6 @@
 # Adaptive runtime (G5)
 
-The live adaptive policy evaluated in G5: before each request it senses the system state, predicts the latency of every configuration with the frozen `r2_component` model, picks the fastest, and runs it. This page describes the code. The rules it implements are fixed in [amendment A4](../protocols/g2-v2-amendment-a4.md), with [A4a](../protocols/g2-v2-amendment-a4a.md) (edge-probe shape) and [A4b](../protocols/g2-v2-amendment-a4b.md) (background cloud sensing); the results are in the [G5 record](../../results/g5-aws-20261120/README.md).
+The live adaptive policy evaluated in G5: before each request it senses the system state, predicts the latency of every configuration with the frozen `r2_component` model, picks the fastest, and runs it. This page describes the code. The rules it implements are fixed in [amendment A4](../protocols/g2-v2-amendment-a4.md), with [A4a](../protocols/g2-v2-amendment-a4a.md) (edge-probe shape) and [A4b](../protocols/g2-v2-amendment-a4b.md) (background cloud sensing); the results are in the [G5 record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/g5-aws-20261120/README.md).
 
 It replaces the prototype path of [adaptive execution](adaptive-execution.md) and the [live monitor](live-monitor-and-trace-replay.md) for the AWS campaigns. Those still describe the local `adaptive-benchmark` command, which uses the schema-1 predictor and the three original configurations.
 
@@ -16,7 +16,7 @@ It replaces the prototype path of [adaptive execution](adaptive-execution.md) an
 | `distributed/projected/prompt_first` | Same | Same; tokenises the prompt while the edge encodes | Prompt first, then the tensor |
 | `distributed/projected/int8` | Same, then quantises each row to int8 with an fp16 scale | Dequantises to bf16, then the language model | int8 tensor plus one scale per row (0.5005× the bytes) |
 
-The first four are lossless and produce identical tokens on the same GPU; int8 was admitted by the quality rule of amendment A2a ([phase E](../../results/aws-phase-e-20261118/README.md)). The cloud runs one `adaptive-server` that accepts both raw images and projected tensors, so switching configuration never reloads a model. The prototype's three-configuration set (`CONFIGURATIONS`) is still the default for the local commands.
+The first four are lossless and produce identical tokens on the same GPU; int8 was admitted by the quality rule of amendment A2a ([phase E](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md)). The cloud runs one `adaptive-server` that accepts both raw images and projected tensors, so switching configuration never reloads a model. The prototype's three-configuration set (`CONFIGURATIONS`) is still the default for the local commands.
 
 ## Decision path
 
@@ -35,7 +35,7 @@ The benchmark times `infer` like any fixed placement, so **sensing, prediction a
 
 ### The `r2_component` predictor in one paragraph
 
-Latency is the sum of four terms fitted on the training cells only: the edge stage, the server, the network and a small client residual. The edge stage is linear in the crop count *k* per edge-load level (L0/L1); the cloud server is linear in *k* per cloud-load level (C0/C2), and the split server is a median per configuration and load. The network term is linear in Φ, a TCP slow-start transfer model of the request bytes over the measured goodput and RTT, with an initial window of 64 KiB chosen on training; at long RTT this tracks the measured transfers within a few per cent, where bytes ÷ rate misses by up to 2.4×. Its validation P90 error was 1.4–6.0% per configuration, with 98.3% top-1 agreement ([G3](../../results/aws-campaign-20261119/predictor_r2/README.md)).
+Latency is the sum of four terms fitted on the training cells only: the edge stage, the server, the network and a small client residual. The edge stage is linear in the crop count *k* per edge-load level (L0/L1); the cloud server is linear in *k* per cloud-load level (C0/C2), and the split server is a median per configuration and load. The network term is linear in Φ, a TCP slow-start transfer model of the request bytes over the measured goodput and RTT, with an initial window of 64 KiB chosen on training; at long RTT this tracks the measured transfers within a few per cent, where bytes ÷ rate misses by up to 2.4×. Its validation P90 error was 1.4–6.0% per configuration, with 98.3% top-1 agreement ([G3](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/predictor_r2/README.md)).
 
 ## Background cloud sensing (A4b)
 
@@ -53,7 +53,7 @@ The adaptive policy is a **sixth placement of the interleaved benchmark** (`benc
 | Option | Value in G5 |
 | --- | --- |
 | `--adaptive-calibration` | `configs/g5/calibration_r2_component.json` (a byte copy of the G3 calibration) |
-| `--adaptive-sensing` | the calibrated sensing file, pinned in the [freeze record](../../results/g5-aws-20261120/freeze/g5_freeze.json) |
+| `--adaptive-sensing` | the calibrated sensing file, pinned in the [freeze record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/g5-aws-20261120/freeze/g5_freeze.json) |
 | `--adaptive-features` | `configs/g5/task_features-short.json` |
 | `--adaptive-network-probe` | the segment's `network_pre.json` |
 | `--adaptive-edge-probe` | `torch` (or `fixed:<ms>` in the loopback rehearsal) |
@@ -67,7 +67,7 @@ The campaign supervisor passes these when the grid has an `adaptive` section. A 
 - the **regret**: the adaptive policy's latency minus the oracle's;
 - the **label counterfactual**: the frozen selector rerun offline with the true load labels and the same network probe, taking that choice's observed fixed latency. It separates sensing error from prediction error.
 
-`scripts/campaign/analyze_g5.py` writes the G5 summary; `scripts/campaign/final_analysis.py` adds the breakdowns by load state, trace and repetition, and the figures ([final analysis](../../results/final-analysis-20261121/README.md)).
+`scripts/campaign/analyze_g5.py` writes the G5 summary; `scripts/campaign/final_analysis.py` adds the breakdowns by load state, trace and repetition, and the figures ([final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/final-analysis-20261121/README.md)).
 
 ## Design choices and their evidence
 

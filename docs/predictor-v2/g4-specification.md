@@ -5,8 +5,8 @@
 - **Evaluation:** `scripts/prediction/run_g4_r2.py evaluate`. It refuses to run if the specification, the code or the calibration differ from what was frozen, or if an evaluation already exists.
 
 **Background:**
-- G3 passed and froze `r2_component` (calibration `16c20438…f05a`, [r2 record](../../results/aws-campaign-20261119/predictor_r2/README.md)).
-- The physical roadmap set the G4 target ("median regret ≤ 10%, ≥ 10 complete paired blocks, network holdout included"), and the [selector and oracle design](../design/selector-and-oracle.md) describes the same gate. This document applies them to the G2 v2+ campaign. As [amendment A3](../protocols/g2-v2-amendment-a3.md) requires, no choice below uses evaluation data.
+- G3 passed and froze `r2_component` (calibration `16c20438…f05a`, [r2 record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/predictor_r2/README.md)).
+- The thesis roadmap set the G4 target ("median regret ≤ 10%, ≥ 10 complete paired blocks, network holdout included"), and the [selector and oracle design](../design/selector-and-oracle.md) describes the same gate. This document applies them to the G2 v2+ campaign. As [amendment A3](../protocols/g2-v2-amendment-a3.md) requires, no choice below uses evaluation data.
 
 ## Selector
 

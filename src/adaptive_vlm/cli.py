@@ -25,7 +25,6 @@ from adaptive_vlm.commands.interleaved import (
     run_interleaved_benchmark_command,
 )
 from adaptive_vlm.config import ConfigError, ExecutionMode
-from adaptive_vlm.models.moondream.residency import WEIGHT_RESIDENCIES
 from adaptive_vlm.scheduler.configuration import ConfigurationId
 
 
@@ -87,7 +86,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark_parser.add_argument("--vision-device", default="cpu")
     benchmark_parser.add_argument("--text-device", default="cpu")
-    _add_edge_residency_argument(benchmark_parser)
     benchmark_parser.add_argument("--offline", action="store_true")
     benchmark_parser.add_argument("--warmups", type=int)
     benchmark_parser.add_argument("--repetitions", type=int)
@@ -106,7 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_parser.add_argument("--max-consecutive-failures", type=int, default=0)
     benchmark_parser.add_argument("-v", "--verbose", action="store_true")
 
-    add_interleaved_parser(subcommands, _add_edge_residency_argument)
+    add_interleaved_parser(subcommands)
 
     import_parser = subcommands.add_parser(
         "import-vqa-v2", help="Freeze a seeded VQA v2 val2014 subset"
@@ -168,7 +166,6 @@ def build_parser() -> argparse.ArgumentParser:
     edge_parser.add_argument("--request-id", default="edge-0001")
     edge_parser.add_argument("--vision-device", default="cpu")
     edge_parser.add_argument("--text-device", default="cpu")
-    _add_edge_residency_argument(edge_parser)
     edge_parser.add_argument("--offline", action="store_true")
     edge_parser.add_argument("--output-dir", type=Path)
     edge_parser.add_argument("-v", "--verbose", action="store_true")
@@ -367,19 +364,6 @@ def _add_resource_state_argument(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _add_edge_residency_argument(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        "--edge-residency",
-        choices=WEIGHT_RESIDENCIES,
-        default="resident",
-        help=(
-            "Edge full-model weight placement: 'resident' keeps both stages on "
-            "the device; 'swap' pins weights in host memory and copies only the "
-            "executing stage to one CUDA device (same arithmetic, less VRAM)."
-        ),
-    )
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
@@ -427,7 +411,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 offline=args.offline,
                 output_dir=args.output_dir,
                 verbose=args.verbose,
-                weight_residency=args.edge_residency,
             )
         if args.command in {"cloud-server", "adaptive-server"}:
             return server.run_cloud_server_command(

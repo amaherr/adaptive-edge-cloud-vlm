@@ -1,10 +1,10 @@
-"""Run a command on the cloud host: SSH (physical pair), SSM (AWS) or locally.
+"""Run a command on the cloud host: SSM (AWS) or locally (loopback).
 
 Every runner takes an argv list and returns stdout, raising
 :class:`RemoteCommandError` on a non-zero exit, a timeout or a transport
 failure. The supervisor, network shaping and cloud load only see this
-interface, so the same campaign code drives the physical pair over SSH and
-the AWS pair over SSM, which needs no SSH keys and no inbound port.
+interface, so the same campaign code drives the AWS pair over SSM, which
+needs no SSH keys and no inbound port, and a loopback rehearsal locally.
 
 The SSM runner uses the AWS CLI (``aws ssm send-command`` with the
 ``AWS-RunShellScript`` document, then polls ``get-command-invocation``), so
@@ -63,31 +63,6 @@ class LocalRunner:
         except subprocess.TimeoutExpired as exc:
             raise RemoteCommandError(f"timed out: {shlex.join(argv)}") from exc
         return _checked(result, argv[0])
-
-
-@dataclass
-class SshRunner:
-    """Run on a Linux host over key-based SSH (the physical pair)."""
-
-    target: str
-    timeout: float = 90.0
-    execute: Execute = _execute
-
-    def __call__(self, command: Sequence[str]) -> str:
-        argv = [
-            "ssh",
-            "-oBatchMode=yes",
-            "-oConnectTimeout=10",
-            "-oServerAliveInterval=15",
-            "-oServerAliveCountMax=2",
-            self.target,
-            shlex.join(list(command)),
-        ]
-        try:
-            result = self.execute(argv, self.timeout)
-        except subprocess.TimeoutExpired as exc:
-            raise RemoteCommandError(f"ssh timed out: {shlex.join(command)}") from exc
-        return _checked(result, f"ssh {self.target}")
 
 
 @dataclass
@@ -176,13 +151,11 @@ class SsmRunner:
 
 
 def runner_from_settings(settings: Mapping[str, Any]) -> Runner:
-    """``cloud_access`` = {"kind": "ssm"|"ssh"|"local", ...}; legacy ``cloud_ssh``."""
+    """``cloud_access`` = {"kind": "ssm"|"local", ...}."""
 
     access = settings.get("cloud_access")
-    if access is None and settings.get("cloud_ssh"):
-        return SshRunner(str(settings["cloud_ssh"]))
     if not isinstance(access, Mapping):
-        raise ValueError("set cloud_access (ssm, ssh or local) in the settings")
+        raise ValueError("set cloud_access (ssm or local) in the settings")
     kind = access.get("kind")
     if kind == "ssm":
         return SsmRunner(
@@ -191,8 +164,6 @@ def runner_from_settings(settings: Mapping[str, Any]) -> Runner:
             profile=access.get("profile"),
             working_directory=access.get("working_directory"),
         )
-    if kind == "ssh":
-        return SshRunner(str(access["target"]))
     if kind == "local":
         return LocalRunner()
     raise ValueError(f"unknown cloud_access kind: {kind}")

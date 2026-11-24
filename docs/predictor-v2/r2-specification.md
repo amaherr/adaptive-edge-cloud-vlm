@@ -3,9 +3,9 @@
 **Frozen 20 November 2026, before any r2 fit was run.** This document fixes the r2 inputs, models, fitting procedure, training review, validation protocol, G3 gate, model-choice rule and fallback. Nothing here may change after the single validation pass. Any later attempt is a new, separately frozen revision (r3) on data that r2 has not scored.
 
 Background:
-- [Predictor V2 specification](specification.md): the r1 rules this revision inherits;
-- [r1 validation report](validation-report.md): G3 failed on cloud error tails and edge memory coverage, on the physical pair;
-- [G2 v2+ baseline report](../../results/aws-campaign-20261119/baseline/README.md): training cells only;
+- [Predictor V2 specification](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/predictor-v2/specification.md): the r1 rules this revision inherits;
+- [r1 validation report](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/predictor-v2/validation-report.md): G3 failed on cloud error tails and edge memory coverage, on the earlier testbed;
+- [G2 v2+ baseline report](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/baseline/README.md): training cells only;
 - [amendment A3](../protocols/g2-v2-amendment-a3.md): aggregate exposure of V/E cells, and the rules that follow from it.
 
 ## 1. Data and isolation
@@ -14,7 +14,7 @@ Background:
 
 **Partitions.**
 - **How they were made:** `derive_g2v2_tables.py profiles --splits training validation` then `partitions`. Both ran on 20 November 2026 from commit `0948aa8`, whose `src/` equals the frozen campaign commit `d5e116c` except the two hash-exempt analysis modules, so reference verification passed.
-- **Where:** the private WSL directory `~/g2v2plus-r2/` (mode 700).
+- **Where:** the private workstation directory `~/g2v2plus-r2/` (mode 700).
 - **Hashes:**
 
   | File | Content | SHA-256 |
@@ -144,7 +144,7 @@ Run on the training partition only, and reported with the frozen candidate.
   - Per model and configuration: out-of-fold median APE, P90 APE, MAE and bias.
 - **Leave-one-condition-out:** 12 folds, T01–T12, each condition with all its load states and tasks. This tests the network term on a link it hasn't seen.
 - **Interval:** for each configuration, the 95th percentile of the out-of-fold absolute percentage error from grouped CV gives a symmetric interval, prediction × (1 ± q). Its coverage on validation is reported, not gated.
-- **Training rule:** if the fitted primary model has a negative network scale b_c or an unconstrained negative crop slope that had to be set to 0 (an unphysical sign), it is reported. If its grouped-CV P90 APE exceeds 30% for any configuration, `r2_additive` replaces it as the candidate before validation. There is no other change or retuning.
+- **Training rule:** if the fitted primary model has a negative network scale b_c or an unconstrained negative crop slope that had to be set to 0 (an implausible sign), it is reported. If its grouped-CV P90 APE exceeds 30% for any configuration, `r2_additive` replaces it as the candidate before validation. There is no other change or retuning.
 
 ## 7. Validation (single pass)
 

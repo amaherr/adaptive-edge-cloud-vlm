@@ -1,4 +1,4 @@
-"""Unattended G2 v2 campaign supervisor (protocol sections 5-8).
+"""Unattended two-host campaign supervisor (G2 v2 protocol sections 5-8).
 
 The supervisor runs preflight checks, measures the unshaped network baseline
 once, then walks the grid's seeded sub-block order: shape both hosts, run the
@@ -6,9 +6,10 @@ sub-block (``campaign.subblock``), and move an invalid sub-block aside to rerun
 it whole. Children are watched for stalled journals, disk and host-memory
 pressure. Shaping is always removed at the end, even after a failure.
 
+``mode: "remote"`` drives the edge and the cloud host (SSM on AWS).
 ``mode: "loopback"`` rehearses the same flow on one machine: no shaping, no
-probes, no SSH, and optional relaxations that are recorded in the plan and
-refused in ``physical`` mode.
+probes, no remote runner, and optional relaxations that are recorded in the
+plan and refused in ``remote`` mode.
 """
 
 from __future__ import annotations
@@ -37,7 +38,6 @@ from adaptive_vlm.campaign.grid import PRIMARY_TASK, Grid, check_split, load_gri
 from adaptive_vlm.campaign.network import (
     ClassifiedNetwork,
     LoopbackNetwork,
-    PhysicalNetwork,
     is_default_qdisc,
 )
 from adaptive_vlm.campaign.remote import LocalRunner, Runner, runner_from_settings
@@ -48,17 +48,13 @@ from adaptive_vlm.campaign.subblock import (
 )
 from adaptive_vlm.config import load_experiment_config, model_contract_fingerprint
 from adaptive_vlm.data.manifest import load_frozen_manifest
-from adaptive_vlm.environment import (
-    SWAP_RESIDENCY_MIN_FREE_VRAM_MIB,
-    gpu_free_memory_mib,
-    image_identity,
-)
+from adaptive_vlm.environment import image_identity
 from adaptive_vlm.execution.cloud import CloudExecutionPolicy
 from adaptive_vlm.models.base import ModelMetadata
 from adaptive_vlm.process import find_processes
 from adaptive_vlm.timing import monotonic
 
-MODES = ("physical", "loopback")
+MODES = ("remote", "loopback")
 _PATHS = (
     "grid",
     "output_root",
@@ -71,19 +67,18 @@ _PATHS = (
 )
 _EXECUTABLES = ("python", "test_python", "adaptive_vlm")
 PLATFORMS = {
-    # platform: (spill metric, source identity)
-    "physical-wsl": ("edge_windows_gpu_dedicated_mib", "git"),
+    # platform: (edge memory metric, source identity)
+    "loopback": ("edge_gpu_memory_used_mib", "git"),
     "aws-linux": ("edge_gpu_memory_used_mib", "image"),
 }
 _DEFAULTS: dict[str, Any] = {
-    "platform": "physical-wsl",
+    "platform": "loopback",
     "edge_device": "cuda:0",
-    "edge_residency": "swap",
     "rate_fallback": False,
     "max_restarts_per_subblock": 3,
     "max_subblock_attempts": 2,
     "max_failure_rate": 0.01,
-    "edge_dedicated_limit_mib": 3960,
+    "edge_memory_limit_mib": 6144,
     "spill_margin_mib": 128,
     "require_spill_evidence": True,
     "run_test_suite": True,
@@ -92,7 +87,6 @@ _DEFAULTS: dict[str, Any] = {
     "allow_dirty_tree": False,
     "min_host_available_ram_mib": 0,
     "min_runtime_host_available_ram_mib": 0,
-    "require_cloud_wsl_keepalive": False,
     "smoke_requests": 6,
     # Phase D6 fault drill on the real pair before the references exist: the
     # reference checks are skipped, the plan says so, and the dataset builder
@@ -145,14 +139,23 @@ def load_settings(path: Path, root: Path) -> dict[str, Any]:
         "stall_seconds",
         "min_free_gb",
     ]
-    if settings["mode"] == "physical":
-        legacy = str(settings.get("cloud_ssh") or "")
+    if settings["mode"] == "remote":
         access = settings.get("cloud_access")
-        if not access and (not legacy or "REPLACE" in legacy):
-            raise ValueError(f"set cloud_access (ssm or ssh) or cloud_ssh in {path}")
-        if access and "REPLACE" in json.dumps(access):
+        if not access:
+            raise ValueError(f"set cloud_access (ssm) in {path}")
+        if "REPLACE" in json.dumps(access):
             raise ValueError(f"set cloud_access (the cloud instance ID) in {path}")
-        required += ["cloud_repo", "cloud_python", "cloud_interface"]
+        if PLATFORMS.get(settings["platform"], ("", ""))[1] != "image":
+            raise ValueError(
+                "remote mode needs platform aws-linux (the campaign image)"
+            )
+        required += [
+            "cloud_repo",
+            "cloud_python",
+            "cloud_interface",
+            "cloud_container",
+            "edge_address",
+        ]
         if not settings.get("acceptance_drill"):
             required.append("same_device_reference_evidence")
         for name in _LOOPBACK_ONLY:
@@ -173,43 +176,19 @@ def load_settings(path: Path, root: Path) -> dict[str, Any]:
         settings[name] = os.path.abspath(root / settings[name])
     if settings["platform"] not in PLATFORMS:
         raise ValueError(f"platform must be one of {sorted(PLATFORMS)}")
-    if settings["edge_residency"] not in ("resident", "swap"):
-        raise ValueError(f"set edge_residency (resident or swap) in {path}")
-    for name in ("edge_dedicated_limit_mib", "spill_margin_mib"):
+    for name in ("edge_memory_limit_mib", "spill_margin_mib"):
         try:
             settings[name] = float(settings[name])
         except (TypeError, ValueError):
             raise ValueError(f"set {name} to a number in {path}") from None
-    if settings["mode"] == "physical" and PLATFORMS[settings["platform"]][1] == "image":
-        for name in ("cloud_container",):
-            if not settings.get(name):
-                raise ValueError(f"set {name} in {path}")
     if float(settings["stall_seconds"]) < 180:
         raise ValueError("stall_seconds must be at least 180")
     return settings
 
 
 def host_available_ram_mib() -> float:
-    """Windows host free RAM under WSL; Linux MemAvailable otherwise."""
+    """Linux MemAvailable, in MiB."""
 
-    release = Path("/proc/sys/kernel/osrelease").read_text().lower()
-    if "microsoft" in release:
-        powershell = shutil.which("powershell.exe") or (
-            "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
-        )
-        return float(
-            checked(
-                [
-                    powershell,
-                    "-NoProfile",
-                    "-NonInteractive",
-                    "-Command",
-                    "[math]::Round((Get-CimInstance Win32_OperatingSystem)."
-                    "FreePhysicalMemory / 1024, 2)",
-                ],
-                timeout=20,
-            )
-        )
     for line in Path("/proc/meminfo").read_text().splitlines():
         if line.startswith("MemAvailable:"):
             return float(line.split()[1]) / 1024
@@ -251,7 +230,7 @@ class CampaignSupervisor:
         *,
         root: Path,
         network: Any = None,
-        ssh: Callable[[list[str]], str] | None = None,
+        remote_command: Callable[[list[str]], str] | None = None,
     ) -> None:
         self.settings = settings
         self.root = root
@@ -276,12 +255,10 @@ class CampaignSupervisor:
             if settings.get("edge_load_levels")
             else self.grid.resolve("edge_load_levels_path")
         )
-        self.physical = settings["mode"] == "physical"
-        # The cloud runner is SSH on the physical pair and SSM on AWS.
-        remote: Runner | None = (
-            runner_from_settings(settings) if self.physical else None
-        )
-        self._ssh = ssh or (
+        self.remote = settings["mode"] == "remote"
+        # The cloud runner is SSM on AWS; loopback rehearsals have none.
+        remote: Runner | None = runner_from_settings(settings) if self.remote else None
+        self._cloud = remote_command or (
             (lambda command: remote(command).strip()) if remote is not None else None
         )
         self.network = network or self._network(settings, root, remote)
@@ -316,34 +293,29 @@ class CampaignSupervisor:
             self.cloud_load = CloudLoad(
                 remote if remote is not None else LocalRunner(timeout=180),
                 shlex.split(settings["cloud_python"])
-                if self.physical
+                if self.remote
                 else [settings["python"]],
                 heartbeat=settings.get("cloud_load_heartbeat"),
                 device=settings.get("cloud_device", "cuda:0"),
             )
 
     def _network(self, settings: dict[str, Any], root: Path, remote: Any) -> Any:
-        """Whole-interface netem (physical pair) or classified netem (AWS)."""
+        """Classified netem on experiment traffic, or none in loopback."""
 
         if remote is None:
             return LoopbackNetwork()
-        common = {
-            "edge_interface": self.grid.payload["edge_interface"],
-            "cloud_interface": settings["cloud_interface"],
-            "cloud_host": self.grid.payload["cloud_host"],
-            "iperf_port": int(self.grid.payload["iperf_port"]),
-            "echo_port": int(self.grid.payload["echo_port"]),
-            "limit_packets": int(self.grid.payload["netem_limit_packets"]),
-            "echo_script": root / "scripts/network/tcp_rtt_probe.py",
-            "remote": remote,
-        }
-        if settings.get("shaping", "root") == "classified":
-            return ClassifiedNetwork(
-                edge_address=settings["edge_address"],
-                privilege=settings.get("tc_privilege", ["sudo", "-n"]),
-                **common,
-            )
-        return PhysicalNetwork(**common)
+        return ClassifiedNetwork(
+            edge_interface=self.grid.payload["edge_interface"],
+            cloud_interface=settings["cloud_interface"],
+            cloud_host=self.grid.payload["cloud_host"],
+            iperf_port=int(self.grid.payload["iperf_port"]),
+            echo_port=int(self.grid.payload["echo_port"]),
+            limit_packets=int(self.grid.payload["netem_limit_packets"]),
+            echo_script=root / "scripts/network/tcp_rtt_probe.py",
+            edge_address=settings["edge_address"],
+            remote=remote,
+            privilege=settings.get("tc_privilege", ["sudo", "-n"]),
+        )
 
     # -- status and child processes -------------------------------------
 
@@ -527,16 +499,9 @@ class CampaignSupervisor:
         minimum = float(s["min_free_gb"]) * 1024**3
         if shutil.disk_usage(self.output).free < minimum:
             raise RuntimeError("insufficient free disk space on edge")
-        if s["edge_residency"] == "swap" and config.model.adapter != "fake":
-            free = gpu_free_memory_mib()
-            if free is None or free < SWAP_RESIDENCY_MIN_FREE_VRAM_MIB:
-                raise RuntimeError(
-                    f"edge GPU has {free} MiB free; swap residency needs "
-                    f"{SWAP_RESIDENCY_MIN_FREE_VRAM_MIB} MiB"
-                )
         hosts: dict[str, Any] = {}
-        if self.physical:
-            hosts = self._physical_preflight(commit, config, tasks)
+        if self.remote:
+            hosts = self._remote_preflight(config, tasks)
         if s["run_test_suite"]:
             self._run_test_suite()
         self.baseline_rtt_ms = self._network_baseline()
@@ -602,9 +567,8 @@ class CampaignSupervisor:
             raise RuntimeError("APP_IMAGE must be the repository@sha256 digest")
         return str(identity["commit"]), ""
 
-    def _physical_preflight(
+    def _remote_preflight(
         self,
-        commit: str,
         config: Any,
         tasks: dict[str, tuple[Any, Any, dict[str, Any]]],
     ) -> dict[str, Any]:
@@ -613,33 +577,16 @@ class CampaignSupervisor:
             verify_reference_evidence,
         )
 
-        s, ssh = self.settings, self._ssh
-        assert ssh is not None
-        image_mode = PLATFORMS[s["platform"]][1] == "image"
-        required = (
-            ("tc", "iperf3", "nvidia-smi", "aws")
-            if image_mode
-            else ("ssh", "tc", "sudo", "iperf3", "nvidia-smi")
-        )
-        for command in required:
+        s, cloud = self.settings, self._cloud
+        assert cloud is not None
+        for command in ("tc", "iperf3", "nvidia-smi", "aws"):
             if shutil.which(command) is None:
                 raise RuntimeError(f"missing edge command: {command}")
-        if image_mode:
-            cloud_image = ssh(
-                [
-                    "docker",
-                    "inspect",
-                    "--format",
-                    "{{.Config.Image}}",
-                    s["cloud_container"],
-                ]
-            )
-            if cloud_image != os.environ.get("APP_IMAGE"):
-                raise RuntimeError("cloud must run the same image digest as the edge")
-        elif ssh(["git", "-C", s["cloud_repo"], "rev-parse", "HEAD"]) != commit or ssh(
-            ["git", "-C", s["cloud_repo"], "status", "--porcelain"]
-        ):
-            raise RuntimeError("cloud must use the same clean source commit as edge")
+        cloud_image = cloud(
+            ["docker", "inspect", "--format", "{{.Config.Image}}", s["cloud_container"]]
+        )
+        if cloud_image != os.environ.get("APP_IMAGE"):
+            raise RuntimeError("cloud must run the same image digest as the edge")
         checked(
             [
                 *s.get("tc_privilege", ["sudo", "-n"]),
@@ -650,7 +597,7 @@ class CampaignSupervisor:
                 self.grid.payload["edge_interface"],
             ]
         )
-        ssh(
+        cloud(
             [
                 *s.get("tc_privilege", ["sudo", "-n"]),
                 "tc",
@@ -666,7 +613,7 @@ class CampaignSupervisor:
             with socket.create_connection((self.grid.payload["cloud_host"], port), 10):
                 pass
         remote_free = int(
-            ssh(
+            cloud(
                 [
                     *shlex.split(s["cloud_python"]),
                     "-c",
@@ -687,7 +634,7 @@ class CampaignSupervisor:
         )
         runtimes = {
             "edge": json.loads(checked([s["python"], "-c", code])),
-            "cloud": json.loads(ssh([*shlex.split(s["cloud_python"]), "-c", code])),
+            "cloud": json.loads(cloud([*shlex.split(s["cloud_python"]), "-c", code])),
         }
         references = {}
         if s["acceptance_drill"]:
@@ -709,20 +656,10 @@ class CampaignSupervisor:
                     f"runtime versions differ from the {name} reference evidence"
                 )
             references[name] = sha256(reference)
-        if (
-            s["require_cloud_wsl_keepalive"]
-            and "microsoft" in ssh(["uname", "-r"]).lower()
-        ):
-            sleepers = ssh(["pgrep", "-a", "-x", "sleep"])
-            if not any(
-                line.endswith("sleep infinity") for line in sleepers.splitlines()
-            ):
-                raise RuntimeError("keep the cloud WSL foreground sleep infinity open")
         return {
             "edge_gpu": checked(["nvidia-smi"]),
-            "cloud_gpu": ssh(["nvidia-smi"]),
+            "cloud_gpu": cloud(["nvidia-smi"]),
             "cloud_free_bytes": remote_free,
-            "source_commit": commit,
             "reference_evidence_sha256": references,
         }
 
@@ -778,8 +715,6 @@ class CampaignSupervisor:
             "--offline",
             "--edge-device",
             s["edge_device"],
-            "--edge-residency",
-            s["edge_residency"],
             "--resource-state",
             "--edge-load-config",
             str(self.levels_path),
@@ -810,10 +745,10 @@ class CampaignSupervisor:
         s = self.settings
         gates = Gates(
             max_failure_rate=float(s["max_failure_rate"]),
-            edge_dedicated_limit_mib=float(s["edge_dedicated_limit_mib"]),
+            edge_memory_limit_mib=float(s["edge_memory_limit_mib"]),
             spill_margin_mib=float(s["spill_margin_mib"]),
             require_spill_evidence=bool(s["require_spill_evidence"]),
-            spill_metric=PLATFORMS[s["platform"]][0],
+            memory_metric=PLATFORMS[s["platform"]][0],
         )
         try:
             self.preflight()
@@ -980,8 +915,6 @@ class CampaignSupervisor:
                 "--text-device",
                 s["edge_device"] if mode == "edge" else "cpu",
             ]
-            if mode == "edge":
-                command += ["--edge-residency", s["edge_residency"]]
             if self.run_child(command):
                 raise RuntimeError(f"correctness smoke {mode} failed")
         compare_runs([output / m for m in modes], output=output / "comparison.json")

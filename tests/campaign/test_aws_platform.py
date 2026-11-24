@@ -183,14 +183,13 @@ def test_aws_settings_template_validation(tmp_path: Path) -> None:
     filled = {
         **template,
         "cloud_interface": "ens5",
-        "edge_residency": "swap",
-        "edge_dedicated_limit_mib": 5600,
+        "edge_memory_limit_mib": 5600,
         "cloud_access": {"kind": "ssm", "instance_id": "i-0abc", "region": "us-east-1"},
     }
     path.write_text(json.dumps(filled))
     settings = load_settings(path, ROOT)
-    assert settings["edge_dedicated_limit_mib"] == 5600.0
-    assert settings["tc_privilege"] == [] and settings["shaping"] == "classified"
+    assert settings["edge_memory_limit_mib"] == 5600.0
+    assert settings["tc_privilege"] == [] and settings["mode"] == "remote"
     path.write_text(json.dumps({**filled, "platform": "mac-os"}))
     with pytest.raises(ValueError, match="platform"):
         load_settings(path, ROOT)
@@ -202,7 +201,7 @@ def test_aws_settings_template_validation(tmp_path: Path) -> None:
 def test_acceptance_drill_needs_no_references_and_is_never_data(
     tmp_path: Path,
 ) -> None:
-    from adaptive_vlm.prediction.v2.dataset.campaign_v2 import _campaign_grid
+    from adaptive_vlm.prediction.common.campaign_data import campaign_grid
 
     template = json.loads(
         (ROOT / "configs/campaigns/aws_drill.example.json").read_text()
@@ -222,4 +221,4 @@ def test_acceptance_drill_needs_no_references_and_is_never_data(
         json.dumps({"acceptance_drill": True, "settings": settings})
     )
     with pytest.raises(ValueError, match="not campaign data"):
-        _campaign_grid(campaign)
+        campaign_grid(campaign)

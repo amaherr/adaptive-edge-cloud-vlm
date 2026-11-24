@@ -4,8 +4,7 @@ Run every step from the repository root, on the commit the campaign will use
 (the proofs bind the source hashes). See the runbook's G2 v2 section.
 
   same-device  on EACH host: monolithic vs decomposed for all manifest
-               requests on its GPU (edge ~1 h with resident weights, which
-               spill on 4 GiB; cloud ~15 min)
+               requests on its GPU
   runtime      on EACH host: record the runtime package versions
   control      on the edge, with the cloud server running: the distributed
                control run (1 warmup + 3 repetitions over the manifest);
@@ -31,7 +30,7 @@ from adaptive_vlm.environment import disable_core_dumps
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(__file__).resolve()
-CONFIG = ROOT / "configs/experiments/physical_vqa_v2.yaml"
+CONFIG = ROOT / "configs/experiments/aws_vqa_v2.yaml"
 ARTIFACT = ROOT / "configs/model/moondream2_artifact.yaml"
 CACHE = ROOT / ".model-cache"
 
@@ -69,9 +68,6 @@ def main() -> None:
     elif args.step == "same-device":
         import torch
 
-        # The cloud host's WSL NVML crashes on device enumeration; PyTorch then
-        # falls back to its CUDA runtime count (see run_physical_cloud_gpu.py).
-        torch.cuda._device_count_nvml = lambda: -1
         from adaptive_vlm.config import load_experiment_config
         from adaptive_vlm.determinism import seed_everything
         from adaptive_vlm.models.moondream.adapter import MoondreamAdapter

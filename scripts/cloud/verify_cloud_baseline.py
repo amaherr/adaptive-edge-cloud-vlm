@@ -8,11 +8,11 @@ ROOT = Path(__file__).resolve().parents[2]
 TASKS = {
     "short": (
         "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl",
-        "configs/evaluation/physical_vqa_split_v2.json",
+        "configs/evaluation/vqa_split_v2.json",
     ),
     "long": (
         "data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl",
-        "configs/evaluation/physical_vqa_split_v2_long.json",
+        "configs/evaluation/vqa_split_v2_long.json",
     ),
 }
 

@@ -153,82 +153,8 @@ def test_edge_infer_uses_local_policy_and_writes_artifacts(
     assert manifest["environment"]["execution_placement"] == {
         "vision_device": "cpu",
         "text_device": "cpu",
-        "weight_residency": "resident",
         "offline_model_cache": False,
     }
-
-
-def test_edge_infer_forwards_swap_residency(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    calls: list[dict[str, object]] = []
-
-    def fake_loader(*_args: object, **kwargs: object) -> FakeModelAdapter:
-        calls.append(kwargs)
-        return FakeModelAdapter()
-
-    monkeypatch.setattr(MoondreamAdapter, "from_pretrained", fake_loader)
-    exit_code = main(
-        [
-            "edge-infer",
-            "--config",
-            str(ROOT / "configs/experiments/baseline_edge.yaml"),
-            "--artifact-manifest",
-            str(ROOT / "configs/model/moondream2_artifact.yaml"),
-            "--image",
-            str(ROOT / "tests/fixtures/moondream_smoke.ppm"),
-            "--prompt",
-            "Describe this fixture.",
-            "--vision-device",
-            "cuda:0",
-            "--text-device",
-            "cuda:0",
-            "--edge-residency",
-            "swap",
-            "--output-dir",
-            str(tmp_path),
-        ]
-    )
-
-    assert exit_code == 0
-    assert calls[0]["weight_residency"] == "swap"
-    run_manifest = next(tmp_path.iterdir()) / "run_manifest.json"
-    placement = json.loads(run_manifest.read_text())["environment"][
-        "execution_placement"
-    ]
-    assert placement["weight_residency"] == "swap"
-
-
-def test_benchmark_rejects_swap_residency_outside_moondream_edge(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    exit_code = main(
-        [
-            "benchmark",
-            "--config",
-            str(ROOT / "configs/experiments/fake_benchmark.yaml"),
-            "--mode",
-            "edge",
-            "--run-dir",
-            str(tmp_path / "run"),
-            "--edge-residency",
-            "swap",
-        ]
-    )
-
-    assert exit_code == 2
-    assert "--edge-residency swap" in capsys.readouterr().err
-    assert not (tmp_path / "run").exists()
-
-
-def test_edge_residency_rejects_unknown_choice(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    arguments = ["edge-infer", "--config", "x", "--artifact-manifest", "y"]
-    arguments += ["--image", "z", "--prompt", "p", "--edge-residency", "partial"]
-    with pytest.raises(SystemExit):
-        main(arguments)
-    assert "invalid choice" in capsys.readouterr().err
 
 
 def test_cloud_infer_uses_remote_policy_and_writes_artifacts(

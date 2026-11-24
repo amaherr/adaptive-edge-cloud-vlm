@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "campaign_id": "physical-vqa-v2-pilot",
+  "campaign_id": "vqa-v2-pilot",
   "dataset_revision": "vqa-v2-val2014-physical-v2",
   "dataset_manifest_path": "../../data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl",
   "dataset_manifest_sha256": "4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d",

@@ -1,35 +1,30 @@
 # G2 v2 baseline protocol
 
-**Status: frozen (18 November 2026) for the G2 v2+ campaign on AWS.** Amendments A2a and A2b, below, adapt the draft sections to the AWS pair; where they differ from sections 5–9, the amendments apply. Section 3 (prompt contract and selection rule) and section 4 (dataset construction) were frozen and executed before any calibration answer was generated or scored. The campaign grid ([aws_network_grid_v2plus.json](../../configs/profiles/aws_network_grid_v2plus.json)) pins this document's SHA-256. Changes from here on are allowed only as dated amendments at the end of this document, written before the affected data is collected.
+**Status: frozen (18 November 2026) for the G2 v2+ campaign on AWS; edited on 24 November 2026 for the G2 v3 branch, where G2 v2+ is the pilot study of the [G2 v3 protocol](g2-v3-protocol.md).** Passages about an earlier, non-AWS testbed were removed; the version that ran is at commit `58d9674` on `main`. Amendments A2a and A2b, below, adapt the draft sections to the AWS pair; where they differ from sections 5–9, the amendments apply. Section 3 (prompt contract and selection rule) and section 4 (dataset construction) were frozen and executed before any calibration answer was generated or scored. The campaign grid ([aws_network_grid_v2plus.json](../../configs/profiles/aws_network_grid_v2plus.json)) pins this document's SHA-256. Changes from here on are allowed only as dated amendments at the end of this document, written before the affected data is collected.
 
 ## 1. Purpose and scope
 
-G2 v2 is the physical latency baseline the rest of the thesis builds on. Predictor V2 r2 (G3), the selector against the measured oracle (G4), and later adaptive evaluations all use only G2 v2 data. The original G2 ([results/physical-g2-20261110](../../results/physical-g2-20261110/README.md)) stays archived and reported. Its data are not pooled with G2 v2.
+G2 v2 is the latency baseline the thesis results build on. Predictor V2 r2 (G3), the selector against the measured oracle (G4), and the adaptive evaluation (G5) use only G2 v2 data. An earlier baseline, G2, ran on a different testbed; its data are not pooled with G2 v2 and are not part of this tree.
 
-Compared with G2, five things change:
-1. edge/full runs with swap residency;
-2. a short-answer prompt contract;
-3. fresh request IDs and network conditions;
-4. placements interleaved per request;
-5. edge GPU load as a factor, with resource state logged per request.
+Compared with G2, G2 v2 adds:
+1. a short-answer prompt contract;
+2. fresh request IDs and network conditions;
+3. placements interleaved per request;
+4. load as a factor, with resource state logged per request.
 
-Everything else stays as in G2:
-- the hosts, the model, the precision on each host;
-- the transport and the one-TCP-connection-per-request client;
-- the netem shaping method;
-- the heterogeneous-GPU correctness protocol.
+It keeps the model, the precision, the transport with one TCP connection per request, the netem shaping method and the heterogeneous-GPU correctness protocol.
 
 ## 2. Fixed system contract
 
 | Item | Value |
 | --- | --- |
 | Model | Moondream2, revision `9a7d4024050840e001defacec2b00727e89149e6`, artifact SHA-256 `70a7d94c…7403f` ([moondream2.yaml](../../configs/model/moondream2.yaml)) |
-| Precision | BF16 on both GPUs (the RTX 2070 Super emulates BF16; reported as a limitation) |
+| Precision | BF16 on both GPUs |
 | Decoding | Greedy, `max_new_tokens` 32, batch size 1 |
-| Placements | `edge` (full model on the edge GPU, swap residency); `cloud` (raw image sent, full model on the cloud GPU); `distributed` (vision on the edge GPU, projected tensor sent, text on the cloud GPU) |
-| Edge weights | One edge process holds one swap-residency adapter, shared by edge/full and the edge half of distributed |
+| Placements | `edge` (full model on the edge GPU); `cloud` (raw image sent, full model on the cloud GPU); `distributed` (vision on the edge GPU, projected tensor sent, text on the cloud GPU) |
+| Edge weights | One edge process holds one adapter, shared by edge/full and the edge half of distributed |
 | Transport | One new TCP connection per request; no connection reuse |
-| Correctness | [Heterogeneous-GPU correctness v2](../physical-testbed/correctness-criteria.md#heterogeneous-gpu-correctness-v2-approved), with a reference bundle regenerated for the v2 manifest |
+| Correctness | [Heterogeneous-GPU correctness](../design/correctness-criteria.md), with a reference bundle regenerated for the v2 manifest |
 
 ## 3. Prompt contract and selection rule (frozen)
 
@@ -47,13 +42,13 @@ The G2 prompt sent the VQA question verbatim. Moondream answered in full sentenc
 ### 3.2 Calibration set
 
 - 200 VQA v2 val2014 questions, built with the method in section 4.1, with seed `2611`.
-- The set excludes every question and image in the G2 manifest ([physical_vqa_v1.jsonl](../../data/manifests/physical_vqa_v1.jsonl)).
+- The set excludes every question and image in the earlier G2 manifest.
 - It has no crop stratification and allows one question per image.
 - The G2 v2 dataset (section 4) excludes every calibration question and image, so calibration answers never touch G2 v2 data.
 
 ### 3.3 Procedure
 
-1. Run every template on the edge laptop: edge placement, swap residency, one warmup, one measured repetition, same model contract. Decoding is greedy, so one repetition fixes the answers.
+1. Run every template on the edge GPU: edge placement, one warmup, one measured repetition, same model contract. Decoding is greedy, so one repetition fixes the answers.
 2. Export the predictions unchanged, without post-processing, and score them with the pinned official evaluator. That evaluator is GT-Vision-Lab/VQA at commit `a013f0043c1e2cdc995922dfe257f7149aa9af06`, run under PyPy 2.7.18 / 7.3.15, the same setup as G2. A failed request scores as an empty answer.
 3. For each template, record:
    - overall accuracy;
@@ -72,11 +67,11 @@ The G2 prompt sent the VQA question verbatim. Moondream answered in full sentenc
 
 The selection record (all metrics, the chosen ID, and the hashes of the calibration manifest and predictions) is committed next to the calibration results, before the G2 v2 dataset is imported.
 
-**Executed 15 November 2026.** The rule selected **P1** at 56.7% official accuracy. P2 scored 57.2% and was also near-best; P1 won the tie-break on mean output tokens (1.47 against 1.50). No template hit the 32-token cap. See [results/prompt-calibration-20261115](../../results/prompt-calibration-20261115/README.md).
+**Executed 15 November 2026.** The rule selected **P1** at 56.7% official accuracy. P2 scored 57.2% and was also near-best; P1 won the tie-break on mean output tokens (1.47 against 1.50). No template hit the 32-token cap. See [results/prompt-calibration-20261115](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/prompt-calibration-20261115/README.md).
 
 ### 3.5 Long-answer task (frozen 16 November 2026, before any candidate was run)
 
-**Why.** A pre-run estimate (`scripts/campaign/estimate_g2v2_winners.py`, from G2's per-stage timings and the W8 edge pilot) predicts that with P1's ~1.5-token answers the distributed placement never wins any cell. Its advantage, decoding on the cloud while the edge is loaded, needs answers long enough that the decode dominates. Measured edge decode cost is 24.7, 37.3 and 66.5 ms per token at L0, L1 and L2, against about 22.6 ms on the cloud. G2 v2 therefore adds a second task bucket, `vqa-long-answer-32-token-budget`: the same images and questions with a prompt that asks for a long answer. The generation contract is unchanged (greedy, 32-token cap), so the model contract hash is the same.
+**Why.** A pre-run estimate from G2's per-stage timings predicted that with P1's ~1.5-token answers the distributed placement never wins any cell. Its advantage, decoding on the cloud while the edge is loaded, needs answers long enough that the decode dominates. G2 v2 therefore adds a second task bucket, `vqa-long-answer-32-token-budget`: the same images and questions with a prompt that asks for a long answer. The generation contract is unchanged (greedy, 32-token cap), so the model contract hash is the same.
 
 **Scoring.** The long-answer bucket is timed only. Long answers cannot be scored by official VQA accuracy (P0 scored 1.0%), so its manifest uses `scoring: none`. Correctness still uses the per-GPU same-device references (section 8), built separately for the long-answer manifest.
 
@@ -88,7 +83,7 @@ The selection record (all metrics, the chosen ID, and the hashes of the calibrat
 | `D2` | `{question} Answer in a full sentence, then describe the relevant details of the image.` |
 | `D3` | `Describe the image in detail, then answer this question: {question}` |
 
-**Procedure.** Use the section 3.2 calibration set and the section 3.3 run setup: edge placement, swap residency, one warmup, one measured repetition. For each template, record the mean output tokens, the number of answers reaching the 32-token cap, the number of failed requests, and median edge latency.
+**Procedure.** Use the section 3.2 calibration set and the section 3.3 run setup: edge placement, one warmup, one measured repetition. For each template, record the mean output tokens, the number of answers reaching the 32-token cap, the number of failed requests, and median edge latency.
 
 **Selection rule.**
 1. A template is eligible if it has no failed request and a mean of at least 24.0 output tokens.
@@ -120,10 +115,10 @@ Moondream mostly answers the question in one sentence even when asked for detail
 
 If no E template is eligible either, the long-answer task is dropped from G2 v2 and the run proceeds with the short-answer task only. Distributed is then reported as never winning on this hardware pair, with the pre-run estimate as the explanation.
 
-**Executed 16 November 2026: E1 selected.** All three E templates were eligible. E1 reached the 32-token cap on all 200 questions; E2 on 168 (mean 31.02) and E3 on 177 (mean 29.84). See [results/long-answer-calibration-20261116](../../results/long-answer-calibration-20261116/selection.json). E1 does not use the question, so the long-answer bucket is a detailed-description task on the same images.
+**Executed 16 November 2026: E1 selected.** All three E templates were eligible. E1 reached the 32-token cap on all 200 questions; E2 on 168 (mean 31.02) and E3 on 177 (mean 29.84). See [results/long-answer-calibration-20261116](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/long-answer-calibration-20261116/selection.json). E1 does not use the question, so the long-answer bucket is a detailed-description task on the same images.
 - **Manifest:** [physical_vqa_v2_long.jsonl](../../data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl), SHA-256 `695d5ab1055d79ee8d7409db637683fa6e8c4365418a6449b6fece294dd25134`, built by [`build_long_task.py`](../../scripts/vqa/build_long_task.py).
-- **Split:** [physical_vqa_split_v2_long.json](../../configs/evaluation/physical_vqa_split_v2_long.json), with 30/15/15 IDs and 6/3/3 of them two-crop.
-- **Config:** [physical_vqa_v2_long.yaml](../../configs/experiments/physical_vqa_v2_long.yaml). The model contract is unchanged.
+- **Split:** [vqa_split_v2_long.json](../../configs/evaluation/vqa_split_v2_long.json), with 30/15/15 IDs and 6/3/3 of them two-crop.
+- **Config:** [aws_vqa_v2_long.yaml](../../configs/experiments/aws_vqa_v2_long.yaml). The model contract is unchanged.
 
 ## 4. Dataset construction (frozen)
 
@@ -141,7 +136,7 @@ If no E template is eligible either, the long-answer task is dropped from G2 v2 
 - **Size:** 120 questions, seed `3907`.
 - **Excluded:** the G2 manifest and the calibration manifest.
 - **Candidates:** the first 400 in candidate order.
-- **Crop strata.** The pinned Moondream tiling (378-pixel crops; see [stage diagnosis](../../results/physical-g2-20261110/predictor_v2/r1/stage_diagnosis/README.md)) gives exactly two crops when either image side is at most 378 pixels. Otherwise it gives nine or more for COCO-sized images. G2 had 15% two-crop requests, too few to fit crop-aware features. G2 v2 fixes the two-crop stratum at 24 of 120 (20%).
+- **Crop strata.** The pinned Moondream tiling (378-pixel crops; see [geometry.py](../../src/adaptive_vlm/models/moondream/geometry.py)) gives exactly two crops when either image side is at most 378 pixels. Otherwise it gives nine or more for COCO-sized images. G2 had 15% two-crop requests, too few to fit crop-aware features. G2 v2 fixes the two-crop stratum at 24 of 120 (20%).
 - **Selection:** walk the candidate order, take the first 24 two-crop questions and the first 96 others, and stop. If the 400 candidates can't fill both strata, import fails, and the candidate count may only be raised by amendment.
 - **Prompt:** the prompt template chosen in section 3.4.
 - **Revision:** `vqa-v2-val2014-physical-v2`.
@@ -154,7 +149,7 @@ If no E template is eligible either, the long-answer task is dropped from G2 v2 
 | Validation | 30 | 6 | 24 | V01–V05 |
 | Evaluation (protected test) | 30 | 6 | 24 | E01–E05 |
 
-Within each crop stratum, request IDs are shuffled with seed `3907` and assigned to training, validation and evaluation in that order. Request IDs are measured only under their own split's conditions. G2 crossed every ID with every block; G2 v2 does not. The split file is [physical_vqa_split_v2.json](../../configs/evaluation/physical_vqa_split_v2.json).
+Within each crop stratum, request IDs are shuffled with seed `3907` and assigned to training, validation and evaluation in that order. Request IDs are measured only under their own split's conditions. G2 crossed every ID with every block; G2 v2 does not. The split file is [vqa_split_v2.json](../../configs/evaluation/vqa_split_v2.json).
 
 **Executed 15 November 2026.**
 - **Manifest:** [physical_vqa_v2.jsonl](../../data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl), SHA-256 `4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d`. It holds 120 questions (24 two-crop), filled from the first 126 of the 400 candidates, with prompt P1.
@@ -185,15 +180,13 @@ Every validation and evaluation condition lies inside the training rate and RTT 
 
 ## 6. Edge GPU load
 
-| Level | Competitor ([levels_v1.json](../../configs/edge_load/levels_v1.json)) | Edge/full median under P1 | Purpose |
-| --- | --- | ---: | --- |
-| L0 | None | 1.27 s | Unloaded edge |
-| L1 | 512 MiB working set, 10 ms busy / 10 ms idle (achieved duty 0.60) | 1.85 s | Edge near the likely cloud/distributed range |
-| L2 | 512 MiB working set, 20 ms busy / 0 ms idle (achieved duty 0.99) | 2.81 s | Edge clearly slower than cloud |
+| Level | Competitor | Purpose |
+| --- | --- | --- |
+| L0 | None | Unloaded edge |
+| L1 | 512 MiB working set, 10 ms busy / 10 ms idle | Edge near the likely cloud/distributed range |
+| L2 | 512 MiB working set, 20 ms busy / 0 ms idle | Edge clearly slower than cloud |
 
-[Calibrated 15–16 November 2026](../../results/edge-load-calibration-20261116/README.md). Both levels reproduced within 1.5% over three separate runs. They load the GPU with compute on a fixed 512 MiB working set. The draft's 1 GiB L2 was dropped: it sat within about 50 MiB of the edge's dedicated-memory limit, made latency insensitive to the duty cycle, and gave a p90 about 55% above the median. That is uncontrolled memory pressure rather than load.
-
-The competitor (`python -m adaptive_vlm.benchmark.edge_load_worker`) runs in its own process. `interleaved-benchmark --edge-load-config … --edge-load-level L1|L2` starts it after the model has loaded. It verifies the heartbeat before every attempt; if the generator is not alive, the command exits with code 76 and the supervisor resumes. It stops the generator at the end. Its level, liveness, heartbeat age and achieved duty are in every record. On the AWS edge the competitor runs inside the benchmark process instead (amendment A2a-3).
+The competitor loads the GPU with compute on a fixed working set. It runs in its own process (`python -m adaptive_vlm.benchmark.edge_load_worker`). `interleaved-benchmark --edge-load-config … --edge-load-level L1|L2` starts it after the model has loaded. It verifies the heartbeat before every attempt; if the generator is not alive, the command exits with code 76 and the supervisor resumes. It stops the generator at the end. Its level, liveness, heartbeat age and achieved duty are in every record. On the AWS edge the competitor runs inside the benchmark process instead (amendment A2a-3), and the AWS levels are those of amendments A2a-5 and A2b.
 
 **Pilot check.** If the pilot shows the median cloud latency at 35 Mb/s / 20 ms (V02) below 1.6 s or above 2.6 s, L1 does not sit near the cloud/distributed range. The levels are then re-chosen from the calibration curve by a dated amendment, before any G2 v2 data is collected.
 
@@ -204,22 +197,13 @@ All conditions run at L0. L1 and L2 run on six conditions:
 
 Each split therefore contains cells where the best placement changes with load.
 
-**Long-answer cells (section 3.5).** The long-answer task runs on high-bandwidth conditions at all three levels, so each split has a cell where the predicted winner is edge (L0), distributed (L1) and cloud (L2). It also runs two low-margin L1 cells in training:
+**Long-answer cells (section 3.5).** The long-answer task runs on high-bandwidth conditions at all three levels. It also runs two low-margin L1 cells in training:
 
 | Split | Long-answer cells |
 | --- | --- |
 | training | T06 and T09 at L0, L1 and L2; T04 and T08 at L1 |
 | validation | V04 at L0, L1 and L2 |
 | evaluation | E04 at L0, L1 and L2 |
-
-**Pre-run winner estimate** (`scripts/campaign/estimate_g2v2_winners.py`, central case). The inputs are G2's per-stage timings, the W8 edge pilot, and edge decode costs measured at each level.
-
-| Task | L0 | L1 | L2 |
-| --- | --- | --- | --- |
-| short | edge (22/22) | edge (6/6) | cloud (6/6) |
-| long | edge (4/4) | distributed (4/6: T06, T08, V04, E04, by 134–286 ms); edge at T04 and T09 | cloud (4/4) |
-
-All three placements are predicted to win in every split. T08-L1-long stays a distributed win in all nine sensitivity scenarios (cloud time ±15%, transport ±20%). These are estimates; the measured winners are what counts.
 
 ## 7. Execution design
 
@@ -231,11 +215,10 @@ All three placements are predicted to win in every split. T08-L1-long stays a di
   - one excluded warmup per placement;
   - then each request ID of the split, in a per-sub-block seeded order;
   - for each request, all three placements, in a per-request seeded order.
-- **Edge state preparation:** before each timed request, the adapter is set, untimed, to the stage a run of same-placement requests would leave active: text before edge/full, vision before distributed. The time spent is logged as `stage_prepare_ms`. Edge/full still pays both of its stage swaps inside the timed request.
-- **CUDA failures:** a `CUDA error: unknown error` leaves the process's CUDA context unusable. It happened once in about 730 swap-residency requests during calibration. The supervisor must restart the edge process and resume the sub-block, rather than stopping the campaign. Restarted attempts are recorded, and failures still count toward the section 8 limit. Core dumps are disabled for every campaign process (`ulimit -c 1`; WSL's piped crash handler ignores `ulimit -c 0`), so a crash can't fill the Windows system drive.
+- **Edge state preparation:** before each timed request, the adapter is set, untimed, to the stage a run of same-placement requests would leave active: text before edge/full, vision before distributed. The time spent is logged as `stage_prepare_ms`; with resident weights it is zero.
+- **CUDA failures:** a `CUDA error: unknown error` leaves the process's CUDA context unusable. It happened once in about 730 requests during prompt calibration. The supervisor must restart the edge process and resume the sub-block, rather than stopping the campaign. Restarted attempts are recorded, and failures still count toward the section 8 limit. Core dumps are disabled for every campaign process (`ulimit -c 1`; a piped crash handler ignores `ulimit -c 0`), so a crash can't fill the system drive.
 - **Resource state:** each record carries a snapshot taken outside the timed region (`interleaved-benchmark --resource-state`, `adaptive-server --report-resource-state`):
   - **Edge, read synchronously right before the timer starts:** NVML GPU clocks, temperature, power, utilization, used and free VRAM, performance state and clock-event reasons; host available memory and swap; competitor status (level, alive, heartbeat age, achieved duty).
-  - **Edge Windows GPU counters:** dedicated and shared usage on the CUDA adapter. One read takes about 1.4 s, so a background `powershell.exe` streams them once a second, and each record stores the latest sample and its age.
   - **Cloud:** the same NVML and host fields, polled every 0.5 s in the server's background thread and returned with each cloud and distributed response as `server_state_*`, with the sample's age. Reading the cached sample adds no latency.
 
 ### Expected attempt count
@@ -256,7 +239,7 @@ A sub-block is valid only if:
 1. it passes the pre and post network measurements and the zero-drop check;
 2. the heterogeneous-correctness reference was verified at campaign preflight;
 3. every planned attempt has a record, with at most 1% failed attempts and fewer than three consecutive failures;
-4. at L0, the edge never spills: Windows *dedicated* usage on the CUDA adapter stays at least 128 MiB below the adapter's maximum (3,960 MiB on the RTX 3050) at every request snapshot. Shared usage is not the spill signal under swap residency, because Windows counts the pinned host master copies (about 4.4 GB) as GPU shared usage. The resident model on this GPU spilled with dedicated usage at 3,960 MiB and about 670 MiB shared; swap ran at 3,271 MiB dedicated;
+4. at L0, the edge never runs short of GPU memory: NVML used memory stays at least 128 MiB below the usable limit at every request snapshot, and no attempt runs out of memory;
 5. at L1/L2, the competitor was verified running at the first and last request snapshots.
 
 An invalid sub-block is rerun as a whole. A dataset with any invalid sub-block left is not G2 v2.
@@ -265,7 +248,7 @@ An invalid sub-block is rerun as a whole. A dataset with any invalid sub-block l
 
 - **Latency.** For each cell and placement: median, p90 and the bootstrap 95% CI of the median end-to-end latency over all of the split's IDs and repetitions (seed `1707`, 2,000 resamples, as in G2).
 - **Measured winner.** For each cell, the placement with the lowest median latency, plus its margin over the runner-up. Cells where the CIs of the top two overlap are reported as ties.
-- **Quality.** Official VQA accuracy for each placement on each split, scored as in section 3.3. This covers the short-answer task only; the long-answer task is timed only. Its placements are checked against the per-GPU same-device references (gate 2). **Decided at the freeze (18 November 2026):** the primary score lowercases each answer before export. That is standard VQA submission practice, and it avoids the evaluator's case-sensitive comparison when all references agree; the [calibration](../../results/prompt-calibration-20261115/README.md#diagnostic-the-evaluators-case-handling) found that comparison costs about 22 points on capitalized "Yes"/"No" answers. The unchanged score is reported alongside. Placement quality parity: the accuracy difference between any two placements, on the same IDs, must be at most 2 percentage points. If not, the selector must treat quality as placement-dependent.
+- **Quality.** Official VQA accuracy for each placement on each split, scored as in section 3.3. This covers the short-answer task only; the long-answer task is timed only. Its placements are checked against the per-GPU same-device references (gate 2). **Decided at the freeze (18 November 2026):** the primary score lowercases each answer before export. That is standard VQA submission practice, and it avoids the evaluator's case-sensitive comparison when all references agree; the [calibration](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/prompt-calibration-20261115/README.md#diagnostic-the-evaluators-case-handling) found that comparison costs about 22 points on capitalized "Yes"/"No" answers. The unchanged score is reported alongside. Placement quality parity: the accuracy difference between any two placements, on the same IDs, must be at most 2 percentage points. If not, the selector must treat quality as placement-dependent.
 - **Isolation.** Training cells only, for anything fitted (Predictor V2 r2, G3). The validation cells are opened once for G3. The evaluation cells stay sealed until the selector is frozen for G4.
 
 ## Amendments
@@ -274,13 +257,13 @@ Amendment A1 (the long-answer candidates E1–E3) is recorded in section 3.5.
 
 ### A2a: G2 v2+ on AWS (17 November 2026, before any int8, cloud-load or AWS measurement)
 
-The rationale and work plan are in [g2-v2-plus-plan.md](../g2-v2-plus-plan.md) and [g2-v2-plus-aws-roadmap.md](../g2-v2-plus-aws-roadmap.md). Everything below is fixed now. Values that depend on measurements are recorded later in **A2b**, before the pilot: hardware contract, residency, calibrated L1/L2/C1, final cells, counts and run estimate.
+The rationale and work plan are in [g2-v2-plus-plan.md](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/8e322f3/docs/g2-v2-plus-plan.md) and [g2-v2-plus-aws-roadmap.md](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/8e322f3/docs/g2-v2-plus-aws-roadmap.md). Everything below is fixed now. Values that depend on measurements are recorded later in **A2b**, before the pilot: hardware contract, residency, calibrated L1/L2/C1, final cells, counts and run estimate.
 
 1. **Platform.** The campaign runs on two AWS VMs in one AZ:
    - virtual edge: the first instance passing rule 10, tried in the order `g6f.2xlarge`, `g6f.4xlarge`, `g4dn.xlarge`;
    - cloud: `g6.2xlarge`.
 
-   This reverses the earlier exclusion of AWS. The physical G2 campaign stays the real-hardware reference, and the physical G2 v2 campaign is not run. Sections 3–4 (prompts, long task, dataset, splits) and the section 5 conditions are unchanged.
+   This reverses the earlier exclusion of AWS; G2 v2 runs only on AWS. Sections 3–4 (prompts, long task, dataset, splits) and the section 5 conditions are unchanged.
 2. **Configurations:**
    - `edge/full`;
    - `cloud/raw_image`;
@@ -319,7 +302,7 @@ The rationale and work plan are in [g2-v2-plus-plan.md](../g2-v2-plus-plan.md) a
 
    The current response's cloud state is an outcome, never an input.
 10. **Edge-instance acceptance**, judged before any edge calibration:
-    - **Fit:** 200 consecutive edge/full requests run without OOM in resident or swap residency.
+    - **Fit:** 200 consecutive edge/full requests run without OOM.
     - **Stability:** three runs of 100 edge/full requests, at least 2 h apart, with the edge otherwise idle. The coefficient of variation of the three run medians must be at most 3%, and each run's p90/median at most 1.15.
 
     The first instance in rule 1's order that passes both is used. Each switch is recorded as a new environment revision.
@@ -329,7 +312,7 @@ The rationale and work plan are in [g2-v2-plus-plan.md](../g2-v2-plus-plan.md) a
     - each reproduced within 2% over three runs.
 12. **Shaping.** Netem is applied on both hosts only to traffic between the edge and cloud experiment addresses on ports 5050–5052. Management, S3 and SSM traffic is not shaped. Section 5 tolerances and the zero-drop gate apply to the shaped class.
 13. **Repetitions.** Two (0 and 1) instead of three.
-14. **Residency.** Resident if the model fits with peak reserved memory at most 90% of usable VRAM; otherwise swap. Decided from rule 10's fit runs.
+14. **Residency.** The model must fit resident, with peak reserved memory at most 90% of usable VRAM. Decided from rule 10's fit runs.
 
 **A2a-1 (17 November 2026, before any AWS measurement).** The account's on-demand G/VT quota is 16 vCPU and its spot quota is 0. `g6f.4xlarge` (16 vCPU) therefore cannot run next to the cloud. The edge order in rule 1 becomes `g6f.2xlarge`, then `g4dn.xlarge`; `g6f.4xlarge` is tried only if the quota is raised. All instances are on demand.
 
@@ -357,13 +340,13 @@ The rationale and work plan are in [g2-v2-plus-plan.md](../g2-v2-plus-plan.md) a
 4. **CPU.** The thread shares the GIL with the model. It holds it only to launch a kernel and update its counters.
 5. **Fault drill.** No separate worker exists to kill. The phase F drill rerun instead kills the benchmark process during an L1 sub-block, which stops the load with it, and checks that resume restarts both. A failing load thread is covered by unit tests.
 
-The physical G2 v2 edge keeps the separate worker (`"generator": "process"`, the default). Reports name the generator in use.
+Loopback rehearsals keep the separate worker (`"generator": "process"`, the default). Reports name the generator in use.
 
 **A2a-4 (18 November 2026, before any phase E measurement).** Phase D measured 863 ms of cloud server time at 100% duty, about 3.2× the unloaded time. So 25% duty may already exceed rule 6's 1.6× band. The E3 sweep therefore adds two lower candidates: C10 (2 ms busy / 18 ms idle) and C15 (3 / 17). The selection rule is unchanged: C1 is the smallest candidate duty whose median cloud server time is 1.4–1.6× the C0 median.
 
 **A2a-5 (18 November 2026). Made after E3, E4 and the E2 sweep, before L1 was chosen and before any C2 measurement.** On AWS the system-state factor is mainly cloud load, with a heavy level C2. Edge load keeps one level.
 
-*Why.* The phase E reference at 35 Mb/s / 20 ms measured `cloud/raw_image` at 359 ms and the unloaded `edge/full` at 1,019 ms ([results](../../results/aws-phase-e-20261118/README.md)). Rule 11's L1 and L2 targets are below the unloaded edge, so no edge load can meet them. A model fitted to these measurements predicts that `cloud/raw_image` wins every short-task condition of section 5 at C0 and C1, with or without edge load. Only a cloud slowed about 3× lets other configurations win. On the physical pair the edge was the weak node and edge load shifted winners. On AWS the cloud is the strong node, so cloud load has to do that.
+*Why.* The phase E reference at 35 Mb/s / 20 ms measured `cloud/raw_image` at 359 ms and the unloaded `edge/full` at 1,019 ms ([results](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md)). Rule 11's L1 and L2 targets are below the unloaded edge, so no edge load can meet them. A model fitted to these measurements predicts that `cloud/raw_image` wins every short-task condition of section 5 at C0 and C1, with or without edge load. Only a cloud slowed about 3× lets other configurations win. On AWS the cloud is the strong node, so cloud load, not edge load, has to shift the winners.
 
 1. **C2, heavy cloud load.** The same 512 MiB worker as C1 (rule 6), with a heavier duty cycle. It is calibrated in E5 on the short task at 35/20, L0, with 20 P1 calibration questions, running `edge/full` and `cloud/raw_image` interleaved in the same run. C2 is the smallest duty among C75 and C100 whose `cloud/raw_image` median end-to-end time is within ±10% of that run's `edge/full` median. If neither qualifies, a dated amendment is needed before collecting. Rule 7's gate applies to C2 as it does to C1. C1 is unchanged (C50, rule 6).
 2. **One edge-load level.** L2 is dropped. L1 replaces rule 11's targets: the E2 sweep setting (in-process, A2a-3) whose `edge/full` median is closest to 1.4× the L0 median, provided it lies within 1.26–1.54× L0. That is the same relative size as C1. L1 must reproduce within 2% over three runs. Every configuration must also run at L1 with no out-of-memory attempt (A2a-3, difference 3).
@@ -374,7 +357,7 @@ The physical G2 v2 edge keeps the separate worker (`"generator": "process"`, the
 
 ### A2b: AWS values, cells and run size (18 November 2026, after phase E, before any reference, pilot or campaign run)
 
-These are the measured values that A2a deferred to A2b. Phase D and phase E results are in the [AWS roadmap](../g2-v2-plus-aws-roadmap.md) and [results/aws-phase-e-20261118](../../results/aws-phase-e-20261118/README.md).
+These are the measured values that A2a deferred to A2b. Phase D and phase E results are in the [AWS roadmap](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/8e322f3/docs/g2-v2-plus-aws-roadmap.md) and [results/aws-phase-e-20261118](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md).
 
 1. **Hardware contract.**
    - **Edge:** `g6f.2xlarge`, `NVIDIA L4-6Q` GRID vGPU (6,144 MiB, 5.78 GiB visible to PyTorch). It passed rule 10: 200/200 without OOM; three-run median CV 0.05%; p90/median at most 1.096.
@@ -382,8 +365,8 @@ These are the measured values that A2a deferred to A2b. Phase D and phase E resu
    - **Common:** driver 580.159.03 on both, us-east-1, one AZ, on demand.
    - **CPU headroom guard:** median cloud CPU 50.5% (limit 70%) and non-model server time 0.09% (limit 5%), so the cloud stays `g6.xlarge`.
    - **Image:** both hosts run one image digest, recorded at the freeze.
-2. **Residency (rule 14): resident.** Peak use is 4,781 MiB, 78% of the vGPU. Swap residency does not run on the GRID vGPU, which has no pinned host memory.
-3. **Edge-state inputs.** The vGPU does not report temperature, power or clock-event reasons, and AWS has no Windows counters. These inputs are dropped from the AWS plan (`EDGE_STATE_KEYS_BY_PLATFORM["aws-linux"]`).
+2. **Residency (rule 14): resident.** Peak use is 4,781 MiB, 78% of the vGPU.
+3. **Edge-state inputs.** The vGPU does not report temperature, power or clock-event reasons. These inputs are dropped from the AWS plan (`EDGE_STATE_KEYS_BY_PLATFORM["aws-linux"]`).
 4. **Levels.** The rule 11 working set is 256 MiB, the largest that fits (A2a-3).
 
    | Level | Setting | Calibration |
@@ -433,7 +416,7 @@ These are the measured values that A2a deferred to A2b. Phase D and phase E resu
      5. Cloud and distributed rows carry `server_state_*` fields.
      6. Scaled to the campaign's sub-blocks and requests, the pilot's measured time per sub-block keeps the run within three sessions of at most 12 h.
    - **Replaced checks.** Section 6's pilot check (cloud median at 35/20 between 1.6 and 2.6 s) and the requirement that each placement wins a pilot cell do not apply on AWS. A2a-5 replaced rule 11's targets, and the E5 estimate predicts no distributed win.
-10. **Pilot result (18 November 2026): go.** The pilot ran on image `sha256:75d2f734…` (commit `b360d6b`). [Results](../../results/aws-pilot-20261118/README.md).
+10. **Pilot result (18 November 2026): go.** The pilot ran on image `sha256:75d2f734…` (commit `b360d6b`). [Results](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-pilot-20261118/README.md).
     1. **Validity:** all 16 sub-blocks were valid on their first attempt, and 750 of 750 measured attempts succeeded.
     2. **C2 at L0:** the measured winner changed at both P02 and P03, from `cloud/raw_image` to `edge/full`.
     3. **L1 at C2:** the winner changed back to `cloud/raw_image` at both conditions.

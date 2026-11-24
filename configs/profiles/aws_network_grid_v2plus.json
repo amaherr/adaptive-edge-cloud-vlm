@@ -3,11 +3,11 @@
   "campaign_id": "aws-vqa-v2plus",
   "description": "G2 v2+ campaign grid on the AWS pair (protocol amendments A2a and A2b). Short task: every section 5 condition at L0 and L1, each at C0 and C2 (88 cells). Long task (section 3.5): the section 6 long-answer cells with L2 removed (10 cells, C0). Two repetitions. Added RTT is split evenly between both hosts' egress queues; classified shaping (A2a rule 12).",
   "protocol_path": "../../docs/protocols/g2-v2-protocol.md",
-  "protocol_sha256": "a972ecdc595ab664c9914987c5aeaf71aba50daffcc86e02df2598315bf0e1d5",
-  "split_path": "../evaluation/physical_vqa_split_v2.json",
+  "protocol_sha256": "bc6432ab97c51fda24d82143a6d15fe5601e1199949159dbf511b568a6c2a0d3",
+  "split_path": "../evaluation/vqa_split_v2.json",
   "experiment_config_path": "../experiments/aws_vqa_v2.yaml",
   "edge_load_levels_path": "../edge_load/aws_levels_v1.json",
-  "correctness_protocol": "physical-heterogeneous-v2",
+  "correctness_protocol": "heterogeneous-v3",
   "cloud_host": "10.42.1.20",
   "edge_interface": "enp39s0",
   "iperf_port": 5051,
@@ -406,7 +406,7 @@
     "long": {
       "task_bucket": "vqa-long-answer-32-token-budget",
       "experiment_config_path": "../experiments/aws_vqa_v2_long.yaml",
-      "split_path": "../evaluation/physical_vqa_split_v2_long.json",
+      "split_path": "../evaluation/vqa_split_v2_long.json",
       "cells": [
         [
           "T04",
