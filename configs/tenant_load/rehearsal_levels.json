@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "description": "Loopback rehearsal only (phase 7): two fake-model tenants on the CPU. The band is open because the rehearsal checks the mechanism, not a utilization target.",
+  "levels": {
+    "Q": {
+      "tenants": 2,
+      "think_ms": 100,
+      "manifest_path": "data/manifests/correctness.jsonl",
+      "config_path": "configs/experiments/fake_g2v3_rehearsal.yaml",
+      "utilization_band_percent": [
+        0,
+        100
+      ],
+      "window_s": 2
+    }
+  }
+}

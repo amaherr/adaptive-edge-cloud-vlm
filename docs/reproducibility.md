@@ -44,6 +44,14 @@ It reads the configuration registry, the r3 specification and the phase 4 screen
 
 `candidates` and `calibration` read the pilot's manifests from `main` at `58d9674` through `git show`, to exclude their questions and images. The phase 3 and 4 scripts read the pilot's short-task requests the same way (`scripts/analysis/pilot_inputs.py`), because gate C1 removed them from this branch.
 
+## Phase 7: integration rehearsal (gate R1)
+
+```bash
+.venv-model/bin/python scripts/campaign/rehearse_g2v3.py --fresh
+```
+
+It runs the supervisor over loopback with the fake model and the real load processes on the CPU, injects the supervisor, C3-worker and tenant faults, and writes `artifacts/g2v3-rehearsal-report.json`. No GPU, no shaping. The protocol-level faults are in `tests/transport/test_g2v3_faults.py`, and the CI version of the rehearsal is `tests/campaign/test_g2v3_rehearsal.py`.
+
 ## The pilot study (G2 v2+, G3, G4, G5)
 
 The pilot's sealed records, archived data inventory and analysis commands are on `main` at commit `58d9674`. To reproduce any pilot table or figure, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.

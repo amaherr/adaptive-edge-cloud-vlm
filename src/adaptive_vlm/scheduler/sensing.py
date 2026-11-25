@@ -75,6 +75,10 @@ class SensingConfig:
     # G2 v3: rules checked in order before the C2 power rule; the first match
     # names the level. Thresholds are fixed on training data (phase 10).
     cloud_rules: tuple[CloudLevelRule, ...] = field(default=())
+    # Phase 7: a cloud state older than this (server sample age plus time
+    # since it arrived) is marked ``stale_state``; the level is still the
+    # last sensed one, and the analysis counts these decisions.
+    max_cloud_state_age_s: float | None = None
 
     def __post_init__(self) -> None:
         for name in ("cloud_power_threshold_w", "edge_probe_threshold_ms"):
@@ -86,6 +90,10 @@ class SensingConfig:
             or self.cloud_poll_interval_s <= 0
         ):
             raise ValueError("cloud poll interval must be finite and positive")
+        if self.max_cloud_state_age_s is not None and not (
+            math.isfinite(self.max_cloud_state_age_s) and self.max_cloud_state_age_s > 0
+        ):
+            raise ValueError("the maximum cloud state age must be positive")
         if self.edge_probe_matrix < 16 or self.edge_probe_repetitions < 1:
             raise ValueError("edge probe size and repetitions must be positive")
 
@@ -194,6 +202,9 @@ class Sensor:
         probe_ms = float(self.edge_probe())
         state = self.cloud_state()
         cloud, power, utilization, age, source = classify_cloud(state, self.config)
+        limit = self.config.max_cloud_state_age_s
+        if limit is not None and age is not None and age > limit:
+            source = "stale_state"
         queue = cloud_reading(state, "queue_length")
         processes = cloud_reading(state, "gpu_compute_processes")
         return SensedState(

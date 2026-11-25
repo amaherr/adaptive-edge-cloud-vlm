@@ -3,7 +3,7 @@
   "campaign_id": "aws-vqa-g2v3",
   "description": "G2 v3 main campaign grid (protocol sections 4 and 7). Short core: all 26 conditions at L0/C0, L0/C2, L1/C0 and L1/C2. Short extended: 10 conditions at L0/C3, L1/C3 and L1/Q. Long: 8 conditions at L0/C0, L0/C2 and L0/C3. Five configurations, two repetitions, 45,200 measured attempts. C3 and Q are calibrated in phase 8; the grid is frozen in configs/campaigns/ after gate WR.",
   "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
-  "protocol_sha256": "866e0d86b51c1dc52a40a304805b75f9f0749e5281bd4a2766cce9a3ed728911",
+  "protocol_sha256": "71fa01feafda63a562f555b4fc4ec09c09e202350872deeda4b351ec2282ead7",
   "split_path": "../evaluation/vqa_split_v3.json",
   "experiment_config_path": "../experiments/aws_vqa_v3.yaml",
   "edge_load_levels_path": "../edge_load/aws_levels_v1.json",

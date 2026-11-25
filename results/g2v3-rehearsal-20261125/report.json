@@ -1,0 +1,184 @@
+{
+ "delay_ms": 300,
+ "steps": [
+  {
+   "step": "fake server ready",
+   "time": 1795616271.0512094
+  },
+  {
+   "step": "supervisor hard-killed",
+   "time": 1795616291.0934303,
+   "pid": 702,
+   "subblock": "E01-L0-long-r0"
+  },
+  {
+   "step": "children exited with their supervisor",
+   "time": 1795616291.3022463
+  },
+  {
+   "step": "restarted",
+   "time": 1795616292.7060113
+  },
+  {
+   "step": "tenant killed",
+   "time": 1795616345.2478611,
+   "pid": 828,
+   "level": "Q"
+  },
+  {
+   "step": "C3 worker killed",
+   "time": 1795616613.5978248,
+   "pid": 1277,
+   "level": "C3"
+  },
+  {
+   "step": "reference runs complete",
+   "time": 1795616822.4478717
+  }
+ ],
+ "status": {
+  "cleanup_errors": [],
+  "error": null,
+  "measured_attempts": 215,
+  "percent": 100.0,
+  "pid": 765,
+  "stage": "sub-block 10/10 attempt 1",
+  "state": "completed",
+  "status_counts": {
+   "ok": 215
+  },
+  "subblock": "T01-L0-C2-r0",
+  "target_attempts": 215,
+  "updated_at_utc": "2026-11-25T14:26:07+00:00",
+  "valid_subblocks": 10,
+  "warmup_attempts": 50,
+  "warnings": []
+ },
+ "subblocks": {
+  "E01-L0-long-C3-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 15,
+   "restart_exit_codes": []
+  },
+  "E01-L0-long-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 15,
+   "restart_exit_codes": []
+  },
+  "E01-L0-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 20,
+   "restart_exit_codes": []
+  },
+  "T01-L0-C2-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 35,
+   "restart_exit_codes": []
+  },
+  "T01-L0-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 35,
+   "restart_exit_codes": []
+  },
+  "T01-L1-C3-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 35,
+   "restart_exit_codes": []
+  },
+  "T01-L1-Q-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 35,
+   "restart_exit_codes": []
+  },
+  "T01-L1-long-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 20,
+   "restart_exit_codes": []
+  },
+  "T01-L1-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 35,
+   "restart_exit_codes": []
+  },
+  "V01-L0-r0": {
+   "valid": true,
+   "reasons": [],
+   "attempts": 20,
+   "restart_exit_codes": []
+  }
+ },
+ "correctness": {
+  "mismatches": 0,
+  "subblocks": {
+   "T01-L0-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "V01-L0-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "E01-L0-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "T01-L1-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "T01-L1-long-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "E01-L0-long-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "T01-L0-C2-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "T01-L1-C3-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "E01-L0-long-C3-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   },
+   "T01-L1-Q-r0": {
+    "passed": true,
+    "reference_output_mismatches": {},
+    "within_placement_repeatable": true
+   }
+  }
+ },
+ "invalidated": [
+  "2026-11-25T14:19:22+00:00 T01-L1-Q-r0 invalid: ['tenants not all alive in 23 responses', 'tenant heartbeat 5s+ old in 16']",
+  "2026-11-25T14:23:51+00:00 T01-L1-C3-r0 invalid: ['cloud load C3 not alive in 23 responses', 'cloud load heartbeat 5s+ old in 15']"
+ ],
+ "stray_processes": [],
+ "tenant_level": "Q",
+ "valid_subblocks": {
+  "true": 10
+ },
+ "gate_r1": true
+}

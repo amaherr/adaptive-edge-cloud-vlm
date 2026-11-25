@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "description": "Loopback rehearsal only (phase 7): light C2 and C3 competitors on the CPU, 25% duty each so the host's other rehearsal processes still start; C3 runs two workers like candidate C3b. Not a measurement level.",
+  "levels": {
+    "C2": {
+      "working_set_mib": 64,
+      "busy_ms": 5,
+      "idle_ms": 15
+    },
+    "C3": {
+      "working_set_mib": 64,
+      "busy_ms": 5,
+      "idle_ms": 15,
+      "workers": 2
+    }
+  }
+}

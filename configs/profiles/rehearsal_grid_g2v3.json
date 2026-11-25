@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "campaign_id": "g2v3-loopback-rehearsal",
+  "description": "Phase 7 loopback rehearsal (gate R1): fake model on protocol version 2, all five G2 v3 configurations, and every load generator: edge L1, cloud C2 and C3 (two workers) and two tenants (Q), plus the long task at C0 and C3. Unshaped loopback; not a measurement grid.",
+  "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
+  "protocol_sha256": null,
+  "split_path": "../evaluation/rehearsal_split_v2.json",
+  "experiment_config_path": "../experiments/fake_g2v3_rehearsal.yaml",
+  "edge_load_levels_path": "../edge_load/levels_v1.json",
+  "correctness_protocol": "heterogeneous-v3",
+  "cloud_host": "127.0.0.1",
+  "edge_interface": "eth0",
+  "iperf_port": 5051,
+  "echo_port": 5052,
+  "netem_limit_packets": 10000,
+  "order_seed": 5113,
+  "repetitions": [
+    0
+  ],
+  "warmups_per_subblock": 1,
+  "load_levels": [
+    "L1"
+  ],
+  "loaded_conditions": [
+    "T01"
+  ],
+  "conditions": {
+    "T01": {
+      "split": "training",
+      "rate_mbps": 5,
+      "added_rtt_ms": 20
+    },
+    "V01": {
+      "split": "validation",
+      "rate_mbps": 7,
+      "added_rtt_ms": 50
+    },
+    "E01": {
+      "split": "evaluation",
+      "rate_mbps": 20,
+      "added_rtt_ms": 50
+    }
+  },
+  "extra_tasks": {
+    "long": {
+      "task_bucket": "vqa-long-answer-32-token-budget",
+      "experiment_config_path": "../experiments/fake_g2v3_rehearsal_long.yaml",
+      "split_path": "../evaluation/rehearsal_split_v2_long.json",
+      "cells": [
+        [
+          "T01",
+          "L1"
+        ],
+        [
+          "E01",
+          "L0"
+        ]
+      ]
+    }
+  },
+  "configurations": [
+    "edge/full",
+    "cloud/raw_image",
+    "distributed/projected/synchronous",
+    "distributed/projected/bf16_zstd",
+    "distributed/projected/int8"
+  ],
+  "cloud_load": {
+    "levels_path": "../cloud_load/rehearsal_levels_v3.json",
+    "levels": {
+      "C2": [
+        [
+          "T01",
+          "L0",
+          "short"
+        ]
+      ],
+      "C3": [
+        [
+          "T01",
+          "L1",
+          "short"
+        ],
+        [
+          "E01",
+          "L0",
+          "long"
+        ]
+      ],
+      "Q": [
+        [
+          "T01",
+          "L1",
+          "short"
+        ]
+      ]
+    }
+  },
+  "tenant_load": {
+    "levels_path": "../tenant_load/rehearsal_levels.json"
+  }
+}

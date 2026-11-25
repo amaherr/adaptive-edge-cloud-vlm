@@ -15,7 +15,8 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | Q1 screen: lossy codecs within 1 pp of lossless, ≥ 95% identical answers, ≤ 150 KB | 4 | **No compact codec passes** and no JPEG control passes; int8 re-confirmed (98.5% identical); WS4 dropped ([record](../results/g2v3-lossy-codecs-20261124/README.md)) |
 | S1: r3 specification hashed and frozen | 5 | **Passed**: [r3 specification](predictor-v2/r3-specification.md) frozen with SHA-256 `d6b93b8a…`; five configurations recorded, 45,200 main-run attempts (amendment A3, [record](../results/g2v3-configuration-space-20261125/README.md)) |
 | C1: loads live, fast rates verified, prompt rules executed, manifest frozen | 6 | **Code and data part passed**: C3 workers and the tenant load pass their liveness tests; the rules selected P1 (80.75%) and E1; the 80-request manifest is frozen and the pilot manifest removed (amendment A4, [record](../results/g2v3-requests-20261125/README.md)). Live checks on the AWS pair (C3 band, rates to 1 Gb/s) run in the phase 8 preflight |
-| R1, WR, G2v3, G5r3 | 7–10 | Not started |
+| R1: mixed loopback rehearsal with every configuration, codec and load generator, 0 correctness mismatches | 7 | **Passed**: 10/10 sub-blocks valid, 0 mismatches; supervisor, tenant and C3-worker faults recovered; protocol faults tested (amendment A5, [record](../results/g2v3-rehearsal-20261125/README.md)) |
+| WR, G2v3, G5r3 | 8–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
 
@@ -67,6 +68,7 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | [g2v3-lossy-codecs-20261124](../results/g2v3-lossy-codecs-20261124/README.md) | Phase 4: PCA basis fit and the lossy codec quality screen |
 | [g2v3-configuration-space-20261125](../results/g2v3-configuration-space-20261125/README.md) | Phase 5: the five-configuration space, quality floors, campaign size and the r3 freeze (gate S1) |
 | [g2v3-requests-20261125](../results/g2v3-requests-20261125/README.md) | Phase 6: the G2 v3 manifest, splits and long task, and the re-run prompt rules (gate C1) |
+| [g2v3-rehearsal-20261125](../results/g2v3-rehearsal-20261125/README.md) | Phase 7: loopback integration rehearsal with injected faults (gate R1) |
 
 ## Removed documents
 

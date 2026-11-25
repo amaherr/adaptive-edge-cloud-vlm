@@ -61,6 +61,16 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("working set must be positive; busy and idle non-negative")
 
     torch: Any = importlib.import_module("torch")  # Model environment only.
+    on_gpu = str(args.device).startswith("cuda")
+    if not on_gpu:
+        # One core per worker: torch would otherwise spread every operation
+        # over all cores and starve the other rehearsal processes.
+        torch.set_num_threads(1)
+
+    def synchronize() -> None:
+        # A CPU device (loopback rehearsals) has nothing to wait for.
+        if on_gpu:
+            torch.cuda.synchronize(args.device)
 
     stopping = False
 
@@ -73,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     buffer = torch.zeros(
         args.working_set_mib * _MIB // 4, dtype=torch.float32, device=args.device
     )
-    torch.cuda.synchronize(args.device)
+    synchronize()
     started = time.time()
     state: dict[str, Any] = {
         "status": "running",
@@ -82,7 +92,11 @@ def main(argv: list[str] | None = None) -> int:
         "working_set_mib": args.working_set_mib,
         "busy_ms": args.busy_ms,
         "idle_ms": args.idle_ms,
-        "allocated_mib": torch.cuda.memory_allocated(args.device) / _MIB,
+        "allocated_mib": (
+            torch.cuda.memory_allocated(args.device) / _MIB
+            if on_gpu
+            else buffer.numel() * buffer.element_size() / _MIB
+        ),
         "started_unix_s": started,
         "kernels": 0,
         "busy_s": 0.0,
@@ -95,12 +109,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.busy_ms > 0:
             while (time.perf_counter() - cycle) * 1000 < args.busy_ms:
                 buffer.add_(1.0)
-                torch.cuda.synchronize(args.device)
+                synchronize()
                 kernels += 1
             busy_s += time.perf_counter() - cycle
         elif kernels == 0:
             buffer.add_(1.0)  # Touch once so the working set is resident.
-            torch.cuda.synchronize(args.device)
+            synchronize()
             kernels = 1
         if args.idle_ms > 0:
             time.sleep(args.idle_ms / 1000)

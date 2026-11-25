@@ -349,3 +349,30 @@ Nothing else is allowed. Git history and existing tags are not rewritten or dele
    - **Long rule:** **E1** is selected; it reached the cap on all 200 answers. E2 and E3 reached it on 171 each (means 30.61 and 29.81 tokens). All three were eligible, with no failures.
    - **Outcome:** the pilot prompts carry over unchanged. The record is [results/g2v3-requests-20261125](../../results/g2v3-requests-20261125/README.md).
 8. **Gate C1 removal** (section 14 item 4). The pilot manifest, its experiment configs and splits, the pilot AWS grids and their campaign settings are removed from this branch. The repository check no longer allows the pilot tokens. All of these files remain on `main` at `58d9674`, and the phase 3 and 4 scripts read the pilot requests from there.
+
+### A5: the integration rehearsal and gate R1 (25 November 2026, phase 7, before any G2 v3 measurement)
+
+1. **Rehearsal design** (section 10, R1). [rehearsal_grid_g2v3.json](../../configs/profiles/rehearsal_grid_g2v3.json) runs the real supervisor over loopback, without shaping, on the development host:
+   - the fake model behind a protocol-version-2 `adaptive-server`;
+   - all five configurations, so every codec on the wire;
+   - every load generator as a real process: the edge load (L1), C2, C3 with two workers, and two tenants (Q);
+   - the short and long tasks, in 10 sub-blocks and 215 measured attempts.
+
+   The loads run on the CPU; the edge-load worker now accepts a CPU device. A CI test runs the same grid with stand-in cloud and tenant loads ([test_g2v3_rehearsal.py](../../tests/campaign/test_g2v3_rehearsal.py)).
+2. **Injected faults:**
+   - the supervisor is hard-killed mid-sub-block, then resumes;
+   - one of the two C3 workers is killed;
+   - one of the two tenants is killed;
+   - protocol-level tests drop a connection mid-tensor in either direction, send an unknown codec and a codec mismatch, and let the cloud state go stale ([test_g2v3_faults.py](../../tests/transport/test_g2v3_faults.py)).
+
+   Each fault must fail its attempt or invalidate its sub-block, leave the server serving, and show in the record.
+3. **Gate R1:** every sub-block ends valid; every row's outputs match the same request's outputs in its task's unloaded sub-block, under the campaign's correctness rules (`bf16_zstd` against the bf16 split, int8 against its own control), with **0 mismatches**; and no load process outlives the run.
+4. **Stale sensing** (G5): the sensing file may set `max_cloud_state_age_s`. A decision whose cloud state is older is marked `stale_state`. It keeps the last sensed level, and the G5 analysis counts these decisions.
+5. **Netem and the A1 rule 4 check:** the development host cannot run `tc` without an interactive password, so the rehearsal is unshaped. The warm-versus-cold transfer check of gate L1 therefore runs on the AWS pair before any phase 8 pilot measurement, as A1 rule 4 allows.
+6. **Gate R1 executed** (25 November 2026): **passed**.
+   - **Campaign:** completed, with all 10 sub-blocks valid and 215 measured attempts.
+   - **Faults:** the hard-killed supervisor resumed without gaps or duplicates. The killed tenant and the killed C3 worker each invalidated their sub-block, which was rerun valid.
+   - **Correctness:** **0 mismatches** against the reference runs, and no stray process.
+   - **Load settings:** CPU load workers use one thread, and the rehearsal's C2 and C3 levels run at 25% duty so the host's other processes still start.
+
+   The record is [results/g2v3-rehearsal-20261125](../../results/g2v3-rehearsal-20261125/README.md).
