@@ -127,7 +127,7 @@ def pilot_exclusions(commit: str = PILOT_COMMIT) -> dict[str, Any]:
     ]
     questions: set[int] = set()
     images: set[int] = set()
-    used: dict[str, str] = {}
+    used: list[str] = []
     for name in files:
         text = subprocess.run(
             ["git", "-C", str(ROOT), "show", f"{commit}:{name}"],
@@ -139,14 +139,16 @@ def pilot_exclusions(commit: str = PILOT_COMMIT) -> dict[str, Any]:
         vqa = [row for row in rows if row["source"] == "vqa-v2-val2014"]
         if not vqa:
             continue
-        used[name] = hashlib.sha256(text.encode()).hexdigest()
+        # Recorded by hash only: the pilot's file names may not appear on
+        # this branch (gate X1).
+        used.append(hashlib.sha256(text.encode()).hexdigest())
         for row in vqa:
             rid = row["request_id"].removeprefix("vqa-v2-val2014-")
             questions.add(int(rid.removesuffix("-long")))
             images.add(int(Path(row["image_path"]).stem.rsplit("_", 1)[1]))
     return {
         "commit": commit,
-        "manifests": used,
+        "manifests": sorted(used),
         "questions": questions,
         "images": images,
     }
@@ -171,8 +173,8 @@ def candidate_record(
         "count": count,
         "questions_sha256": sha256(QUESTIONS),
         "annotations_sha256": sha256(ANNOTATIONS),
-        "exclusions": sources,
-        "exclusion_manifest_sha256": sorted(sources["manifests"].values()),
+        "exclusions": {k: v for k, v in sources.items() if k != "manifests"},
+        "exclusion_manifest_sha256": sources["manifests"],
         "excluded_question_count": len(questions),
         "excluded_image_count": len(images),
         "candidates": candidates,

@@ -6,22 +6,7 @@
   "annotations_sha256": "0564650e712b34c246e4ad142894692bf2e45dee8e9cc6ebb2cedbe85731c4bf",
   "exclusions": {
     "commit": "58d9674",
-    "manifests": {
-      "data/manifests/physical_vqa_v1.jsonl": "4e62826280e49359e8cf98d85154000c1583d63474be83a2e9a429da9bde72c9",
-      "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl": "4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d",
-      "data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl": "695d5ab1055d79ee8d7409db637683fa6e8c4365418a6449b6fece294dd25134",
-      "data/manifests/prompt_calibration/d1.jsonl": "ed304a4b2b7a216a9e4a9e4adc4b3ca01dbf3da842645b2979474b24e3f8f483",
-      "data/manifests/prompt_calibration/d2.jsonl": "d069ea8a574077dc0ae245624d183519b530ada75b1b7fa97a3c8b50ed2365c1",
-      "data/manifests/prompt_calibration/d3.jsonl": "6f5d1ff9192fa90edc0d9ca44f646b1b8a119137d8300edfa6ea0e5c28ec0d40",
-      "data/manifests/prompt_calibration/e1.jsonl": "f43b7c81d27b6a03e2f764788d3536f25da5cac867f54e843b14231b3bf82ae0",
-      "data/manifests/prompt_calibration/e2.jsonl": "e1f498eeedd7a87df3e0bf4434924f3581578f76e3d7fc2c7b4cd913c9bbd189",
-      "data/manifests/prompt_calibration/e3.jsonl": "ffab146bb78f870119a135f4ddc374b70d78c52ca2a4de70d1e873538f6f9ae7",
-      "data/manifests/prompt_calibration/p0.jsonl": "fbca79655197eaae756bc967368cad2d7fbfb4af82b6662a477bd2fb83a5cf44",
-      "data/manifests/prompt_calibration/p1.jsonl": "d1a5c80ab24a836d81be382e521c695684a3baaafc5e39248588058d9d83c0c5",
-      "data/manifests/prompt_calibration/p2.jsonl": "4f5b7052335d1792d80d7f41615c1d32be8da9dbd08e24ec4a5a572558a2b7e1",
-      "data/manifests/prompt_calibration/p3.jsonl": "b68cb292804f67e52001a0ea755b44bb88990c761f843883971af7130464a69d"
-    },
-    "g2v3_walk_sha256": "947a486f8481322ecba483c737e49d921187ab047d3d247fed571f9ae5ed701d"
+    "g2v3_walk_sha256": "02fd02e8952b4509fd61e75ba064465ac5b753d4411ded5071291fbdfd1e4aa9"
   },
   "exclusion_manifest_sha256": [
     "4e62826280e49359e8cf98d85154000c1583d63474be83a2e9a429da9bde72c9",
