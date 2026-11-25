@@ -60,6 +60,5 @@ def load_phase1_policies(
         encoder=adapter,
         transport=config.transport,
         model=model,
-        pipeline="synchronous",
     )
     return policies

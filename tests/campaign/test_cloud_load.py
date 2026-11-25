@@ -285,8 +285,6 @@ def cloud(tmp_path: Path) -> Iterator[FakeCloudLoad]:
             model_fingerprint=model_contract_fingerprint(config.model),
             inference_function=adapter.generate,
             tensor_inference_function=adapter.generate_from_payload,
-            prompt_prepare_function=adapter.prepare_prompt,
-            prepared_tensor_inference_function=adapter.generate_from_payload,
             state_provider=state,
         ),
     )

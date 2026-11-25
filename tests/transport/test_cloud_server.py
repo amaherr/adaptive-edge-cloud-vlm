@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import sys
+import threading
+import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -129,6 +132,7 @@ def test_health_reports_readiness_and_loaded_fingerprint() -> None:
     assert response.metadata == {
         "ready": True,
         "model_fingerprint": FINGERPRINT,
+        "server_state": {"queue_length": 0},
     }
 
 
@@ -205,7 +209,6 @@ def test_tensor_request_uses_only_tensor_inference_function() -> None:
             "byte_order": sys.byteorder,
             "layout": "contiguous",
             "nbytes": len(data),
-            "pipeline": "synchronous",
         },
         payload=data,
     )
@@ -233,7 +236,6 @@ def test_tensor_request_is_rejected_by_image_only_server() -> None:
             "byte_order": sys.byteorder,
             "layout": "contiguous",
             "nbytes": len(data),
-            "pipeline": "synchronous",
         },
         payload=data,
     )
@@ -244,22 +246,7 @@ def test_tensor_request_is_rejected_by_image_only_server() -> None:
     assert response.metadata["code"] == "unsupported_execution_path"
 
 
-def _prompt_request(
-    *, request_id: str = "prompt-first-1", prompt: str = "Describe."
-) -> ReceivedFrame:
-    return _received(
-        Frame(
-            version=1,
-            message_type=MessageType.PROMPT_REQUEST,
-            request_id=request_id,
-            metadata={"prompt": prompt, "model_fingerprint": FINGERPRINT},
-        )
-    )
-
-
-def _tensor_request(
-    *, request_id: str = "prompt-first-1", prompt: str = "Describe."
-) -> ReceivedFrame:
+def _tensor_request(request_id: str) -> ReceivedFrame:
     data = bytes(16)
     return _received(
         Frame(
@@ -267,118 +254,88 @@ def _tensor_request(
             message_type=MessageType.TENSOR_REQUEST,
             request_id=request_id,
             metadata={
-                "prompt": prompt,
+                "prompt": "Describe.",
                 "model_fingerprint": FINGERPRINT,
                 "shape": [2, 4],
                 "dtype": "bfloat16",
                 "byte_order": sys.byteorder,
                 "layout": "contiguous",
                 "nbytes": len(data),
-                "pipeline": "prompt_first",
             },
             payload=data,
         )
     )
 
 
-def test_prompt_first_state_is_consumed_by_matching_tensor() -> None:
-    prepared_calls: list[tuple[str, object]] = []
+def _wait_for(condition: Callable[[], bool]) -> None:
+    deadline = time.monotonic() + 5
+    while not condition():
+        assert time.monotonic() < deadline, "condition not reached"
+        time.sleep(0.005)
 
-    def prepared_infer(
-        request: TensorInferenceRequest, prepared: object
-    ) -> InferenceResult:
-        prepared_calls.append((request.prompt, prepared))
-        return InferenceResult(request.request_id, "prepared", (7,), {})
+
+def test_queue_length_counts_waiting_and_in_service_requests() -> None:
+    release = threading.Event()
+
+    def infer(request: TensorInferenceRequest) -> InferenceResult:
+        release.wait(5)
+        return InferenceResult(request.request_id, "ok", (1,), {})
 
     processor = CloudRequestProcessor(
         protocol_version=1,
         model_fingerprint=FINGERPRINT,
-        tensor_inference_function=lambda request: InferenceResult(
-            request.request_id, "sync", (), {}
-        ),
-        prompt_prepare_function=lambda prompt: tuple(prompt.upper()),
-        prepared_tensor_inference_function=prepared_infer,
+        tensor_inference_function=infer,
+        state_provider=lambda: {"gpu_power_w": 60.0},
     )
+    responses: dict[str, Frame] = {}
 
-    prompt_response = processor.handle(_prompt_request())
-    tensor_response = processor.handle(_tensor_request())
+    def run(request_id: str) -> None:
+        responses[request_id] = processor.handle(_tensor_request(request_id))
 
-    assert prompt_response.message_type is MessageType.PROMPT_RESPONSE
-    assert prompt_response.metadata["accepted"] is True
-    assert tensor_response.message_type is MessageType.INFERENCE_RESPONSE
-    assert prepared_calls == [("Describe.", tuple("DESCRIBE."))]
-    assert processor.pending_requests == 0
+    first = threading.Thread(target=run, args=("first",))
+    first.start()
+    _wait_for(lambda: processor.queue_length == 1)
+    second = threading.Thread(target=run, args=("second",))
+    second.start()
+    _wait_for(lambda: processor.queue_length == 2)
+    health = processor.handle(
+        _received(
+            Frame(
+                version=1,
+                message_type=MessageType.HEALTH_REQUEST,
+                request_id="health-1",
+                metadata={},
+            )
+        )
+    )
+    release.set()
+    first.join(5)
+    second.join(5)
+
+    assert health.metadata["server_state"] == {"gpu_power_w": 60.0, "queue_length": 2}
+    metrics = {k: v.metadata["metrics"] for k, v in responses.items()}
+    assert metrics["first"]["server_queue_at_arrival"] == 0
+    assert metrics["second"]["server_queue_at_arrival"] == 1
+    # The answered request is not counted; the first saw the second waiting.
+    assert metrics["first"]["server_state_queue_length"] == 1
+    assert metrics["second"]["server_state_queue_length"] == 0
+    assert metrics["first"]["server_state_gpu_power_w"] == 60.0
+    assert processor.queue_length == 0
 
 
-def test_prompt_first_state_expires_and_is_cleaned_up() -> None:
-    now = [10.0]
+def test_a_failed_model_request_leaves_the_queue() -> None:
+    def infer(request: TensorInferenceRequest) -> InferenceResult:
+        raise RuntimeError("deliberate failure")
+
     processor = CloudRequestProcessor(
         protocol_version=1,
         model_fingerprint=FINGERPRINT,
-        tensor_inference_function=lambda request: InferenceResult(
-            request.request_id, "sync", (), {}
-        ),
-        prompt_prepare_function=lambda prompt: prompt,
-        prepared_tensor_inference_function=lambda request, _: InferenceResult(
-            request.request_id, "prepared", (), {}
-        ),
-        pending_timeout_seconds=5.0,
-        clock=lambda: now[0],
+        tensor_inference_function=infer,
     )
-    processor.handle(_prompt_request())
-    now[0] = 16.0
+    response = processor.handle(_tensor_request("failing"))
 
-    removed = processor.cleanup_pending()
-    response = processor.handle(_tensor_request())
-
-    assert removed == 1
-    assert processor.pending_requests == 0
-    assert response.message_type is MessageType.ERROR
-    assert response.metadata["code"] == "pending_prompt_not_found"
-
-
-def test_prompt_first_rejects_mismatched_prompt_and_discards_state() -> None:
-    processor = CloudRequestProcessor(
-        protocol_version=1,
-        model_fingerprint=FINGERPRINT,
-        tensor_inference_function=lambda request: InferenceResult(
-            request.request_id, "sync", (), {}
-        ),
-        prompt_prepare_function=lambda prompt: prompt,
-        prepared_tensor_inference_function=lambda request, _: InferenceResult(
-            request.request_id, "prepared", (), {}
-        ),
-    )
-    processor.handle(_prompt_request(prompt="Original"))
-
-    response = processor.handle(_tensor_request(prompt="Changed"))
-
-    assert response.message_type is MessageType.ERROR
-    assert response.metadata["code"] == "prompt_mismatch"
-    assert processor.pending_requests == 0
-
-
-def test_prompt_first_rejects_duplicate_and_full_pending_state() -> None:
-    processor = CloudRequestProcessor(
-        protocol_version=1,
-        model_fingerprint=FINGERPRINT,
-        tensor_inference_function=lambda request: InferenceResult(
-            request.request_id, "sync", (), {}
-        ),
-        prompt_prepare_function=lambda prompt: prompt,
-        prepared_tensor_inference_function=lambda request, _: InferenceResult(
-            request.request_id, "prepared", (), {}
-        ),
-        max_pending_requests=1,
-    )
-    processor.handle(_prompt_request(request_id="first"))
-
-    duplicate = processor.handle(_prompt_request(request_id="first"))
-    full = processor.handle(_prompt_request(request_id="second"))
-
-    assert duplicate.metadata["code"] == "duplicate_request_id"
-    assert full.metadata["code"] == "pending_capacity_exceeded"
-    assert processor.pending_requests == 1
+    assert response.metadata["code"] == "model_error"
+    assert processor.queue_length == 0
 
 
 def test_model_failure_becomes_safe_error_and_server_remains_usable() -> None:

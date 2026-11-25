@@ -7,7 +7,7 @@ import sys
 from dataclasses import dataclass
 from functools import reduce
 from operator import mul
-from typing import Any, Literal
+from typing import Any
 
 SUPPORTED_DTYPES = {"bfloat16": 2, "float16": 2, "float32": 4}
 # Per-row int8 values followed by one fp16 scale per row (amendment A2a rule 3).
@@ -105,4 +105,3 @@ class TensorInferenceRequest:
     request_id: str
     prompt: str
     tensor: TensorPayload
-    pipeline: Literal["synchronous", "prompt_first"] = "synchronous"

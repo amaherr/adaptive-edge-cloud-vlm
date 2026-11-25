@@ -4,7 +4,7 @@ The selector is a pure decision function in `src/adaptive_vlm/scheduler/selector
 
 ## Selection rules
 
-1. Enumerate configurations in registry order: edge/full, cloud/raw image, distributed/projected synchronous, then (five-configuration set) prompt-first and int8. Missing or duplicate snapshots are an input error.
+1. Enumerate configurations in registry order: edge/full, cloud/raw image, distributed/projected synchronous, then (five-configuration set) bf16_zstd and int8. The pilot's r2 replay uses the pilot's order, with prompt-first in fourth place. Missing or duplicate snapshots are an input error.
 2. Exclude unavailable executors, unhealthy endpoints, missing/invalid/nonfinite/nonpositive predictions, unknown or below-floor quality when a floor is requested, and unknown or excessive edge memory for edge/split when a memory budget is requested. Every exclusion remains in `CandidateDecision` with its reason and full prediction. The existing `CapabilityRegistry` supplies model fingerprint, remote path/readiness, loaded policy, and memory checks; the selector still validates its own inputs.
 3. Choose the lowest predicted total latency from feasible candidates. Registry order breaks exact ties. If an SLA is set and no feasible prediction meets it, choose the fastest safe candidate with status `sla_unmet`; the status is visible to the caller. If no candidate is feasible, return `selected_configuration_id=null` and `no_feasible_candidate`. The selector never silently dispatches.
 

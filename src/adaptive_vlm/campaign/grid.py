@@ -335,10 +335,10 @@ def load_grid(path: Path, *, rate_fallback: bool = False) -> Grid:
     configurations = payload.get(
         "configurations", [SPEC_BY_PLACEMENT[p].id.value for p in PLACEMENTS]
     )
-    try:
-        specs = [SPEC_BY_ID[ConfigurationId(value)] for value in configurations]
-    except ValueError as exc:
-        raise ValueError(f"unknown configuration in grid: {exc}") from exc
+    unlisted = [value for value in configurations if value not in SPEC_BY_ID]
+    if unlisted:
+        raise ValueError(f"unknown configuration in grid: {unlisted}")
+    specs = [SPEC_BY_ID[ConfigurationId(value)] for value in configurations]
     if len(set(configurations)) != len(configurations):
         raise ValueError("grid configurations must be unique")
     if not {spec.placement for spec in specs} >= set(PLACEMENTS):

@@ -49,7 +49,6 @@ def run_fixed_benchmark_command(args: argparse.Namespace) -> int:
         "mode": mode.value,
         "vision_device": args.vision_device,
         "text_device": args.text_device,
-        "pipeline": args.pipeline,
         "payload": payload,
         "remote": f"{config.transport.host}:{config.transport.port}",
     }
@@ -106,7 +105,6 @@ def run_fixed_benchmark_command(args: argparse.Namespace) -> int:
             encoder=encoder,
             transport=config.transport,
             model=model,
-            pipeline=args.pipeline,
             payload_format=payload,
         )
     if isinstance(policy, (CloudExecutionPolicy, DistributedExecutionPolicy)):
@@ -127,7 +125,6 @@ def run_fixed_benchmark_command(args: argparse.Namespace) -> int:
             if args.repetitions is not None
             else config.runtime.measured_repetitions
         ),
-        pipeline=args.pipeline,
         payload=payload if payload != "bf16" else None,
         resume=args.resume,
         max_consecutive_failures=args.max_consecutive_failures,

@@ -154,7 +154,6 @@ def test_tensor_payload_round_trips_bit_exactly() -> None:
             "byte_order": "little",
             "layout": "contiguous",
             "nbytes": len(payload),
-            "pipeline": "synchronous",
         },
         payload=payload,
     )
@@ -163,24 +162,14 @@ def test_tensor_payload_round_trips_bit_exactly() -> None:
     assert received.frame.payload == payload
 
 
-def test_prompt_prepare_frame_round_trips() -> None:
-    frame = Frame(
-        version=1,
-        message_type=MessageType.PROMPT_REQUEST,
-        request_id="prompt-1",
-        metadata={
-            "prompt": "Describe.",
-            "model_fingerprint": FINGERPRINT,
-        },
-    )
-
-    received = receive_frame(_connection_for(encode_frame(frame)), expected_version=1)
-
-    assert received.frame == frame
+def test_retired_prompt_first_messages_are_unknown() -> None:
+    # prompt_first is retired (G2 v3 section 4.1): no prompt frames remain.
+    with pytest.raises(ValueError):
+        MessageType("prompt_request")
 
 
-def test_tensor_request_rejects_unknown_pipeline() -> None:
-    with pytest.raises(ProtocolError, match="pipeline"):
+def test_tensor_request_rejects_the_retired_pipeline_field() -> None:
+    with pytest.raises(ProtocolError, match="metadata fields"):
         Frame(
             version=1,
             message_type=MessageType.TENSOR_REQUEST,
@@ -193,7 +182,7 @@ def test_tensor_request_rejects_unknown_pipeline() -> None:
                 "byte_order": "little",
                 "layout": "contiguous",
                 "nbytes": 2,
-                "pipeline": "unknown",
+                "pipeline": "synchronous",
             },
             payload=b"\x00\x00",
         )

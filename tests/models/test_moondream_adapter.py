@@ -129,11 +129,3 @@ def test_retain_only_is_irreversible() -> None:
 
     with pytest.raises(RuntimeError, match="only be pruned from a full"):
         adapter.retain_only("text")
-
-
-def test_resident_adapter_prepares_stages_at_no_cost() -> None:
-    adapter, _, _ = _component_adapter()
-    assert adapter.activate_stage("vision") == 0.0
-    assert adapter.activate_stage("text") == 0.0
-    with pytest.raises(ValueError, match="unknown stage"):
-        adapter.activate_stage("region")  # type: ignore[arg-type]

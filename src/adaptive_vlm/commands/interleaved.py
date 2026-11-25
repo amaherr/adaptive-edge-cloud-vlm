@@ -147,7 +147,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
                 transport=config.transport,
                 model=model,
                 tensor_serializer=serializer,
-                pipeline=spec.pipeline or "synchronous",
                 payload_format=spec.payload or "bf16",
             )
         if isinstance(policy, (CloudExecutionPolicy, DistributedExecutionPolicy)):
@@ -171,7 +170,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
             "text_device": args.edge_device if is_edge else "remote",
             "shared_edge_adapter": edge_uses_gpu
             and spec.mode is not ExecutionMode.CLOUD,
-            "pipeline": spec.pipeline or "synchronous",
             "payload": spec.payload,
             "remote": f"{config.transport.host}:{config.transport.port}",
             "interleaved": True,
@@ -180,7 +178,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
             config, placement_environment, dataset_manifest_sha256=manifest.sha256
         )
 
-    prepare = getattr(adapter, "activate_stage", None) if adapter is not None else None
     load_level = _load_level(args)
     generator = (
         make_generator(
@@ -198,7 +195,7 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
     if generator is not None:
         sources.append(generator.snapshot)
     state_probe = combine(*sources, prefix="edge_") if sources else None
-    adaptive = _adaptive_runner(args, policies, prepare)
+    adaptive = _adaptive_runner(args, policies)
     if adaptive is not None:
         run_manifests["adaptive"] = create_run_manifest(
             config,
@@ -221,7 +218,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
             repetitions=repetitions,
             warmups=warmups,
             seed=args.order_seed,
-            prepare_stage=prepare if callable(prepare) else None,
             state_probe=state_probe,
             precondition=generator.check if generator is not None else None,
             conditions=(
@@ -255,7 +251,6 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
 def _adaptive_runner(
     args: argparse.Namespace,
     policies: dict[str, ExecutionPolicy],
-    prepare: Any,
 ) -> Any:
     """The G5 adaptive placement (amendment A4), or None without the flags."""
 
@@ -328,7 +323,6 @@ def _adaptive_runner(
         sensor=sensor,
         policies=by_id,
         features=features["tasks"],
-        prepare_stage=prepare if callable(prepare) else None,
         observe=cloud.observe,
         close=cloud.stop,
     )

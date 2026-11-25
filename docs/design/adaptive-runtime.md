@@ -13,10 +13,10 @@ It replaces the prototype path of [adaptive execution](adaptive-execution.md) an
 | `edge/full` | Whole model | — | Nothing |
 | `cloud/raw_image` | Reads the file | Whole model | Encoded image and prompt |
 | `distributed/projected/synchronous` | Vision encoder and projector | Language model | Projected BF16 tensor `[729, 2048]` (2.99 MB) and prompt |
-| `distributed/projected/prompt_first` | Same | Same; tokenises the prompt while the edge encodes | Prompt first, then the tensor |
+| `distributed/projected/bf16_zstd` | Same, then codes the tensor losslessly (byte planes + zstd) | Decodes, then the language model | Coded BF16 tensor (median ratio 0.711) and prompt |
 | `distributed/projected/int8` | Same, then quantises each row to int8 with an fp16 scale | Dequantises to bf16, then the language model | int8 tensor plus one scale per row (0.5005× the bytes) |
 
-The first four are lossless and produce identical tokens on the same GPU; int8 was admitted by the quality rule of amendment A2a ([phase E](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md)). The cloud runs one `adaptive-server` that accepts both raw images and projected tensors, so switching configuration never reloads a model. The prototype's three-configuration set (`CONFIGURATIONS`) is still the default for the local commands.
+Each configuration carries its **quality floor**: the first four are lossless and produce identical tokens on the same GPU; int8 is gated, admitted by the quality rule of amendment A2a ([phase E](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md)) and re-confirmed by the G2 v3 gate Q1 screen ([phase 4](../../results/g2v3-lossy-codecs-20261124/README.md)). The pilot's `prompt_first` split is retired: its ID remains only so the pilot predictor (r2) can read pilot records. The cloud runs one `adaptive-server` that accepts both raw images and projected tensors, so switching configuration never reloads a model. The prototype's three-configuration set (`CONFIGURATIONS`) is still the default for the local commands.
 
 ## Decision path
 
@@ -24,7 +24,8 @@ The first four are lossless and produce identical tokens on the same GPU; int8 w
 
 1. **Sense** (`scheduler/sensing.py` `Sensor.sense`):
    - **edge load:** run the edge timing probe (`torch_edge_probe`: 80 bf16 matrix multiplies of 128 × 128, synchronising after each, per A4a). L1 when it takes at least the calibrated threshold (20.65 ms), otherwise L0. The probe shares the GPU with any competing load, so contention lengthens it;
-   - **cloud load:** read the newest cloud state from `BackgroundCloudState` (A4b). C2 when the cloud GPU's power draw is at least 58 W, otherwise C0. Without a power reading the cloud counts as C0 and the source says so;
+   - **cloud load:** read the newest cloud state from `BackgroundCloudState` (A4b). C2 when the cloud GPU's power draw is at least 58 W, otherwise C0. Without a power reading the cloud counts as C0 and the source says so. G2 v3 adds ordered level rules (`cloud_rules`), each a threshold on one cloud reading, checked before the C2 power rule; they name C3 and the tenant load Q, with thresholds fixed on training data by [r3 section 9](../predictor-v2/r3-specification.md);
+   - **cloud queue and tenants** (G2 v3): the server's model-request `queue_length`, the number of processes computing on the cloud GPU (`gpu_compute_processes`: the server, load workers and tenants) and its used memory, recorded as `adaptive_sensed_cloud_queue_length`, `…_compute_processes` and `…_memory_used_mib`;
    - **network:** the uplink goodput and RTT measured by the supervisor's probe just before the segment (`network_pre.json`), never the experiment's nominal values.
 2. **Build the inputs** (`prediction/r2/features.py` `UnitInputs`): the sensed loads and network, plus the pre-execution task features from [`configs/g5/task_features-short.json`](../../configs/g5/task_features-short.json): image width, height and bytes (which give the crop count) and the task. No generated output enters a decision.
 3. **Predict and select** (`prediction/r2/g4.py` `decide`): predict all five configurations with `r2_component` ([r2 specification](../predictor-v2/r2-specification.md)), then `scheduler.selector.select(..., configurations=ALL_CONFIGURATIONS)` picks the lowest predicted latency among the feasible ones. If none is feasible the request fails with `NoFeasibleConfiguration`; this never happened.
@@ -44,7 +45,7 @@ Pilot 1 polled the cloud's health endpoint before each decision. On the slow lin
 - every remote response also carries the server's latest `server_state_*` sample, and `observe` stores it;
 - `latest()` returns the newer sample with its age (the server's own sample age plus the time since it arrived).
 
-On the cloud, `adaptive-server --report-resource-state` samples NVML (power, utilisation, memory, clocks) every 0.5 s in a background thread, so neither side measures on the request path. The poll adds a few hundred bytes per second on the shaped link, disclosed in A4b.
+On the cloud, `adaptive-server --report-resource-state` samples NVML (power, utilisation, memory, clocks and, in G2 v3, the compute-process count) every 0.5 s in a background thread, so neither side measures on the request path. The server adds its own `queue_length` to every health and inference response. The poll adds a few hundred bytes per second on the shaped link, disclosed in A4b.
 
 ## Where it runs
 

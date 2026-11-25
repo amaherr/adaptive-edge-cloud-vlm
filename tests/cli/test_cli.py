@@ -398,14 +398,12 @@ def test_distributed_infer_uses_vision_stage_and_writes_artifacts(
             "Describe this fixture.",
             "--output-dir",
             str(tmp_path),
-            "--pipeline",
-            "prompt_first",
         ]
     )
 
     assert exit_code == 0
     assert loader_kwargs["components"] == "vision"
-    assert policy_kwargs["pipeline"] == "prompt_first"
+    assert "pipeline" not in policy_kwargs
     captured = capsys.readouterr()
     record = json.loads(captured.out)
     assert record["mode"] == "distributed"

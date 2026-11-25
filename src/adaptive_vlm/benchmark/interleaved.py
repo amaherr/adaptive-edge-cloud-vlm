@@ -1,13 +1,9 @@
-"""Per-request interleaving of placements with untimed edge state preparation.
+"""Per-request interleaving of placements.
 
-G2 v2 measures edge/full, cloud and distributed (G2 v2+ also the prompt-first
-and int8 distributed variants) for the same request back to
-back in a seeded random order, so slow drift (temperature, clocks, background
-load) affects every placement alike instead of being confounded with one of
-them. Edge/full and the edge half of distributed share one edge adapter. Before
-each timed request the adapter is put, outside the timer, into the stage that a
-run of same-placement requests would leave active (text before edge/full,
-vision before distributed); that switch cost is recorded separately.
+Every placement runs the same request back to back in a seeded random order,
+so slow drift (temperature, clocks, background load) affects every placement
+alike instead of being confounded with one of them. Edge/full and the edge
+half of every split share one edge adapter, whose weights stay resident.
 
 Each placement keeps its own run directory in the fixed-policy record format
 (``plan.json``, ``run_manifest.json``, ``requests.jsonl``, ``summary.json``),
@@ -53,24 +49,19 @@ from adaptive_vlm.transport.protocol import ProtocolError
 if TYPE_CHECKING:
     from adaptive_vlm.prediction.r2.live import AdaptiveRunner
 
-# G2 v2's three placements (the default); G2 v2+ adds the prompt-first and
-# int8 variants of the distributed split. A placement names a run directory.
+# The three options' base placements (the default); the other split payloads
+# (bf16_zstd, int8) are optional. A placement names a run directory.
 PLACEMENTS = ("edge", "cloud", "distributed")
 ALL_PLACEMENTS = tuple(spec.placement for spec in ALL_CONFIGURATIONS)
 # G5 (amendment A4): the live adaptive policy runs as one more interleaved
 # placement; it chooses one of the fixed configurations per request.
 ADAPTIVE_PLACEMENT = "adaptive"
 INTERLEAVED_PLACEMENTS = (*ALL_PLACEMENTS, ADAPTIVE_PLACEMENT)
-PREPARED_STAGE: Mapping[str, str | None] = {
-    **{spec.placement: spec.prepared_stage for spec in ALL_CONFIGURATIONS},
-    ADAPTIVE_PLACEMENT: None,
-}
 DEVICE_RESTART_EXIT_CODE = 75
 ENVIRONMENT_RESTART_EXIT_CODE = 76
 RESTARTABLE_EXIT_CODES = frozenset(
     {DEVICE_RESTART_EXIT_CODE, ENVIRONMENT_RESTART_EXIT_CODE}
 )
-StagePreparer = Callable[[str], float]
 StateProbe = Callable[[], Mapping[str, Any]]
 
 
@@ -164,7 +155,6 @@ def interleave_parameters(
         "request_ids": list(request_ids),
         "repetitions": list(repetitions),
         "warmups": warmups,
-        "prepared_stage": {p: PREPARED_STAGE[p] for p in placements},
         "order_sha256": _digest(
             {"order": [[placement, trial.trial_id] for placement, trial in order]}
         ),
@@ -235,7 +225,6 @@ def _run_interleaved_benchmark(
     repetitions: Sequence[int],
     warmups: int,
     seed: int,
-    prepare_stage: StagePreparer | None = None,
     state_probe: StateProbe | None = None,
     precondition: Callable[[], None] | None = None,
     conditions: Mapping[str, Any] | None = None,
@@ -250,7 +239,7 @@ def _run_interleaved_benchmark(
     placement plan, so a resume under different conditions is refused.
     ``precondition`` runs before each attempt; if it raises, nothing is
     recorded for that attempt and the exception propagates (the caller exits
-    for a restart). ``state_probe`` runs after stage preparation, outside the
+    for a restart). ``state_probe`` runs just before the timer starts, outside the
     timer, and its snapshot is stored as ``resource_state``.
     """
 
@@ -267,13 +256,9 @@ def _run_interleaved_benchmark(
         spec = specs[placement]
         if policy.mode is not spec.mode:
             raise ValueError(f"{placement} policy reports mode {policy.mode.value}")
-        for name, wanted in (
-            ("pipeline", spec.pipeline),
-            ("payload_format", spec.payload),
-        ):
-            actual = getattr(policy, name, wanted)
-            if wanted is not None and actual != wanted:
-                raise ValueError(f"{placement} policy has {name} {actual}")
+        actual = getattr(policy, "payload_format", spec.payload)
+        if spec.payload is not None and actual != spec.payload:
+            raise ValueError(f"{placement} policy has payload_format {actual}")
     items = {item.request_id: item for item in manifest.items}
     missing = [rid for rid in request_ids if rid not in items]
     if missing:
@@ -304,9 +289,6 @@ def _run_interleaved_benchmark(
             "model_contract_sha256": model_contract_fingerprint(config.model),
             "dataset_manifest_sha256": manifest.sha256,
             "mode": placement_spec.mode.value if placement_spec else ADAPTIVE_PLACEMENT,
-            "pipeline": (placement_spec.pipeline or "synchronous")
-            if placement_spec
-            else None,
             "payload": placement_spec.payload if placement_spec else None,
             "placement": placement,
             "configuration_id": placement_spec.id.value
@@ -428,17 +410,12 @@ def _run_interleaved_benchmark(
             "image_sha256": item.image_sha256,
             "scoring": item.scoring,
             "interleave_position": position,
-            "prepared_stage": PREPARED_STAGE[placement],
-            "stage_prepare_ms": None,
             "resource_state": None,
             "previous_cloud_state": previous_cloud,
         }
         failure: Exception | None = None
         started = perf_counter_ns()
         try:
-            stage = PREPARED_STAGE[placement]
-            if stage is not None and prepare_stage is not None:
-                row["stage_prepare_ms"] = prepare_stage(stage)
             if state_probe is not None:
                 row["resource_state"] = dict(state_probe())
             started = perf_counter_ns()

@@ -23,10 +23,10 @@ One pinned model, [Moondream2](../configs/model/moondream2.yaml) at revision `9a
 | `edge/full` | `edge` | Preprocessing, vision encoder, projector and language model | — | Nothing |
 | `cloud/raw_image` | `cloud` | Reads the image file | The whole model | Encoded image bytes and prompt |
 | `distributed/projected/synchronous` | `distributed` | Preprocessing, vision encoder and projector | Image and prompt prefill, then generation | Prompt and the projected BF16 tensor |
-| `distributed/projected/prompt_first` | `distributed_prompt_first` (`--pipeline prompt_first` for one-off runs) | Same as synchronous | Same; prepares the prompt while the edge encodes | Prompt first, then the tensor |
+| `distributed/projected/bf16_zstd` | `distributed_bf16_zstd` (protocol version 2) | Same as synchronous, then byte-plane + zstd coding | Decodes losslessly, then as synchronous | Prompt and the coded BF16 tensor |
 | `distributed/projected/int8` | `distributed_int8` | Same, then per-row int8 quantisation | Dequantises to BF16, then as synchronous | int8 tensor and one fp16 scale per row |
 
-The local prototype commands (`benchmark`, `adaptive-infer`, `adaptive-benchmark`) use the first three; `interleaved-benchmark` and the AWS campaigns use all five. The adaptive policy (G5) is a sixth placement of `interleaved-benchmark`; see [Adaptive runtime](design/adaptive-runtime.md).
+The local prototype commands (`benchmark`, `adaptive-infer`, `adaptive-benchmark`) use the first three; `interleaved-benchmark` and the G2 v3 campaign use all five. The pilot also ran `distributed/projected/prompt_first`, now retired (G2 v3 protocol amendment A3). The adaptive policy (G5) is a sixth placement of `interleaved-benchmark`; see [Adaptive runtime](design/adaptive-runtime.md).
 
 For the split paths, the adapter captures the tensor after the vision encoder and projector, **before** the language model's image prefill: BF16 `[729, 2048]`, 729 visual tokens and 2,985,984 raw bytes. The model's public image-encoding API is not the boundary, because it continues into prefill. The cloud does not recompute vision, and the edge does not generate tokens. The [split boundary](design/split-boundary.md) note documents the other candidate boundaries, none of which is executable. The loader builds the full checkpoint before pruning unneeded modules, so **load-time RAM is not partitioned**, even though the steady-state components are.
 
@@ -189,12 +189,12 @@ Terminal B:
   --config configs/experiments/local_distributed.yaml \
   --artifact-manifest configs/model/moondream2_artifact.yaml \
   --cache-dir .model-cache --offline --vision-device cpu \
-  --pipeline synchronous --image /path/to/photo.jpg \
+  --image /path/to/photo.jpg \
   --prompt "What is happening in this photo?" \
   --output-dir artifacts/manual-distributed
 ~~~
 
-Change `--pipeline` to `prompt_first` only when testing that explicit overlap variant. Each side verifies the same model/generation fingerprint.
+Each side verifies the same model/generation fingerprint.
 
 ### Reproducible benchmark and comparison
 
@@ -235,8 +235,8 @@ For a fast 100-request storage and scheduling run without Moondream, use `fake_b
 ### Interleaved placements (G2 v2, G2 v2+ and G5)
 
 `interleaved-benchmark` is the measurement command of every campaign since G2 v2. For each request it runs every selected placement back to back, in a seeded random order, so slow drift affects all placements alike.
-- **Placements:** `--placements` chooses among `edge`, `cloud`, `distributed`, `distributed_prompt_first` and `distributed_int8` (default: the first three). The `--adaptive-*` options add the G5 adaptive policy as a sixth placement.
-- **One edge model** serves `edge/full` and the vision half of every split placement. Before each timed request the needed stage is activated outside the timer, and its cost is recorded as `stage_prepare_ms`. Weights stay resident, so the preparation costs nothing.
+- **Placements:** `--placements` chooses among `edge`, `cloud`, `distributed`, `distributed_bf16_zstd` and `distributed_int8` (default: the first three; `distributed_bf16_zstd` needs transport protocol version 2). The `--adaptive-*` options add the G5 adaptive policy as a sixth placement.
+- **One edge model** serves `edge/full` and the vision half of every split placement. Its weights stay resident, so no placement switch costs anything.
 - **Output:** one run directory per placement under `--run-dir`, each accepted by `profile-runs`, plus the global order in `interleave.json`.
 - **Loads:** `--edge-load-config` and `--edge-load-level` run the edge GPU load generator, as a separate supervised process or, with `"generator": "in_process"` (the AWS levels, amendment A2a-3), on its own CUDA stream inside the benchmark; `--cloud-load-level` only records the cloud level, which the campaign supervisor drives on the cloud.
 - **Failures:** if the local CUDA context fails, the attempt is recorded and the command exits with code 75 so a supervisor can resume it with `--resume` (76: the edge load failed). Core dumps are disabled.
@@ -389,9 +389,9 @@ The parser and command routing live in `cli.py`; command execution lives in [`co
 | `cloud-infer` | `--config PATH --image PATH --prompt TEXT` | `--request-id` (`cloud-0001`), `--output-dir PATH`, `-v/--verbose`. |
 | `adaptive-infer` | `--config PATH --configuration-id ID --image PATH --prompt TEXT` | Manual selection among `edge/full`, `cloud/raw_image` and `distributed/projected/synchronous` through one resident dispatcher; see `--help` for the edge component, memory, network-state and artifact options. |
 | `distributed-server` | `--config PATH --artifact-manifest PATH` | `--cache-dir` (`.model-cache`), `--device` (`cpu`), `--offline`, `--bind-host HOST`, `-v/--verbose`. |
-| `distributed-infer` | `--config PATH --artifact-manifest PATH --image PATH --prompt TEXT` | `--cache-dir` (`.model-cache`), `--request-id` (`distributed-0001`), `--vision-device` (`cpu`), `--pipeline` (`synchronous` or `prompt_first`), `--offline`, `--output-dir PATH`, `-v/--verbose`. |
-| `benchmark` | `--config PATH --mode edge\|cloud\|distributed --run-dir PATH` | `--manifest PATH` (config dataset path), `--artifact-manifest PATH` (required for real edge/distributed), `--cache-dir` (`.model-cache`), `--vision-device` (`cpu`), `--text-device` (`cpu`), `--offline`, `--warmups N` and `--repetitions N` (config values), `--pipeline` (`synchronous` or `prompt_first`), `--resume`, `-v/--verbose`. |
-| `interleaved-benchmark` | `--config PATH --run-dir PATH --order-seed N` | `--split PATH --split-name NAME` (default: all manifest IDs), `--placements` (any of `edge cloud distributed distributed_prompt_first distributed_int8`; default the first three), `--manifest PATH`, `--repetition-indices N…` (all configured), `--warmups N` (config), `--edge-device` (`cuda:0`), `--artifact-manifest PATH`, `--cache-dir`, `--offline`, `--resume`, `--max-consecutive-failures N`, `--resource-state` (edge NVML and host memory in every record), `--edge-load-config PATH --edge-load-level L1` (run the edge load generator; `L0` = none), `--cloud-load-level C0\|C2` (recorded only), and the G5 adaptive placement: `--adaptive-calibration PATH --adaptive-sensing PATH --adaptive-features PATH` with `--adaptive-network-probe PATH` (the sub-block's `network_pre.json`) or `--adaptive-network fixed:<bps>:<ms>`, and `--adaptive-edge-probe torch\|fixed:<ms>`. Exit code 75: the local CUDA context failed; 76: the load generator failed. Resume after either. |
+| `distributed-infer` | `--config PATH --artifact-manifest PATH --image PATH --prompt TEXT` | `--cache-dir` (`.model-cache`), `--request-id` (`distributed-0001`), `--vision-device` (`cpu`), `--offline`, `--output-dir PATH`, `-v/--verbose`. |
+| `benchmark` | `--config PATH --mode edge\|cloud\|distributed --run-dir PATH` | `--manifest PATH` (config dataset path), `--artifact-manifest PATH` (required for real edge/distributed), `--cache-dir` (`.model-cache`), `--vision-device` (`cpu`), `--text-device` (`cpu`), `--offline`, `--warmups N` and `--repetitions N` (config values), `--payload bf16\|int8`, `--resume`, `-v/--verbose`. |
+| `interleaved-benchmark` | `--config PATH --run-dir PATH --order-seed N` | `--split PATH --split-name NAME` (default: all manifest IDs), `--placements` (any of `edge cloud distributed distributed_bf16_zstd distributed_int8`; default the first three), `--manifest PATH`, `--repetition-indices N…` (all configured), `--warmups N` (config), `--edge-device` (`cuda:0`), `--artifact-manifest PATH`, `--cache-dir`, `--offline`, `--resume`, `--max-consecutive-failures N`, `--resource-state` (edge NVML and host memory in every record), `--edge-load-config PATH --edge-load-level L1` (run the edge load generator; `L0` = none), `--cloud-load-level C0\|C2` (recorded only), and the G5 adaptive placement: `--adaptive-calibration PATH --adaptive-sensing PATH --adaptive-features PATH` with `--adaptive-network-probe PATH` (the sub-block's `network_pre.json`) or `--adaptive-network fixed:<bps>:<ms>`, and `--adaptive-edge-probe torch\|fixed:<ms>`. Exit code 75: the local CUDA context failed; 76: the load generator failed. Resume after either. |
 | `compare-runs` | At least two `RUN_DIR` paths | `--output PATH` saves comparison JSON; comparison is always printed. |
 | `profile-runs` | Completed matching `RUN_DIR` paths | `--specification PATH --output-dir PATH`; validates raw trials, hashes and coverage and writes versioned profile rows. |
 | `calibrate-predictor` | `--profile PATH --split PATH --output-dir PATH` | Fits only frozen training rows and writes a calibration, held-out evaluation and per-trial predictions. |

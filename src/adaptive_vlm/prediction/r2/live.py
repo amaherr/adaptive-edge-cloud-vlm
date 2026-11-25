@@ -19,8 +19,6 @@ from adaptive_vlm.prediction.r2.models import Calibration
 from adaptive_vlm.prediction.r2.units import UnitInputs
 from adaptive_vlm.scheduler.configuration import (
     ALL_CONFIGURATIONS,
-    SPEC_BY_ID,
-    ConfigurationId,
 )
 from adaptive_vlm.scheduler.sensing import Sensor
 from adaptive_vlm.timing import perf_counter_ns
@@ -60,7 +58,6 @@ class AdaptiveRunner:
         sensor: Sensor,
         policies: Mapping[str, ExecutionPolicy],
         features: Mapping[str, Mapping[str, Any]],
-        prepare_stage: Callable[[str], float] | None = None,
         observe: Callable[[Mapping[str, Any]], None] | None = None,
         close: Callable[[], None] | None = None,
     ) -> None:
@@ -74,7 +71,6 @@ class AdaptiveRunner:
         self.sensor = sensor
         self.policies = dict(policies)
         self.features = features
-        self.prepare_stage = prepare_stage
         self.observe = observe
         self._close = close
 
@@ -102,17 +98,13 @@ class AdaptiveRunner:
             rtt_ms=sensed.rtt_ms,
         )
         selection_started = perf_counter_ns()
-        decision = decide(self.calibration, inputs)
+        decision = decide(self.calibration, inputs, ALL_CONFIGURATIONS)
         selection_ms = (perf_counter_ns() - selection_started) / 1_000_000
         chosen = decision.selected_configuration_id
         if chosen is None:
             raise NoFeasibleConfiguration(
                 "the selector found no feasible configuration"
             )
-        spec = SPEC_BY_ID[ConfigurationId(chosen)]
-        prepare_ms = 0.0
-        if self.prepare_stage is not None and spec.prepared_stage is not None:
-            prepare_ms = float(self.prepare_stage(spec.prepared_stage))
         decided_ms = (perf_counter_ns() - started) / 1_000_000
         result = self.policies[chosen].infer(request)
         if self.observe is not None:  # a remote response carries cloud state
@@ -124,7 +116,6 @@ class AdaptiveRunner:
                 "adaptive_selected_configuration_id": chosen,
                 "adaptive_decision_status": decision.status,
                 "adaptive_selection_ms": selection_ms,
-                "adaptive_stage_prepare_ms": prepare_ms,
                 "adaptive_overhead_ms": decided_ms,
                 **{
                     f"adaptive_predicted_ms_{c.configuration_id}": (

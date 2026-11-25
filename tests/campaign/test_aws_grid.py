@@ -22,9 +22,11 @@ def test_aws_grid_cells_counts_and_levels() -> None:
             assert combos["short", edge, cloud] == 22 * 2
     assert combos["long", "L0", "C0"] + combos["long", "L1", "C0"] == 10 * 2
     assert sum(n for (task, *_), n in combos.items() if task == "long") == 20
-    assert grid.expected_attempts() == {"measured": 43_200, "warmups": 980}
+    # prompt_first is retired on the G2 v3 branch: four of the pilot's five
+    # configurations remain (the pilot ran 43,200 measured attempts).
+    assert grid.expected_attempts() == {"measured": 34_560, "warmups": 784}
     assert grid.repetitions == (0, 1)
-    assert len(grid.configurations) == 5
+    assert len(grid.configurations) == 4
 
     # Every C2 cell has its C0 twin at the same condition and edge level.
     base = set(grid.cells_by_id())
@@ -46,4 +48,4 @@ def test_aws_pilot_grid() -> None:
     assert {"P01-L0-long-r0", "P05-L1-long-r0"} <= ids
     assert all(b.condition.split == "training" for b in blocks)
     assert grid.cloud_loads()["C2"].busy_ms == 20
-    assert grid.expected_attempts() == {"measured": 750, "warmups": 80}
+    assert grid.expected_attempts() == {"measured": 600, "warmups": 64}

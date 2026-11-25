@@ -227,7 +227,6 @@ def run_distributed_infer_command(
     prompt: str,
     request_id: str,
     vision_device: str,
-    pipeline: str,
     offline: bool,
     output_dir: Path | None,
     verbose: bool,
@@ -248,7 +247,6 @@ def run_distributed_infer_command(
         "server_address": config.transport.host,
         "server_port": config.transport.port,
         "offline_model_cache": offline,
-        "distributed_pipeline": pipeline,
     }
     manifest = create_run_manifest(config, environment)
     load_started = perf_counter()
@@ -272,7 +270,6 @@ def run_distributed_infer_command(
         encoder=adapter,
         transport=config.transport,
         model=model,
-        pipeline=pipeline,
     )
     with progress.phase(
         f"Checking language server at {config.transport.host}:{config.transport.port}"

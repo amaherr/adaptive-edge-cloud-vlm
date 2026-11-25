@@ -31,21 +31,23 @@ flowchart LR
     P --> Sel["Selector<br/>lowest predicted latency"]
     Sel --> E["edge/full"]
     Sel --> C["cloud/raw_image"]
-    Sel --> D["split: synchronous ·<br/>prompt-first · int8"]
+    Sel --> D["split: bf16 ·<br/>bf16_zstd · int8"]
     E --> A["Answer + timings + bytes"]
     C --> A
     D --> A
 ```
 
-**Five configurations of one pinned model** (Moondream2, revision `9a7d4024`, BF16, greedy decoding):
+**Five configurations of one pinned model in G2 v3** (Moondream2, revision `9a7d4024`, BF16, greedy decoding):
 
 | Configuration | Edge runs | Cloud runs | Sent over the link |
 | --- | --- | --- | --- |
 | `edge/full` | Whole model | — | Nothing |
 | `cloud/raw_image` | — | Whole model | Encoded image and question |
 | `distributed/projected/synchronous` | Vision encoder and projector | Language model | Projected visual tensor (BF16, 2.99 MB) |
-| `distributed/projected/prompt_first` | Same | Same, preparing the prompt while the edge encodes | Question first, then the tensor |
+| `distributed/projected/bf16_zstd` | Same, then lossless byte-plane + zstd coding | Decoding, then the language model | Coded BF16 tensor (about 0.71× the bytes) |
 | `distributed/projected/int8` | Same, then int8 quantisation | Dequantisation, then the language model | int8 tensor (0.5× the bytes) |
+
+The first four are lossless; int8 passed the quality screen (gate Q1). The pilot also ran a `prompt_first` split, which never differed measurably from the synchronous one and is retired; no compact lossy codec passed Q1.
 
 **Prediction.** `r2_component` predicts latency as edge stage + cloud server + network + client residual. The stages are linear in the image's crop count, per load level; the network term models TCP slow start over the measured goodput and RTT. It was fitted on training conditions only and frozen before validation ([specification](docs/predictor-v2/r2-specification.md)).
 

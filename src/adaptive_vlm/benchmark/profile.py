@@ -27,17 +27,28 @@ from adaptive_vlm.scheduler.configuration import ALL_CONFIGURATIONS
 from adaptive_vlm.timing import perf_counter_ns
 
 _CONFIGURATIONS = {
-    (spec.mode.value, spec.pipeline or "synchronous", spec.payload): spec.id.value
-    for spec in ALL_CONFIGURATIONS
+    (spec.mode.value, spec.payload): spec.id.value for spec in ALL_CONFIGURATIONS
 }
 _PROJECTED_BYTES = {"bf16": 729 * 2048 * 2, "int8": 729 * 2048 + 729 * 2}
+
+
+def _tensor_form(payload: str) -> str:
+    """The tensor a payload carries before coding: bf16_zstd is coded bf16."""
+
+    return "bf16" if payload == "bf16_zstd" else payload
+
+
+def _uncoded(metrics: Mapping[str, Any], payload: Any) -> Any:
+    """Projected tensor bytes before any codec (the wire size if uncoded)."""
+
+    return metrics.get("projected_uncoded_bytes", payload)
 
 
 def _configuration(plan: Mapping[str, Any]) -> str | None:
     """Configuration of a run plan; G2 v2 plans predate the payload field."""
 
     payload = plan.get("payload", "bf16" if plan["mode"] == "distributed" else None)
-    return _CONFIGURATIONS.get((plan["mode"], plan["pipeline"], payload))
+    return _CONFIGURATIONS.get((plan["mode"], payload))
 
 
 def _placement(plan: Mapping[str, Any]) -> str:
@@ -96,7 +107,6 @@ def _interleave_fields(
     return {
         "edge_load_level": conditions.get("edge_load_level", "L0"),
         "interleave_position": row.get("interleave_position"),
-        "stage_prepare_ms": row.get("stage_prepare_ms"),
         "pre_request_state": row.get("resource_state"),
         "cloud_load_level": conditions.get("cloud_load_level", "C0"),
         "previous_cloud_state": row.get("previous_cloud_state"),
@@ -221,7 +231,7 @@ def build_profile(
             if plan.get(name) != reference.get(name):
                 raise ValueError(f"benchmark runs differ on {name}")
         if _configuration(plan) is None:
-            raise ValueError("unsupported configuration or pipeline")
+            raise ValueError("unsupported configuration")
     config = reference["config"]
     if config["model"]["max_new_tokens"] != spec["requested_max_new_tokens"]:
         raise ValueError("profile token budget differs from benchmark model contract")
@@ -352,11 +362,7 @@ def build_profile(
                 and remote
                 and metrics.get("total_wire_bytes") is not None
                 and metrics["total_wire_bytes"]
-                != cast(int, request_wire)
-                + cast(int, response_wire)
-                # Prompt-first also exchanges the prompt before the tensor.
-                + int(metrics.get("prompt_request_wire_bytes", 0))
-                + int(metrics.get("prompt_response_wire_bytes", 0))
+                != cast(int, request_wire) + cast(int, response_wire)
             ):
                 raise ValueError(
                     f"total wire-byte accounting differs: {row['trial_id']}"
@@ -365,7 +371,8 @@ def build_profile(
                 success
                 and mode == "distributed"
                 and config["model"]["adapter"] == "moondream2"
-                and payload != _PROJECTED_BYTES[str(plan.get("payload", "bf16"))]
+                and _uncoded(metrics, payload)
+                != _PROJECTED_BYTES[_tensor_form(str(plan.get("payload", "bf16")))]
             ):
                 raise ValueError(f"projected tensor payload differs: {row['trial_id']}")
             token_ids = row.get("output_token_ids", [])
@@ -421,6 +428,14 @@ def build_profile(
                 if mode == "edge"
                 else None,
                 "serialization_ms": metrics.get("tensor_serialization_ms"),
+                # Edge coding after serialization (int8 quantization or a
+                # codec) and its server-side inverse, inside server time.
+                "codec_encode_ms": metrics.get(
+                    "codec_encode_ms", metrics.get("quantize_ms")
+                ),
+                "codec_decode_ms": metrics.get(
+                    "server_codec_decode_ms", metrics.get("server_dequantize_ms")
+                ),
                 "request_payload_bytes": payload,
                 "request_wire_bytes": request_wire,
                 "response_wire_bytes": response_wire,
@@ -429,6 +444,7 @@ def build_profile(
                 "network_send_ms": metrics.get("network_send_ms"),
                 "network_receive_ms": metrics.get("network_receive_ms"),
                 "server_processing_ms": server_ms,
+                "server_queue_at_arrival": metrics.get("server_queue_at_arrival"),
                 "server_receive_queue_ms": None,
                 "transport_residual_ms": transport_residual,
                 "deserialization_ms": metrics.get(
@@ -501,12 +517,19 @@ def build_profile(
                         "network_send_ms",
                         "network_receive_ms",
                         "server_processing_ms",
+                        "server_queue_at_arrival",
                         "transport_residual_ms",
                         "deserialization_ms",
                     }
                     and mode == "edge"
                 ):
                     reason = "local_execution_no_transport"
+                elif name in {"codec_encode_ms", "codec_decode_ms"}:
+                    reason = (
+                        "uncoded_bf16_payload"
+                        if mode == "distributed"
+                        else "no_tensor_payload"
+                    )
                 elif name == "deserialization_ms" and mode == "cloud":
                     reason = "raw_image_no_tensor_deserialization"
                 elif name == "image_prefill_ms" and mode == "cloud":

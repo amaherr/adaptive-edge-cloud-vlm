@@ -57,25 +57,23 @@ transport:
   host: 127.0.0.1
   port: PORT
   timeout_seconds: 5.0
-  protocol_version: 1
+  protocol_version: 2
 artifacts_dir: {tmp_path.as_posix()}
 """
 
 
-def test_five_configurations_run_interleaved_over_loopback(tmp_path: Path) -> None:
+def test_g2v3_configurations_run_interleaved_over_loopback(tmp_path: Path) -> None:
     adapter = FakeModelAdapter()
     text = _config_text(tmp_path)
     probe = tmp_path / "probe.yaml"
     probe.write_text(text.replace("PORT", "5050"))
     processor = CloudRequestProcessor(
-        protocol_version=1,
+        protocol_version=2,
         model_fingerprint=model_contract_fingerprint(
             load_experiment_config(probe).model
         ),
         inference_function=adapter.generate,
         tensor_inference_function=adapter.generate_from_payload,
-        prompt_prepare_function=adapter.prepare_prompt,
-        prepared_tensor_inference_function=adapter.generate_from_payload,
     )
     server = CloudServer(
         host="127.0.0.1", port=0, timeout_seconds=5.0, processor=processor
@@ -114,7 +112,7 @@ def test_five_configurations_run_interleaved_over_loopback(tmp_path: Path) -> No
     finally:
         server.shutdown()
         thread.join(timeout=5)
-    assert processor.pending_requests == 0  # no prompt-first state left behind
+    assert processor.queue_length == 0
 
     rows = {placement: _journal(run, placement) for placement in ALL_PLACEMENTS}
     for placement, journal in rows.items():
@@ -129,11 +127,12 @@ def test_five_configurations_run_interleaved_over_loopback(tmp_path: Path) -> No
     def outputs(placement: str) -> dict[str, str]:
         return {r["trial_id"]: r["output_text"] for r in rows[placement]}
 
-    assert outputs("distributed_prompt_first") == outputs("distributed")
-    for row in rows["distributed_prompt_first"]:
-        assert row["metrics"]["prompt_round_trip_ms"] > 0
-        assert row["metrics"]["distributed_pipeline"] == "prompt_first"
     bf16 = rows["distributed"][0]["metrics"]["projected_payload_bytes"]
+    assert outputs("distributed_bf16_zstd") == outputs("distributed")
+    for row in rows["distributed_bf16_zstd"]:
+        assert row["metrics"]["codec"] == "bf16-planes-zstd-v1"
+        assert row["metrics"]["projected_uncoded_bytes"] == bf16
+        assert row["metrics"]["server_codec_decode_ms"] >= 0
     for row in rows["distributed_int8"]:
         metrics = row["metrics"]
         assert metrics["payload_format"] == "int8"
@@ -223,7 +222,7 @@ def test_grid_configurations_set_placements_and_counts(tmp_path: Path) -> None:
                 "edge/full",
                 "cloud/raw_image",
                 "distributed/projected/synchronous",
-                "distributed/projected/prompt_first",
+                "distributed/projected/bf16_zstd",
             ],
         )
     )

@@ -18,13 +18,13 @@ from adaptive_vlm.data.manifest import FrozenManifest
 from adaptive_vlm.models.moondream import adapter, artifact
 
 PROTOCOL = "heterogeneous-v3"
-# Which reference each placement's outputs must equal. prompt_first runs the
-# synchronous arithmetic; int8 is lossy and has its own control (A2a rule 8).
+# Which reference each placement's outputs must equal. bf16_zstd is a lossless
+# coding of the bf16 split; int8 is lossy and has its own control (A2a rule 8).
 REFERENCE_FOR = {
     "edge": "edge",
     "cloud": "cloud",
     "distributed": "distributed",
-    "distributed_prompt_first": "distributed",
+    "distributed_bf16_zstd": "distributed",
     "distributed_int8": "distributed_int8",
 }
 LOSSY_PLACEMENTS = frozenset({"distributed_int8"})

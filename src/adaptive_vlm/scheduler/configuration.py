@@ -1,4 +1,19 @@
-"""Stable configuration IDs and current executor availability."""
+"""Stable configuration IDs, their quality floors and executor availability.
+
+The G2 v3 configuration space (protocol section 4.1, amendment A2):
+
+- the three options' lossless configurations: ``edge/full``,
+  ``cloud/raw_image`` and the bf16 split, sent as is or byte-plane + zstd
+  coded (``bf16_zstd``, token-identical to the bf16 split);
+- the lossy int8 split, admitted by the pilot's quality rule and re-confirmed
+  by the phase 4 screen.
+
+No compact codec and no ``cloud/jpeg_lossy`` quality passed gate Q1, so A2
+rules 5 and 7 leave them out. ``distributed/projected/prompt_first`` is
+retired: in the pilot it never differed measurably from the synchronous split.
+Its ID remains only so the pilot predictor (r2) can read pilot records; it has
+no spec here, no server path and no execution policy.
+"""
 
 from __future__ import annotations
 
@@ -11,13 +26,75 @@ from adaptive_vlm.config import ExecutionMode
 from adaptive_vlm.execution.base import ExecutionPolicy
 from adaptive_vlm.execution.remote import RemoteCapabilities
 
+# Where the quality evidence of each lossy configuration is recorded.
+PHASE4_SCREEN = "results/g2v3-lossy-codecs-20261124/screen/screen.json"
+
 
 class ConfigurationId(StrEnum):
     EDGE_FULL = "edge/full"
     CLOUD_RAW_IMAGE = "cloud/raw_image"
     DISTRIBUTED_PROJECTED = "distributed/projected/synchronous"
-    DISTRIBUTED_PROMPT_FIRST = "distributed/projected/prompt_first"
+    DISTRIBUTED_BF16_ZSTD = "distributed/projected/bf16_zstd"
     DISTRIBUTED_INT8 = "distributed/projected/int8"
+    # Retired: pilot records only (see the module docstring).
+    DISTRIBUTED_PROMPT_FIRST = "distributed/projected/prompt_first"
+
+
+class Option(StrEnum):
+    """Where the work runs; the runner-up of a cell is another option's best."""
+
+    EDGE = "edge"
+    CLOUD = "cloud"
+    SPLIT = "split"
+
+
+@dataclass(frozen=True)
+class QualityFloor:
+    """What a configuration's answers must satisfy (protocol section 9).
+
+    Lossless configurations must be token-identical to the full model. A lossy
+    one must stay within ``max_accuracy_drop_pp`` official VQA accuracy of
+    lossless (unchanged and lowercased) and give at least
+    ``min_identical_share`` identical answers, as recorded in ``evidence``.
+    """
+
+    lossless: bool
+    max_accuracy_drop_pp: float | None = None
+    min_identical_share: float | None = None
+    evidence: str | None = None
+
+    def __post_init__(self) -> None:
+        lossy_fields = (
+            self.max_accuracy_drop_pp,
+            self.min_identical_share,
+            self.evidence,
+        )
+        if self.lossless and any(v is not None for v in lossy_fields):
+            raise ValueError("a lossless configuration has no lossy quality floor")
+        if not self.lossless and any(v is None for v in lossy_fields):
+            raise ValueError("a lossy configuration needs a complete quality floor")
+        if self.min_identical_share is not None and not (
+            0 < self.min_identical_share <= 1
+        ):
+            raise ValueError("identical-answer share must be in (0, 1]")
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "lossless": self.lossless,
+            "max_accuracy_drop_pp": self.max_accuracy_drop_pp,
+            "min_identical_share": self.min_identical_share,
+            "evidence": self.evidence,
+        }
+
+
+LOSSLESS = QualityFloor(lossless=True)
+# The A2 / gate Q1 rule; int8 passed it (98.5% identical answers).
+Q1_LOSSY = QualityFloor(
+    lossless=False,
+    max_accuracy_drop_pp=1.0,
+    min_identical_share=0.95,
+    evidence=PHASE4_SCREEN,
+)
 
 
 @dataclass(frozen=True)
@@ -25,31 +102,33 @@ class ConfigurationSpec:
     id: ConfigurationId
     mode: ExecutionMode
     split_id: str | None
-    pipeline: str | None
     remote_path: str | None
     placement: str
     payload: str | None = None
+    quality: QualityFloor = LOSSLESS
 
     @property
-    def prepared_stage(self) -> str | None:
-        """Edge stage a run of this configuration alone would leave active."""
-
+    def option(self) -> Option:
         return {
-            ExecutionMode.EDGE: "text",
-            ExecutionMode.DISTRIBUTED: "vision",
-        }.get(self.mode)
+            ExecutionMode.EDGE: Option.EDGE,
+            ExecutionMode.CLOUD: Option.CLOUD,
+            ExecutionMode.DISTRIBUTED: Option.SPLIT,
+        }[self.mode]
+
+    @property
+    def lossless(self) -> bool:
+        return self.quality.lossless
 
 
-# The configurations the Phase 5-7 adaptive pipeline (selector, monitor,
-# trace evaluation) knows. G2 v2+ measures ALL_CONFIGURATIONS.
+# The configurations the adaptive pipeline (selector, monitor, trace
+# evaluation) knows by default; ALL_CONFIGURATIONS is the G2 v3 space.
 CONFIGURATIONS = (
     ConfigurationSpec(
-        ConfigurationId.EDGE_FULL, ExecutionMode.EDGE, None, None, None, "edge"
+        ConfigurationId.EDGE_FULL, ExecutionMode.EDGE, None, None, "edge"
     ),
     ConfigurationSpec(
         ConfigurationId.CLOUD_RAW_IMAGE,
         ExecutionMode.CLOUD,
-        None,
         None,
         "raw_image",
         "cloud",
@@ -58,7 +137,6 @@ CONFIGURATIONS = (
         ConfigurationId.DISTRIBUTED_PROJECTED,
         ExecutionMode.DISTRIBUTED,
         "projected",
-        "synchronous",
         "projected_synchronous",
         "distributed",
         "bf16",
@@ -67,24 +145,24 @@ CONFIGURATIONS = (
 ALL_CONFIGURATIONS = (
     *CONFIGURATIONS,
     ConfigurationSpec(
-        ConfigurationId.DISTRIBUTED_PROMPT_FIRST,
+        ConfigurationId.DISTRIBUTED_BF16_ZSTD,
         ExecutionMode.DISTRIBUTED,
         "projected",
-        "prompt_first",
-        "projected_prompt_first",
-        "distributed_prompt_first",
-        "bf16",
+        "projected_bf16_zstd",
+        "distributed_bf16_zstd",
+        "bf16_zstd",
     ),
     ConfigurationSpec(
         ConfigurationId.DISTRIBUTED_INT8,
         ExecutionMode.DISTRIBUTED,
         "projected",
-        "synchronous",
         "projected_int8",
         "distributed_int8",
         "int8",
+        Q1_LOSSY,
     ),
 )
+LOSSLESS_CONFIGURATIONS = tuple(spec for spec in ALL_CONFIGURATIONS if spec.lossless)
 SPEC_BY_ID = {spec.id: spec for spec in ALL_CONFIGURATIONS}
 SPEC_BY_PLACEMENT = {spec.placement: spec for spec in ALL_CONFIGURATIONS}
 

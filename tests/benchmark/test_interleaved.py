@@ -108,7 +108,6 @@ def _run(
     tmp_path: Path,
     *,
     policies: dict[str, ExecutionPolicy],
-    prepare: Any = None,
     resume: bool = False,
     max_failures: int = 0,
     **extra: Any,
@@ -127,7 +126,6 @@ def _run(
         repetitions=[1, 2],
         warmups=1,
         seed=5113,
-        prepare_stage=prepare,
         resume=resume,
         max_consecutive_failures=max_failures,
         **extra,
@@ -203,36 +201,18 @@ def test_parameters_reproduce_their_schedule_and_detect_tampering() -> None:
         verify_interleave_parameters(tampered)
 
 
-def test_runner_prepares_stage_untimed_and_writes_profile_ready_runs(
-    tmp_path: Path,
-) -> None:
+def test_runner_writes_profile_ready_runs(tmp_path: Path) -> None:
     log: list[str] = []
-    prepared: list[str] = []
-
-    def prepare(stage: str) -> float:
-        prepared.append(stage)
-        log.append(f"prepare:{stage}")
-        return 12.5
-
-    summary = _run(tmp_path, policies=_policies(log), prepare=prepare)
+    summary = _run(tmp_path, policies=_policies(log))
     assert summary["attempts"] == 3 * (1 + 2 * len(IDS))
     for placement in PLACEMENTS:
         rows = _journal(tmp_path, placement)
         assert len(rows) == 1 + 2 * len(IDS)
         assert all(row["status"] == "ok" for row in rows)
-        expected_stage = {"edge": "text", "distributed": "vision", "cloud": None}
-        assert {row["prepared_stage"] for row in rows} == {expected_stage[placement]}
-        assert {row["stage_prepare_ms"] for row in rows} == (
-            {None} if placement == "cloud" else {12.5}
-        )
+        # The retired stage hook leaves no fields behind (G2 v3 phase 5).
+        assert not any("stage_prepare_ms" in row for row in rows)
         assert summary["placements"][placement]["measured_attempts"] == 2 * len(IDS)
-    # Preparation happens immediately before its own placement's inference.
-    for index, entry in enumerate(log):
-        if entry == "prepare:text":
-            assert log[index + 1].startswith("edge:")
-        if entry == "prepare:vision":
-            assert log[index + 1].startswith("distributed:")
-    assert "cloud" not in "".join(prepared)
+    assert len(log) == 3 * (1 + 2 * len(IDS))
     profile = build_profile(
         run_dirs=[tmp_path / "run" / p for p in PLACEMENTS],
         specification=ROOT / "configs/profiles/local_fixture.json",

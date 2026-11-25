@@ -191,19 +191,6 @@ class MoondreamAdapter(ModelAdapter):
 
         return self._component_role
 
-    def activate_stage(self, stage: Literal["vision", "text"]) -> float:
-        """Make one stage device-resident ahead of a request; return its cost.
-
-        Interleaved benchmarks call this outside the timed region so each request
-        starts from the state a run of same-placement requests leaves behind.
-        Weights are resident, so every retained stage is ready and this
-        returns 0.0; the hook keeps ``stage_prepare_ms`` uniform across rows.
-        """
-
-        if stage not in ("vision", "text"):
-            raise ValueError(f"unknown stage: {stage}")
-        return 0.0
-
     def retain_only(self, role: Literal["vision", "text"]) -> None:
         """Irreversibly release the opposite stage after a full-model check."""
 
@@ -253,7 +240,6 @@ class MoondreamAdapter(ModelAdapter):
         request_id: str,
         prompt: str,
         projected: ProjectedVisionFeatures,
-        prepared_prompt_ids: tuple[int, ...] | None = None,
     ) -> InferenceResult:
         """Run only image prefill and language generation in the cloud stage."""
 
@@ -278,11 +264,7 @@ class MoondreamAdapter(ModelAdapter):
                 synchronize=self._synchronizer(self._text_device),
             )
             generation = measure_call(
-                lambda: self._generate_token_ids(
-                    prompt,
-                    image_prefill.value,
-                    prepared_prompt_ids=prepared_prompt_ids,
-                ),
+                lambda: self._generate_token_ids(prompt, image_prefill.value),
                 synchronize=self._synchronizer(self._text_device),
             )
             trace = generation.value
@@ -311,11 +293,7 @@ class MoondreamAdapter(ModelAdapter):
                 metrics=metrics,
             )
 
-    def generate_from_payload(
-        self,
-        request: TensorInferenceRequest,
-        prepared_prompt_ids: object | None = None,
-    ) -> InferenceResult:
+    def generate_from_payload(self, request: TensorInferenceRequest) -> InferenceResult:
         """Reconstruct a wire tensor without changing bits, then run text inference."""
 
         self._require_component("text", "full")
@@ -330,11 +308,6 @@ class MoondreamAdapter(ModelAdapter):
             request_id=request.request_id,
             prompt=request.prompt,
             projected=ProjectedVisionFeatures.from_tensor(deserialized.value),
-            prepared_prompt_ids=(
-                self._validate_prepared_prompt(prepared_prompt_ids)
-                if prepared_prompt_ids is not None
-                else None
-            ),
         )
         return InferenceResult(
             request_id=result.request_id,
@@ -570,26 +543,13 @@ class MoondreamAdapter(ModelAdapter):
         return sequence_length
 
     def prepare_prompt(self, prompt: str) -> tuple[int, ...]:
-        """Tokenize the pinned query template ahead of visual inference."""
+        """Tokenize the pinned query template (exact prompt token counts)."""
 
         self._require_component("text", "full")
         if not prompt.strip():
             raise ValueError("prompt must not be empty")
         with self._lock:
             return self._prepare_prompt_ids(prompt)
-
-    @staticmethod
-    def _validate_prepared_prompt(value: object) -> tuple[int, ...]:
-        if (
-            not isinstance(value, tuple)
-            or not value
-            or any(
-                not isinstance(token, int) or isinstance(token, bool) or token < 0
-                for token in value
-            )
-        ):
-            raise ValueError("prepared prompt must contain non-negative token IDs")
-        return value
 
     def _prepare_prompt_ids(self, prompt: str) -> tuple[int, ...]:
         tokenizer_config = self._core.config.tokenizer
@@ -607,21 +567,11 @@ class MoondreamAdapter(ModelAdapter):
         )
         return tuple(prompt_ids)
 
-    def _generate_token_ids(
-        self,
-        prompt: str,
-        position: int,
-        *,
-        prepared_prompt_ids: tuple[int, ...] | None = None,
-    ) -> _GenerationTrace:
+    def _generate_token_ids(self, prompt: str, position: int) -> _GenerationTrace:
         torch = self._runtime.torch
         tokenizer_config = self._core.config.tokenizer
         prepare_started_ns = perf_counter_ns()
-        prompt_ids = (
-            prepared_prompt_ids
-            if prepared_prompt_ids is not None
-            else self._prepare_prompt_ids(prompt)
-        )
+        prompt_ids = self._prepare_prompt_ids(prompt)
         prompt_tensor = torch.tensor(
             [prompt_ids], device=self._text_device, dtype=torch.long
         )

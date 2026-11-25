@@ -1,7 +1,7 @@
 """G4 on the G2 v2+ campaign: the frozen r2 selector against the measured oracle.
 
 docs/predictor-v2/g4-specification.md fixes every rule here. The selector is
-``scheduler.selector.select`` over ``ALL_CONFIGURATIONS`` (or the four
+``scheduler.selector.select`` over the pilot's five configurations (or the four
 lossless ones), fed with frozen ``r2_component`` predictions; no measured
 outcome enters a decision. The measured oracle is the configuration with the
 lowest observed latency in the same request-cell, used only afterwards.
@@ -17,6 +17,7 @@ from pathlib import Path
 from statistics import mean, median
 from typing import Any
 
+from adaptive_vlm.config import ExecutionMode
 from adaptive_vlm.prediction.r2.models import Calibration, predict
 from adaptive_vlm.prediction.r2.units import (
     CONFIGURATIONS,
@@ -27,8 +28,9 @@ from adaptive_vlm.prediction.r2.units import (
 from adaptive_vlm.prediction.v1.calibration import percentile
 from adaptive_vlm.prediction.v1.predictor import Prediction
 from adaptive_vlm.scheduler.configuration import (
-    ALL_CONFIGURATIONS,
+    SPEC_BY_ID,
     CapabilityStatus,
+    ConfigurationId,
     ConfigurationSpec,
 )
 from adaptive_vlm.scheduler.selector import (
@@ -42,7 +44,23 @@ SEED = 1707
 RESAMPLES = 2000
 MEDIAN_RELATIVE_REGRET_LIMIT = 10.0
 MIN_COMPLETE_BLOCKS = 10
-LOSSLESS = tuple(s for s in ALL_CONFIGURATIONS if s.payload != "int8")
+# The pilot's five configurations, in r2's order: r2 replays pilot records,
+# which include the retired prompt_first split.
+PILOT_CONFIGURATIONS = (
+    SPEC_BY_ID[ConfigurationId.EDGE_FULL],
+    SPEC_BY_ID[ConfigurationId.CLOUD_RAW_IMAGE],
+    SPEC_BY_ID[ConfigurationId.DISTRIBUTED_PROJECTED],
+    ConfigurationSpec(
+        ConfigurationId.DISTRIBUTED_PROMPT_FIRST,
+        ExecutionMode.DISTRIBUTED,
+        "projected",
+        "projected_prompt_first",
+        "distributed_prompt_first",
+        "bf16",
+    ),
+    SPEC_BY_ID[ConfigurationId.DISTRIBUTED_INT8],
+)
+LOSSLESS = tuple(spec for spec in PILOT_CONFIGURATIONS if spec.lossless)
 STATIC = ("edge/full", "cloud/raw_image", "distributed/projected/int8")
 
 
@@ -135,7 +153,7 @@ def candidate_prediction(
 def decide(
     calibration: Calibration,
     inputs: UnitInputs,
-    configurations: tuple[ConfigurationSpec, ...] = ALL_CONFIGURATIONS,
+    configurations: tuple[ConfigurationSpec, ...] = PILOT_CONFIGURATIONS,
 ) -> SelectionDecision:
     snapshots = tuple(
         CandidateSnapshot(
@@ -236,7 +254,7 @@ def evaluate_decisions(
             "observed_ms": observed,
         }
         for name, configurations in (
-            ("selector", ALL_CONFIGURATIONS),
+            ("selector", PILOT_CONFIGURATIONS),
             ("lossless", LOSSLESS),
         ):
             decision = decide(calibration, inputs, configurations)

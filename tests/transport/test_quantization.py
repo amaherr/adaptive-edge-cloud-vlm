@@ -127,7 +127,6 @@ def _tensor_frame(metadata_extra: dict[str, object], payload: bytes) -> Frame:
             "shape": [2, 4],
             "byte_order": sys.byteorder,
             "layout": "contiguous",
-            "pipeline": "synchronous",
             **metadata_extra,
         },
         payload,

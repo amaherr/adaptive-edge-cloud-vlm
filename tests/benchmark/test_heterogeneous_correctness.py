@@ -112,7 +112,6 @@ def evidence(tmp_path: Path) -> tuple[FrozenManifest, dict[str, Path], Path, Pat
             run_dir=directory,
             warmups=1,
             repetitions=3,
-            pipeline="synchronous",
         )
         dirs[mode.value] = directory
     plan = json.loads((dirs["edge"] / "plan.json").read_text())

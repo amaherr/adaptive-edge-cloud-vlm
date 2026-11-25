@@ -85,7 +85,6 @@ def _campaign(tmp_path: Path) -> tuple[list[Path], Path]:
             run_dir=run_dir,
             warmups=1,
             repetitions=1,
-            pipeline="synchronous",
         )
         dirs.append(run_dir)
     spec = ROOT / "configs/profiles/local_fixture.json"

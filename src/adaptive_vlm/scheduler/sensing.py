@@ -5,7 +5,12 @@ decision it senses:
 
 - **cloud load** from the server's own GPU telemetry, which the health
   response carries (the server's cached background sample): C2 when the GPU
-  power is at or above a threshold fixed on training data;
+  power is at or above a threshold fixed on training data. G2 v3 adds ordered
+  rules for further levels (C3, the tenant load Q), each a threshold on one
+  sensed cloud reading, checked before the C2 power rule;
+- **cloud queue and tenant load**: the server's model-request queue length,
+  the number of processes computing on the cloud GPU (the server, load
+  workers and tenants) and its used memory (resident tenant models);
 - **edge load** from a short timing probe on the edge GPU: L1 when the probe
   takes at least a threshold fixed by the pilot rule;
 - **network** uplink goodput and RTT from the latest periodic active probe
@@ -21,11 +26,38 @@ import math
 import threading
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 from adaptive_vlm.timing import perf_counter_ns
+
+# Cloud readings a level rule may test, by their server-state names.
+CLOUD_READINGS = (
+    "gpu_power_w",
+    "gpu_utilization_percent",
+    "gpu_memory_used_mib",
+    "gpu_compute_processes",
+    "queue_length",
+)
+CLOUD_RULE_LEVELS = ("C2", "C3", "Q")
+
+
+@dataclass(frozen=True)
+class CloudLevelRule:
+    """``level`` when the sensed ``reading`` is at or above ``threshold``."""
+
+    level: str
+    reading: str
+    threshold: float
+
+    def __post_init__(self) -> None:
+        if self.level not in CLOUD_RULE_LEVELS:
+            raise ValueError(f"cloud rule level must be one of {CLOUD_RULE_LEVELS}")
+        if self.reading not in CLOUD_READINGS:
+            raise ValueError(f"cloud rule reading must be one of {CLOUD_READINGS}")
+        if not math.isfinite(self.threshold) or self.threshold < 0:
+            raise ValueError("cloud rule threshold must be finite and non-negative")
 
 
 @dataclass(frozen=True)
@@ -40,6 +72,9 @@ class SensingConfig:
     # Amendment A4b: cloud state comes from a background sampler, never from a
     # probe on the decision path.
     cloud_poll_interval_s: float = 1.0
+    # G2 v3: rules checked in order before the C2 power rule; the first match
+    # names the level. Thresholds are fixed on training data (phase 10).
+    cloud_rules: tuple[CloudLevelRule, ...] = field(default=())
 
     def __post_init__(self) -> None:
         for name in ("cloud_power_threshold_w", "edge_probe_threshold_ms"):
@@ -61,10 +96,15 @@ class SensingConfig:
         if raw.get("schema") != "g5-sensing":
             raise ValueError("not a G5 sensing configuration")
         fields = {k: raw[k] for k in cls.__dataclass_fields__ if k in raw}
+        fields["cloud_rules"] = tuple(
+            CloudLevelRule(**rule) for rule in raw.get("cloud_rules", ())
+        )
         return cls(**fields), hashlib.sha256(content).hexdigest()
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        value = asdict(self)
+        value["cloud_rules"] = [asdict(rule) for rule in self.cloud_rules]
+        return value
 
 
 @dataclass(frozen=True)
@@ -76,6 +116,9 @@ class SensedState:
     cloud_utilization_percent: float | None
     cloud_state_age_s: float | None
     cloud_state_source: str
+    cloud_queue_length: int | None
+    cloud_compute_processes: int | None
+    cloud_memory_used_mib: float | None
     uplink_bps: float
     rtt_ms: float
     sensing_ms: float
@@ -84,25 +127,36 @@ class SensedState:
         return {f"adaptive_sensed_{k}": v for k, v in asdict(self).items()}
 
 
+def cloud_reading(state: Mapping[str, Any] | None, name: str) -> float | None:
+    """One finite numeric reading of the cloud state, else None."""
+
+    value = (state or {}).get(name)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value) if math.isfinite(value) else None
+
+
 def classify_cloud(
     state: Mapping[str, Any] | None, config: SensingConfig
 ) -> tuple[str, float | None, float | None, float | None, str]:
-    """C2 iff the reported GPU power reaches the threshold.
+    """The first matching G2 v3 rule's level, else C2 iff the GPU power
+    reaches the threshold.
 
     Without a usable power reading the cloud is taken as unloaded (C0) and the
-    source says so; the analysis counts these cases.
+    source says so; the analysis counts these cases. A rule whose reading is
+    missing does not match.
     """
 
     if not state:
         return "C0", None, None, None, "missing"
-    power = state.get("gpu_power_w")
-    utilization = state.get("gpu_utilization_percent")
-    age = state.get("sample_age_s")
-    number = (int, float)
-    power_value = float(power) if isinstance(power, number) else None
-    util_value = float(utilization) if isinstance(utilization, number) else None
-    age_value = float(age) if isinstance(age, number) else None
-    if power_value is None or not math.isfinite(power_value):
+    power_value = cloud_reading(state, "gpu_power_w")
+    util_value = cloud_reading(state, "gpu_utilization_percent")
+    age_value = cloud_reading(state, "sample_age_s")
+    for rule in config.cloud_rules:
+        value = cloud_reading(state, rule.reading)
+        if value is not None and value >= rule.threshold:
+            return rule.level, power_value, util_value, age_value, "health_server_state"
+    if power_value is None:
         return "C0", None, util_value, age_value, "no_power_reading"
     level = "C2" if power_value >= config.cloud_power_threshold_w else "C0"
     return level, power_value, util_value, age_value, "health_server_state"
@@ -138,9 +192,10 @@ class Sensor:
     def sense(self) -> SensedState:
         started = self.clock_ns()
         probe_ms = float(self.edge_probe())
-        cloud, power, utilization, age, source = classify_cloud(
-            self.cloud_state(), self.config
-        )
+        state = self.cloud_state()
+        cloud, power, utilization, age, source = classify_cloud(state, self.config)
+        queue = cloud_reading(state, "queue_length")
+        processes = cloud_reading(state, "gpu_compute_processes")
         return SensedState(
             edge_load=classify_edge(probe_ms, self.config),
             cloud_load=cloud,
@@ -149,6 +204,9 @@ class Sensor:
             cloud_utilization_percent=utilization,
             cloud_state_age_s=age,
             cloud_state_source=source,
+            cloud_queue_length=None if queue is None else int(queue),
+            cloud_compute_processes=None if processes is None else int(processes),
+            cloud_memory_used_mib=cloud_reading(state, "gpu_memory_used_mib"),
             uplink_bps=self.network[0],
             rtt_ms=self.network[1],
             sensing_ms=(self.clock_ns() - started) / 1_000_000,

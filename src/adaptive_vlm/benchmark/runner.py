@@ -155,7 +155,6 @@ def run_benchmark(
     run_dir: Path,
     warmups: int,
     repetitions: int,
-    pipeline: str,
     payload: str | None = None,
     resume: bool = False,
     max_consecutive_failures: int = 0,
@@ -180,7 +179,6 @@ def run_benchmark(
         "model_contract_sha256": model_contract_fingerprint(config.model),
         "dataset_manifest_sha256": manifest.sha256,
         "mode": policy.mode.value,
-        "pipeline": pipeline,
         "schedule": [trial.to_dict() for trial in schedule],
     }
     if payload is not None:

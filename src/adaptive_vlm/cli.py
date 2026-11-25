@@ -25,7 +25,7 @@ from adaptive_vlm.commands.interleaved import (
     run_interleaved_benchmark_command,
 )
 from adaptive_vlm.config import ConfigError, ExecutionMode
-from adaptive_vlm.scheduler.configuration import ConfigurationId
+from adaptive_vlm.scheduler.configuration import CONFIGURATIONS
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -89,11 +89,6 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_parser.add_argument("--offline", action="store_true")
     benchmark_parser.add_argument("--warmups", type=int)
     benchmark_parser.add_argument("--repetitions", type=int)
-    benchmark_parser.add_argument(
-        "--pipeline",
-        choices=("synchronous", "prompt_first"),
-        default="synchronous",
-    )
     benchmark_parser.add_argument(
         "--payload",
         choices=("bf16", "int8"),
@@ -201,7 +196,7 @@ def build_parser() -> argparse.ArgumentParser:
     adaptive_parser.add_argument(
         "--configuration-id",
         required=True,
-        choices=tuple(item.value for item in ConfigurationId),
+        choices=tuple(spec.id.value for spec in CONFIGURATIONS),
     )
     adaptive_parser.add_argument("--artifact-manifest", type=Path)
     adaptive_parser.add_argument("--cache-dir", default=Path(".model-cache"), type=Path)
@@ -332,12 +327,6 @@ def build_parser() -> argparse.ArgumentParser:
     distributed_parser.add_argument("--prompt", required=True)
     distributed_parser.add_argument("--request-id", default="distributed-0001")
     distributed_parser.add_argument("--vision-device", default="cpu")
-    distributed_parser.add_argument(
-        "--pipeline",
-        choices=("synchronous", "prompt_first"),
-        default="synchronous",
-        help="Send the prompt ahead of vision encoding when prompt_first is selected",
-    )
     distributed_parser.add_argument("--offline", action="store_true")
     distributed_parser.add_argument("--output-dir", type=Path)
     distributed_parser.add_argument("-v", "--verbose", action="store_true")
@@ -469,7 +458,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 prompt=args.prompt,
                 request_id=args.request_id,
                 vision_device=args.vision_device,
-                pipeline=args.pipeline,
                 offline=args.offline,
                 output_dir=args.output_dir,
                 verbose=args.verbose,

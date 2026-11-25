@@ -47,8 +47,6 @@ class MessageType(StrEnum):
     CAPABILITY_RESPONSE = "capability_response"
     INFERENCE_REQUEST = "inference_request"
     INFERENCE_RESPONSE = "inference_response"
-    PROMPT_REQUEST = "prompt_request"
-    PROMPT_RESPONSE = "prompt_response"
     TENSOR_REQUEST = "tensor_request"
     WARMUP_REQUEST = "warmup_request"
     WARMUP_RESPONSE = "warmup_response"
@@ -283,7 +281,6 @@ def _validate_message(frame: Frame) -> None:
         allowed = {
             "raw_image",
             "projected_synchronous",
-            "projected_prompt_first",
             "projected_int8",
             "projected_bf16_zstd",
             "projected_lossy",
@@ -328,25 +325,6 @@ def _validate_message(frame: Frame) -> None:
         ):
             raise ProtocolError("response metrics are invalid")
         _require_empty_payload(frame)
-    elif frame.message_type is MessageType.PROMPT_REQUEST:
-        _require_keys(metadata, {"prompt", "model_fingerprint"})
-        prompt = _require_type(metadata, "prompt", str)
-        if not prompt.strip() or len(prompt) > MAX_PROMPT_CHARACTERS:
-            raise ProtocolError("prompt is empty or too long")
-        _require_fingerprint(metadata)
-        _require_empty_payload(frame)
-    elif frame.message_type is MessageType.PROMPT_RESPONSE:
-        _require_keys(metadata, {"accepted", "model_fingerprint", "prompt_prepare_ms"})
-        _require_type(metadata, "accepted", bool)
-        _require_fingerprint(metadata)
-        prepare_ms = metadata.get("prompt_prepare_ms")
-        if (
-            not isinstance(prepare_ms, (int, float))
-            or isinstance(prepare_ms, bool)
-            or prepare_ms < 0
-        ):
-            raise ProtocolError("prompt_prepare_ms must be non-negative")
-        _require_empty_payload(frame)
     elif frame.message_type is MessageType.TENSOR_REQUEST:
         _validate_tensor_request(frame)
     elif frame.message_type is MessageType.WARMUP_REQUEST:
@@ -379,7 +357,6 @@ def _validate_tensor_request(frame: Frame) -> None:
         "byte_order",
         "layout",
         "nbytes",
-        "pipeline",
     }
     # Unquantized, uncoded frames keep the original field set exactly.
     _require_keys(metadata, keys | ({"quantization", "codec"} & set(metadata)))
@@ -396,9 +373,6 @@ def _validate_tensor_request(frame: Frame) -> None:
     if not prompt.strip() or len(prompt) > MAX_PROMPT_CHARACTERS:
         raise ProtocolError("prompt is empty or too long")
     _require_fingerprint(metadata)
-    pipeline = _require_type(metadata, "pipeline", str)
-    if pipeline not in {"synchronous", "prompt_first"}:
-        raise ProtocolError("tensor pipeline is unsupported")
     shape = _require_type(metadata, "shape", list)
     if not 1 <= len(shape) <= 8 or any(
         not isinstance(size, int) or isinstance(size, bool) or size <= 0

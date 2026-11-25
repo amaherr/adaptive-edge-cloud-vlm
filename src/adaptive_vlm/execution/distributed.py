@@ -1,10 +1,9 @@
-"""Edge-vision/cloud-language execution with optional prompt-first overlap."""
+"""Edge-vision/cloud-language execution: the split configurations."""
 
 from __future__ import annotations
 
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
-from typing import Protocol, cast
+from typing import Protocol
 
 from adaptive_vlm.config import ExecutionMode, TransportConfig
 from adaptive_vlm.contracts import InferenceRequest, InferenceResult, MetricValue
@@ -16,18 +15,12 @@ from adaptive_vlm.execution.remote import (
     check_remote_capabilities,
     check_remote_health,
     parse_inference_response,
-    validate_response,
 )
 from adaptive_vlm.models.base import ModelMetadata
 from adaptive_vlm.models.features import VisionEncoding
 from adaptive_vlm.timing import perf_counter_ns
 from adaptive_vlm.transport.codecs import BF16_PLANES_ZSTD, get_codec
-from adaptive_vlm.transport.protocol import (
-    PROTOCOL_PERSISTENT,
-    Frame,
-    MessageType,
-    ProtocolError,
-)
+from adaptive_vlm.transport.protocol import PROTOCOL_PERSISTENT, Frame, MessageType
 from adaptive_vlm.transport.quantization import quantize_int8_rows, timed
 from adaptive_vlm.transport.tensors import TensorPayload
 
@@ -52,13 +45,10 @@ class DistributedExecutionPolicy(ExecutionPolicy):
         transport: TransportConfig,
         model: ModelMetadata,
         tensor_serializer: TensorSerializer = TensorPayload.from_torch,
-        pipeline: str = "synchronous",
         payload_format: str = "bf16",
     ) -> None:
         if encoder.component_role not in {"vision", "full"}:
             raise ValueError("distributed edge adapter must retain vision")
-        if pipeline not in {"synchronous", "prompt_first"}:
-            raise ValueError(f"unsupported distributed pipeline: {pipeline}")
         coded = payload_format == "bf16_zstd" or payload_format.startswith(LOSSY_PREFIX)
         if payload_format not in PAYLOAD_FORMATS and not coded:
             raise ValueError(f"unsupported payload format: {payload_format}")
@@ -77,15 +67,10 @@ class DistributedExecutionPolicy(ExecutionPolicy):
         self._transport = transport
         self._model = model
         self._tensor_serializer = tensor_serializer
-        self._pipeline = pipeline
 
     @property
     def mode(self) -> ExecutionMode:
         return ExecutionMode.DISTRIBUTED
-
-    @property
-    def pipeline(self) -> str:
-        return self._pipeline
 
     @property
     def payload_format(self) -> str:
@@ -102,16 +87,7 @@ class DistributedExecutionPolicy(ExecutionPolicy):
 
     def infer(self, request: InferenceRequest) -> InferenceResult:
         started_ns = perf_counter_ns()
-        prompt_metrics: dict[str, MetricValue] = {}
-        if self._pipeline == "prompt_first":
-            # Send text before local vision starts so cloud tokenization can
-            # proceed while the edge encoder is busy.
-            with ThreadPoolExecutor(max_workers=1) as executor:
-                prompt_future = executor.submit(self._prepare_remote_prompt, request)
-                encoding = self._encoder.encode_projected(request)
-                prompt_metrics = prompt_future.result()
-        else:
-            encoding = self._encoder.encode_projected(request)
+        encoding = self._encoder.encode_projected(request)
 
         serialization_started_ns = perf_counter_ns()
         tensor = self._tensor_serializer(encoding.projected.tensor)
@@ -127,7 +103,6 @@ class DistributedExecutionPolicy(ExecutionPolicy):
         metadata: dict[str, object] = {
             "prompt": request.prompt,
             "model_fingerprint": self._model.fingerprint,
-            "pipeline": self._pipeline,
             **tensor.metadata(),
         }
         payload = tensor.data
@@ -152,14 +127,7 @@ class DistributedExecutionPolicy(ExecutionPolicy):
             model_fingerprint=self._model.fingerprint,
         )
 
-        prompt_request_bytes = cast(
-            int, prompt_metrics.get("prompt_request_wire_bytes", 0)
-        )
-        prompt_response_bytes = cast(
-            int, prompt_metrics.get("prompt_response_wire_bytes", 0)
-        )
         metrics: dict[str, MetricValue] = dict(encoding.metrics)
-        metrics.update(prompt_metrics)
         metrics.update(remote.metrics)
         metrics.update(
             {
@@ -171,16 +139,11 @@ class DistributedExecutionPolicy(ExecutionPolicy):
                 "client_end_to_end_ms": (perf_counter_ns() - started_ns) / 1_000_000,
                 "request_wire_bytes": exchange.request_wire_bytes,
                 "response_wire_bytes": exchange.response_wire_bytes,
-                "total_request_wire_bytes": exchange.request_wire_bytes
-                + prompt_request_bytes,
-                "total_response_wire_bytes": exchange.response_wire_bytes
-                + prompt_response_bytes,
+                "total_request_wire_bytes": exchange.request_wire_bytes,
+                "total_response_wire_bytes": exchange.response_wire_bytes,
                 "total_wire_bytes": exchange.request_wire_bytes
-                + exchange.response_wire_bytes
-                + prompt_request_bytes
-                + prompt_response_bytes,
+                + exchange.response_wire_bytes,
                 "projected_payload_bytes": len(payload),
-                "distributed_pipeline": self._pipeline,
                 "payload_format": self._payload_format,
                 "request_metadata_and_framing_bytes": (
                     exchange.request_wire_bytes - len(payload)
@@ -205,33 +168,3 @@ class DistributedExecutionPolicy(ExecutionPolicy):
             output_token_ids=remote.output_token_ids,
             metrics=metrics,
         )
-
-    def _prepare_remote_prompt(
-        self, request: InferenceRequest
-    ) -> dict[str, MetricValue]:
-        started_ns = perf_counter_ns()
-        exchange = self._exchange(
-            Frame(
-                version=self._transport.protocol_version,
-                message_type=MessageType.PROMPT_REQUEST,
-                request_id=request.request_id,
-                metadata={
-                    "prompt": request.prompt,
-                    "model_fingerprint": self._model.fingerprint,
-                },
-            ),
-        )
-        response = exchange.response
-        validate_response(response, request.request_id)
-        if response.message_type is not MessageType.PROMPT_RESPONSE:
-            raise ProtocolError("server returned a non-prompt response")
-        if response.metadata["model_fingerprint"] != self._model.fingerprint:
-            raise ProtocolError("prompt response model fingerprint differs")
-        if response.metadata["accepted"] is not True:
-            raise ProtocolError("server did not accept prompt preparation")
-        return {
-            "prompt_round_trip_ms": (perf_counter_ns() - started_ns) / 1_000_000,
-            "prompt_request_wire_bytes": exchange.request_wire_bytes,
-            "prompt_response_wire_bytes": exchange.response_wire_bytes,
-            "server_prompt_prepare_ms": response.metadata["prompt_prepare_ms"],
-        }

@@ -14,11 +14,13 @@ Every duration ends in `_ms` and uses a monotonic clock. Bytes are exact binary 
 | `edge_vision_ms`, `edge_projector_ms` | Timed calls inside the edge vision graph. Their sum excludes preprocessing and other vision work. |
 | `edge_total_ms` | Edge-only model call duration, or the complete edge vision call for distributed mode. |
 | `serialization_ms`, `deserialization_ms` | Projected tensor serialization on the edge and tensor reconstruction on the server. |
+| `codec_encode_ms`, `codec_decode_ms` | Edge coding after serialization (int8 quantization, or a codec such as `bf16-planes-zstd-v1`) and its inverse on the server, which lies inside `server_processing_ms`. Null for uncoded bf16 (`uncoded_bf16_payload`) and for configurations without a tensor (`no_tensor_payload`). |
 | `network_exchange_ms` | Client TCP connect, send, server processing, response receipt and frame decoding. It **contains** `server_processing_ms`; do not add both. |
 | `network_connect_ms`, `network_send_ms`, `network_receive_ms` | Subintervals of the exchange. Send includes frame encoding and `sendall`; receive includes waiting for inference and response frame decoding. |
 | `server_processing_ms` | Server handler duration after receiving a full frame through model execution and response object creation. TCP accept queue, full frame receive, and response socket send are outside it. |
+| `server_queue_at_arrival` | Model requests waiting for or holding the server's model when this request arrived. A single client always sees 0; it is an outcome, never a predictor input. |
 | `transport_residual_ms` | `network_exchange_ms - server_processing_ms`. This contains client/server framing, transfer, connection and any unobserved queue time. A negative result is reported as a measurement issue, never clipped. |
-| `prompt_prepare_ms` | Prompt tokenization and prompt tensor creation (or tensor creation only if `prompt_first` supplied prepared IDs). |
+| `prompt_prepare_ms` | Prompt tokenization and prompt tensor creation. |
 | `prompt_prefill_ms` | Model prompt prefill, including its first predicted token. |
 | `decode_ms` | Remaining token loop, ending with device synchronization where applicable. `decode_steps` remains in `raw_metrics`. |
 | `image_prefill_ms` | Explicit projected-feature image prefill for edge/distributed. All-cloud uses `image_encode_and_prefill_ms`, a combined pinned-model operation. |

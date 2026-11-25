@@ -98,7 +98,6 @@ def _evidence(tmp_path: Path, mismatch: str | None = None) -> dict[str, Path]:
         run_dir=tmp_path / "control",
         warmups=1,
         repetitions=3,
-        pipeline="synchronous",
     )
     paths["control"] = tmp_path / "control"
     return paths
@@ -165,7 +164,6 @@ def test_bundle_with_an_int8_control_binds_its_outputs(tmp_path: Path) -> None:
         run_dir=tmp_path / "control-int8",
         warmups=1,
         repetitions=3,
-        pipeline="synchronous",
         payload="int8",
     )
     common = {
@@ -212,7 +210,7 @@ def test_bundle_with_an_int8_control_binds_its_outputs(tmp_path: Path) -> None:
         "edge": rows("answer"),
         "cloud": rows("answer"),
         "distributed": rows("answer"),
-        "distributed_prompt_first": rows("answer"),
+        "distributed_bf16_zstd": rows("answer"),
         "distributed_int8": rows("answer8"),
     }
     expected = {

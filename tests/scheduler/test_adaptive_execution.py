@@ -276,7 +276,6 @@ def test_mixed_run_matches_fixed_controls(
             run_dir=directory,
             warmups=1,
             repetitions=1,
-            pipeline="synchronous",
         )
         fixed_dirs.append(directory)
     adaptive_dir = tmp_path / "adaptive"

@@ -2,8 +2,9 @@
 
 Sources, all read outside the timed region:
 
-* ``NvmlReader``: GPU clocks, temperature, power, utilization, memory and
-  clock-event reasons through the NVIDIA management library (ctypes, no extra
+* ``NvmlReader``: GPU clocks, temperature, power, utilization, memory,
+  clock-event reasons and the number of compute processes (the server, load
+  workers and tenants) through the NVIDIA management library (ctypes, no extra
   dependency). Unsupported queries (a vGPU reports no temperature or power)
   are recorded as None.
 * ``host_memory_snapshot``: Linux available memory and swap use.
@@ -27,6 +28,8 @@ from adaptive_vlm.contracts import MetricValue
 
 Snapshot = dict[str, MetricValue]
 _MIB = 1024 * 1024
+_NVML_SUCCESS = 0
+_NVML_INSUFFICIENT_SIZE = 7
 
 
 class NvmlUnavailable(RuntimeError):
@@ -118,7 +121,29 @@ class NvmlReader:
             if call is not None and not call(self._handle, ctypes.byref(reasons))
             else None
         )
+        state["gpu_compute_processes"] = self._compute_processes()
         return state
+
+    def _compute_processes(self) -> int | None:
+        """How many processes hold a compute context on the GPU.
+
+        A count-only query (no process array), so no struct layout is assumed:
+        NVML answers "insufficient size" and sets the count when there are any.
+        """
+
+        nvml = self._nvml
+        call = (
+            getattr(nvml, "nvmlDeviceGetComputeRunningProcesses_v3", None)
+            or getattr(nvml, "nvmlDeviceGetComputeRunningProcesses_v2", None)
+            or getattr(nvml, "nvmlDeviceGetComputeRunningProcesses", None)
+        )
+        if call is None:
+            return None
+        count = ctypes.c_uint(0)
+        result = call(self._handle, ctypes.byref(count), None)
+        if result not in (_NVML_SUCCESS, _NVML_INSUFFICIENT_SIZE):
+            return None
+        return int(count.value)
 
 
 def nvml_usable(index: int = 0, *, timeout: float = 30.0) -> bool:

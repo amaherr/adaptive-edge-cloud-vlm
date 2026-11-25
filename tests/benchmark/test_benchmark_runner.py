@@ -83,7 +83,6 @@ def test_runner_records_failures_and_resumes_without_duplicate_trials(
         run_dir=run_dir,
         warmups=1,
         repetitions=2,
-        pipeline="synchronous",
     )
     summary = run_benchmark(**kwargs)
     assert summary["measured_attempts"] == 4
@@ -131,7 +130,6 @@ def test_resume_rejects_mismatched_plan(tmp_path: Path) -> None:
         run_dir=tmp_path / "run",
         warmups=0,
         repetitions=1,
-        pipeline="synchronous",
     )
     run_benchmark(**kwargs)
     with pytest.raises(ValueError, match="plan"):
@@ -156,7 +154,6 @@ def test_resume_recovers_torn_append_but_rejects_committed_corruption(
         run_dir=tmp_path / "run",
         warmups=0,
         repetitions=1,
-        pipeline="synchronous",
     )
     run_benchmark(**kwargs)
     path = tmp_path / "run/requests.jsonl"
@@ -188,7 +185,6 @@ def test_failure_circuit_breaker_saves_attempt_before_stopping(tmp_path: Path) -
         run_dir=tmp_path / "run",
         warmups=0,
         repetitions=2,
-        pipeline="synchronous",
         max_consecutive_failures=1,
     )
     with pytest.raises(RuntimeError, match="attempts are saved"):
@@ -236,7 +232,7 @@ runner.run_benchmark(
     run_manifest=create_run_manifest(config, {},
                                     dataset_manifest_sha256=manifest.sha256),
     run_dir=Path(sys.argv[3]), warmups=1, repetitions=3,
-    pipeline="synchronous", resume=sys.argv[4] == "resume",
+    resume=sys.argv[4] == "resume",
 )
 """)
     directory = tmp_path / "killed-run"
@@ -282,7 +278,6 @@ def test_resume_rejects_changed_duration_clock(tmp_path: Path) -> None:
         run_dir=tmp_path / "run",
         warmups=0,
         repetitions=1,
-        pipeline="synchronous",
     )
     run_benchmark(**kwargs)
     raw = tmp_path / "run/requests.jsonl"

@@ -16,7 +16,6 @@ import os
 import sys
 import time
 from dataclasses import dataclass
-from typing import Literal
 
 from adaptive_vlm.contracts import InferenceRequest, InferenceResult, MetricValue
 from adaptive_vlm.models.base import ModelAdapter, ModelMetadata
@@ -109,8 +108,6 @@ class FakeModelAdapter(ModelAdapter):
     )
 
     def __init__(self) -> None:
-        self.active_stage: str | None = None
-        self.stage_activations: list[str] = []
         self.delay_s = float(os.environ.get(DELAY_ENVIRONMENT, "0")) / 1000
         if self.delay_s < 0:
             raise ValueError(f"{DELAY_ENVIRONMENT} must be non-negative")
@@ -118,16 +115,6 @@ class FakeModelAdapter(ModelAdapter):
     @property
     def metadata(self) -> ModelMetadata:
         return self._metadata
-
-    def activate_stage(self, stage: Literal["vision", "text"]) -> float:
-        """Record stage changes so tests can check preparation order; no cost."""
-
-        if stage not in ("vision", "text"):
-            raise ValueError(f"unknown stage: {stage}")
-        if self.active_stage != stage:
-            self.stage_activations.append(stage)
-            self.active_stage = stage
-        return 0.0
 
     def generate(self, request: InferenceRequest) -> InferenceResult:
         if not request.image_path.is_file():
@@ -184,23 +171,15 @@ class FakeModelAdapter(ModelAdapter):
         )
 
     def prepare_prompt(self, prompt: str) -> tuple[int, ...]:
-        """Prompt-first preparation: deterministic stand-in token IDs."""
+        """Deterministic stand-in prompt token IDs (exact token counts)."""
 
         if not prompt.strip():
             raise ValueError("prompt must not be empty")
         return tuple(range(fake_prompt_tokens(prompt)))
 
-    def generate_from_payload(
-        self,
-        request: TensorInferenceRequest,
-        prepared_prompt_ids: object | None = None,
-    ) -> InferenceResult:
-        """Cloud half of a fake distributed request (prompt-first gives the same)."""
+    def generate_from_payload(self, request: TensorInferenceRequest) -> InferenceResult:
+        """Cloud half of a fake distributed request."""
 
-        if prepared_prompt_ids is not None and prepared_prompt_ids != (
-            self.prepare_prompt(request.prompt)
-        ):
-            raise ValueError("prepared prompt differs from the request prompt")
         started_ns = perf_counter_ns()
         time.sleep(self.delay_s)
         digest = hashlib.sha256(request.tensor.data[:32])

@@ -98,7 +98,6 @@ def test_version_2_messages_validate() -> None:
         "dtype": "bfloat16",
         "byte_order": "little",
         "layout": "contiguous",
-        "pipeline": "synchronous",
         "codec": "bf16-planes-zstd-v1",
         "nbytes": 3,
     }

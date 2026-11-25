@@ -50,7 +50,8 @@ def test_grid_matches_the_protocol_counts_and_order_rules() -> None:
     assert len(order) == 196 == len({b.subblock_id for b in order})
     assert all(a.cell_id != b.cell_id for a, b in itertools.pairwise(order))
     assert sum(b.task == "long" for b in order) == 20
-    assert grid.expected_attempts() == {"measured": 43200, "warmups": 980}
+    # Four of the pilot's five configurations (prompt_first retired).
+    assert grid.expected_attempts() == {"measured": 34560, "warmups": 784}
     short_only = {
         "measured": sum(
             len(split[f"{b.condition.split}_request_ids"]) * len(grid.configurations)
@@ -58,7 +59,7 @@ def test_grid_matches_the_protocol_counts_and_order_rules() -> None:
             if b.task == "short"
         )
     }
-    assert short_only == {"measured": 40800}
+    assert short_only == {"measured": 32640}  # 40,800 with prompt_first
     assert [b.subblock_id for b in order] == [
         b.subblock_id for b in load_grid(GRID).execution_order()
     ]

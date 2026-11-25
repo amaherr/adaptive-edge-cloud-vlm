@@ -13,7 +13,8 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | W1: simulator reproduces the pilot's winners; every option has a scenario that clears the margin rule | 2 | **Passed**: 22 of 22 pilot evaluation winners; qualifying cells: cloud 112, edge 12, split 4 ([record](../results/g2v3-scenario-design-20261124/README.md)) |
 | L1: lossless configurations token-identical; warm 3 MB transfers beat cold at 20 ms RTT | 3 | **Lossless part passed**: codec bit-exact on 120 real tensors (ratio 0.711); the 20 ms RTT transfer check is deferred to phase 7/8 by amendment A1 ([record](../results/g2v3-transport-20261124/README.md)) |
 | Q1 screen: lossy codecs within 1 pp of lossless, ≥ 95% identical answers, ≤ 150 KB | 4 | **No compact codec passes** and no JPEG control passes; int8 re-confirmed (98.5% identical); WS4 dropped ([record](../results/g2v3-lossy-codecs-20261124/README.md)) |
-| S1, C1, R1, WR, G2v3, G5r3 | 5–10 | Not started |
+| S1: r3 specification hashed and frozen | 5 | **Passed**: [r3 specification](predictor-v2/r3-specification.md) frozen with SHA-256 `d6b93b8a…`; five configurations recorded, 45,200 main-run attempts (amendment A3, [record](../results/g2v3-configuration-space-20261125/README.md)) |
+| C1, R1, WR, G2v3, G5r3 | 6–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
 
@@ -37,6 +38,7 @@ The pilot's [final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/
 - [G2 v2 protocol](protocols/g2-v2-protocol.md): the pilot's design (prompt and long-task rules, dataset, splits, network grid, loads, validity gates), with amendments A1, A2a and A2b inside it. On this branch, passages about an earlier testbed were removed; the tags record the version the pilot ran under.
 - Pilot amendments, in order: [A3](protocols/g2-v2-amendment-a3.md) (exposure of the validation and evaluation cells), [A4](protocols/g2-v2-amendment-a4.md) (G5: live adaptive policy, traces, gate), [A4a](protocols/g2-v2-amendment-a4a.md) (edge-probe shape), [A4b](protocols/g2-v2-amendment-a4b.md) (background cloud sensing).
 - [Predictor V2 r2 specification](predictor-v2/r2-specification.md): the G3 models, fitting, coverage and gate, written before fitting.
+- [Predictor r3 specification](predictor-v2/r3-specification.md): the G2 v3 predictor (crop count, codec bytes and time, warm network, C3 and tenant load), the pilot-pooling check and the G5 sensing rules, frozen at gate S1 before any G2 v3 data.
 - [G4 specification](predictor-v2/g4-specification.md): the selector evaluation, written before the evaluation cells were opened.
 
 ## Design
@@ -62,6 +64,7 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | [g2v3-scenario-design-20261124](../results/g2v3-scenario-design-20261124/README.md) | Phase 2: win-region simulator inputs, pilot backtest, scenario margins and gate W1 |
 | [g2v3-transport-20261124](../results/g2v3-transport-20261124/README.md) | Phase 3: persistent transport, lossless bf16 codec ratio and times, loopback transfer checks |
 | [g2v3-lossy-codecs-20261124](../results/g2v3-lossy-codecs-20261124/README.md) | Phase 4: PCA basis fit and the lossy codec quality screen |
+| [g2v3-configuration-space-20261125](../results/g2v3-configuration-space-20261125/README.md) | Phase 5: the five-configuration space, quality floors, campaign size and the r3 freeze (gate S1) |
 
 ## Removed documents
 

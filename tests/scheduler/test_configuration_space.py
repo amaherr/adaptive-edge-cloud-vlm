@@ -44,7 +44,7 @@ FINGERPRINT = "a" * 64
 REMOTE = RemoteCapabilities(
     True,
     FINGERPRINT,
-    frozenset({"raw_image", "projected_synchronous", "projected_prompt_first"}),
+    frozenset({"raw_image", "projected_synchronous", "projected_bf16_zstd"}),
 )
 
 
@@ -131,7 +131,6 @@ def test_dual_server_reports_paths_and_routes_both_requests() -> None:
                     "byte_order": "little",
                     "layout": "contiguous",
                     "nbytes": 4,
-                    "pipeline": "synchronous",
                 },
                 bytes(4),
             )
@@ -408,6 +407,5 @@ def test_adaptive_server_exposes_all_paths(
         "raw_image",
         "projected_synchronous",
         "projected_int8",
-        "projected_prompt_first",
     ]
     assert processors[0].supported_paths == tuple(ready["supported_paths"])

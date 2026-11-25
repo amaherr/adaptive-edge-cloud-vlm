@@ -23,16 +23,15 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from adaptive_vlm.prediction.r2.g4 import decide
+from adaptive_vlm.prediction.r2.g4 import PILOT_CONFIGURATIONS, decide
 from adaptive_vlm.prediction.r2.models import Calibration
 from adaptive_vlm.prediction.r2.units import CONFIGURATIONS, UnitInputs
 from adaptive_vlm.prediction.v1.calibration import percentile
-from adaptive_vlm.scheduler.configuration import SPEC_BY_PLACEMENT
 
 SEED = 1707
 RESAMPLES = 2000
 MEDIAN_RELATIVE_REGRET_LIMIT = 10.0
-FIXED = {spec.placement: spec.id.value for spec in SPEC_BY_PLACEMENT.values()}
+FIXED = {spec.placement: spec.id.value for spec in PILOT_CONFIGURATIONS}
 
 
 def wire_bytes(row: Mapping[str, Any]) -> int:

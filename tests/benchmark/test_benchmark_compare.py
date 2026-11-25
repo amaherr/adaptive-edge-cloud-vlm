@@ -43,7 +43,6 @@ def test_compare_reports_exact_mismatch(tmp_path: Path) -> None:
                 config, {}, dataset_manifest_sha256=manifest.sha256
             ),
             run_dir=directory, warmups=0, repetitions=1,
-            pipeline="synchronous",
         )
         directories.append(directory)
     report_path = tmp_path / "comparison.json"
@@ -87,7 +86,6 @@ def test_compare_three_identical_policies(tmp_path: Path) -> None:
                 config, {}, dataset_manifest_sha256=manifest.sha256
             ),
             run_dir=directory, warmups=1, repetitions=2,
-            pipeline="synchronous",
         )
         directories.append(directory)
     report = compare_runs(directories)
@@ -110,7 +108,6 @@ def test_compare_rejects_tampered_result_hash(tmp_path: Path) -> None:
                 config, {}, dataset_manifest_sha256=manifest.sha256
             ),
             run_dir=directory, warmups=0, repetitions=1,
-            pipeline="synchronous",
         )
         directories.append(directory)
     raw_path = directories[0] / "requests.jsonl"

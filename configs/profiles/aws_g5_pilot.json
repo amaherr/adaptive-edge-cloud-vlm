@@ -22,7 +22,6 @@
     "edge/full",
     "cloud/raw_image",
     "distributed/projected/synchronous",
-    "distributed/projected/prompt_first",
     "distributed/projected/int8"
   ],
   "load_levels": [

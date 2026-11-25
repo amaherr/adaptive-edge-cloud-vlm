@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "configurations": [
+  {
+   "id": "edge/full",
+   "option": "edge",
+   "placement": "edge",
+   "payload": null,
+   "remote_path": null,
+   "quality": {
+    "lossless": true,
+    "max_accuracy_drop_pp": null,
+    "min_identical_share": null,
+    "evidence": null
+   }
+  },
+  {
+   "id": "cloud/raw_image",
+   "option": "cloud",
+   "placement": "cloud",
+   "payload": null,
+   "remote_path": "raw_image",
+   "quality": {
+    "lossless": true,
+    "max_accuracy_drop_pp": null,
+    "min_identical_share": null,
+    "evidence": null
+   }
+  },
+  {
+   "id": "distributed/projected/synchronous",
+   "option": "split",
+   "placement": "distributed",
+   "payload": "bf16",
+   "remote_path": "projected_synchronous",
+   "quality": {
+    "lossless": true,
+    "max_accuracy_drop_pp": null,
+    "min_identical_share": null,
+    "evidence": null
+   }
+  },
+  {
+   "id": "distributed/projected/bf16_zstd",
+   "option": "split",
+   "placement": "distributed_bf16_zstd",
+   "payload": "bf16_zstd",
+   "remote_path": "projected_bf16_zstd",
+   "quality": {
+    "lossless": true,
+    "max_accuracy_drop_pp": null,
+    "min_identical_share": null,
+    "evidence": null
+   }
+  },
+  {
+   "id": "distributed/projected/int8",
+   "option": "split",
+   "placement": "distributed_int8",
+   "payload": "int8",
+   "remote_path": "projected_int8",
+   "quality": {
+    "lossless": false,
+    "max_accuracy_drop_pp": 1.0,
+    "min_identical_share": 0.95,
+    "evidence": "results/g2v3-lossy-codecs-20261124/screen/screen.json"
+   }
+  }
+ ],
+ "retired_ids": [
+  "distributed/projected/prompt_first"
+ ],
+ "excluded_by_gate_q1": {
+  "compact_codecs": "none passed (amendment A2 rule 7)",
+  "cloud/jpeg_lossy": "no JPEG quality passed (amendment A2 rule 5)"
+ },
+ "campaign_size": {
+  "configurations": 5,
+  "repetitions": 2,
+  "measured_attempts": {
+   "short_core": 32000,
+   "short_extended": 9600,
+   "long": 3600
+  },
+  "total_measured_attempts": 45200,
+  "instance_hours_at_pilot_pace": [
+   23.0,
+   24.1
+  ]
+ },
+ "campaign_size_as_declared": {
+  "configurations": 7,
+  "repetitions": 2,
+  "measured_attempts": {
+   "short_core": 44800,
+   "short_extended": 13440,
+   "long": 5040
+  },
+  "total_measured_attempts": 63280,
+  "instance_hours_at_pilot_pace": [
+   32.2,
+   33.7
+  ]
+ },
+ "r3_specification": {
+  "path": "docs/predictor-v2/r3-specification.md",
+  "sha256": "d6b93b8a10c79982fd6ba1b869cce2044502bf316a34ec07a039d89719596660"
+ },
+ "phase4_screen": {
+  "path": "results/g2v3-lossy-codecs-20261124/screen/screen.json",
+  "sha256": "926995ac12d0807d781c0c7ac0c2b95126d811146c17227ea036fc3fba2f9918"
+ }
+}

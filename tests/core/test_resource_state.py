@@ -61,6 +61,16 @@ class FakeNvml:
     def nvmlDeviceGetCurrentClocksEventReasons(self, _: Any, out: Any) -> int:
         return self._set("reasons", out, 4)
 
+    def nvmlDeviceGetComputeRunningProcesses_v3(
+        self, _: Any, count: Any, infos: Any
+    ) -> int:
+        # A count-only query: no array, so NVML reports "insufficient size".
+        assert infos is None
+        if "processes" in self.unsupported:
+            return 3
+        count._obj.value = 3
+        return 7
+
 
 def test_nvml_reader_reports_every_field() -> None:
     state = NvmlReader(library=FakeNvml()).snapshot()
@@ -77,13 +87,15 @@ def test_nvml_reader_reports_every_field() -> None:
         "gpu_memory_free_mib": 800.0,
         "gpu_performance_state": 0,
         "gpu_clock_event_reasons": 4,
+        "gpu_compute_processes": 3,
     }
 
 
 def test_nvml_reader_records_unsupported_queries_as_none() -> None:
     state = NvmlReader(
-        library=FakeNvml(unsupported={"power", "utilization", "reasons"})
+        library=FakeNvml(unsupported={"power", "utilization", "reasons", "processes"})
     ).snapshot()
+    assert state["gpu_compute_processes"] is None
     assert state["gpu_power_w"] is None
     assert state["gpu_utilization_percent"] is None
     assert state["gpu_clock_event_reasons"] is None

@@ -97,9 +97,6 @@ def run_cloud_server_command(
             model_fingerprint=contract_fingerprint,
             inference_function=inference_function,
             tensor_inference_function=fake_adapter.generate_from_payload,
-            prompt_prepare_function=fake_adapter.prepare_prompt,
-            prepared_tensor_inference_function=fake_adapter.generate_from_payload,
-            pending_timeout_seconds=config.transport.timeout_seconds,
             event_callback=progress.info,
             state_provider=state_sampler.latest if state_sampler else None,
         )
@@ -109,9 +106,6 @@ def run_cloud_server_command(
             model_fingerprint=contract_fingerprint,
             inference_function=inference_function,
             tensor_inference_function=moondream_adapter.generate_from_payload,
-            prompt_prepare_function=moondream_adapter.prepare_prompt,
-            prepared_tensor_inference_function=moondream_adapter.generate_from_payload,
-            pending_timeout_seconds=config.transport.timeout_seconds,
             event_callback=progress.info,
             state_provider=state_sampler.latest if state_sampler else None,
         )
@@ -196,9 +190,6 @@ def run_distributed_server_command(
         protocol_version=config.transport.protocol_version,
         model_fingerprint=contract_fingerprint,
         tensor_inference_function=adapter.generate_from_payload,
-        prompt_prepare_function=adapter.prepare_prompt,
-        prepared_tensor_inference_function=adapter.generate_from_payload,
-        pending_timeout_seconds=config.transport.timeout_seconds,
         event_callback=progress.info,
     )
     server = CloudServer(

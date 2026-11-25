@@ -153,8 +153,11 @@ def test_adaptive_runner_senses_selects_and_runs_one_configuration() -> None:
         if k.startswith("adaptive_predicted_ms_")
     }
     assert len(predicted) == 5
+    # The pilot-format calibration has no bf16_zstd terms: unsupported, excluded.
+    assert predicted["distributed/projected/bf16_zstd"] is None
+    supported = {c: v for c, v in predicted.items() if v is not None}
     assert both.metrics["adaptive_selected_configuration_id"] == min(
-        predicted, key=lambda c: float(predicted[c] or 0.0)
+        supported, key=lambda c: float(supported[c])
     )
 
 
@@ -342,6 +345,7 @@ def test_health_response_carries_the_server_state() -> None:
     assert health.ready and health.server_state == {
         "gpu_power_w": 69.5,
         "sample_age_s": 0.2,
+        "queue_length": 0,
     }
 
 
@@ -374,19 +378,17 @@ transport:
   host: 127.0.0.1
   port: PORT
   timeout_seconds: 5.0
-  protocol_version: 1
+  protocol_version: 2
 artifacts_dir: {tmp_path.as_posix()}
 """
     probe_config = tmp_path / "probe.yaml"
     probe_config.write_text(config_text.replace("PORT", "5050"))
     fingerprint = model_contract_fingerprint(load_experiment_config(probe_config).model)
     processor = CloudRequestProcessor(
-        protocol_version=1,
+        protocol_version=2,
         model_fingerprint=fingerprint,
         inference_function=adapter.generate,
         tensor_inference_function=adapter.generate_from_payload,
-        prompt_prepare_function=adapter.prepare_prompt,
-        prepared_tensor_inference_function=adapter.generate_from_payload,
         state_provider=lambda: {"gpu_power_w": 70.0, "sample_age_s": 0.1},
     )
     server = CloudServer(
@@ -470,7 +472,9 @@ def test_aws_g5_grids_load_with_the_frozen_inputs() -> None:
 
     grid = load_grid(ROOT / "configs/profiles/aws_g5_traces.json")
     assert len(grid.execution_order()) == 80
-    assert grid.expected_attempts() == {"measured": 14_400, "warmups": 480}
+    # Four of the pilot's five fixed configurations plus the adaptive placement
+    # (prompt_first retired on the G2 v3 branch; the pilot traces had 14,400).
+    assert grid.expected_attempts() == {"measured": 12_000, "warmups": 400}
     assert grid.adaptive is not None
     calibration = grid.resolve_adaptive("calibration_path")
     assert (
