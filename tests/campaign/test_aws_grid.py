@@ -75,3 +75,25 @@ def test_grid_preflight_settings_and_uncalibrated_loads() -> None:
         grid.cloud_loads()
     with pytest.raises(ValueError, match="Q is not calibrated"):
         grid.tenant_load()
+
+
+def test_pilot_grid_measures_every_kept_scenario_on_training_data() -> None:
+    pilot = load_grid(ROOT / "configs/profiles/aws_pilot_grid_g2v3.json")
+    assert {c.split for c in pilot.conditions.values()} == {"training"}
+    blocks = pilot.subblocks()
+    assert len(blocks) == 40
+    assert pilot.expected_attempts() == {"measured": 4_000, "warmups": 200}
+    cells = {
+        (b.condition.condition_id, b.load_level, b.cloud_load, b.task) for b in blocks
+    }
+    # WC, WE, WS1/WS2 and the N3/N4/Q checks of amendment A6.
+    assert {("T04", "L0", "C0", "short"), ("T09", "L0", "C0", "short")} <= cells
+    assert {("T02", "L0", "C2", "short"), ("T12", "L0", "C2", "short")} <= cells
+    assert {(c, "L0", "C3", "long") for c in ("T06", "T10", "T11")} <= cells
+    assert ("T10", "L1", "Q", "short") in cells
+    main = json.loads((ROOT / "configs/evaluation/vqa_split_v3.json").read_text())
+    split = pilot.load_split()
+    assert set(split["training_request_ids"]) < set(main["training_request_ids"])
+    assert len(split["training_request_ids"]) == 20
+    check_split(pilot, split)
+    check_split(pilot, pilot.load_split("long"), "long")

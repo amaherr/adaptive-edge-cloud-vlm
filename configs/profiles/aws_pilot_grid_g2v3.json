@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "campaign_id": "aws-vqa-g2v3-pilot",
+  "description": "G2 v3 phase 8 pilot and gate WR (protocol section 11), discarded afterwards; training IDs and conditions only. WC: T04 and T09 at L0/C0. WE: T02 and T12 at L0/C2, T02 at L0/C3. WS1 and WS2: the long task at L0/C3 on T06, T10 and T11. Checks: T10 short at L0/C3, L1/C3 and L1/Q (N3, N4 and the tenant load). Every loaded cell has its C0 twin. 20 cells, 20 requests, two repetitions, five configurations: 4,000 measured attempts.",
+  "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
+  "protocol_sha256": null,
+  "split_path": "../evaluation/vqa_split_v3_pilot.json",
+  "experiment_config_path": "../experiments/aws_vqa_v3.yaml",
+  "edge_load_levels_path": "../edge_load/aws_levels_v1.json",
+  "correctness_protocol": "heterogeneous-v3",
+  "cloud_host": "10.42.1.20",
+  "edge_interface": "enp39s0",
+  "iperf_port": 5051,
+  "echo_port": 5052,
+  "netem_limit_packets": 10000,
+  "order_seed": 8231,
+  "repetitions": [
+    0,
+    1
+  ],
+  "warmups_per_subblock": 1,
+  "require_tcp_slow_start_after_idle_off": true,
+  "verify_rates_mbps": [
+    300,
+    400,
+    500,
+    750,
+    1000
+  ],
+  "verify_rates_delay_ms": 2.5,
+  "configurations": [
+    "edge/full",
+    "cloud/raw_image",
+    "distributed/projected/synchronous",
+    "distributed/projected/bf16_zstd",
+    "distributed/projected/int8"
+  ],
+  "load_levels": [
+    "L1"
+  ],
+  "tenant_load": {
+    "levels_path": "../tenant_load/levels_v3.json"
+  },
+  "loaded_conditions": [
+    "T10"
+  ],
+  "conditions": {
+    "T02": {
+      "split": "training",
+      "rate_mbps": 15,
+      "added_rtt_ms": 20
+    },
+    "T04": {
+      "split": "training",
+      "rate_mbps": 45,
+      "added_rtt_ms": 20
+    },
+    "T06": {
+      "split": "training",
+      "rate_mbps": 150,
+      "added_rtt_ms": 20
+    },
+    "T09": {
+      "split": "training",
+      "rate_mbps": 200,
+      "added_rtt_ms": 5
+    },
+    "T10": {
+      "split": "training",
+      "rate_mbps": 500,
+      "added_rtt_ms": 5
+    },
+    "T11": {
+      "split": "training",
+      "rate_mbps": 1000,
+      "added_rtt_ms": 5
+    },
+    "T12": {
+      "split": "training",
+      "rate_mbps": 45,
+      "added_rtt_ms": 100
+    }
+  },
+  "cloud_load": {
+    "levels_path": "../cloud_load/levels_v3.json",
+    "levels": {
+      "C2": [
+        [
+          "T02",
+          "L0",
+          "short"
+        ],
+        [
+          "T12",
+          "L0",
+          "short"
+        ]
+      ],
+      "C3": [
+        [
+          "T02",
+          "L0",
+          "short"
+        ],
+        [
+          "T10",
+          "L0",
+          "short"
+        ],
+        [
+          "T10",
+          "L1",
+          "short"
+        ],
+        [
+          "T06",
+          "L0",
+          "long"
+        ],
+        [
+          "T10",
+          "L0",
+          "long"
+        ],
+        [
+          "T11",
+          "L0",
+          "long"
+        ]
+      ],
+      "Q": [
+        [
+          "T10",
+          "L1",
+          "short"
+        ]
+      ]
+    }
+  },
+  "extra_tasks": {
+    "long": {
+      "task_bucket": "vqa-long-answer-32-token-budget",
+      "experiment_config_path": "../experiments/aws_vqa_v3_long.yaml",
+      "split_path": "../evaluation/vqa_split_v3_pilot_long.json",
+      "cells": [
+        [
+          "T06",
+          "L0"
+        ],
+        [
+          "T10",
+          "L0"
+        ],
+        [
+          "T11",
+          "L0"
+        ]
+      ]
+    }
+  }
+}

@@ -376,3 +376,26 @@ Nothing else is allowed. Git history and existing tags are not rewritten or dele
    - **Load settings:** CPU load workers use one thread, and the rehearsal's C2 and C3 levels run at 25% duty so the host's other processes still start.
 
    The record is [results/g2v3-rehearsal-20261125](../../results/g2v3-rehearsal-20261125/README.md).
+
+### A6: the phase 8 pilot, calibration procedures and the WR rule (25 November 2026, before any G2 v3 measurement on AWS)
+
+1. **Pilot grid** (section 11): [aws_pilot_grid_g2v3.json](../../configs/profiles/aws_pilot_grid_g2v3.json), on training conditions and training request IDs only. The 20 request IDs are the training IDs that have a long twin (10 two-crop, 10 multi-crop). The cells by scenario:
+   - **WC:** T04 and T09 at L0/C0.
+   - **WE:** T02 and T12 at L0/C2, and T02 at L0/C3.
+   - **WS1 and WS2:** the long task at L0/C3 on T06, T10 and T11.
+   - **Checks:** T10 at L0/C3, L1/C3 and L1/Q, for N3, N4 and the tenant load.
+
+   With every loaded cell's C0 twin, the grid has 20 cells and 40 sub-blocks: **4,000 measured attempts** at two repetitions. Pilot data are discarded afterwards (section 11).
+2. **C3 calibration** (section 4.3) is `calibrate_g2v3_loads.py c3`. Each level gets one warm-up request, then 20 P1 calibration requests through `cloud/raw_image` on a warm connection. Its statistic is the median of `server_total_ms`. The levels are C0 first, then C3a, C3b and C3c until one is in the 5.0–6.0× band.
+3. **Q calibration** (section 4.3, A4) is `calibrate_g2v3_loads.py tenants`. It tries one tenant, then two, with think-time ranges of 0–2,000 ms and 0–4,000 ms. Each probe starts the tenants, reads the 60 s utilization and stops them. Within a count:
+   - **Bounds first:** it probes the shortest and the longest think time.
+   - **Too few tenants:** if the shortest stays below the band, it moves on to the next count.
+   - **Range wrong:** if the longest stays above the band, the search stops; an amendment is then needed.
+   - **Otherwise:** up to six probes halve the range.
+4. **Gate WR** is evaluated per cell and crop class by section 12.2 ([cell_winners.py](../../src/adaptive_vlm/evaluation/cell_winners.py)).
+   - **Edge and cloud** count an outright win in the lossless oracle.
+   - **The split** counts a lossless split win in the lossless oracle, or an int8 win in the lossy oracle.
+   - **Pass rule:** WR passes when all three options have at least one. The target, one lossless and one lossy split win, is reported but not gated.
+   - **Adjustment:** if the split fails, the section 11 adjustment round applies, in its declared order.
+5. **Before the pilot:** A2 rule 8 confirms int8 with the pinned model on the G2 v3 calibration questions and validation requests (quality only), the warm-versus-cold transfer check of A1 rule 4 runs, and every rate from 300 Mb/s up is verified (A4 rule 3).
+6. **Budget** (section 13): the AWS budget is cumulative from 1 November 2026 and already holds the pilot study's spend. Let P be the actual spend read from Cost Explorer before phase 8 starts. The budget is then P + 150 USD, with alerts at P + 60, P + 100 and P + 130, and the stop action at P + 140. The Terraform variables for this are documented in the stacks' `terraform.tfvars.example`.

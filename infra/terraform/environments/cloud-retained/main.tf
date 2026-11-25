@@ -4,6 +4,11 @@ variable "availability_zone" { type = string }
 variable "artifact_bucket_name" { type = string }
 variable "monthly_budget_usd" { type = number }
 variable "notification_email" { type = string }
+variable "budget_alert_usd" {
+  # G2 v3 protocol section 13: alerts at prior spend + 60, 100 and 130.
+  type    = list(number)
+  default = [60, 110, 150]
+}
 variable "provision_data_volumes" {
   type    = bool
   default = false
@@ -26,9 +31,10 @@ module "storage" {
   bucket_name = var.artifact_bucket_name
 }
 module "budgets" {
-  source = "../../modules/budgets"
-  amount = var.monthly_budget_usd
-  email  = var.notification_email
+  source    = "../../modules/budgets"
+  amount    = var.monthly_budget_usd
+  email     = var.notification_email
+  alert_usd = var.budget_alert_usd
 }
 resource "aws_ebs_volume" "data" {
   for_each          = var.provision_data_volumes ? toset(["edge", "cloud"]) : toset([])

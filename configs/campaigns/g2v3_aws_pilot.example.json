@@ -1,7 +1,7 @@
 {
   "platform": "aws-linux",
   "mode": "remote",
-  "grid": "configs/profiles/aws_grid_g2v3.json",
+  "grid": "configs/profiles/aws_pilot_grid_g2v3.json",
   "cloud_access": {
     "kind": "ssm",
     "instance_id": "REPLACE-cloud-instance-id",

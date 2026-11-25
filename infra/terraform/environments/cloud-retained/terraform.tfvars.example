@@ -1,7 +1,13 @@
 region = "us-east-1"
 availability_zone = "us-east-1a" # Verify account-specific paired offerings first.
 artifact_bucket_name = "REQUIRED-GLOBALLY-UNIQUE"
-monthly_budget_usd = 180 # D7: cumulative (annual budget from 1 November 2026)
+# D7: one cumulative budget from 1 November 2026, so it includes the pilot
+# study's spend (about $67). G2 v3 (protocol section 13) gets $150 on top of
+# the spend before phase 8: set P = the actual spend from Cost Explorer, then
+# monthly_budget_usd = P + 150, budget_alert_usd = [P + 60, P + 100, P + 130]
+# and, in cloud-v1, budget_stop_usd = P + 140.
+monthly_budget_usd = 180
+budget_alert_usd = [60, 110, 150]
 notification_email = "REQUIRED"
 provision_data_volumes = false
 data_volume_gib = 20 # D11

@@ -3,7 +3,8 @@ region = "REQUIRED"
 availability_zone = "REQUIRED"
 artifact_bucket_name = "REQUIRED-GLOBALLY-UNIQUE"
 notification_email = "REQUIRED"
-monthly_budget_usd = 180 # D7: cumulative ceiling from 1 November 2026
+monthly_budget_usd = 180 # D7: must equal the retained stack's value (P + 150 for G2 v3)
+budget_stop_usd = 165 # G2 v3 protocol section 13: P + 140, P = spend before phase 8
 experiment_max_runtime_hours = 14 # D8: one campaign session
 edge_instance_type = "g6f.2xlarge" # fallback g4dn.xlarge (protocol A2a-1)
 cloud_instance_type = "g6.xlarge"  # g6.2xlarge only if the A2a-2 CPU guard fails

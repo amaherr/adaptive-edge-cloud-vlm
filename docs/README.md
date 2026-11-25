@@ -16,7 +16,8 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | S1: r3 specification hashed and frozen | 5 | **Passed**: [r3 specification](predictor-v2/r3-specification.md) frozen with SHA-256 `d6b93b8a…`; five configurations recorded, 45,200 main-run attempts (amendment A3, [record](../results/g2v3-configuration-space-20261125/README.md)) |
 | C1: loads live, fast rates verified, prompt rules executed, manifest frozen | 6 | **Code and data part passed**: C3 workers and the tenant load pass their liveness tests; the rules selected P1 (80.75%) and E1; the 80-request manifest is frozen and the pilot manifest removed (amendment A4, [record](../results/g2v3-requests-20261125/README.md)). Live checks on the AWS pair (C3 band, rates to 1 Gb/s) run in the phase 8 preflight |
 | R1: mixed loopback rehearsal with every configuration, codec and load generator, 0 correctness mismatches | 7 | **Passed**: 10/10 sub-blocks valid, 0 mismatches; supervisor, tenant and C3-worker faults recovered; protocol faults tested (amendment A5, [record](../results/g2v3-rehearsal-20261125/README.md)) |
-| WR, G2v3, G5r3 | 8–10 | Not started |
+| WR: edge, cloud and split each win a pilot cell outright | 8 | **Local preparation done** (amendment A6): pilot grid (40 sub-blocks, 4,000 attempts), C3 and tenant calibration, the WR evaluation, the budget variables. The AWS steps have not started |
+| G2v3, G5r3 | 9–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
 

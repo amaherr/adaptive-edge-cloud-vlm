@@ -137,7 +137,17 @@ Before any campaign, on the workstation:
 
 The loopback rehearsal runs the full supervisor with fake hosts and injected faults (kill and resume, a killed load worker, a cloud worker killed mid sub-block); every check must be `true`. Use `g2v2plus_loopback_rehearsal.json` for the static grid.
 
-On AWS:
+On AWS, for G2 v3 (phase 8, [amendment A6](../protocols/g2-v3-protocol.md)), in this order, inside the image on the edge with the cloud service up, the link unshaped and no edge load:
+1. **Budget:** read the spend P in Cost Explorer; set the budget to P + 150 with alerts at P + 60/100/130 and the stop at P + 140 (both stacks' `terraform.tfvars`).
+2. **References:** the same-device bundles for both tasks (section 3 of this runbook).
+3. **int8 confirmation** (A2 rule 8): the quality screen on the G2 v3 calibration questions and validation requests.
+4. **Link checks:** `scripts/network/warm_transfer_check.py --netem-delay-ms 10` (A1 rule 4); the rate verification at 300–1,000 Mb/s runs in every preflight (A4 rule 3).
+5. **C3:** `python scripts/campaign/calibrate_g2v3_loads.py c3 --settings <pilot settings> --output /artifacts/g2v3/calibration/c3.json --write`.
+6. **Q:** `python scripts/campaign/calibrate_g2v3_loads.py tenants --settings <pilot settings> --output /artifacts/g2v3/calibration/tenants.json --write`.
+7. **Pilot:** run [`g2v3_aws_pilot.example.json`](../../configs/campaigns/g2v3_aws_pilot.example.json) like a campaign (step 6), then `python scripts/analysis/gate_wr.py --campaign /artifacts/g2v3/pilot --output /artifacts/g2v3/pilot-wr.json`.
+8. **Freeze:** copy the calibrated levels, pin the image digest and the protocol hash in the grid, copy it to `configs/campaigns/` and tag `g2v3-freeze`.
+
+For the pilot study (G2 v2+ and G5, on `main`):
 - **G2 v2+ calibration (phase E, done once):** edge load L1, cloud load C2, int8 quality and the winner estimate. Results and commands: [phase E record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-phase-e-20261118/README.md).
 - **G5 edge-probe calibration (A4, A4a):** inside the image on the edge, `scripts/campaign/calibrate_edge_probe.py --edge-load-config configs/edge_load/aws_levels_v1.json --level L1 --device cuda:0 --samples 60 --sensing-template configs/g5/sensing_template.json --output /artifacts/g5/edge_probe_calibration.json --sensing-output /artifacts/g5/sensing.json`. It writes the threshold into the sensing file and reports go or no-go.
 - **Pilot:** run the pilot settings exactly like a campaign (step 6), then apply the go/no-go rules of the protocol (A2b rule 9 for G2 v2+, A4 section 5 for G5). A no-go needs a dated amendment before anything else is collected. Pilot data is never campaign data.
