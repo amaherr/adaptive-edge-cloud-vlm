@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import itertools
 import json
 import threading
 from collections.abc import Iterator
@@ -28,7 +27,7 @@ from adaptive_vlm.models.fake import FakeModelAdapter
 from adaptive_vlm.transport.server import CloudRequestProcessor, CloudServer
 
 ROOT = Path(__file__).resolve().parents[2]
-GRID = ROOT / "configs/profiles/aws_network_grid_v2plus.json"
+GRID = ROOT / "configs/profiles/aws_grid_g2v3.json"
 REHEARSAL_GRID = ROOT / "configs/profiles/rehearsal_grid_v2.json"
 NETEM = (
     "qdisc netem 8001: root refcnt 2 limit 10000 delay 10ms rate 45Mbit\n"
@@ -40,40 +39,27 @@ NETEM = (
 # -- grid ------------------------------------------------------------------
 
 
-def test_grid_matches_the_protocol_counts_and_order_rules() -> None:
-    grid = load_grid(GRID)
-    split = json.loads((ROOT / "configs/evaluation/vqa_split_v2.json").read_text())
-    check_split(grid, split)
-    check_split(grid, grid.load_split("long"), "long")
-    assert len(grid.cells()) == 54  # 44 short-answer (L0, L1) + 10 long-answer
-    order = grid.execution_order()
-    assert len(order) == 196 == len({b.subblock_id for b in order})
-    assert all(a.cell_id != b.cell_id for a, b in itertools.pairwise(order))
-    assert sum(b.task == "long" for b in order) == 20
-    # Four of the pilot's five configurations (prompt_first retired).
-    assert grid.expected_attempts() == {"measured": 34560, "warmups": 784}
-    short_only = {
-        "measured": sum(
-            len(split[f"{b.condition.split}_request_ids"]) * len(grid.configurations)
-            for b in order
-            if b.task == "short"
+def test_rate_fallback_replaces_only_the_predeclared_conditions(
+    tmp_path: Path,
+) -> None:
+    payload = json.loads(GRID.read_text())
+    for key in ("split_path", "experiment_config_path", "edge_load_levels_path"):
+        payload[key] = str((GRID.parent / payload[key]).resolve())
+    payload["protocol_path"] = str((GRID.parent / payload["protocol_path"]).resolve())
+    for key in ("cloud_load", "tenant_load"):
+        payload[key]["levels_path"] = str(
+            (GRID.parent / payload[key]["levels_path"]).resolve()
         )
-    }
-    assert short_only == {"measured": 32640}  # 40,800 with prompt_first
-    assert [b.subblock_id for b in order] == [
-        b.subblock_id for b in load_grid(GRID).execution_order()
-    ]
-    seeds = {grid.subblock_seed(b) for b in order}
-    assert len(seeds) == 196
-    t04 = grid.conditions["T04"]
-    assert (t04.rate_mbps, t04.egress_delay_ms) == (45, 10)
-
-
-def test_rate_fallback_replaces_only_the_predeclared_conditions() -> None:
-    fallback = load_grid(GRID, rate_fallback=True)
-    assert fallback.conditions["T08"].rate_mbps == 150
-    assert fallback.conditions["E04"].rate_mbps == 140
-    assert fallback.conditions["T07"] == load_grid(GRID).conditions["T07"]
+    for task in payload["extra_tasks"].values():
+        for key in ("split_path", "experiment_config_path"):
+            task[key] = str((GRID.parent / task[key]).resolve())
+    # Section 4.2: the highest verified rate replaces 1,000 (and 750) Mb/s.
+    payload["rate_fallback"] = {"T11": {"rate_mbps": 800, "added_rtt_ms": 5}}
+    path = tmp_path / "grid.json"
+    path.write_text(json.dumps(payload))
+    fallback = load_grid(path, rate_fallback=True)
+    assert fallback.conditions["T11"].rate_mbps == 800
+    assert fallback.conditions["T10"] == load_grid(path).conditions["T10"]
 
 
 @pytest.mark.parametrize(
@@ -98,7 +84,7 @@ def test_grid_rejects_invalid_definitions(
 
 def test_split_and_grid_must_agree_on_conditions() -> None:
     grid = load_grid(GRID)
-    split = json.loads((ROOT / "configs/evaluation/vqa_split_v2.json").read_text())
+    split = json.loads((ROOT / "configs/evaluation/vqa_split_v3.json").read_text())
     with pytest.raises(ValueError, match="disagree"):
         check_split(grid, {**split, "validation_network_condition_ids": ["V01"]})
     with pytest.raises(ValueError, match="no evaluation"):
@@ -361,7 +347,7 @@ def test_dead_load_generator_and_netem_drops_invalidate(
 
 
 def test_settings_validation(tmp_path: Path) -> None:
-    base = json.loads((ROOT / "configs/campaigns/g2v2_aws.example.json").read_text())
+    base = json.loads((ROOT / "configs/campaigns/g2v3_aws.example.json").read_text())
     path = tmp_path / "settings.json"
     path.write_text(json.dumps(base))
     with pytest.raises(ValueError, match="cloud_access"):

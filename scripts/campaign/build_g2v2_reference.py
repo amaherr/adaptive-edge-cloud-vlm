@@ -30,7 +30,7 @@ from adaptive_vlm.environment import disable_core_dumps
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(__file__).resolve()
-CONFIG = ROOT / "configs/experiments/aws_vqa_v2.yaml"
+CONFIG = ROOT / "configs/experiments/aws_vqa_v3.yaml"
 ARTIFACT = ROOT / "configs/model/moondream2_artifact.yaml"
 CACHE = ROOT / ".model-cache"
 

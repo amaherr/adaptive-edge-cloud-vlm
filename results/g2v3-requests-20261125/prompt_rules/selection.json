@@ -1,0 +1,161 @@
+{
+  "calibration_candidates_sha256": "0c6697b3291b853a605bd051f453a34d7b058c8bae4c4917d86f98bcde06e4fc",
+  "decision": {
+    "long": {
+      "eligible": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selected": "E1"
+    },
+    "short": {
+      "best_eligible_accuracy_percent": 80.75,
+      "near_best": [
+        "P1"
+      ],
+      "selected": "P1"
+    }
+  },
+  "device": "development host CUDA GPU",
+  "long": {
+    "e1": {
+      "failed_requests": 0,
+      "manifest_sha256": "795125d0813c25376fa883358e606c8279eb2d9f59f06cf6d461b37a73198a13",
+      "mean_output_tokens": 32,
+      "requests": 200,
+      "token_cap_hits": 200
+    },
+    "e2": {
+      "failed_requests": 0,
+      "manifest_sha256": "e60264d23a92477664759264699e7bf75423f73c429b73cef31fd1ff415df655",
+      "mean_output_tokens": 30.605,
+      "requests": 200,
+      "token_cap_hits": 171
+    },
+    "e3": {
+      "failed_requests": 0,
+      "manifest_sha256": "58e481965388766fc940db0bf021c6a1519d420ebf5dddb02afd53b9ba5225fb",
+      "mean_output_tokens": 29.805,
+      "requests": 200,
+      "token_cap_hits": 171
+    }
+  },
+  "path": "projected-feature split, vision and text in separate processes",
+  "protocol": "docs/protocols/g2-v3-protocol.md section 3.3",
+  "rules": {
+    "long": {
+      "min_mean_output_tokens": 24.0
+    },
+    "short": {
+      "floor_percent": 50.0,
+      "near_best_pp": 1.0,
+      "primary_score": "lowercased",
+      "token_cap": 32
+    }
+  },
+  "schema_version": 1,
+  "short": {
+    "p0": {
+      "accuracy_by_answer_type_percent": {
+        "lowercased": {
+          "number": 25.86,
+          "other": 1.09,
+          "yes/no": 0.0
+        },
+        "unchanged": {
+          "number": 25.86,
+          "other": 0.0,
+          "yes/no": 0.0
+        }
+      },
+      "accuracy_percent": {
+        "lowercased": 4.25,
+        "unchanged": 3.75
+      },
+      "failed_requests": 0,
+      "manifest_sha256": "0a9929633e4009f4c8cb5f40214236702920026564fcad9e236af6553540ab28",
+      "mean_output_tokens": 12.21,
+      "requests": 200,
+      "token_cap_hits": 15
+    },
+    "p1": {
+      "accuracy_by_answer_type_percent": {
+        "lowercased": {
+          "number": 72.76,
+          "other": 75.33,
+          "yes/no": 90.0
+        },
+        "unchanged": {
+          "number": 72.76,
+          "other": 61.2,
+          "yes/no": 40.63
+        }
+      },
+      "accuracy_percent": {
+        "lowercased": 80.75,
+        "unchanged": 54.75
+      },
+      "failed_requests": 0,
+      "manifest_sha256": "e7d63bd1f6c6bdf7dc5b7ceb0e2cac243d38a0a9741990a97917d77ad2f97ca2",
+      "mean_output_tokens": 1.455,
+      "requests": 200,
+      "token_cap_hits": 0
+    },
+    "p2": {
+      "accuracy_by_answer_type_percent": {
+        "lowercased": {
+          "number": 68.62,
+          "other": 73.37,
+          "yes/no": 90.13
+        },
+        "unchanged": {
+          "number": 68.62,
+          "other": 60.33,
+          "yes/no": 40.76
+        }
+      },
+      "accuracy_percent": {
+        "lowercased": 79.3,
+        "unchanged": 53.8
+      },
+      "failed_requests": 0,
+      "manifest_sha256": "d0362d10b03343261214d8f78805c12272ef488a1c532bc46bcf74876109d3fc",
+      "mean_output_tokens": 1.61,
+      "requests": 200,
+      "token_cap_hits": 0
+    },
+    "p3": {
+      "accuracy_by_answer_type_percent": {
+        "lowercased": {
+          "number": 68.28,
+          "other": 63.15,
+          "yes/no": 88.23
+        },
+        "unchanged": {
+          "number": 68.28,
+          "other": 51.2,
+          "yes/no": 38.86
+        }
+      },
+      "accuracy_percent": {
+        "lowercased": 73.8,
+        "unchanged": 48.8
+      },
+      "failed_requests": 0,
+      "manifest_sha256": "303c86dedbdfa8fc7c1b39ce5c404624a382a6e6c144d03c0dceb31273bb88cb",
+      "mean_output_tokens": 1.785,
+      "requests": 200,
+      "token_cap_hits": 0
+    }
+  },
+  "subset_metadata": {
+    "annotations_source_sha256": "0564650e712b34c246e4ad142894692bf2e45dee8e9cc6ebb2cedbe85731c4bf",
+    "annotations_subset_sha256": "ed7183baf2d0f9adf0ab92e4de065bb49cb9f805d0140a73f7a0ad4ddd09658a",
+    "manifest_sha256": "0a9929633e4009f4c8cb5f40214236702920026564fcad9e236af6553540ab28",
+    "question_count": 200,
+    "questions_source_sha256": "f34d9c9909dea76700d361baddd63dd47b4494945097459b542d9fe840244811",
+    "questions_subset_sha256": "f0297d1fa06968b3b94044ee8be7f9ce99fdb5662bfa880f0b176401e77a6ac7",
+    "schema_version": 1
+  }
+}

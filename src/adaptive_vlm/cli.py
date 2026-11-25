@@ -351,6 +351,15 @@ def _add_resource_state_argument(parser: argparse.ArgumentParser) -> None:
             "adds load_level, load_alive, load_heartbeat_age_s and load_duty"
         ),
     )
+    parser.add_argument(
+        "--tenant-heartbeat",
+        type=Path,
+        help=(
+            "Tenant-load (Q) heartbeat file; with --report-resource-state, adds "
+            "tenant_level, tenant_alive, tenant_count, tenant_heartbeat_age_s "
+            "and tenant_requests"
+        ),
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -413,6 +422,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 dual_paths=args.command == "adaptive-server",
                 report_resource_state=args.report_resource_state,
                 load_heartbeat=args.load_heartbeat,
+                tenant_heartbeat=args.tenant_heartbeat,
             )
         if args.command == "adaptive-infer":
             return adaptive.run_adaptive_infer_command(args)

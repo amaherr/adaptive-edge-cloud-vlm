@@ -23,6 +23,7 @@ import csv
 import importlib.util
 import json
 import math
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
@@ -627,8 +628,19 @@ def bytes_latency_svg() -> str:
 
 
 def _probes(campaign: Path) -> list[dict[str, Any]]:
+    # The pilot grid is on main at 58d9674 (removed from this branch).
     grid = json.loads(
-        (ROOT / "configs/profiles/aws_network_grid_v2plus.json").read_text()
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(ROOT),
+                "show",
+                "58d9674:configs/profiles/aws_network_grid_v2plus.json",
+            ],
+            check=True,
+            capture_output=True,
+        ).stdout
     )
     conditions = grid["conditions"]
     baseline = json.loads((campaign / "network_baseline.json").read_text())

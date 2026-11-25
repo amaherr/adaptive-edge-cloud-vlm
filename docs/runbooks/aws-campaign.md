@@ -85,7 +85,7 @@ Every session starts the same way: start both instances, keep the heartbeat fres
 
 ## 3. Correctness references
 
-Preflight refuses to start without a same-device reference bundle built from the **frozen image**. Rebuild it whenever `src/` changes. `scripts/campaign/build_g2v2_reference.py` has four steps; run them inside the image (edge: `docker run --gpus all --network host --user 10001:10001` with the four mounts; cloud: `docker exec adaptive-vlm-inference python …`), with `--config configs/experiments/aws_vqa_v2.yaml --cache-dir /models` (long task: `aws_vqa_v2_long.yaml`, output under `reference-long/`):
+Preflight refuses to start without a same-device reference bundle built from the **frozen image**. Rebuild it whenever `src/` changes. `scripts/campaign/build_g2v2_reference.py` has four steps; run them inside the image (edge: `docker run --gpus all --network host --user 10001:10001` with the four mounts; cloud: `docker exec adaptive-vlm-inference python …`), with `--config configs/experiments/aws_vqa_v3.yaml --cache-dir /models` (long task: `aws_vqa_v3_long.yaml`, output under `reference-long/`):
 
 | Where | Step | Output |
 | --- | --- | --- |
@@ -103,11 +103,14 @@ Copy the example into `/artifacts/settings/` on the edge and fill in the placeho
 
 | Campaign | Example | Grid | Output |
 | --- | --- | --- | --- |
-| G2 v2+ | [`g2v2_aws.example.json`](../../configs/campaigns/g2v2_aws.example.json) | [`aws_network_grid_v2plus.json`](../../configs/profiles/aws_network_grid_v2plus.json): 196 sub-blocks, 43,200 attempts | `/artifacts/g2v2plus/campaign` |
-| G2 v2+ pilot | [`g2v2_aws_pilot.example.json`](../../configs/campaigns/g2v2_aws_pilot.example.json) | [`aws_pilot_grid_v2plus.json`](../../configs/profiles/aws_pilot_grid_v2plus.json) | separate folder |
-| G5 | [`g5_aws.example.json`](../../configs/campaigns/g5_aws.example.json) | [`aws_g5_traces.json`](../../configs/profiles/aws_g5_traces.json): 80 segments, 14,400 attempts | `/artifacts/g5/campaign` |
-| G5 pilot | same example, grid and output changed | [`aws_g5_pilot.json`](../../configs/profiles/aws_g5_pilot.json) | `/artifacts/g5/pilot` |
-| Fault drill | [`aws_drill.example.json`](../../configs/campaigns/aws_drill.example.json) | [`aws_drill_grid.json`](../../configs/profiles/aws_drill_grid.json) | never campaign data |
+| G2 v3 | [`g2v3_aws.example.json`](../../configs/campaigns/g2v3_aws.example.json) | [`aws_grid_g2v3.json`](../../configs/profiles/aws_grid_g2v3.json): 316 sub-blocks, 45,200 measured attempts; needs C3 and Q calibrated (phase 8) | `/artifacts/g2v3/campaign` |
+| G2 v3 pilot | [`g2v3_aws_pilot.example.json`](../../configs/campaigns/g2v3_aws_pilot.example.json) | the same grid, cells chosen in phase 8 | `/artifacts/g2v3/pilot` |
+| G2 v3 fault drill | [`g2v3_aws_drill.example.json`](../../configs/campaigns/g2v3_aws_drill.example.json) | the same grid | `/artifacts/g2v3/drill` |
+| G2 v2+ (pilot study, on `main`) | [`g2v2_aws.example.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/campaigns/g2v2_aws.example.json) | [`aws_network_grid_v2plus.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_network_grid_v2plus.json): 196 sub-blocks, 43,200 attempts | `/artifacts/g2v2plus/campaign` |
+| G2 v2+ pilot | [`g2v2_aws_pilot.example.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/campaigns/g2v2_aws_pilot.example.json) | [`aws_pilot_grid_v2plus.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_pilot_grid_v2plus.json) | separate folder |
+| G5 | [`g5_aws.example.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/campaigns/g5_aws.example.json) | [`aws_g5_traces.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_g5_traces.json): 80 segments, 14,400 attempts | `/artifacts/g5/campaign` |
+| G5 pilot | same example, grid and output changed | [`aws_g5_pilot.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_g5_pilot.json) | `/artifacts/g5/pilot` |
+| Fault drill | [`aws_drill.example.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/campaigns/aws_drill.example.json) | [`aws_drill_grid.json`](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_drill_grid.json) | never campaign data |
 
 The main fields:
 

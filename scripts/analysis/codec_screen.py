@@ -38,7 +38,7 @@ from adaptive_vlm.transport.tensors import TensorPayload
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "data/manifests/prompt_calibration/p1.jsonl"
-CONFIG = ROOT / "configs/experiments/aws_vqa_v2.yaml"
+CONFIG = ROOT / "configs/experiments/aws_vqa_v3.yaml"  # model and seed only
 ARTIFACT = ROOT / "configs/model/moondream2_artifact.yaml"
 WORK = ROOT / "artifacts/codec-screen"
 SHAPE = (729, 2048)

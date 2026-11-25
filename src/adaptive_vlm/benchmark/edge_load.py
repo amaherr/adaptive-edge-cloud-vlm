@@ -55,6 +55,8 @@ class LoadLevel:
     # In-process only: split each pass over the working set into kernels of
     # this size, so the model's kernels interleave with the load (A2a-3).
     kernel_mib: int | None = None
+    # Cloud load only: identical worker processes (G2 v3 C3 candidate b).
+    workers: int = 1
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -95,9 +97,15 @@ def load_levels(path: Path, *, no_load: str = NO_LOAD) -> dict[str, LoadLevel]:
                 if values.get("kernel_mib") is not None
                 else None
             ),
+            workers=int(values.get("workers", 1)),
         )
         if level.working_set_mib < 1 or level.busy_ms < 0 or level.idle_ms < 0:
             raise ValueError(f"invalid edge-load level {name}")
+        if not 1 <= level.workers <= 4 or (level.workers > 1 and no_load == NO_LOAD):
+            raise ValueError(
+                f"load level {name}: workers must be 1-4, and above 1 only for "
+                "cloud load"
+            )
         if level.kernel_mib is not None and (
             generator != IN_PROCESS
             or not 1 <= level.kernel_mib <= level.working_set_mib

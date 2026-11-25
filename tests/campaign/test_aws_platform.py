@@ -160,7 +160,7 @@ def test_supervisor_image_identity_requires_a_digest(
 
 def test_aws_settings_template_validation(tmp_path: Path) -> None:
     template = json.loads(
-        (ROOT / "configs/campaigns/g2v2_aws.example.json").read_text()
+        (ROOT / "configs/campaigns/g2v3_aws.example.json").read_text()
     )
     assert PLATFORMS[template["platform"]] == ("edge_gpu_memory_used_mib", "image")
     path = tmp_path / "settings.json"
@@ -168,7 +168,7 @@ def test_aws_settings_template_validation(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match=r"cloud_access"):
         load_settings(path, ROOT)
     pilot = json.loads(
-        (ROOT / "configs/campaigns/g2v2_aws_pilot.example.json").read_text()
+        (ROOT / "configs/campaigns/g2v3_aws_pilot.example.json").read_text()
     )
     path.write_text(
         json.dumps(
@@ -204,7 +204,7 @@ def test_acceptance_drill_needs_no_references_and_is_never_data(
     from adaptive_vlm.prediction.common.campaign_data import campaign_grid
 
     template = json.loads(
-        (ROOT / "configs/campaigns/aws_drill.example.json").read_text()
+        (ROOT / "configs/campaigns/g2v3_aws_drill.example.json").read_text()
     )
     template["cloud_access"]["instance_id"] = "i-0abc"
     path = tmp_path / "drill.json"

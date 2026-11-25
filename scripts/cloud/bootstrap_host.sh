@@ -93,7 +93,7 @@ import yaml
 from huggingface_hub import hf_hub_download
 from adaptive_vlm.config import load_experiment_config
 from adaptive_vlm.models.moondream.adapter import MoondreamAdapter
-config = load_experiment_config("configs/experiments/aws_vqa_v2.yaml")
+config = load_experiment_config("configs/experiments/aws_vqa_v3.yaml")
 MoondreamAdapter.from_pretrained(
     config.model, cache_dir="/models",
     artifact_manifest="configs/model/moondream2_artifact.yaml",

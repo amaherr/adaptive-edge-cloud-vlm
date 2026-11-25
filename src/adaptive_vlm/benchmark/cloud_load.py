@@ -6,7 +6,7 @@ command per sub-block through its cloud runner (SSM into the inference
 container on AWS, a local shell in rehearsals)::
 
     python -m adaptive_vlm.benchmark.cloud_load start --level C1 \\
-        --working-set-mib 512 --busy-ms 10 --idle-ms 10
+        --working-set-mib 512 --busy-ms 10 --idle-ms 10 [--workers 2]
     python -m adaptive_vlm.benchmark.cloud_load status | stop | reap
 
 Each prints one JSON object. ``start`` first stops any leftover worker, then
@@ -15,10 +15,15 @@ shows the working set allocated. ``stop`` (and ``reap``, which tolerates
 there being nothing to stop) sends SIGTERM, then SIGKILL after a grace period,
 and fails unless no worker remains.
 
-The inference server reads the same heartbeat file (``--load-heartbeat``) and
-reports ``load_level``, ``load_alive``, ``load_heartbeat_age_s`` and
-``load_duty`` with every response as ``server_state_*``, which the sub-block
-gate checks (rule 7).
+A level may run several identical workers (G2 v3 C3 candidate b: two 512 MiB
+workers). Worker 0 writes the given heartbeat file; worker *i* writes
+``<stem>.w<i><suffix>`` next to it.
+
+The inference server reads the same heartbeat files (``--load-heartbeat``) and
+reports ``load_level``, ``load_alive`` (every worker alive),
+``load_workers``, ``load_heartbeat_age_s`` (the oldest) and ``load_duty`` (the
+mean) with every response as ``server_state_*``, which the sub-block gate
+checks (rule 7).
 """
 
 from __future__ import annotations
@@ -42,9 +47,32 @@ from adaptive_vlm.process import find_processes
 NO_CLOUD_LOAD = "C0"
 DEFAULT_HEARTBEAT = Path("/tmp/adaptive-vlm-cloud-load/heartbeat.json")
 STOP_GRACE_S = 15.0
+MAX_WORKERS = 4
 
 
-def _marker(heartbeat: Path) -> str:
+def worker_heartbeat(heartbeat: Path, index: int) -> Path:
+    """Worker 0 keeps the given file; worker i writes ``<stem>.w<i><suffix>``."""
+
+    if not 0 <= index < MAX_WORKERS:
+        raise ValueError(f"worker index must be in 0..{MAX_WORKERS - 1}")
+    if index == 0:
+        return heartbeat
+    return heartbeat.with_name(f"{heartbeat.stem}.w{index}{heartbeat.suffix}")
+
+
+def worker_heartbeats(heartbeat: Path) -> list[Path]:
+    return [worker_heartbeat(heartbeat, i) for i in range(MAX_WORKERS)]
+
+
+def find_workers(heartbeat: Path) -> list[int]:
+    return sorted(
+        pid
+        for path in worker_heartbeats(heartbeat)
+        for pid in find_processes(process_marker(path))
+    )
+
+
+def process_marker(heartbeat: Path) -> str:
     """Only a cloud-load worker carries this exact argument pair."""
 
     return f"--heartbeat {heartbeat} "
@@ -58,7 +86,7 @@ def read_heartbeat(heartbeat: Path) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
-def _pid_alive(pid: Any) -> bool:
+def pid_alive(pid: Any) -> bool:
     if not isinstance(pid, int) or pid <= 0:
         return False
     try:
@@ -76,35 +104,57 @@ def heartbeat_source(
     """Snapshot function for the inference server's resource-state sampler."""
 
     def snapshot() -> dict[str, MetricValue]:
-        beat = read_heartbeat(heartbeat)
-        if beat is None:
+        beats = [
+            beat
+            for beat in (read_heartbeat(path) for path in worker_heartbeats(heartbeat))
+            if beat is not None
+        ]
+        if not beats:
             return {
                 "load_level": NO_CLOUD_LOAD,
                 "load_alive": False,
+                "load_workers": 0,
                 "load_heartbeat_age_s": None,
                 "load_duty": None,
             }
-        updated = beat.get("updated_unix_s")
-        alive = beat.get("status") == "running" and _pid_alive(beat.get("pid"))
+        now = clock()
+        ages = [
+            now - float(beat["updated_unix_s"])
+            for beat in beats
+            if isinstance(beat.get("updated_unix_s"), (int, float))
+        ]
+        duties = [
+            float(beat["duty"])
+            for beat in beats
+            if isinstance(beat.get("duty"), (int, float))
+        ]
         return {
-            "load_level": str(beat.get("level") or NO_CLOUD_LOAD),
-            "load_alive": alive,
-            "load_heartbeat_age_s": (
-                clock() - float(updated) if isinstance(updated, (int, float)) else None
+            "load_level": str(beats[0].get("level") or NO_CLOUD_LOAD),
+            "load_alive": all(
+                beat.get("status") == "running" and pid_alive(beat.get("pid"))
+                for beat in beats
             ),
-            "load_duty": beat.get("duty"),
+            "load_workers": len(beats),
+            "load_heartbeat_age_s": max(ages) if len(ages) == len(beats) else None,
+            "load_duty": sum(duties) / len(duties) if duties else None,
         }
 
     return snapshot
 
 
 def status(heartbeat: Path) -> dict[str, Any]:
-    pids = find_processes(_marker(heartbeat))
-    beat = read_heartbeat(heartbeat)
+    pids = find_workers(heartbeat)
+    beats = [
+        b for b in map(read_heartbeat, worker_heartbeats(heartbeat)) if b is not None
+    ]
+    beat = beats[0] if beats else None
     updated = (beat or {}).get("updated_unix_s")
     return {
-        "alive": bool(pids) and (beat or {}).get("status") == "running",
+        "alive": bool(beats)
+        and len(pids) >= len(beats)
+        and all(b.get("status") == "running" for b in beats),
         "pids": pids,
+        "workers": len(beats),
         "heartbeat": beat,
         "heartbeat_age_s": (
             time.time() - float(updated) if isinstance(updated, (int, float)) else None
@@ -113,23 +163,22 @@ def status(heartbeat: Path) -> dict[str, Any]:
 
 
 def stop(heartbeat: Path, *, grace_s: float = STOP_GRACE_S) -> dict[str, Any]:
-    marker = _marker(heartbeat)
-    pids = find_processes(marker)
+    pids = find_workers(heartbeat)
     for pid in pids:
         with contextlib.suppress(ProcessLookupError):
             os.kill(pid, signal.SIGTERM)
     deadline = time.monotonic() + grace_s
-    while time.monotonic() < deadline and find_processes(marker):
+    while time.monotonic() < deadline and find_workers(heartbeat):
         time.sleep(0.2)
-    for pid in find_processes(marker):
+    for pid in find_workers(heartbeat):
         with contextlib.suppress(ProcessLookupError):
             os.kill(pid, signal.SIGKILL)
     deadline = time.monotonic() + 5
-    while time.monotonic() < deadline and find_processes(marker):
+    while time.monotonic() < deadline and find_workers(heartbeat):
         time.sleep(0.1)
     return {
         "stopped": pids,
-        "remaining": find_processes(marker),
+        "remaining": find_workers(heartbeat),
         "final_heartbeat": read_heartbeat(heartbeat),
     }
 
@@ -144,49 +193,67 @@ def start(
     device: str,
     timeout_s: float,
     worker: Sequence[str] | None = None,
+    workers: int = 1,
 ) -> dict[str, Any]:
     if level == NO_CLOUD_LOAD:
         raise ValueError("C0 means no cloud load")
+    if not 1 <= workers <= MAX_WORKERS:
+        raise ValueError(f"workers must be in 1..{MAX_WORKERS}")
     leftovers = stop(heartbeat)
     if leftovers["remaining"]:
         raise RuntimeError(f"leftover cloud load would not stop: {leftovers}")
     heartbeat.parent.mkdir(parents=True, exist_ok=True)
-    heartbeat.unlink(missing_ok=True)
-    command = [
-        *(worker or [sys.executable, "-m", WORKER_MODULE]),
-        "--working-set-mib",
-        str(working_set_mib),
-        "--busy-ms",
-        str(busy_ms),
-        "--idle-ms",
-        str(idle_ms),
-        "--device",
-        device,
-        "--level",
-        level,
-        "--heartbeat",
-        str(heartbeat),
-        "--detached",
-    ]
-    with (heartbeat.parent / "worker.log").open("ab") as log:
-        process = subprocess.Popen(
-            command,
-            stdin=subprocess.DEVNULL,
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            start_new_session=True,
-        )
+    for path in worker_heartbeats(heartbeat):
+        path.unlink(missing_ok=True)
+    processes = []
+    paths = [worker_heartbeat(heartbeat, i) for i in range(workers)]
+    for path in paths:
+        command = [
+            *(worker or [sys.executable, "-m", WORKER_MODULE]),
+            "--working-set-mib",
+            str(working_set_mib),
+            "--busy-ms",
+            str(busy_ms),
+            "--idle-ms",
+            str(idle_ms),
+            "--device",
+            device,
+            "--level",
+            level,
+            "--heartbeat",
+            str(path),
+            "--detached",
+        ]
+        with (heartbeat.parent / "worker.log").open("ab") as log:
+            processes.append(
+                subprocess.Popen(
+                    command,
+                    stdin=subprocess.DEVNULL,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+            )
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
-        if process.poll() is not None:
-            raise RuntimeError(f"cloud load worker exited {process.returncode}")
-        beat = read_heartbeat(heartbeat)
-        if (
+        for process in processes:
+            if process.poll() is not None:
+                stop(heartbeat)
+                raise RuntimeError(f"cloud load worker exited {process.returncode}")
+        beats = [read_heartbeat(path) for path in paths]
+        if all(
             beat is not None
             and beat.get("status") == "running"
             and float(beat.get("allocated_mib", 0)) >= 0.9 * working_set_mib
+            for beat in beats
         ):
-            return {"started": True, "pid": process.pid, "heartbeat": beat}
+            return {
+                "started": True,
+                "pid": processes[0].pid,
+                "pids": [process.pid for process in processes],
+                "workers": workers,
+                "heartbeat": beats[0],
+            }
         time.sleep(0.2)
     stop(heartbeat)
     raise RuntimeError(f"cloud load {level} did not start within {timeout_s:.0f}s")
@@ -201,6 +268,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--busy-ms", type=float)
     parser.add_argument("--idle-ms", type=float)
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--timeout-s", type=float, default=120.0)
     args = parser.parse_args(argv)
     try:
@@ -215,6 +283,7 @@ def main(argv: list[str] | None = None) -> int:
                 idle_ms=args.idle_ms,
                 device=args.device,
                 timeout_s=args.timeout_s,
+                workers=args.workers,
             )
         elif args.action == "status":
             result = status(args.heartbeat_file)

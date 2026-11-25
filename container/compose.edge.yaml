@@ -39,7 +39,7 @@ services:
     command:
       - benchmark
       - --config
-      - configs/experiments/aws_vqa_v2.yaml
+      - configs/experiments/aws_vqa_v3.yaml
       - --mode
       - ${PLACEMENT:-edge}
       - --manifest

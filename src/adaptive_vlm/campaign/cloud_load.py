@@ -70,6 +70,8 @@ class CloudLoad:
             str(level.idle_ms),
             "--device",
             self.device,
+            "--workers",
+            str(level.workers),
             "--timeout-s",
             "60",
         )

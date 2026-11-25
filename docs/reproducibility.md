@@ -30,6 +30,20 @@ The commands are in the [phase 4 record](../results/g2v3-lossy-codecs-20261124/R
 
 It reads the configuration registry, the r3 specification and the phase 4 screen record; no GPU or AWS.
 
+## Phase 6: requests and prompt rules
+
+```bash
+.venv/bin/python scripts/vqa/build_g2v3_requests.py candidates
+.venv/bin/python scripts/vqa/build_g2v3_requests.py walk          # fetches COCO images
+.venv/bin/python scripts/vqa/build_g2v3_requests.py calibration   # fetches COCO images
+.venv-model/bin/python scripts/vqa/run_g2v3_prompt_rules.py vision   # CUDA GPU, pinned model
+.venv-model/bin/python scripts/vqa/run_g2v3_prompt_rules.py text
+.venv/bin/python scripts/vqa/run_g2v3_prompt_rules.py score --vqa-root <GT-Vision-Lab/VQA a013f00>   --python2 <PyPy 2.7> --output results/g2v3-requests-20261125/prompt_rules
+.venv/bin/python scripts/vqa/build_g2v3_requests.py requests --short <selected> --long <selected>
+```
+
+`candidates` and `calibration` read the pilot's manifests from `main` at `58d9674` through `git show`, to exclude their questions and images. The phase 3 and 4 scripts read the pilot's short-task requests the same way (`scripts/analysis/pilot_inputs.py`), because gate C1 removed them from this branch.
+
 ## The pilot study (G2 v2+, G3, G4, G5)
 
 The pilot's sealed records, archived data inventory and analysis commands are on `main` at commit `58d9674`. To reproduce any pilot table or figure, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.

@@ -23,13 +23,11 @@ from pathlib import Path
 import numpy as np
 
 from adaptive_vlm.contracts import InferenceRequest
-from adaptive_vlm.data.manifest import load_frozen_manifest
 from adaptive_vlm.transport.codecs.lossy import PCA_BASIS, bf16_to_float32
 from adaptive_vlm.transport.tensors import TensorPayload
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = ROOT / "configs/experiments/aws_vqa_v2.yaml"
-SPLIT = ROOT / "configs/evaluation/vqa_split_v2.json"
+CONFIG = ROOT / "configs/experiments/aws_vqa_v3.yaml"  # model and seed only
 ARTIFACT = ROOT / "configs/model/moondream2_artifact.yaml"
 KEEP = 512
 
@@ -65,16 +63,16 @@ def main() -> None:
     if args.output.exists() or args.record.exists():
         raise SystemExit("refusing to overwrite an existing basis or record")
 
+    from pilot_inputs import PILOT_SPLIT_SHA256, pilot_manifest, pilot_split
+
     from adaptive_vlm.config import load_experiment_config
     from adaptive_vlm.determinism import seed_everything
     from adaptive_vlm.models.moondream.adapter import MoondreamAdapter
 
     config = load_experiment_config(CONFIG)
     seed_everything(config.runtime.seed)
-    manifest = load_frozen_manifest(
-        config.dataset.manifest_path, expected_revision=config.dataset.revision
-    )
-    training = set(json.loads(SPLIT.read_text())["training_request_ids"])
+    manifest = pilot_manifest()
+    training = set(pilot_split()["training_request_ids"])
     items = [item for item in manifest.items if item.request_id in training]
     if len(items) != 60:
         raise SystemExit(f"expected 60 training images, found {len(items)}")
@@ -109,7 +107,7 @@ def main() -> None:
         "basis_path": str(args.output.relative_to(ROOT)),
         "basis_sha256": hashlib.sha256(args.output.read_bytes()).hexdigest(),
         "dataset_manifest_sha256": manifest.sha256,
-        "split_sha256": hashlib.sha256(SPLIT.read_bytes()).hexdigest(),
+        "split_sha256": PILOT_SPLIT_SHA256,
         "images": [item.request_id for item in items],
         "vectors": int(sum(v.shape[0] for v in vectors)),
         "dimensions": int(vectors[0].shape[1]),

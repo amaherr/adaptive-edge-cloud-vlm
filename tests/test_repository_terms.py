@@ -2,9 +2,9 @@
 
 Every tracked file is searched for the pattern below. A match is allowed only
 under the protocol's list: this test and the protocol itself; VQA content in
-JSON and JSONL files (questions and answers are about the images); ``2070``
-inside a longer number or digest; and, until gate C1, the pilot manifest's
-path stem and revision.
+JSON and JSONL files (questions and answers are about the images); and
+``2070`` inside a longer number or digest. Gate C1 (phase 6) removed the
+pilot manifest and its allowance.
 """
 
 from __future__ import annotations
@@ -37,8 +37,6 @@ CONTENT_KEYS = frozenset(
         "text",
     }
 )
-# Allowed until gate C1, which removes the pilot manifest (protocol section 14).
-PILOT_TOKENS = ("physical_vqa_v2", "vqa-v2-val2014-physical-v2")
 _NUMBER_NEIGHBOUR = re.compile(r"[0-9A-Za-z.]")
 _WALKED = ("README.md", "pyproject.toml", "src", "tests", "scripts", "configs")
 _WALKED += ("docs", "data", "container", "infra", "requirements", ".github")
@@ -74,10 +72,6 @@ def _allowed(text: str, match: re.Match[str]) -> bool:
         after = text[end : end + 1]
         if _NUMBER_NEIGHBOUR.fullmatch(before) or _NUMBER_NEIGHBOUR.fullmatch(after):
             return True
-    for token in PILOT_TOKENS:
-        for found in re.finditer(re.escape(token), text):
-            if found.start() <= start and end <= found.end():
-                return True
     return False
 
 
@@ -149,7 +143,7 @@ def test_no_trace_of_the_earlier_testbed() -> None:
         ("a.json", '{"question": "Where are the laptops?", "x": 2070}', 0),
         ("a.json", '{"host": "laptop-edge"}', 1),
         ("a.jsonl", '{"references": ["laptop"]}\n{"note": "WDDM"}\n', 1),
-        ("a.json", '{"path": "data/manifests/physical_vqa_v2/x.jsonl"}', 0),
+        ("a.json", '{"path": "data/manifests/physical_vqa_v2/x.jsonl"}', 1),
         ("a.json", '{"mode": "physical"}', 1),
         ("a.json", "not json, mentions a laptop", 1),
     ],

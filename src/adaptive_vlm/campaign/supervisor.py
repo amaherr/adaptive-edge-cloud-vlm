@@ -32,13 +32,17 @@ from xml.etree import ElementTree
 
 from adaptive_vlm.artifacts import write_json_atomic
 from adaptive_vlm.benchmark.edge_load import LoadLevel, load_levels
+from adaptive_vlm.benchmark.tenant_load import TENANT_LOAD, TenantLevel
 from adaptive_vlm.campaign.checkpoint import Heartbeats, S3Checkpoint
 from adaptive_vlm.campaign.cloud_load import CloudLoad, CloudLoadFailure
 from adaptive_vlm.campaign.grid import PRIMARY_TASK, Grid, check_split, load_grid
 from adaptive_vlm.campaign.network import (
+    TCP_SLOW_START_AFTER_IDLE,
     ClassifiedNetwork,
     LoopbackNetwork,
     is_default_qdisc,
+    slow_start_after_idle_failures,
+    verify_rates,
 )
 from adaptive_vlm.campaign.remote import LocalRunner, Runner, runner_from_settings
 from adaptive_vlm.campaign.subblock import (
@@ -46,6 +50,7 @@ from adaptive_vlm.campaign.subblock import (
     check_completed,
     run_subblock,
 )
+from adaptive_vlm.campaign.tenant_load import TenantLoad, TenantLoadFailure
 from adaptive_vlm.config import load_experiment_config, model_contract_fingerprint
 from adaptive_vlm.data.manifest import load_frozen_manifest
 from adaptive_vlm.environment import image_identity
@@ -298,6 +303,31 @@ class CampaignSupervisor:
                 heartbeat=settings.get("cloud_load_heartbeat"),
                 device=settings.get("cloud_device", "cuda:0"),
             )
+        # Tenant load (Q, G2 v3): the same runner; level paths are
+        # repository-relative and resolve under the cloud checkout.
+        self.tenant_level: TenantLevel | None = None
+        self.tenant_load: TenantLoad | None = None
+        if TENANT_LOAD in self.grid.cloud_load_levels:
+            self.tenant_load = TenantLoad(
+                remote if remote is not None else LocalRunner(timeout=900),
+                shlex.split(settings["cloud_python"])
+                if self.remote
+                else [settings["python"]],
+                heartbeat=settings.get("tenant_load_heartbeat"),
+                device=settings.get("cloud_device", "cuda:0"),
+                model_arguments=list(settings.get("tenant_model_arguments", [])),
+            )
+
+    def tenant_paths(self) -> tuple[str, str] | None:
+        """The tenants' config and manifest on the cloud host."""
+
+        if self.tenant_level is None:
+            return None
+        base = Path(self.settings["cloud_repo"]) if self.remote else self.root
+        return (
+            str(base / self.tenant_level.config_path),
+            str(base / self.tenant_level.manifest_path),
+        )
 
     def _network(self, settings: dict[str, Any], root: Path, remote: Any) -> Any:
         """Classified netem on experiment traffic, or none in loopback."""
@@ -443,10 +473,15 @@ class CampaignSupervisor:
         self.status("preflight")
         # Fails until every cloud-load level the grid uses is calibrated.
         self.cloud_levels = self.grid.cloud_loads()
+        self.tenant_level = self.grid.tenant_load()
         if self.cloud_load is not None:
             reaped = self.cloud_load.reap()
             if reaped:
                 log(f"stopped leftover cloud load before preflight: {reaped}")
+        if self.tenant_load is not None:
+            reaped = self.tenant_load.reap()
+            if reaped:
+                log(f"stopped leftover tenants before preflight: {reaped}")
         commit, dirty = self._source_identity()
         if dirty and not s["allow_dirty_tree"]:
             raise RuntimeError("commit or stash source changes before the campaign")
@@ -505,6 +540,7 @@ class CampaignSupervisor:
         if s["run_test_suite"]:
             self._run_test_suite()
         self.baseline_rtt_ms = self._network_baseline()
+        rates = self._verify_fast_rates()
         contract = {
             "schema_version": 1,
             "mode": s["mode"],
@@ -525,6 +561,7 @@ class CampaignSupervisor:
                 for name, (config_path, split_path) in self.task_paths.items()
             },
             "edge_load_levels_sha256": sha256(self.levels_path),
+            "rate_verification": rates,
             "expected_attempts": expected,
             "subblock_order": [b.subblock_id for b in self.grid.execution_order()],
         }
@@ -607,6 +644,14 @@ class CampaignSupervisor:
                 s["cloud_interface"],
             ]
         )
+        if self.grid.payload.get("require_tcp_slow_start_after_idle_off"):
+            settings = {
+                "edge": Path(TCP_SLOW_START_AFTER_IDLE).read_text(),
+                "cloud": cloud(["cat", TCP_SLOW_START_AFTER_IDLE]),
+            }
+            failures = slow_start_after_idle_failures(settings)
+            if failures:
+                raise RuntimeError(f"warm transport needs: {failures}")
         if config.transport.host != self.grid.payload["cloud_host"]:
             raise ValueError("experiment config and grid name different cloud hosts")
         for port in (self.grid.payload["iperf_port"], self.grid.payload["echo_port"]):
@@ -674,6 +719,41 @@ class CampaignSupervisor:
                 raise RuntimeError(f"preflight {arguments[0]} failed")
         if any(True for _ in ElementTree.parse(junit).iter("skipped")):
             raise RuntimeError("preflight requires tests to pass without skips")
+
+    def _verify_fast_rates(self) -> dict[str, Any] | None:
+        """Section 4.2: every declared rate from 300 Mb/s up, checked live once.
+
+        The grid lists them as ``verify_rates_mbps``. A failing rate stops the
+        preflight: the protocol replaces it by the highest verified rate, and
+        that change is made in the grid before the pilot, never here.
+        """
+
+        declared = [float(r) for r in self.grid.payload.get("verify_rates_mbps", [])]
+        if not declared or not self.network.controlled:
+            return None
+        path = self.output / "rate_verification.json"
+        if path.exists():
+            record: dict[str, Any] = json.loads(path.read_text())
+        else:
+            if self.baseline_rtt_ms is None:
+                raise RuntimeError("rate verification needs the baseline RTT")
+            record = verify_rates(
+                self.network,
+                declared,
+                delay_ms=float(self.grid.payload.get("verify_rates_delay_ms", 2.5)),
+                baseline_rtt_ms=self.baseline_rtt_ms,
+            )
+            write_json_atomic(path, record)
+        if record["clear_errors"]:
+            errors = record["clear_errors"]
+            raise RuntimeError(f"could not clear rate shaping: {errors}")
+        if not record["all_verified"]:
+            failed = [r["rate_mbps"] for r in record["rates"] if not r["verified"]]
+            raise RuntimeError(
+                f"rates {failed} Mb/s failed verification; highest verified "
+                f"{record['highest_verified_mbps']} Mb/s replaces them (section 4.2)"
+            )
+        return record
 
     def _network_baseline(self) -> float | None:
         """Unshaped echo RTT, measured once and reused on every resume."""
@@ -785,6 +865,9 @@ class CampaignSupervisor:
                         log=log,
                         cloud_load=self.cloud_load,
                         cloud_level=self.cloud_levels.get(block.cloud_load),
+                        tenant_load=self.tenant_load,
+                        tenant_level=self.tenant_level,
+                        tenant_paths=self.tenant_paths(),
                     )
                     if report["valid"]:
                         if self.checkpoint is not None:
@@ -815,6 +898,11 @@ class CampaignSupervisor:
                     self.cloud_load.reap()
                 except CloudLoadFailure as exc:
                     errors.append(f"cloud load: {exc}")
+            if self.tenant_load is not None:
+                try:
+                    self.tenant_load.reap()
+                except TenantLoadFailure as exc:
+                    errors.append(f"tenant load: {exc}")
             self.status(
                 "failed" if errors else terminal,
                 error=str(failure) if failure else None,

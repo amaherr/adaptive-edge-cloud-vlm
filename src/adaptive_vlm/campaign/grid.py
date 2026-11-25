@@ -28,6 +28,11 @@ from typing import Any
 from adaptive_vlm.benchmark.cloud_load import NO_CLOUD_LOAD
 from adaptive_vlm.benchmark.edge_load import NO_LOAD, LoadLevel, load_levels
 from adaptive_vlm.benchmark.interleaved import PLACEMENTS
+from adaptive_vlm.benchmark.tenant_load import (
+    TENANT_LOAD,
+    TenantLevel,
+    load_tenant_levels,
+)
 from adaptive_vlm.scheduler.configuration import (
     SPEC_BY_ID,
     SPEC_BY_PLACEMENT,
@@ -146,16 +151,31 @@ class Grid:
         (levels are filled in only after calibration, A2a rules 6 and A2a-5).
         """
 
-        if not self.cloud_load_levels:
+        names = [name for name in self.cloud_load_levels if name != TENANT_LOAD]
+        if not names:
             return {}
         path = (self.path.parent / self.payload["cloud_load"]["levels_path"]).resolve()
         levels = load_levels(path, no_load=NO_CLOUD_LOAD)
-        missing = [name for name in self.cloud_load_levels if name not in levels]
+        missing = [name for name in names if name not in levels]
         if missing:
             raise ValueError(
                 f"cloud-load level {', '.join(missing)} is not calibrated in {path}"
             )
-        return {name: levels[name] for name in self.cloud_load_levels}
+        return {name: levels[name] for name in names}
+
+    def tenant_load(self) -> TenantLevel | None:
+        """The calibrated tenant level Q, if the grid has Q cells.
+
+        Raises until the tenant count and think time are calibrated (phase 8).
+        """
+
+        if TENANT_LOAD not in self.cloud_load_levels:
+            return None
+        path = (self.path.parent / self.payload["tenant_load"]["levels_path"]).resolve()
+        levels = load_tenant_levels(path)
+        if TENANT_LOAD not in levels:
+            raise ValueError(f"tenant load {TENANT_LOAD} is not calibrated in {path}")
+        return levels[TENANT_LOAD]
 
     def cells_by_id(self) -> list[tuple[str, str, str]]:
         """C0 cells as ``(condition ID, edge load level, task)``."""

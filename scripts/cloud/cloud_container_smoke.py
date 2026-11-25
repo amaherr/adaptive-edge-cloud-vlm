@@ -25,9 +25,9 @@ def main() -> None:
         )
     # The frozen source manifest remains untouched. Use only training IDs for
     # diagnostic acceptance so final-evaluation requests stay unexamined.
-    split_path = ROOT / "configs/evaluation/vqa_split_v2.json"
+    split_path = ROOT / "configs/evaluation/vqa_split_v3.json"
     split = json.loads(split_path.read_text())
-    original = ROOT / "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl"
+    original = (split_path.parent / split["dataset_manifest_path"]).resolve()
     source_rows = [json.loads(line) for line in original.read_text().splitlines()]
     selected_ids = split["training_request_ids"][:12]
     lookup = {row["request_id"]: row for row in source_rows}
@@ -59,7 +59,7 @@ def main() -> None:
             "adaptive-vlm",
             "benchmark",
             "--config",
-            str(ROOT / "configs/experiments/aws_vqa_v2.yaml"),
+            str(ROOT / "configs/experiments/aws_vqa_v3.yaml"),
             "--mode",
             mode,
             "--manifest",

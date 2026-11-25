@@ -1,7 +1,8 @@
 """Phase 3: lossless codec ratio and time on real projected tensors.
 
 Runs the pinned vision encoder and projector on every request of a manifest
-(default: the pilot's short task), codes each bf16 tensor with
+(default: the pilot's short task, read from commit 58d9674 by
+``pilot_inputs``), codes each bf16 tensor with
 ``bf16-planes-zstd-v1`` and checks the round trip is bit-exact. Records the
 coded size, the ratio, and the encode and decode times, and computes the N7
 threshold of the G2 v3 protocol: the link rate below which the coded payload
@@ -36,7 +37,7 @@ from adaptive_vlm.transport.quantization import quantize_int8_rows
 from adaptive_vlm.transport.tensors import TensorPayload
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = ROOT / "configs/experiments/aws_vqa_v2.yaml"
+CONFIG = ROOT / "configs/experiments/aws_vqa_v3.yaml"  # model and seed only
 ARTIFACT = ROOT / "configs/model/moondream2_artifact.yaml"
 
 
@@ -112,10 +113,12 @@ def main() -> None:
 
     config = load_experiment_config(args.config)
     seed_everything(config.runtime.seed)
-    manifest = load_frozen_manifest(
-        args.manifest or config.dataset.manifest_path,
-        expected_revision=None if args.manifest else config.dataset.revision,
-    )
+    if args.manifest is not None:
+        manifest = load_frozen_manifest(args.manifest)
+    else:
+        from pilot_inputs import pilot_manifest
+
+        manifest = pilot_manifest()
     adapter = MoondreamAdapter.from_pretrained(
         config.model,
         cache_dir=args.cache_dir,

@@ -273,3 +273,51 @@ def build_request_split(
             result[name].extend(ordered[start : start + size])
             start += size
     return {name: sorted(ids) for name, ids in result.items()}
+
+
+def build_g2v3_splits(
+    manifest_path: Path, *, seed: int, per_class: Mapping[str, int]
+) -> dict[str, Any]:
+    """G2 v3 protocol section 3.2: splits per crop class, and the long task.
+
+    Within each crop class (2-crop, multi-crop), the sorted request IDs are
+    shuffled with ``random.Random(seed)`` and assigned to training, validation
+    and evaluation in that order, ``per_class[split]`` IDs each. The long
+    task takes the first half of each split's IDs per class, in the shuffled
+    order, with ``-long`` appended.
+    """
+
+    if set(per_class) != set(SPLIT_NAMES):
+        raise ValueError(f"per-class counts must name exactly {SPLIT_NAMES}")
+    if any(count < 2 or count % 2 for count in per_class.values()):
+        raise ValueError("per-class counts must be even, so the long half is whole")
+    manifest = load_frozen_manifest(manifest_path)
+    strata: dict[str, list[str]] = {"two_crop": [], "multi_crop": []}
+    for item in manifest.items:
+        two = image_crop_count(item.image_path) == 2
+        strata["two_crop" if two else "multi_crop"].append(item.request_id)
+    for name, ids in strata.items():
+        if len(ids) != sum(per_class.values()):
+            raise ValueError(
+                f"manifest has {len(ids)} {name} requests; the splits need "
+                f"{sum(per_class.values())}"
+            )
+    short: dict[str, list[str]] = {name: [] for name in SPLIT_NAMES}
+    long: dict[str, list[str]] = {name: [] for name in SPLIT_NAMES}
+    order: dict[str, dict[str, list[str]]] = {}
+    for crop_class, ids in strata.items():
+        ordered = sorted(ids)
+        random.Random(seed).shuffle(ordered)
+        order[crop_class] = {}
+        start = 0
+        for name in SPLIT_NAMES:
+            part = ordered[start : start + per_class[name]]
+            start += per_class[name]
+            order[crop_class][name] = part
+            short[name].extend(part)
+            long[name].extend(f"{rid}-long" for rid in part[: len(part) // 2])
+    return {
+        "short": {name: sorted(ids) for name, ids in short.items()},
+        "long": {name: sorted(ids) for name, ids in long.items()},
+        "shuffled_order": order,
+    }

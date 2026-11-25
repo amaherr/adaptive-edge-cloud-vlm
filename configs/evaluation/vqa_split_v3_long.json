@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "campaign_id": "vqa-v3",
+  "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
+  "model_contract_sha256": "e7ef01806bfa51ee6cedb15a3331598bc4713ff8a7538fb041fd3d0aaf294aa1",
+  "request_split_seed": 6421,
+  "max_new_tokens": 32,
+  "bootstrap_seed": 1707,
+  "bootstrap_resamples": 2000,
+  "confidence_level": 0.95,
+  "task": "long",
+  "task_bucket": "vqa-long-answer-32-token-budget",
+  "template_id": "E1",
+  "template": "Describe this image in detail.",
+  "dataset_revision": "vqa-v2-val2014-g2v3-long",
+  "dataset_manifest_path": "../../data/manifests/vqa_v2_g2v3/vqa_v2_g2v3_long.jsonl",
+  "dataset_manifest_sha256": "5ae00f2d76e7198f9c3f72cf2f2f1181801f6cb04d98821cf65489716e5d6b33",
+  "training_request_ids": [
+    "vqa-v2-val2014-172690002-long",
+    "vqa-v2-val2014-197130001-long",
+    "vqa-v2-val2014-204067008-long",
+    "vqa-v2-val2014-210920002-long",
+    "vqa-v2-val2014-217223000-long",
+    "vqa-v2-val2014-217951001-long",
+    "vqa-v2-val2014-250870014-long",
+    "vqa-v2-val2014-256601002-long",
+    "vqa-v2-val2014-307892005-long",
+    "vqa-v2-val2014-327038004-long",
+    "vqa-v2-val2014-363325003-long",
+    "vqa-v2-val2014-393093004-long",
+    "vqa-v2-val2014-409088000-long",
+    "vqa-v2-val2014-423617001-long",
+    "vqa-v2-val2014-435034015-long",
+    "vqa-v2-val2014-444324002-long",
+    "vqa-v2-val2014-454623000-long",
+    "vqa-v2-val2014-483311001-long",
+    "vqa-v2-val2014-525988001-long",
+    "vqa-v2-val2014-526762001-long"
+  ],
+  "training_two_crop_count": 10,
+  "training_network_condition_ids": [
+    "T04",
+    "T06",
+    "T10",
+    "T11"
+  ],
+  "validation_request_ids": [
+    "vqa-v2-val2014-104965000-long",
+    "vqa-v2-val2014-132024007-long",
+    "vqa-v2-val2014-157577002-long",
+    "vqa-v2-val2014-188439004-long",
+    "vqa-v2-val2014-196421001-long",
+    "vqa-v2-val2014-205474013-long",
+    "vqa-v2-val2014-219164000-long",
+    "vqa-v2-val2014-271148000-long",
+    "vqa-v2-val2014-514586002-long",
+    "vqa-v2-val2014-52290002-long"
+  ],
+  "validation_two_crop_count": 5,
+  "validation_network_condition_ids": [
+    "V03",
+    "V04"
+  ],
+  "evaluation_request_ids": [
+    "vqa-v2-val2014-283380010-long",
+    "vqa-v2-val2014-295412000-long",
+    "vqa-v2-val2014-331692021-long",
+    "vqa-v2-val2014-345881017-long",
+    "vqa-v2-val2014-385322000-long",
+    "vqa-v2-val2014-397483000-long",
+    "vqa-v2-val2014-498381001-long",
+    "vqa-v2-val2014-499388006-long",
+    "vqa-v2-val2014-570169009-long",
+    "vqa-v2-val2014-577866000-long"
+  ],
+  "evaluation_two_crop_count": 5,
+  "evaluation_network_condition_ids": [
+    "E03",
+    "E04"
+  ]
+}

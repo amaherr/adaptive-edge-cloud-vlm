@@ -1,0 +1,845 @@
+{
+  "schema_version": 1,
+  "seed": 2612,
+  "count": 200,
+  "questions_sha256": "f34d9c9909dea76700d361baddd63dd47b4494945097459b542d9fe840244811",
+  "annotations_sha256": "0564650e712b34c246e4ad142894692bf2e45dee8e9cc6ebb2cedbe85731c4bf",
+  "exclusions": {
+    "commit": "58d9674",
+    "manifests": {
+      "data/manifests/physical_vqa_v1.jsonl": "4e62826280e49359e8cf98d85154000c1583d63474be83a2e9a429da9bde72c9",
+      "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl": "4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d",
+      "data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl": "695d5ab1055d79ee8d7409db637683fa6e8c4365418a6449b6fece294dd25134",
+      "data/manifests/prompt_calibration/d1.jsonl": "ed304a4b2b7a216a9e4a9e4adc4b3ca01dbf3da842645b2979474b24e3f8f483",
+      "data/manifests/prompt_calibration/d2.jsonl": "d069ea8a574077dc0ae245624d183519b530ada75b1b7fa97a3c8b50ed2365c1",
+      "data/manifests/prompt_calibration/d3.jsonl": "6f5d1ff9192fa90edc0d9ca44f646b1b8a119137d8300edfa6ea0e5c28ec0d40",
+      "data/manifests/prompt_calibration/e1.jsonl": "f43b7c81d27b6a03e2f764788d3536f25da5cac867f54e843b14231b3bf82ae0",
+      "data/manifests/prompt_calibration/e2.jsonl": "e1f498eeedd7a87df3e0bf4434924f3581578f76e3d7fc2c7b4cd913c9bbd189",
+      "data/manifests/prompt_calibration/e3.jsonl": "ffab146bb78f870119a135f4ddc374b70d78c52ca2a4de70d1e873538f6f9ae7",
+      "data/manifests/prompt_calibration/p0.jsonl": "fbca79655197eaae756bc967368cad2d7fbfb4af82b6662a477bd2fb83a5cf44",
+      "data/manifests/prompt_calibration/p1.jsonl": "d1a5c80ab24a836d81be382e521c695684a3baaafc5e39248588058d9d83c0c5",
+      "data/manifests/prompt_calibration/p2.jsonl": "4f5b7052335d1792d80d7f41615c1d32be8da9dbd08e24ec4a5a572558a2b7e1",
+      "data/manifests/prompt_calibration/p3.jsonl": "b68cb292804f67e52001a0ea755b44bb88990c761f843883971af7130464a69d"
+    },
+    "g2v3_walk_sha256": "947a486f8481322ecba483c737e49d921187ab047d3d247fed571f9ae5ed701d"
+  },
+  "exclusion_manifest_sha256": [
+    "4e62826280e49359e8cf98d85154000c1583d63474be83a2e9a429da9bde72c9",
+    "4f5b7052335d1792d80d7f41615c1d32be8da9dbd08e24ec4a5a572558a2b7e1",
+    "4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d",
+    "695d5ab1055d79ee8d7409db637683fa6e8c4365418a6449b6fece294dd25134",
+    "6f5d1ff9192fa90edc0d9ca44f646b1b8a119137d8300edfa6ea0e5c28ec0d40",
+    "b68cb292804f67e52001a0ea755b44bb88990c761f843883971af7130464a69d",
+    "d069ea8a574077dc0ae245624d183519b530ada75b1b7fa97a3c8b50ed2365c1",
+    "d1a5c80ab24a836d81be382e521c695684a3baaafc5e39248588058d9d83c0c5",
+    "e1f498eeedd7a87df3e0bf4434924f3581578f76e3d7fc2c7b4cd913c9bbd189",
+    "ed304a4b2b7a216a9e4a9e4adc4b3ca01dbf3da842645b2979474b24e3f8f483",
+    "f43b7c81d27b6a03e2f764788d3536f25da5cac867f54e843b14231b3bf82ae0",
+    "fbca79655197eaae756bc967368cad2d7fbfb4af82b6662a477bd2fb83a5cf44",
+    "ffab146bb78f870119a135f4ddc374b70d78c52ca2a4de70d1e873538f6f9ae7"
+  ],
+  "excluded_question_count": 500,
+  "excluded_image_count": 500,
+  "candidates": [
+    {
+      "question_id": 541773005,
+      "image_id": 541773
+    },
+    {
+      "question_id": 551154000,
+      "image_id": 551154
+    },
+    {
+      "question_id": 183416003,
+      "image_id": 183416
+    },
+    {
+      "question_id": 327315003,
+      "image_id": 327315
+    },
+    {
+      "question_id": 402795000,
+      "image_id": 402795
+    },
+    {
+      "question_id": 446637001,
+      "image_id": 446637
+    },
+    {
+      "question_id": 344498006,
+      "image_id": 344498
+    },
+    {
+      "question_id": 336102006,
+      "image_id": 336102
+    },
+    {
+      "question_id": 251042002,
+      "image_id": 251042
+    },
+    {
+      "question_id": 41271005,
+      "image_id": 41271
+    },
+    {
+      "question_id": 68950000,
+      "image_id": 68950
+    },
+    {
+      "question_id": 285681005,
+      "image_id": 285681
+    },
+    {
+      "question_id": 276408003,
+      "image_id": 276408
+    },
+    {
+      "question_id": 168246002,
+      "image_id": 168246
+    },
+    {
+      "question_id": 469119001,
+      "image_id": 469119
+    },
+    {
+      "question_id": 132317001,
+      "image_id": 132317
+    },
+    {
+      "question_id": 286719003,
+      "image_id": 286719
+    },
+    {
+      "question_id": 364725003,
+      "image_id": 364725
+    },
+    {
+      "question_id": 345154001,
+      "image_id": 345154
+    },
+    {
+      "question_id": 525587000,
+      "image_id": 525587
+    },
+    {
+      "question_id": 547258023,
+      "image_id": 547258
+    },
+    {
+      "question_id": 387696003,
+      "image_id": 387696
+    },
+    {
+      "question_id": 578524006,
+      "image_id": 578524
+    },
+    {
+      "question_id": 478157002,
+      "image_id": 478157
+    },
+    {
+      "question_id": 82157034,
+      "image_id": 82157
+    },
+    {
+      "question_id": 463217001,
+      "image_id": 463217
+    },
+    {
+      "question_id": 512902002,
+      "image_id": 512902
+    },
+    {
+      "question_id": 323100007,
+      "image_id": 323100
+    },
+    {
+      "question_id": 536782001,
+      "image_id": 536782
+    },
+    {
+      "question_id": 221829001,
+      "image_id": 221829
+    },
+    {
+      "question_id": 506220003,
+      "image_id": 506220
+    },
+    {
+      "question_id": 320249008,
+      "image_id": 320249
+    },
+    {
+      "question_id": 173235000,
+      "image_id": 173235
+    },
+    {
+      "question_id": 403758001,
+      "image_id": 403758
+    },
+    {
+      "question_id": 220858001,
+      "image_id": 220858
+    },
+    {
+      "question_id": 206487000,
+      "image_id": 206487
+    },
+    {
+      "question_id": 201318002,
+      "image_id": 201318
+    },
+    {
+      "question_id": 50309002,
+      "image_id": 50309
+    },
+    {
+      "question_id": 434891002,
+      "image_id": 434891
+    },
+    {
+      "question_id": 150558003,
+      "image_id": 150558
+    },
+    {
+      "question_id": 552320002,
+      "image_id": 552320
+    },
+    {
+      "question_id": 192007000,
+      "image_id": 192007
+    },
+    {
+      "question_id": 308120001,
+      "image_id": 308120
+    },
+    {
+      "question_id": 516733004,
+      "image_id": 516733
+    },
+    {
+      "question_id": 435321003,
+      "image_id": 435321
+    },
+    {
+      "question_id": 208053002,
+      "image_id": 208053
+    },
+    {
+      "question_id": 306229011,
+      "image_id": 306229
+    },
+    {
+      "question_id": 459825003,
+      "image_id": 459825
+    },
+    {
+      "question_id": 536972000,
+      "image_id": 536972
+    },
+    {
+      "question_id": 270189002,
+      "image_id": 270189
+    },
+    {
+      "question_id": 560756000,
+      "image_id": 560756
+    },
+    {
+      "question_id": 445792002,
+      "image_id": 445792
+    },
+    {
+      "question_id": 579415002,
+      "image_id": 579415
+    },
+    {
+      "question_id": 376767000,
+      "image_id": 376767
+    },
+    {
+      "question_id": 120248009,
+      "image_id": 120248
+    },
+    {
+      "question_id": 170127017,
+      "image_id": 170127
+    },
+    {
+      "question_id": 458560007,
+      "image_id": 458560
+    },
+    {
+      "question_id": 239509001,
+      "image_id": 239509
+    },
+    {
+      "question_id": 219271000,
+      "image_id": 219271
+    },
+    {
+      "question_id": 482362000,
+      "image_id": 482362
+    },
+    {
+      "question_id": 476035001,
+      "image_id": 476035
+    },
+    {
+      "question_id": 330974000,
+      "image_id": 330974
+    },
+    {
+      "question_id": 412355000,
+      "image_id": 412355
+    },
+    {
+      "question_id": 249720000,
+      "image_id": 249720
+    },
+    {
+      "question_id": 71384002,
+      "image_id": 71384
+    },
+    {
+      "question_id": 469828000,
+      "image_id": 469828
+    },
+    {
+      "question_id": 364340005,
+      "image_id": 364340
+    },
+    {
+      "question_id": 555050001,
+      "image_id": 555050
+    },
+    {
+      "question_id": 134010009,
+      "image_id": 134010
+    },
+    {
+      "question_id": 426372004,
+      "image_id": 426372
+    },
+    {
+      "question_id": 411187003,
+      "image_id": 411187
+    },
+    {
+      "question_id": 326854010,
+      "image_id": 326854
+    },
+    {
+      "question_id": 437262001,
+      "image_id": 437262
+    },
+    {
+      "question_id": 264730002,
+      "image_id": 264730
+    },
+    {
+      "question_id": 121497001,
+      "image_id": 121497
+    },
+    {
+      "question_id": 112110003,
+      "image_id": 112110
+    },
+    {
+      "question_id": 289883002,
+      "image_id": 289883
+    },
+    {
+      "question_id": 305540000,
+      "image_id": 305540
+    },
+    {
+      "question_id": 187647001,
+      "image_id": 187647
+    },
+    {
+      "question_id": 347099001,
+      "image_id": 347099
+    },
+    {
+      "question_id": 211420002,
+      "image_id": 211420
+    },
+    {
+      "question_id": 247986000,
+      "image_id": 247986
+    },
+    {
+      "question_id": 195086003,
+      "image_id": 195086
+    },
+    {
+      "question_id": 459342004,
+      "image_id": 459342
+    },
+    {
+      "question_id": 523816001,
+      "image_id": 523816
+    },
+    {
+      "question_id": 400333002,
+      "image_id": 400333
+    },
+    {
+      "question_id": 353695006,
+      "image_id": 353695
+    },
+    {
+      "question_id": 302242001,
+      "image_id": 302242
+    },
+    {
+      "question_id": 380244009,
+      "image_id": 380244
+    },
+    {
+      "question_id": 519208001,
+      "image_id": 519208
+    },
+    {
+      "question_id": 493905004,
+      "image_id": 493905
+    },
+    {
+      "question_id": 305639001,
+      "image_id": 305639
+    },
+    {
+      "question_id": 465795005,
+      "image_id": 465795
+    },
+    {
+      "question_id": 9548001,
+      "image_id": 9548
+    },
+    {
+      "question_id": 432553002,
+      "image_id": 432553
+    },
+    {
+      "question_id": 563381006,
+      "image_id": 563381
+    },
+    {
+      "question_id": 364190002,
+      "image_id": 364190
+    },
+    {
+      "question_id": 559773003,
+      "image_id": 559773
+    },
+    {
+      "question_id": 473541002,
+      "image_id": 473541
+    },
+    {
+      "question_id": 384012002,
+      "image_id": 384012
+    },
+    {
+      "question_id": 451373006,
+      "image_id": 451373
+    },
+    {
+      "question_id": 465130000,
+      "image_id": 465130
+    },
+    {
+      "question_id": 411188002,
+      "image_id": 411188
+    },
+    {
+      "question_id": 213432006,
+      "image_id": 213432
+    },
+    {
+      "question_id": 441008002,
+      "image_id": 441008
+    },
+    {
+      "question_id": 470366001,
+      "image_id": 470366
+    },
+    {
+      "question_id": 200381015,
+      "image_id": 200381
+    },
+    {
+      "question_id": 463601002,
+      "image_id": 463601
+    },
+    {
+      "question_id": 63647002,
+      "image_id": 63647
+    },
+    {
+      "question_id": 390826002,
+      "image_id": 390826
+    },
+    {
+      "question_id": 272440012,
+      "image_id": 272440
+    },
+    {
+      "question_id": 271825002,
+      "image_id": 271825
+    },
+    {
+      "question_id": 223243012,
+      "image_id": 223243
+    },
+    {
+      "question_id": 143101003,
+      "image_id": 143101
+    },
+    {
+      "question_id": 565929003,
+      "image_id": 565929
+    },
+    {
+      "question_id": 386592003,
+      "image_id": 386592
+    },
+    {
+      "question_id": 168543005,
+      "image_id": 168543
+    },
+    {
+      "question_id": 40426000,
+      "image_id": 40426
+    },
+    {
+      "question_id": 430677005,
+      "image_id": 430677
+    },
+    {
+      "question_id": 12085024,
+      "image_id": 12085
+    },
+    {
+      "question_id": 100344002,
+      "image_id": 100344
+    },
+    {
+      "question_id": 221754003,
+      "image_id": 221754
+    },
+    {
+      "question_id": 443688001,
+      "image_id": 443688
+    },
+    {
+      "question_id": 80013003,
+      "image_id": 80013
+    },
+    {
+      "question_id": 340034000,
+      "image_id": 340034
+    },
+    {
+      "question_id": 181859001,
+      "image_id": 181859
+    },
+    {
+      "question_id": 464732000,
+      "image_id": 464732
+    },
+    {
+      "question_id": 273728024,
+      "image_id": 273728
+    },
+    {
+      "question_id": 344521004,
+      "image_id": 344521
+    },
+    {
+      "question_id": 404642002,
+      "image_id": 404642
+    },
+    {
+      "question_id": 222424001,
+      "image_id": 222424
+    },
+    {
+      "question_id": 179960004,
+      "image_id": 179960
+    },
+    {
+      "question_id": 291834009,
+      "image_id": 291834
+    },
+    {
+      "question_id": 84235000,
+      "image_id": 84235
+    },
+    {
+      "question_id": 266091001,
+      "image_id": 266091
+    },
+    {
+      "question_id": 243694017,
+      "image_id": 243694
+    },
+    {
+      "question_id": 298979001,
+      "image_id": 298979
+    },
+    {
+      "question_id": 317173000,
+      "image_id": 317173
+    },
+    {
+      "question_id": 290113001,
+      "image_id": 290113
+    },
+    {
+      "question_id": 451412001,
+      "image_id": 451412
+    },
+    {
+      "question_id": 245513007,
+      "image_id": 245513
+    },
+    {
+      "question_id": 104185002,
+      "image_id": 104185
+    },
+    {
+      "question_id": 580953010,
+      "image_id": 580953
+    },
+    {
+      "question_id": 415196002,
+      "image_id": 415196
+    },
+    {
+      "question_id": 265001001,
+      "image_id": 265001
+    },
+    {
+      "question_id": 84460001,
+      "image_id": 84460
+    },
+    {
+      "question_id": 69224000,
+      "image_id": 69224
+    },
+    {
+      "question_id": 462929004,
+      "image_id": 462929
+    },
+    {
+      "question_id": 75285000,
+      "image_id": 75285
+    },
+    {
+      "question_id": 78032003,
+      "image_id": 78032
+    },
+    {
+      "question_id": 94774001,
+      "image_id": 94774
+    },
+    {
+      "question_id": 501502001,
+      "image_id": 501502
+    },
+    {
+      "question_id": 312552006,
+      "image_id": 312552
+    },
+    {
+      "question_id": 537701012,
+      "image_id": 537701
+    },
+    {
+      "question_id": 563009002,
+      "image_id": 563009
+    },
+    {
+      "question_id": 164924000,
+      "image_id": 164924
+    },
+    {
+      "question_id": 127092002,
+      "image_id": 127092
+    },
+    {
+      "question_id": 147667003,
+      "image_id": 147667
+    },
+    {
+      "question_id": 139637011,
+      "image_id": 139637
+    },
+    {
+      "question_id": 221914003,
+      "image_id": 221914
+    },
+    {
+      "question_id": 209664011,
+      "image_id": 209664
+    },
+    {
+      "question_id": 524642003,
+      "image_id": 524642
+    },
+    {
+      "question_id": 13420002,
+      "image_id": 13420
+    },
+    {
+      "question_id": 495081004,
+      "image_id": 495081
+    },
+    {
+      "question_id": 466392004,
+      "image_id": 466392
+    },
+    {
+      "question_id": 105480002,
+      "image_id": 105480
+    },
+    {
+      "question_id": 9217005,
+      "image_id": 9217
+    },
+    {
+      "question_id": 362289006,
+      "image_id": 362289
+    },
+    {
+      "question_id": 185409002,
+      "image_id": 185409
+    },
+    {
+      "question_id": 152751000,
+      "image_id": 152751
+    },
+    {
+      "question_id": 39357001,
+      "image_id": 39357
+    },
+    {
+      "question_id": 456610011,
+      "image_id": 456610
+    },
+    {
+      "question_id": 346577005,
+      "image_id": 346577
+    },
+    {
+      "question_id": 51314002,
+      "image_id": 51314
+    },
+    {
+      "question_id": 396461001,
+      "image_id": 396461
+    },
+    {
+      "question_id": 385248005,
+      "image_id": 385248
+    },
+    {
+      "question_id": 579911003,
+      "image_id": 579911
+    },
+    {
+      "question_id": 22488000,
+      "image_id": 22488
+    },
+    {
+      "question_id": 227893007,
+      "image_id": 227893
+    },
+    {
+      "question_id": 38488003,
+      "image_id": 38488
+    },
+    {
+      "question_id": 175785015,
+      "image_id": 175785
+    },
+    {
+      "question_id": 212346004,
+      "image_id": 212346
+    },
+    {
+      "question_id": 184978000,
+      "image_id": 184978
+    },
+    {
+      "question_id": 675000,
+      "image_id": 675
+    },
+    {
+      "question_id": 557884003,
+      "image_id": 557884
+    },
+    {
+      "question_id": 244159005,
+      "image_id": 244159
+    },
+    {
+      "question_id": 224329008,
+      "image_id": 224329
+    },
+    {
+      "question_id": 411559002,
+      "image_id": 411559
+    },
+    {
+      "question_id": 410670001,
+      "image_id": 410670
+    },
+    {
+      "question_id": 288041002,
+      "image_id": 288041
+    },
+    {
+      "question_id": 248767001,
+      "image_id": 248767
+    },
+    {
+      "question_id": 155355002,
+      "image_id": 155355
+    },
+    {
+      "question_id": 56724000,
+      "image_id": 56724
+    },
+    {
+      "question_id": 277622004,
+      "image_id": 277622
+    },
+    {
+      "question_id": 50778011,
+      "image_id": 50778
+    },
+    {
+      "question_id": 259112002,
+      "image_id": 259112
+    },
+    {
+      "question_id": 541631001,
+      "image_id": 541631
+    },
+    {
+      "question_id": 510755001,
+      "image_id": 510755
+    },
+    {
+      "question_id": 491154006,
+      "image_id": 491154
+    },
+    {
+      "question_id": 191138019,
+      "image_id": 191138
+    }
+  ]
+}

@@ -252,3 +252,49 @@ def test_import_rejects_strata_without_candidates(tmp_path: Path) -> None:
             revision="r",
             two_crop_count=1,
         )
+
+
+def test_g2v3_splits_follow_section_3_2_and_take_the_long_half(
+    tmp_path: Path,
+) -> None:
+    from adaptive_vlm.data.vqa_selection import build_g2v3_splits
+
+    # Images 1-8 are 2-crop (300 px wide), 9-16 multi-crop (640 x 480).
+    sizes = {k: (300, 300) if k <= 8 else (480, 640) for k in range(1, 17)}
+    questions, annotations, images = write_source(tmp_path, sizes)
+    candidates = tmp_path / "candidates.json"
+    write_candidates(
+        candidates,
+        questions_path=questions,
+        annotations_path=annotations,
+        exclusion_manifests=[],
+        seed=6,
+        count=16,
+    )
+    manifest = tmp_path / "m.jsonl"
+    import_vqa_v2(
+        questions,
+        annotations,
+        images,
+        manifest,
+        count=16,
+        seed=6,
+        revision="r",
+        candidates_path=candidates,
+        two_crop_count=8,
+    )
+    per_class = {"training": 4, "validation": 2, "evaluation": 2}
+    result = build_g2v3_splits(manifest, seed=6421, per_class=per_class)
+    short, long = result["short"], result["long"]
+    assert [len(short[s]) for s in per_class] == [8, 4, 4]
+    assert [len(long[s]) for s in per_class] == [4, 2, 2]
+    assert len({i for ids in short.values() for i in ids}) == 16
+    for split, ids in result["shuffled_order"]["two_crop"].items():
+        # The long half is the first half of the shuffled order, per class.
+        assert {f"{i}-long" for i in ids[: len(ids) // 2]} <= set(long[split])
+    again = build_g2v3_splits(manifest, seed=6421, per_class=per_class)
+    assert again == result
+    with pytest.raises(ValueError, match="even"):
+        build_g2v3_splits(manifest, seed=1, per_class={**per_class, "training": 3})
+    with pytest.raises(ValueError, match="splits need"):
+        build_g2v3_splits(manifest, seed=1, per_class={**per_class, "training": 6})

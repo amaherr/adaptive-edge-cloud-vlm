@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "description": "G2 v3 tenant load Q (protocol section 4.3, amendment A4): real Moondream2 tenant processes sharing the cloud GPU with the inference server, without batching, at 50 +/- 5% NVML GPU utilization over 60 s with no other load. Each tenant cycles through its own requests (the G2 v3 prompt-calibration short-task manifest, never a measured request) and waits think_ms between them. Phase 8 tries the candidates in order, smallest tenant count first, and copies the first one inside the band into levels as Q.",
+  "candidates": {
+    "Q1a": {"tenants": 1, "think_ms_search": [0, 2000]},
+    "Q2a": {"tenants": 2, "think_ms_search": [0, 4000]}
+  },
+  "defaults": {
+    "manifest_path": "data/manifests/vqa_v2_g2v3_calibration/p1.jsonl",
+    "config_path": "configs/experiments/aws_vqa_v3.yaml",
+    "utilization_band_percent": [45.0, 55.0],
+    "window_s": 60.0
+  },
+  "levels": {}
+}

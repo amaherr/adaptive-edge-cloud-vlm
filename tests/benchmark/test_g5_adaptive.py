@@ -229,7 +229,7 @@ def test_order_and_run_include_the_adaptive_placement(tmp_path: Path) -> None:
 
 
 def test_cloud_load_gate_skips_adaptive_rows_that_ran_on_the_edge() -> None:
-    grid = load_grid(ROOT / "configs/profiles/aws_network_grid_v2plus.json")
+    grid = load_grid(ROOT / "configs/profiles/aws_grid_g2v3.json")
     block = next(b for b in grid.subblocks() if b.cloud_load == "C2")
     alive = {
         "server_state_load_alive": True,
@@ -248,9 +248,7 @@ def test_cloud_load_gate_skips_adaptive_rows_that_ran_on_the_edge() -> None:
 
 
 def _trace_grid(tmp_path: Path) -> Path:
-    payload = json.loads(
-        (ROOT / "configs/profiles/aws_network_grid_v2plus.json").read_text()
-    )
+    payload = json.loads((ROOT / "configs/profiles/aws_grid_g2v3.json").read_text())
     base = ROOT / "configs/profiles"
     for key in (
         "protocol_path",
@@ -259,10 +257,15 @@ def _trace_grid(tmp_path: Path) -> Path:
         "edge_load_levels_path",
     ):
         payload[key] = str((base / payload[key]).resolve())
-    payload["cloud_load"]["levels_path"] = str(
-        (base / payload["cloud_load"]["levels_path"]).resolve()
-    )
+    for key in ("cloud_load", "tenant_load"):
+        payload[key]["levels_path"] = str(
+            (base / payload[key]["levels_path"]).resolve()
+        )
     payload.pop("extra_tasks", None)
+    # The traces' own cloud cells; the grid's long-task cells are dropped.
+    payload["cloud_load"]["levels"] = {
+        "C2": [["E01", "L0", "short"], ["E04", "L0", "short"], ["E05", "L0", "short"]]
+    }
     payload["repetitions"] = [0, 1]
     payload["traces"] = {
         "net": [["E04", "L0", "C2"], ["E01", "L0", "C2"], ["E05", "L0", "C2"]],
@@ -294,7 +297,7 @@ def test_trace_grid_orders_segments_and_passes_adaptive_inputs(tmp_path: Path) -
             assert segments == [f"{trace}-s0", f"{trace}-s1", f"{trace}-s2"]
     assert order[0].subblock_id.startswith(("net-s0-", "cloud-s0-"))
     counts = grid.expected_attempts()
-    assert counts["measured"] == 12 * 30 * (len(grid.placements) + 1)
+    assert counts["measured"] == 12 * 20 * (len(grid.placements) + 1)
     block = order[0]
     arguments = benchmark_arguments(grid, block, tmp_path / "sb" / "run", resume=False)
     probe = arguments[arguments.index("--adaptive-network-probe") + 1]
@@ -465,34 +468,6 @@ artifacts_dir: {tmp_path.as_posix()}
         .splitlines()
     }
     assert all(edge[row["trial_id"]] == row["output_text"] for row in rows)
-
-
-def test_aws_g5_grids_load_with_the_frozen_inputs() -> None:
-    import hashlib
-
-    grid = load_grid(ROOT / "configs/profiles/aws_g5_traces.json")
-    assert len(grid.execution_order()) == 80
-    # Four of the pilot's five fixed configurations plus the adaptive placement
-    # (prompt_first retired on the G2 v3 branch; the pilot traces had 14,400).
-    assert grid.expected_attempts() == {"measured": 12_000, "warmups": 400}
-    assert grid.adaptive is not None
-    calibration = grid.resolve_adaptive("calibration_path")
-    assert (
-        hashlib.sha256(calibration.read_bytes()).hexdigest()
-        == grid.adaptive["calibration_sha256"]
-    )
-    features = grid.resolve_adaptive("features_path")
-    assert (
-        hashlib.sha256(features.read_bytes()).hexdigest()
-        == grid.adaptive["features_sha256"]
-    )
-    conditions = {c for _, segments in grid.traces for c, _, _ in segments}
-    assert {grid.conditions[c].split for c in conditions} == {"evaluation"}
-    pilot = load_grid(ROOT / "configs/profiles/aws_g5_pilot.json")
-    assert [b.subblock_id for b in pilot.execution_order()] == [
-        "pilot-s0-E01-L0-r0",
-        "pilot-s1-E01-L1-C2-r0",
-    ]
 
 
 def test_sensing_config_carries_the_probe_shape(tmp_path: Path) -> None:

@@ -2,7 +2,7 @@
 
 **Dated 20 November 2026.** Written after the G2 v2+ campaign finished and before any derived table, Predictor V2 r2 fit or selector design.
 
-This amendment is a separate file on purpose. The [protocol](g2-v2-protocol.md) is pinned by SHA-256 (`a972ecdc595ab664c9914987c5aeaf71aba50daffcc86e02df2598315bf0e1d5`) in the [campaign grid](../../configs/profiles/aws_network_grid_v2plus.json) and in every campaign preflight. Editing it would break the verification of the finished run. The protocol text stays exactly as frozen.
+This amendment is a separate file on purpose. The [protocol](g2-v2-protocol.md) is pinned by SHA-256 (`a972ecdc595ab664c9914987c5aeaf71aba50daffcc86e02df2598315bf0e1d5`) in the [campaign grid](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_network_grid_v2plus.json) and in every campaign preflight. Editing it would break the verification of the finished run. The protocol text stays exactly as frozen.
 
 ## 1. What happened
 

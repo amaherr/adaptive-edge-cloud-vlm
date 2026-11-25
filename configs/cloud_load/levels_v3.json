@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "description": "G2 v3 cloud GPU load (protocol section 4.3). C2 is the pilot's heavy load. C3 is defined only by its system target: the short-task cloud/raw_image server-time median at 5.0-6.0x the C0 median. Phase 8 tries the candidates in order (on the cloud, unshaped, edge idle, 20 short-task calibration requests each) and copies the first one inside the band into levels as C3. If none is, an amendment is needed before any C3 data is collected.",
+  "candidates": {
+    "C3a": {
+      "working_set_mib": 1024,
+      "busy_ms": 20,
+      "idle_ms": 0,
+      "workers": 1
+    },
+    "C3b": {
+      "working_set_mib": 512,
+      "busy_ms": 20,
+      "idle_ms": 0,
+      "workers": 2
+    },
+    "C3c": {
+      "working_set_mib": 2048,
+      "busy_ms": 20,
+      "idle_ms": 0,
+      "workers": 1
+    }
+  },
+  "candidate_order": ["C3a", "C3b", "C3c"],
+  "c3_band_server_time_ratio": [5.0, 6.0],
+  "levels": {
+    "C2": {
+      "working_set_mib": 512,
+      "busy_ms": 20,
+      "idle_ms": 0
+    }
+  }
+}

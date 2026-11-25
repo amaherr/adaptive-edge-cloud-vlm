@@ -1,4 +1,4 @@
-"""Verify frozen G2 v2+ inputs in the image: build inputs, manifests, images, splits."""
+"""Verify frozen G2 v3 inputs in the image: build inputs, manifests, images, splits."""
 
 import hashlib
 import json
@@ -7,12 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TASKS = {
     "short": (
-        "data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl",
-        "configs/evaluation/vqa_split_v2.json",
+        "data/manifests/vqa_v2_g2v3/vqa_v2_g2v3.jsonl",
+        "configs/evaluation/vqa_split_v3.json",
     ),
     "long": (
-        "data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl",
-        "configs/evaluation/vqa_split_v2_long.json",
+        "data/manifests/vqa_v2_g2v3/vqa_v2_g2v3_long.jsonl",
+        "configs/evaluation/vqa_split_v3_long.json",
     ),
 }
 

@@ -18,6 +18,25 @@ from adaptive_vlm.data.vqa_selection import (
 )
 
 
+class _CropCounts(dict[int, int]):
+    """Crop count per candidate question, read from its image on first use.
+
+    The stratified walk stops once both strata are full, so only the images
+    it reaches need to exist (G2 v3 section 3.1 walks up to 800 candidates).
+    """
+
+    def __init__(self, images_dir: Path) -> None:
+        super().__init__()
+        self.images_dir = images_dir
+        self.image_of: dict[int, int] = {}
+
+    def __missing__(self, question_id: int) -> int:
+        image_id = self.image_of[question_id]
+        value = image_crop_count(self.images_dir / f"COCO_val2014_{image_id:012d}.jpg")
+        self[question_id] = value
+        return value
+
+
 def import_vqa_v2(
     questions_path: Path,
     annotations_path: Path,
@@ -70,7 +89,7 @@ def import_vqa_v2(
         question_by_id[question_id] = question
     if set(question_by_id) != set(answer_by_id):
         raise ValueError("VQA questions and annotations contain different IDs")
-    crops: dict[int, int] = {}
+    crops = _CropCounts(images_dir)
     if candidates_path is None:
         candidates = sorted(question_by_id)
         if count > len(candidates):
@@ -84,9 +103,7 @@ def import_vqa_v2(
             question = question_by_id.get(row["question_id"])
             if question is None or question["image_id"] != row["image_id"]:
                 raise ValueError(f"candidate {row['question_id']} not in VQA source")
-            crops[row["question_id"]] = image_crop_count(
-                images_dir / f"COCO_val2014_{row['image_id']:012d}.jpg"
-            )
+            crops.image_of[row["question_id"]] = row["image_id"]
         selected = sorted(
             select_stratified(
                 ordered, crops, count=count, two_crop_count=two_crop_count

@@ -35,9 +35,11 @@ from adaptive_vlm.artifacts import write_json_atomic
 from adaptive_vlm.benchmark.cloud_load import NO_CLOUD_LOAD
 from adaptive_vlm.benchmark.edge_load import NO_LOAD, LoadLevel
 from adaptive_vlm.benchmark.interleaved import PLACEMENTS, RESTARTABLE_EXIT_CODES
+from adaptive_vlm.benchmark.tenant_load import TENANT_LOAD, TenantLevel
 from adaptive_vlm.campaign.cloud_load import CloudLoad
 from adaptive_vlm.campaign.grid import Grid, SubBlock
 from adaptive_vlm.campaign.network import QdiscState, measurement_failures
+from adaptive_vlm.campaign.tenant_load import TenantLoad
 
 
 class Network(Protocol):
@@ -140,9 +142,13 @@ def cloud_load_reasons(
         and (row.get("metrics") or {}).get("adaptive_selected_configuration_id")
         != "edge/full"
     ]
-    if block.cloud_load == NO_CLOUD_LOAD:
+    if block.cloud_load in (NO_CLOUD_LOAD, TENANT_LOAD):
         alive = sum(m.get("server_state_load_alive") is True for m in remote)
-        return [f"cloud load alive in {alive} C0 responses"] if alive else []
+        return (
+            [f"cloud load alive in {alive} {block.cloud_load} responses"]
+            if alive
+            else []
+        )
     if not remote:
         return ["no successful remote response to show the cloud load"]
     unreported = sum("server_state_load_alive" not in m for m in remote)
@@ -160,6 +166,52 @@ def cloud_load_reasons(
     stale = sum(age is None or float(age) >= max_age_s for age in ages)
     if stale:
         reasons.append(f"cloud load heartbeat {max_age_s:.0f}s+ old in {stale}")
+    return reasons
+
+
+def _remote_states(rows: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    return [
+        row.get("metrics") or {}
+        for row in rows
+        if row.get("status") == "ok"
+        and row.get("mode") != "edge"
+        and (row.get("metrics") or {}).get("adaptive_selected_configuration_id")
+        != "edge/full"
+    ]
+
+
+def tenant_load_reasons(
+    rows: Sequence[Mapping[str, Any]],
+    block: SubBlock,
+    *,
+    tenants: int | None,
+    max_age_s: float,
+) -> list[str]:
+    """Gate rule 7 (tenant load) over the successful remote responses."""
+
+    remote = _remote_states(rows)
+    if block.cloud_load != TENANT_LOAD:
+        alive = sum(m.get("server_state_tenant_alive") is True for m in remote)
+        return (
+            [f"tenants alive in {alive} {block.cloud_load} responses"] if alive else []
+        )
+    if not remote:
+        return ["no successful remote response to show the tenants"]
+    unreported = sum("server_state_tenant_alive" not in m for m in remote)
+    if unreported:
+        return [f"tenant state missing from {unreported} responses"]
+    reasons = []
+    dead = sum(
+        m.get("server_state_tenant_alive") is not True
+        or (tenants is not None and m.get("server_state_tenant_count") != tenants)
+        for m in remote
+    )
+    if dead:
+        reasons.append(f"tenants not all alive in {dead} responses")
+    ages = [m.get("server_state_tenant_heartbeat_age_s") for m in remote]
+    stale = sum(age is None or float(age) >= max_age_s for age in ages)
+    if stale:
+        reasons.append(f"tenant heartbeat {max_age_s:.0f}s+ old in {stale}")
     return reasons
 
 
@@ -216,12 +268,18 @@ def run_subblock(
     log: Callable[[str], None] = print,
     cloud_load: CloudLoad | None = None,
     cloud_level: LoadLevel | None = None,
+    tenant_load: TenantLoad | None = None,
+    tenant_level: TenantLevel | None = None,
+    tenant_paths: tuple[str, str] | None = None,
 ) -> dict[str, Any]:
     """Run (or resume) one sub-block and return its validation report.
 
-    With ``cloud_load``, any leftover cloud worker is stopped first; a C1
+    With ``cloud_load``, any leftover cloud worker is stopped first; a loaded
     sub-block starts ``cloud_level`` before the benchmark and stops it after,
-    whatever happens in between.
+    whatever happens in between. ``tenant_load`` does the same for a Q
+    sub-block's tenants (``tenant_paths``: their config and manifest on the
+    cloud host) and checks, before the benchmark, that the tenants alone hold
+    the GPU utilization inside the level's band (amendment A4).
     """
 
     output.mkdir(parents=True, exist_ok=True)
@@ -266,19 +324,45 @@ def run_subblock(
     restarts_path = output / "restarts.jsonl"
     restarts = sum(1 for _ in _rows(restarts_path))
     cloud_log = output / "cloud_load.jsonl"
-    loaded = block.cloud_load != NO_CLOUD_LOAD
+    tenant_log = output / "tenant_load.jsonl"
+    tenanted = block.cloud_load == TENANT_LOAD
+    loaded = block.cloud_load not in (NO_CLOUD_LOAD, TENANT_LOAD)
     if loaded and (cloud_load is None or cloud_level is None):
         raise RuntimeError(f"{block.subblock_id} needs a cloud-load controller")
+    if tenanted and (tenant_load is None or tenant_level is None or not tenant_paths):
+        raise RuntimeError(f"{block.subblock_id} needs a tenant-load controller")
     if cloud_load is not None:
         reaped = cloud_load.reap()
         if reaped:
             log(f"{block.subblock_id}: stopped leftover cloud load {reaped}")
             _append(cloud_log, {"event": "reaped", "pids": reaped})
+    if tenant_load is not None:
+        reaped = tenant_load.reap()
+        if reaped:
+            log(f"{block.subblock_id}: stopped leftover tenants {reaped}")
+            _append(tenant_log, {"event": "reaped", "pids": reaped})
     if loaded:
         assert cloud_load is not None and cloud_level is not None
         started = cloud_load.start(cloud_level)
         _append(cloud_log, {"event": "started", **started})
         log(f"{block.subblock_id}: cloud load {cloud_level.name} running")
+    if tenanted:
+        assert tenant_load is not None and tenant_level is not None and tenant_paths
+        config, manifest = tenant_paths
+        try:
+            started = tenant_load.start(tenant_level, config=config, manifest=manifest)
+            _append(tenant_log, {"event": "started", **started})
+            usage = tenant_load.utilization(tenant_level)
+            _append(tenant_log, {"event": "utilization", **usage})
+        except BaseException:
+            tenant_load.stop()
+            raise
+        if not usage["in_band"]:
+            reasons.append(
+                f"tenant utilization {usage.get('mean_percent')}% outside "
+                f"{usage['band_percent']}"
+            )
+        log(f"{block.subblock_id}: {tenant_level.tenants} tenants running")
     try:
         _run_benchmark(
             grid=grid,
@@ -296,6 +380,10 @@ def run_subblock(
             assert cloud_load is not None
             stopped = cloud_load.stop()
             _append(cloud_log, {"event": "stopped", **stopped})
+        if tenanted:
+            assert tenant_load is not None
+            stopped = tenant_load.stop()
+            _append(tenant_log, {"event": "stopped", **stopped})
     restarts = sum(1 for _ in _rows(restarts_path))
 
     after = network.verify(**shaped)
@@ -400,6 +488,18 @@ def run_subblock(
                 if not row["warmup"]
             ],
             block,
+            max_age_s=gates.cloud_load_max_age_s,
+        )
+    if TENANT_LOAD in grid.cloud_load_levels:
+        reasons += tenant_load_reasons(
+            [
+                row
+                for placement in run_placements
+                for row in _rows(run_dir / placement / "requests.jsonl")
+                if not row["warmup"]
+            ],
+            block,
+            tenants=tenant_level.tenants if tenant_level else None,
             max_age_s=gates.cloud_load_max_age_s,
         )
 

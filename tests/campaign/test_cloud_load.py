@@ -108,6 +108,7 @@ def test_server_probe_without_a_heartbeat_reports_no_load(tmp_path: Path) -> Non
     assert probe == {
         "load_level": "C0",
         "load_alive": False,
+        "load_workers": 0,
         "load_heartbeat_age_s": None,
         "load_duty": None,
     }

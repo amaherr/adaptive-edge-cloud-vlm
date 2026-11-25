@@ -6,6 +6,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
+from adaptive_vlm.benchmark import tenant_load
 from adaptive_vlm.benchmark.cloud_load import heartbeat_source
 from adaptive_vlm.config import (
     ConfigError,
@@ -40,6 +41,7 @@ def run_cloud_server_command(
     dual_paths: bool = False,
     report_resource_state: bool = False,
     load_heartbeat: Path | None = None,
+    tenant_heartbeat: Path | None = None,
 ) -> int:
     progress = ProgressReporter(verbose)
     progress.detail(f"Loading experiment configuration from {config_path.resolve()}")
@@ -78,13 +80,15 @@ def run_cloud_server_command(
             )
     model_load_ms = (perf_counter() - load_started) * 1000
     state_sampler: CachedSampler | None = None
-    if load_heartbeat is not None and not report_resource_state:
-        raise ConfigError("--load-heartbeat needs --report-resource-state")
+    if (load_heartbeat or tenant_heartbeat) is not None and not report_resource_state:
+        raise ConfigError("load heartbeats need --report-resource-state")
     if report_resource_state:
         index = int(device.split(":", 1)[1]) if device.startswith("cuda:") else 0
         sources = [gpu_state_source(index), host_memory_snapshot]
         if load_heartbeat is not None:
             sources.append(heartbeat_source(load_heartbeat))
+        if tenant_heartbeat is not None:
+            sources.append(tenant_load.heartbeat_source(tenant_heartbeat))
         state_sampler = CachedSampler(combine(*sources), period_s=0.5)
         state_sampler.start()
         progress.info("Reporting resource state with every response")

@@ -451,3 +451,81 @@ class ClassifiedNetwork:
             except Exception as exc:
                 errors.append(f"{name}: {exc}")
         return errors
+
+
+# -- G2 v3 preflight: warm-link setting and fast-rate verification ----------
+
+TCP_SLOW_START_AFTER_IDLE = "/proc/sys/net/ipv4/tcp_slow_start_after_idle"
+FAST_RATE_MBPS = 300.0
+
+
+def slow_start_after_idle_failures(values: dict[str, str]) -> list[str]:
+    """Hosts whose ``tcp_slow_start_after_idle`` is not 0 (amendment A1 rule 1).
+
+    With the Linux default of 1, an idle warm connection restarts slow start
+    when it next sends, which the persistent transport must not do.
+    """
+
+    return [
+        f"{host}: net.ipv4.tcp_slow_start_after_idle = {value.strip()!r}, need 0"
+        for host, value in sorted(values.items())
+        if value.strip() != "0"
+    ]
+
+
+def verify_rates(
+    network: Any,
+    rates_mbps: Sequence[float],
+    *,
+    delay_ms: float,
+    baseline_rtt_ms: float,
+) -> dict[str, Any]:
+    """Shape each declared fast rate in turn and check it live (section 4.2).
+
+    ``network`` is the campaign's shaping object (``apply``, ``measure`` and
+    ``clear``); ``delay_ms`` is the per-direction egress delay, so the added
+    RTT is twice it. Every rate gets the same live checks as a sub-block. The
+    shaping is cleared afterwards whatever happens. The protocol replaces a
+    failing rate by the highest verified one, fixed before the pilot; this
+    function only reports it.
+    """
+
+    results = []
+    owned = False
+    try:
+        for rate in sorted(rates_mbps):
+            network.apply(rate_mbps=rate, delay_ms=delay_ms, owned=owned)
+            owned = True
+            measurement = network.measure()
+            failures = measurement_failures(
+                measurement,
+                rate_mbps=rate,
+                added_rtt_ms=2 * delay_ms,
+                baseline_rtt_ms=baseline_rtt_ms,
+            )
+            results.append(
+                {
+                    "rate_mbps": rate,
+                    "edge_to_cloud_receiver_bps": measurement.get(
+                        "edge_to_cloud_receiver_bps"
+                    ),
+                    "cloud_to_edge_receiver_bps": measurement.get(
+                        "cloud_to_edge_receiver_bps"
+                    ),
+                    "echo_median_rtt_ms": measurement.get("echo_median_rtt_ms"),
+                    "failures": failures,
+                    "verified": not failures,
+                }
+            )
+    finally:
+        errors = list(network.clear()) if owned else []
+    verified = [r["rate_mbps"] for r in results if r["verified"]]
+    return {
+        "collected_at_utc": datetime.now(UTC).isoformat(),
+        "delay_ms": delay_ms,
+        "baseline_rtt_ms": baseline_rtt_ms,
+        "rates": results,
+        "all_verified": len(verified) == len(results),
+        "highest_verified_mbps": max(verified) if verified else None,
+        "clear_errors": errors,
+    }

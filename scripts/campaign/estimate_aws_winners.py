@@ -29,6 +29,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "artifacts/phase-e"
+# The pilot grid is on main at 58d9674; pass a checked-out copy with --grid.
 GRID = ROOT / "configs/profiles/aws_network_grid_v2plus.json"
 CONFIGURATION = {
     "edge": "edge/full",

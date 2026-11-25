@@ -1,6 +1,6 @@
 # G2 v2 baseline protocol
 
-**Status: frozen (18 November 2026) for the G2 v2+ campaign on AWS; edited on 24 November 2026 for the G2 v3 branch, where G2 v2+ is the pilot study of the [G2 v3 protocol](g2-v3-protocol.md).** Passages about an earlier, non-AWS testbed were removed; the version that ran is at commit `58d9674` on `main`. Amendments A2a and A2b, below, adapt the draft sections to the AWS pair; where they differ from sections 5–9, the amendments apply. Section 3 (prompt contract and selection rule) and section 4 (dataset construction) were frozen and executed before any calibration answer was generated or scored. The campaign grid ([aws_network_grid_v2plus.json](../../configs/profiles/aws_network_grid_v2plus.json)) pins this document's SHA-256. Changes from here on are allowed only as dated amendments at the end of this document, written before the affected data is collected.
+**Status: frozen (18 November 2026) for the G2 v2+ campaign on AWS; edited on 24 November 2026 for the G2 v3 branch, where G2 v2+ is the pilot study of the [G2 v3 protocol](g2-v3-protocol.md).** Passages about an earlier, non-AWS testbed were removed; the version that ran is at commit `58d9674` on `main`. Amendments A2a and A2b, below, adapt the draft sections to the AWS pair; where they differ from sections 5–9, the amendments apply. Section 3 (prompt contract and selection rule) and section 4 (dataset construction) were frozen and executed before any calibration answer was generated or scored. The campaign grid ([aws_network_grid_v2plus.json](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_network_grid_v2plus.json)) pins this document's SHA-256. Changes from here on are allowed only as dated amendments at the end of this document, written before the affected data is collected.
 
 ## 1. Purpose and scope
 
@@ -116,9 +116,9 @@ Moondream mostly answers the question in one sentence even when asked for detail
 If no E template is eligible either, the long-answer task is dropped from G2 v2 and the run proceeds with the short-answer task only. Distributed is then reported as never winning on this hardware pair, with the pre-run estimate as the explanation.
 
 **Executed 16 November 2026: E1 selected.** All three E templates were eligible. E1 reached the 32-token cap on all 200 questions; E2 on 168 (mean 31.02) and E3 on 177 (mean 29.84). See [results/long-answer-calibration-20261116](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/long-answer-calibration-20261116/selection.json). E1 does not use the question, so the long-answer bucket is a detailed-description task on the same images.
-- **Manifest:** [physical_vqa_v2_long.jsonl](../../data/manifests/physical_vqa_v2/physical_vqa_v2_long.jsonl), SHA-256 `695d5ab1055d79ee8d7409db637683fa6e8c4365418a6449b6fece294dd25134`, built by [`build_long_task.py`](../../scripts/vqa/build_long_task.py).
-- **Split:** [vqa_split_v2_long.json](../../configs/evaluation/vqa_split_v2_long.json), with 30/15/15 IDs and 6/3/3 of them two-crop.
-- **Config:** [aws_vqa_v2_long.yaml](../../configs/experiments/aws_vqa_v2_long.yaml). The model contract is unchanged.
+- **Manifest:** the long-answer manifest, SHA-256 `695d5ab1055d79ee8d7409db637683fa6e8c4365418a6449b6fece294dd25134`, built by the pilot's `build_long_task.py`. G2 v3 gate C1 removed both from this branch; they are on `main` at commit `58d9674`.
+- **Split:** the long-answer split (at `58d9674`), with 30/15/15 IDs and 6/3/3 of them two-crop.
+- **Config:** the long-answer experiment config (at `58d9674`). The model contract is unchanged.
 
 ## 4. Dataset construction (frozen)
 
@@ -139,7 +139,7 @@ If no E template is eligible either, the long-answer task is dropped from G2 v2 
 - **Crop strata.** The pinned Moondream tiling (378-pixel crops; see [geometry.py](../../src/adaptive_vlm/models/moondream/geometry.py)) gives exactly two crops when either image side is at most 378 pixels. Otherwise it gives nine or more for COCO-sized images. G2 had 15% two-crop requests, too few to fit crop-aware features. G2 v2 fixes the two-crop stratum at 24 of 120 (20%).
 - **Selection:** walk the candidate order, take the first 24 two-crop questions and the first 96 others, and stop. If the 400 candidates can't fill both strata, import fails, and the candidate count may only be raised by amendment.
 - **Prompt:** the prompt template chosen in section 3.4.
-- **Revision:** `vqa-v2-val2014-physical-v2`.
+- **Revision:** as recorded in the manifest at `58d9674`.
 
 ### 4.3 Request split
 
@@ -149,10 +149,10 @@ If no E template is eligible either, the long-answer task is dropped from G2 v2 
 | Validation | 30 | 6 | 24 | V01–V05 |
 | Evaluation (protected test) | 30 | 6 | 24 | E01–E05 |
 
-Within each crop stratum, request IDs are shuffled with seed `3907` and assigned to training, validation and evaluation in that order. Request IDs are measured only under their own split's conditions. G2 crossed every ID with every block; G2 v2 does not. The split file is [vqa_split_v2.json](../../configs/evaluation/vqa_split_v2.json).
+Within each crop stratum, request IDs are shuffled with seed `3907` and assigned to training, validation and evaluation in that order. Request IDs are measured only under their own split's conditions. G2 crossed every ID with every block; G2 v2 does not. The split file is on `main` at commit `58d9674` (G2 v3 gate C1 removed it from this branch).
 
 **Executed 15 November 2026.**
-- **Manifest:** [physical_vqa_v2.jsonl](../../data/manifests/physical_vqa_v2/physical_vqa_v2.jsonl), SHA-256 `4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d`. It holds 120 questions (24 two-crop), filled from the first 126 of the 400 candidates, with prompt P1.
+- **Manifest:** the short-answer manifest (on `main` at `58d9674`; removed from this branch by G2 v3 gate C1), SHA-256 `4f8bfe63f245db948274d7e0717bde3bab388e5ffe65505a3f841a35e3f9b89d`. It holds 120 questions (24 two-crop), filled from the first 126 of the 400 candidates, with prompt P1.
 - **Split:** 60/30/30 requests, with 12/6/6 two-crop. SHA-256 `9133a9d3011d4c92d377abd30b29265ee1179cd03d157f1bcc7f81be64143dd1`.
 - **Model contract:** unchanged from G2 (`e7ef0180…94aa1`).
 - **Overlap:** no question or image is shared with G2 or with the calibration set.
@@ -376,7 +376,7 @@ These are the measured values that A2a deferred to A2b. Phase D and phase E resu
    | C2 | 20 ms busy / 0 ms idle, 512 MiB worker | `cloud/raw_image` 3.4% under `edge/full` at 35/20 |
 
    L2 is dropped (A2a-5). int8 is admitted (rule 4).
-5. **Cells** (A2a-5 rule 3), in [aws_network_grid_v2plus.json](../../configs/profiles/aws_network_grid_v2plus.json):
+5. **Cells** (A2a-5 rule 3), in [aws_network_grid_v2plus.json](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_network_grid_v2plus.json):
    - **Short task: 88 cells.** Every section 5 condition runs at L0 and L1, each at C0 and C2.
      - The E5 estimate changes the winner only at L0 / C2: edge 13, cloud 9, with changes in every split.
      - L1 is crossed with every condition and with both cloud levels. Edge load is then not confined to slow links, and the effects of edge load, cloud load and their interaction can be reported over the whole grid.
@@ -403,7 +403,7 @@ These are the measured values that A2a deferred to A2b. Phase D and phase E resu
    - **Requests:** the E5 estimate gives 18.6 h of request time (short 17.1 h, long 1.4 h).
    - **Overhead:** the phase D drill measured 1–2.5 min per sub-block for probes, shaping, model load and validation, adding 3.3–8.2 h.
    - **Total:** 22–27 h. The run is split into **three sessions of at most 12 h each**, amending A2a-5 rule 3's two sessions. The instances stop between sessions, and the seeded order runs across the session boundaries.
-9. **AWS pilot** ([aws_pilot_grid_v2plus.json](../../configs/profiles/aws_pilot_grid_v2plus.json)), discarded afterwards.
+9. **AWS pilot** ([aws_pilot_grid_v2plus.json](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_pilot_grid_v2plus.json)), discarded afterwards.
    - **Cells:** the section 6 pilot conditions P01–P05, with one repetition and only training IDs, 16 sub-blocks:
      - short task, 10 IDs: every condition at L0 / C0 and L0 / C2; P02 (100 Mb/s / 100 ms) and P03 (150 / 150) also at L1 / C0 and L1 / C2;
      - long task, 5 IDs: P01 at L0 and P05 at L1, both C0.
