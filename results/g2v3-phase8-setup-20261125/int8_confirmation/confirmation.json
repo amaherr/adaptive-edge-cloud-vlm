@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "rule": "docs/protocols/g2-v3-protocol.md amendments A2 rule 8 and A7",
+ "device": "cloud NVIDIA L4 (campaign host), projected-feature split",
+ "sets": {
+  "calibration": {
+   "questions": 200,
+   "accuracy_percent": {
+    "unchanged": {
+     "lossless": 54.6,
+     "int8": 54.75
+    },
+    "lowercased": {
+     "lossless": 80.6,
+     "int8": 80.75
+    }
+   },
+   "accuracy_drop_pp": {
+    "unchanged": -0.14999999999999858,
+    "lowercased": -0.15000000000000568
+   },
+   "identical_share": 0.99,
+   "checks": {
+    "accuracy_unchanged_within_1pp": true,
+    "accuracy_lowercased_within_1pp": true,
+    "identical_at_least_95pct": true
+   },
+   "passes": true
+  },
+  "validation": {
+   "questions": 20,
+   "accuracy_percent": {
+    "unchanged": {
+     "lossless": 57.0,
+     "int8": 57.0
+    },
+    "lowercased": {
+     "lossless": 72.0,
+     "int8": 72.0
+    }
+   },
+   "accuracy_drop_pp": {
+    "unchanged": 0.0,
+    "lowercased": 0.0
+   },
+   "identical_share": 1.0,
+   "checks": {
+    "accuracy_unchanged_within_1pp": true,
+    "accuracy_lowercased_within_1pp": true,
+    "identical_at_least_95pct": true
+   },
+   "passes": true
+  }
+ },
+ "pooled": {
+  "questions": 220,
+  "accuracy_percent": {
+   "unchanged": {
+    "lossless": 54.81818181818182,
+    "int8": 54.95454545454545
+   },
+   "lowercased": {
+    "lossless": 79.81818181818181,
+    "int8": 79.95454545454545
+   }
+  },
+  "accuracy_drop_pp": {
+   "unchanged": -0.13636363636363313,
+   "lowercased": -0.13636363636364024
+  },
+  "identical_share": 0.990909090909091,
+  "checks": {
+   "accuracy_unchanged_within_1pp": true,
+   "accuracy_lowercased_within_1pp": true,
+   "identical_at_least_95pct": true
+  },
+  "passes": true
+ },
+ "int8_confirmed": true
+}

@@ -11,12 +11,12 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | P0: protocol frozen and tagged `g2v3-protocol` | 0 | **Passed**: commit `9d06b7b`, SHA-256 `cae21858…` |
 | X1: no trace of the earlier testbed, CI green | 1 | **Passed**; enforced on every run by [test_repository_terms.py](../tests/test_repository_terms.py) |
 | W1: simulator reproduces the pilot's winners; every option has a scenario that clears the margin rule | 2 | **Passed**: 22 of 22 pilot evaluation winners; qualifying cells: cloud 112, edge 12, split 4 ([record](../results/g2v3-scenario-design-20261124/README.md)) |
-| L1: lossless configurations token-identical; warm 3 MB transfers beat cold at 20 ms RTT | 3 | **Lossless part passed**: codec bit-exact on 120 real tensors (ratio 0.711); the 20 ms RTT transfer check is deferred to phase 7/8 by amendment A1 ([record](../results/g2v3-transport-20261124/README.md)) |
+| L1: lossless configurations token-identical; warm 3 MB transfers beat cold at 20 ms RTT | 3, 8 | **Passed**: codec bit-exact (ratio 0.711); on the AWS edge at 20 ms RTT, warm transfers 27.3 ms against 167.9 ms cold ([record](../results/g2v3-phase8-setup-20261125/README.md)) |
 | Q1 screen: lossy codecs within 1 pp of lossless, ≥ 95% identical answers, ≤ 150 KB | 4 | **No compact codec passes** and no JPEG control passes; int8 re-confirmed (98.5% identical); WS4 dropped ([record](../results/g2v3-lossy-codecs-20261124/README.md)) |
 | S1: r3 specification hashed and frozen | 5 | **Passed**: [r3 specification](predictor-v2/r3-specification.md) frozen with SHA-256 `d6b93b8a…`; five configurations recorded, 45,200 main-run attempts (amendment A3, [record](../results/g2v3-configuration-space-20261125/README.md)) |
 | C1: loads live, fast rates verified, prompt rules executed, manifest frozen | 6 | **Code and data part passed**: C3 workers and the tenant load pass their liveness tests; the rules selected P1 (80.75%) and E1; the 80-request manifest is frozen and the pilot manifest removed (amendment A4, [record](../results/g2v3-requests-20261125/README.md)). Live checks on the AWS pair (C3 band, rates to 1 Gb/s) run in the phase 8 preflight |
 | R1: mixed loopback rehearsal with every configuration, codec and load generator, 0 correctness mismatches | 7 | **Passed**: 10/10 sub-blocks valid, 0 mismatches; supervisor, tenant and C3-worker faults recovered; protocol faults tested (amendment A5, [record](../results/g2v3-rehearsal-20261125/README.md)) |
-| WR: edge, cloud and split each win a pilot cell outright | 8 | **Local preparation done** (amendment A6): pilot grid (40 sub-blocks, 4,000 attempts), C3 and tenant calibration, the WR evaluation, the budget variables. The AWS steps have not started |
+| WR: edge, cloud and split each win a pilot cell outright | 8 | **In progress**: testbed rebuilt; references 0 mismatches on both GPUs; int8 re-confirmed (99.1% identical); N7 threshold 395 Mb/s on the campaign hosts ([record](../results/g2v3-phase8-setup-20261125/README.md)). C3, Q, the pilot and WR remain |
 | G2v3, G5r3 | 9–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
@@ -70,6 +70,7 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | [g2v3-configuration-space-20261125](../results/g2v3-configuration-space-20261125/README.md) | Phase 5: the five-configuration space, quality floors, campaign size and the r3 freeze (gate S1) |
 | [g2v3-requests-20261125](../results/g2v3-requests-20261125/README.md) | Phase 6: the G2 v3 manifest, splits and long task, and the re-run prompt rules (gate C1) |
 | [g2v3-rehearsal-20261125](../results/g2v3-rehearsal-20261125/README.md) | Phase 7: loopback integration rehearsal with injected faults (gate R1) |
+| [g2v3-phase8-setup-20261125](../results/g2v3-phase8-setup-20261125/README.md) | Phase 8, sessions 1 and 2: the rebuilt AWS testbed, references, int8 confirmation, warm-transfer and codec checks |
 
 ## Removed documents
 

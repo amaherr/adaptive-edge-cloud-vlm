@@ -1,0 +1,64 @@
+{
+  "accuracy_percent": {
+    "overall": 57.0, 
+    "perAnswerType": {
+      "number": 10.0, 
+      "other": 65.0, 
+      "yes/no": 65.56
+    }, 
+    "perQuestionType": {
+      "are the": 100.0, 
+      "are there": 0.0, 
+      "do": 0.0, 
+      "does the": 100.0, 
+      "how many people are": 15.0, 
+      "is it": 100.0, 
+      "is there": 45.0, 
+      "is there a": 100.0, 
+      "is this": 100.0, 
+      "what": 0.0, 
+      "what animal is": 100.0, 
+      "what are": 30.0, 
+      "what color is": 100.0, 
+      "what color is the": 100.0, 
+      "what is the": 0.0, 
+      "what is the man": 0.0, 
+      "what is this": 90.0, 
+      "what type of": 100.0
+    }
+  }, 
+  "evaluator": "GT-Vision-Lab/VQA/PythonEvaluationTools", 
+  "evaluator_source_sha256": {
+    "vqa.py": "1b468129016f56e7c5050b0c2c02591e61d5f29860e8fedeffaff638b8232fae", 
+    "vqaEval.py": "f08edfcad5be0112500993e245c706b6cb928eadebe203f89f838e5e0d04bec8"
+  }, 
+  "input_sha256": {
+    "annotations": "ced7f1901cb52a648a4daf08e1e81b1d9da66035e3e06a71e0fa03442ec99ce1", 
+    "predictions": "bec6c92cd2fd7a4616e68e41e58b13d368d4bdf4c38cbfe0f813cdb4188f7c82", 
+    "questions": "2f677210669e891bbbeb24c3c1f3f81b8631ab2827a883359a268842bb73c4d0"
+  }, 
+  "per_question_accuracy_percent": {
+    "50159003": 100.0, 
+    "52290002": 0.0, 
+    "57843006": 0.0, 
+    "78312003": 0.0, 
+    "104965000": 0.0, 
+    "132024007": 90.0, 
+    "157577002": 100.0, 
+    "169891002": 90.0, 
+    "188439004": 100.0, 
+    "194875002": 100.0, 
+    "196421001": 30.0, 
+    "205474013": 0.0, 
+    "219164000": 100.0, 
+    "245227007": 0.0, 
+    "271148000": 100.0, 
+    "293888000": 100.0, 
+    "320642008": 30.0, 
+    "375554001": 0.0, 
+    "509735007": 100.0, 
+    "514586002": 100.0
+  }, 
+  "question_count": 20, 
+  "schema_version": 1
+}
