@@ -16,7 +16,7 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | S1: r3 specification hashed and frozen | 5 | **Passed**: [r3 specification](predictor-v2/r3-specification.md) frozen with SHA-256 `d6b93b8a…`; five configurations recorded, 45,200 main-run attempts (amendment A3, [record](../results/g2v3-configuration-space-20261125/README.md)) |
 | C1: loads live, fast rates verified, prompt rules executed, manifest frozen | 6 | **Code and data part passed**: C3 workers and the tenant load pass their liveness tests; the rules selected P1 (80.75%) and E1; the 80-request manifest is frozen and the pilot manifest removed (amendment A4, [record](../results/g2v3-requests-20261125/README.md)). Live checks on the AWS pair (C3 band, rates to 1 Gb/s) run in the phase 8 preflight |
 | R1: mixed loopback rehearsal with every configuration, codec and load generator, 0 correctness mismatches | 7 | **Passed**: 10/10 sub-blocks valid, 0 mismatches; supervisor, tenant and C3-worker faults recovered; protocol faults tested (amendment A5, [record](../results/g2v3-rehearsal-20261125/README.md)) |
-| WR: edge, cloud and split each win a pilot cell outright | 8 | **In progress**: testbed rebuilt; references 0 mismatches on both GPUs; int8 re-confirmed (99.1% identical); N7 threshold 395 Mb/s on the campaign hosts ([record](../results/g2v3-phase8-setup-20261125/README.md)). C3, Q, the pilot and WR remain |
+| WR: edge, cloud and split each win a pilot cell outright | 8 | **Passed** on the first round: split 6 cells (lossless and int8, long task at L0/C3), edge 7, cloud 26; C3 = two workers (5.43×), Q = one tenant (52.8%); grid frozen and tagged `g2v3-freeze` (amendment A8, [record](../results/g2v3-pilot-20261126/README.md)) |
 | G2v3, G5r3 | 9–10 | Not started |
 
 ## Pilot results (G2 v2+, on `main` at `58d9674`)
@@ -71,6 +71,7 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | [g2v3-requests-20261125](../results/g2v3-requests-20261125/README.md) | Phase 6: the G2 v3 manifest, splits and long task, and the re-run prompt rules (gate C1) |
 | [g2v3-rehearsal-20261125](../results/g2v3-rehearsal-20261125/README.md) | Phase 7: loopback integration rehearsal with injected faults (gate R1) |
 | [g2v3-phase8-setup-20261125](../results/g2v3-phase8-setup-20261125/README.md) | Phase 8, sessions 1 and 2: the rebuilt AWS testbed, references, int8 confirmation, warm-transfer and codec checks |
+| [g2v3-pilot-20261126](../results/g2v3-pilot-20261126/README.md) | Phase 8, session 3: C3 and Q calibration, the 4,000-attempt pilot and gate WR |
 
 ## Removed documents
 

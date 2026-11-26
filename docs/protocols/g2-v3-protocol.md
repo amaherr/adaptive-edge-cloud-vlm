@@ -403,3 +403,12 @@ Nothing else is allowed. Git history and existing tags are not rewritten or dele
 ### A7: how the int8 confirmation is judged (25 November 2026, written before its answers were scored)
 
 A2 rule 8 confirms int8 on "the G2 v3 calibration set and validation requests". On the 20 validation requests alone, one changed answer moves accuracy by up to 5 pp, far beyond the 1.0 pp criterion. Gate Q1's criteria (section 9) are therefore applied to the **pooled 220 questions**: the 200 calibration questions with prompt P1, and the 20 validation requests. Each set is also reported on its own, but the pooled result decides. The answers come from the projected-feature split on the cloud's L4. Lossless and int8 run on the same tensors, are scored with the pinned official evaluator unchanged and lowercased, and are compared answer by answer after stripping whitespace and case-folding.
+
+### A8: calibration, gate WR and the freeze (26 November 2026, after the phase 8 pilot, before any main-campaign measurement)
+
+1. **C3 = candidate C3b:** two 512 MiB workers at 20/0 ms. The cloud's short-task server-time median rises to 5.43× C0 (1,476 against 272 ms). C3a reached 3.58×, and C3c was not tried. The level is in [levels_v3.json](../../configs/cloud_load/levels_v3.json).
+2. **Q = one tenant with a 187.5 ms think time:** 52.8% NVML utilization over 60 s. The level is in [levels_v3.json](../../configs/tenant_load/levels_v3.json).
+3. **Rates:** every declared rate verified both ways, 992.7 Mb/s at the 1,000 Mb/s target, so section 4.2's fallback does not apply.
+4. **Gate WR passed on the first round:** outright wins for the edge (7 cells), the cloud (26) and the split (6, both lossless and int8, all on the long task at L0/C3). The adjustment round of section 11 is not used. The record is [results/g2v3-pilot-20261126](../../results/g2v3-pilot-20261126/README.md).
+5. **Pace** (section 13): the pilot ran about 1,590 attempts per hour, so the main campaign projects to about 28 h. Nothing is cut.
+6. **Freeze:** the main grid is [g2v3_grid.json](../../configs/campaigns/g2v3_grid.json), a copy of `configs/profiles/aws_grid_g2v3.json` that pins this protocol's SHA-256, this amendment included. The calibrated levels are committed with it. The main run uses an image built from the freeze commit, tagged `g2v3-freeze`, and its digest is recorded in the campaign plan.

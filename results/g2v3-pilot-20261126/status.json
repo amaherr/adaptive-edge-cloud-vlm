@@ -1,0 +1,18 @@
+{
+  "cleanup_errors": [],
+  "error": null,
+  "measured_attempts": 4000,
+  "percent": 100.0,
+  "pid": 7,
+  "stage": "sub-block 40/40 attempt 1",
+  "state": "completed",
+  "status_counts": {
+    "ok": 4000
+  },
+  "subblock": "T04-L0-r1",
+  "target_attempts": 4000,
+  "updated_at_utc": "2026-11-26T00:22:13+00:00",
+  "valid_subblocks": 40,
+  "warmup_attempts": 200,
+  "warnings": []
+}

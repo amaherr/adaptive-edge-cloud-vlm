@@ -7,8 +7,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import pytest
-
 from adaptive_vlm.benchmark.edge_load import IN_PROCESS, load_levels
 from adaptive_vlm.campaign.grid import check_split, load_grid
 from adaptive_vlm.scheduler.configuration import ALL_CONFIGURATIONS
@@ -63,18 +61,35 @@ def test_grid_splits_agree_and_the_order_separates_repetitions() -> None:
     ]
 
 
-def test_grid_preflight_settings_and_uncalibrated_loads() -> None:
+def test_grid_preflight_settings_and_calibrated_loads() -> None:
     grid = load_grid(GRID)
     assert grid.payload["require_tcp_slow_start_after_idle_off"] is True
     assert grid.payload["verify_rates_mbps"] == [300, 400, 500, 750, 1000]
     assert grid.payload["order_seed"] == 8231
     edge = load_levels(grid.resolve("edge_load_levels_path"))
     assert set(edge) == {"L1"} and edge["L1"].generator == IN_PROCESS
-    # C3 and Q are calibrated in phase 8; until then the grid refuses to run.
-    with pytest.raises(ValueError, match="C3 is not calibrated"):
-        grid.cloud_loads()
-    with pytest.raises(ValueError, match="Q is not calibrated"):
-        grid.tenant_load()
+    # Calibrated in phase 8 (amendment A8): C3b and one tenant at 187.5 ms.
+    c3 = grid.cloud_loads()["C3"]
+    assert (c3.workers, c3.working_set_mib, c3.busy_ms, c3.idle_ms) == (2, 512, 20, 0)
+    q = grid.tenant_load()
+    assert q is not None and (q.tenants, q.think_ms) == (1, 187.5)
+
+
+def test_frozen_grid_is_the_declared_grid_pinned_to_the_protocol() -> None:
+    import hashlib
+
+    frozen_path = ROOT / "configs/campaigns/g2v3_grid.json"
+    frozen = json.loads(frozen_path.read_text())
+    declared = json.loads(GRID.read_text())
+    assert {k: v for k, v in frozen.items() if k != "description"} == {
+        k: v for k, v in declared.items() if k != "description"
+    }
+    protocol = ROOT / "docs/protocols/g2-v3-protocol.md"
+    assert (
+        frozen["protocol_sha256"] == hashlib.sha256(protocol.read_bytes()).hexdigest()
+    )
+    grid = load_grid(frozen_path)
+    assert grid.expected_attempts()["measured"] == 45_200
 
 
 def test_pilot_grid_measures_every_kept_scenario_on_training_data() -> None:

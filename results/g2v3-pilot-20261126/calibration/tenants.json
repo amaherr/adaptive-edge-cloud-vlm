@@ -1,0 +1,48 @@
+{
+ "rule": "G2 v3 protocol section 4.3 and amendment A4: smallest count first",
+ "band_percent": [
+  45.0,
+  55.0
+ ],
+ "probes": [
+  {
+   "tenants": 1,
+   "think_ms": 0.0,
+   "utilization": 86.33333333333333
+  },
+  {
+   "tenants": 1,
+   "think_ms": 2000.0,
+   "utilization": 9.908333333333333
+  },
+  {
+   "tenants": 1,
+   "think_ms": 1000.0,
+   "utilization": 18.358333333333334
+  },
+  {
+   "tenants": 1,
+   "think_ms": 500.0,
+   "utilization": 29.433333333333334
+  },
+  {
+   "tenants": 1,
+   "think_ms": 250.0,
+   "utilization": 44.65833333333333
+  },
+  {
+   "tenants": 1,
+   "think_ms": 125.0,
+   "utilization": 61.791666666666664
+  },
+  {
+   "tenants": 1,
+   "think_ms": 187.5,
+   "utilization": 52.80833333333333
+  }
+ ],
+ "chosen": {
+  "tenants": 1,
+  "think_ms": 187.5
+ }
+}

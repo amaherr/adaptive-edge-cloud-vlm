@@ -1,0 +1,746 @@
+{
+  "schema_version": 2,
+  "campaign_id": "aws-vqa-g2v3",
+  "description": "G2 v3 main campaign grid (protocol sections 4 and 7). Short core: all 26 conditions at L0/C0, L0/C2, L1/C0 and L1/C2. Short extended: 10 conditions at L0/C3, L1/C3 and L1/Q. Long: 8 conditions at L0/C0, L0/C2 and L0/C3. Five configurations, two repetitions, 45,200 measured attempts. C3 and Q are calibrated in phase 8; the grid is frozen in configs/campaigns/ after gate WR. Frozen 26 November 2026 after gate WR (amendment A8).",
+  "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
+  "protocol_sha256": "0e89bdcd306e31dd25b8e223205b4af550fc44e329ed14fc67875af7686151f9",
+  "split_path": "../evaluation/vqa_split_v3.json",
+  "experiment_config_path": "../experiments/aws_vqa_v3.yaml",
+  "edge_load_levels_path": "../edge_load/aws_levels_v1.json",
+  "correctness_protocol": "heterogeneous-v3",
+  "cloud_host": "10.42.1.20",
+  "edge_interface": "enp39s0",
+  "iperf_port": 5051,
+  "echo_port": 5052,
+  "netem_limit_packets": 10000,
+  "order_seed": 8231,
+  "repetitions": [
+    0,
+    1
+  ],
+  "warmups_per_subblock": 1,
+  "require_tcp_slow_start_after_idle_off": true,
+  "verify_rates_mbps": [
+    300,
+    400,
+    500,
+    750,
+    1000
+  ],
+  "verify_rates_delay_ms": 2.5,
+  "configurations": [
+    "edge/full",
+    "cloud/raw_image",
+    "distributed/projected/synchronous",
+    "distributed/projected/bf16_zstd",
+    "distributed/projected/int8"
+  ],
+  "load_levels": [
+    "L1"
+  ],
+  "loaded_conditions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06"
+  ],
+  "conditions": {
+    "T01": {
+      "split": "training",
+      "rate_mbps": 5,
+      "added_rtt_ms": 20
+    },
+    "T02": {
+      "split": "training",
+      "rate_mbps": 15,
+      "added_rtt_ms": 20
+    },
+    "T03": {
+      "split": "training",
+      "rate_mbps": 25,
+      "added_rtt_ms": 20
+    },
+    "T04": {
+      "split": "training",
+      "rate_mbps": 45,
+      "added_rtt_ms": 20
+    },
+    "T05": {
+      "split": "training",
+      "rate_mbps": 80,
+      "added_rtt_ms": 20
+    },
+    "T06": {
+      "split": "training",
+      "rate_mbps": 150,
+      "added_rtt_ms": 20
+    },
+    "T07": {
+      "split": "training",
+      "rate_mbps": 300,
+      "added_rtt_ms": 20
+    },
+    "T08": {
+      "split": "training",
+      "rate_mbps": 100,
+      "added_rtt_ms": 5
+    },
+    "T09": {
+      "split": "training",
+      "rate_mbps": 200,
+      "added_rtt_ms": 5
+    },
+    "T10": {
+      "split": "training",
+      "rate_mbps": 500,
+      "added_rtt_ms": 5
+    },
+    "T11": {
+      "split": "training",
+      "rate_mbps": 1000,
+      "added_rtt_ms": 5
+    },
+    "T12": {
+      "split": "training",
+      "rate_mbps": 45,
+      "added_rtt_ms": 100
+    },
+    "T13": {
+      "split": "training",
+      "rate_mbps": 100,
+      "added_rtt_ms": 100
+    },
+    "T14": {
+      "split": "training",
+      "rate_mbps": 25,
+      "added_rtt_ms": 150
+    },
+    "V01": {
+      "split": "validation",
+      "rate_mbps": 10,
+      "added_rtt_ms": 20
+    },
+    "V02": {
+      "split": "validation",
+      "rate_mbps": 60,
+      "added_rtt_ms": 20
+    },
+    "V03": {
+      "split": "validation",
+      "rate_mbps": 120,
+      "added_rtt_ms": 5
+    },
+    "V04": {
+      "split": "validation",
+      "rate_mbps": 400,
+      "added_rtt_ms": 5
+    },
+    "V05": {
+      "split": "validation",
+      "rate_mbps": 80,
+      "added_rtt_ms": 100
+    },
+    "V06": {
+      "split": "validation",
+      "rate_mbps": 50,
+      "added_rtt_ms": 150
+    },
+    "E01": {
+      "split": "evaluation",
+      "rate_mbps": 20,
+      "added_rtt_ms": 20
+    },
+    "E02": {
+      "split": "evaluation",
+      "rate_mbps": 35,
+      "added_rtt_ms": 20
+    },
+    "E03": {
+      "split": "evaluation",
+      "rate_mbps": 175,
+      "added_rtt_ms": 5
+    },
+    "E04": {
+      "split": "evaluation",
+      "rate_mbps": 750,
+      "added_rtt_ms": 5
+    },
+    "E05": {
+      "split": "evaluation",
+      "rate_mbps": 150,
+      "added_rtt_ms": 100
+    },
+    "E06": {
+      "split": "evaluation",
+      "rate_mbps": 100,
+      "added_rtt_ms": 150
+    }
+  },
+  "cloud_load": {
+    "levels_path": "../cloud_load/levels_v3.json",
+    "levels": {
+      "C2": [
+        [
+          "T01",
+          "L0",
+          "short"
+        ],
+        [
+          "T01",
+          "L1",
+          "short"
+        ],
+        [
+          "T02",
+          "L0",
+          "short"
+        ],
+        [
+          "T02",
+          "L1",
+          "short"
+        ],
+        [
+          "T03",
+          "L0",
+          "short"
+        ],
+        [
+          "T03",
+          "L1",
+          "short"
+        ],
+        [
+          "T04",
+          "L0",
+          "short"
+        ],
+        [
+          "T04",
+          "L1",
+          "short"
+        ],
+        [
+          "T05",
+          "L0",
+          "short"
+        ],
+        [
+          "T05",
+          "L1",
+          "short"
+        ],
+        [
+          "T06",
+          "L0",
+          "short"
+        ],
+        [
+          "T06",
+          "L1",
+          "short"
+        ],
+        [
+          "T07",
+          "L0",
+          "short"
+        ],
+        [
+          "T07",
+          "L1",
+          "short"
+        ],
+        [
+          "T08",
+          "L0",
+          "short"
+        ],
+        [
+          "T08",
+          "L1",
+          "short"
+        ],
+        [
+          "T09",
+          "L0",
+          "short"
+        ],
+        [
+          "T09",
+          "L1",
+          "short"
+        ],
+        [
+          "T10",
+          "L0",
+          "short"
+        ],
+        [
+          "T10",
+          "L1",
+          "short"
+        ],
+        [
+          "T11",
+          "L0",
+          "short"
+        ],
+        [
+          "T11",
+          "L1",
+          "short"
+        ],
+        [
+          "T12",
+          "L0",
+          "short"
+        ],
+        [
+          "T12",
+          "L1",
+          "short"
+        ],
+        [
+          "T13",
+          "L0",
+          "short"
+        ],
+        [
+          "T13",
+          "L1",
+          "short"
+        ],
+        [
+          "T14",
+          "L0",
+          "short"
+        ],
+        [
+          "T14",
+          "L1",
+          "short"
+        ],
+        [
+          "V01",
+          "L0",
+          "short"
+        ],
+        [
+          "V01",
+          "L1",
+          "short"
+        ],
+        [
+          "V02",
+          "L0",
+          "short"
+        ],
+        [
+          "V02",
+          "L1",
+          "short"
+        ],
+        [
+          "V03",
+          "L0",
+          "short"
+        ],
+        [
+          "V03",
+          "L1",
+          "short"
+        ],
+        [
+          "V04",
+          "L0",
+          "short"
+        ],
+        [
+          "V04",
+          "L1",
+          "short"
+        ],
+        [
+          "V05",
+          "L0",
+          "short"
+        ],
+        [
+          "V05",
+          "L1",
+          "short"
+        ],
+        [
+          "V06",
+          "L0",
+          "short"
+        ],
+        [
+          "V06",
+          "L1",
+          "short"
+        ],
+        [
+          "E01",
+          "L0",
+          "short"
+        ],
+        [
+          "E01",
+          "L1",
+          "short"
+        ],
+        [
+          "E02",
+          "L0",
+          "short"
+        ],
+        [
+          "E02",
+          "L1",
+          "short"
+        ],
+        [
+          "E03",
+          "L0",
+          "short"
+        ],
+        [
+          "E03",
+          "L1",
+          "short"
+        ],
+        [
+          "E04",
+          "L0",
+          "short"
+        ],
+        [
+          "E04",
+          "L1",
+          "short"
+        ],
+        [
+          "E05",
+          "L0",
+          "short"
+        ],
+        [
+          "E05",
+          "L1",
+          "short"
+        ],
+        [
+          "E06",
+          "L0",
+          "short"
+        ],
+        [
+          "E06",
+          "L1",
+          "short"
+        ],
+        [
+          "T04",
+          "L0",
+          "long"
+        ],
+        [
+          "T06",
+          "L0",
+          "long"
+        ],
+        [
+          "T10",
+          "L0",
+          "long"
+        ],
+        [
+          "T11",
+          "L0",
+          "long"
+        ],
+        [
+          "V03",
+          "L0",
+          "long"
+        ],
+        [
+          "V04",
+          "L0",
+          "long"
+        ],
+        [
+          "E03",
+          "L0",
+          "long"
+        ],
+        [
+          "E04",
+          "L0",
+          "long"
+        ]
+      ],
+      "C3": [
+        [
+          "T02",
+          "L0",
+          "short"
+        ],
+        [
+          "T02",
+          "L1",
+          "short"
+        ],
+        [
+          "T04",
+          "L0",
+          "short"
+        ],
+        [
+          "T04",
+          "L1",
+          "short"
+        ],
+        [
+          "T06",
+          "L0",
+          "short"
+        ],
+        [
+          "T06",
+          "L1",
+          "short"
+        ],
+        [
+          "T09",
+          "L0",
+          "short"
+        ],
+        [
+          "T09",
+          "L1",
+          "short"
+        ],
+        [
+          "T10",
+          "L0",
+          "short"
+        ],
+        [
+          "T10",
+          "L1",
+          "short"
+        ],
+        [
+          "T11",
+          "L0",
+          "short"
+        ],
+        [
+          "T11",
+          "L1",
+          "short"
+        ],
+        [
+          "V03",
+          "L0",
+          "short"
+        ],
+        [
+          "V03",
+          "L1",
+          "short"
+        ],
+        [
+          "V04",
+          "L0",
+          "short"
+        ],
+        [
+          "V04",
+          "L1",
+          "short"
+        ],
+        [
+          "E03",
+          "L0",
+          "short"
+        ],
+        [
+          "E03",
+          "L1",
+          "short"
+        ],
+        [
+          "E04",
+          "L0",
+          "short"
+        ],
+        [
+          "E04",
+          "L1",
+          "short"
+        ],
+        [
+          "T04",
+          "L0",
+          "long"
+        ],
+        [
+          "T06",
+          "L0",
+          "long"
+        ],
+        [
+          "T10",
+          "L0",
+          "long"
+        ],
+        [
+          "T11",
+          "L0",
+          "long"
+        ],
+        [
+          "V03",
+          "L0",
+          "long"
+        ],
+        [
+          "V04",
+          "L0",
+          "long"
+        ],
+        [
+          "E03",
+          "L0",
+          "long"
+        ],
+        [
+          "E04",
+          "L0",
+          "long"
+        ]
+      ],
+      "Q": [
+        [
+          "T02",
+          "L1",
+          "short"
+        ],
+        [
+          "T04",
+          "L1",
+          "short"
+        ],
+        [
+          "T06",
+          "L1",
+          "short"
+        ],
+        [
+          "T09",
+          "L1",
+          "short"
+        ],
+        [
+          "T10",
+          "L1",
+          "short"
+        ],
+        [
+          "T11",
+          "L1",
+          "short"
+        ],
+        [
+          "V03",
+          "L1",
+          "short"
+        ],
+        [
+          "V04",
+          "L1",
+          "short"
+        ],
+        [
+          "E03",
+          "L1",
+          "short"
+        ],
+        [
+          "E04",
+          "L1",
+          "short"
+        ]
+      ]
+    }
+  },
+  "tenant_load": {
+    "levels_path": "../tenant_load/levels_v3.json"
+  },
+  "extra_tasks": {
+    "long": {
+      "task_bucket": "vqa-long-answer-32-token-budget",
+      "experiment_config_path": "../experiments/aws_vqa_v3_long.yaml",
+      "split_path": "../evaluation/vqa_split_v3_long.json",
+      "cells": [
+        [
+          "T04",
+          "L0"
+        ],
+        [
+          "T06",
+          "L0"
+        ],
+        [
+          "T10",
+          "L0"
+        ],
+        [
+          "T11",
+          "L0"
+        ],
+        [
+          "V03",
+          "L0"
+        ],
+        [
+          "V04",
+          "L0"
+        ],
+        [
+          "E03",
+          "L0"
+        ],
+        [
+          "E04",
+          "L0"
+        ]
+      ]
+    }
+  }
+}

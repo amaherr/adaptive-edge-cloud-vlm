@@ -1,0 +1,51 @@
+{
+ "rule": "G2 v3 protocol section 4.3: the first candidate in the band",
+ "band": [
+  5.0,
+  6.0
+ ],
+ "c0_requests": 20,
+ "c0_median_server_ms": 271.819329,
+ "candidates": [
+  {
+   "candidate": "C3a",
+   "level": {
+    "name": "C3a",
+    "working_set_mib": 1024,
+    "busy_ms": 20.0,
+    "idle_ms": 0.0,
+    "generator": "process",
+    "kernel_mib": null,
+    "workers": 1
+   },
+   "requests": 20,
+   "median_server_ms": 973.9477695,
+   "ratio_to_c0": 3.5830703176373455,
+   "in_band": false
+  },
+  {
+   "candidate": "C3b",
+   "level": {
+    "name": "C3b",
+    "working_set_mib": 512,
+    "busy_ms": 20.0,
+    "idle_ms": 0.0,
+    "generator": "process",
+    "kernel_mib": null,
+    "workers": 2
+   },
+   "requests": 20,
+   "median_server_ms": 1476.315667,
+   "ratio_to_c0": 5.431238729163371,
+   "in_band": true
+  }
+ ],
+ "chosen": "C3b",
+ "level": {
+  "working_set_mib": 512,
+  "busy_ms": 20.0,
+  "idle_ms": 0.0,
+  "workers": 2
+ },
+ "amendment_needed": false
+}

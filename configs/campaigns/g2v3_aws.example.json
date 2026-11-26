@@ -1,7 +1,7 @@
 {
   "platform": "aws-linux",
   "mode": "remote",
-  "grid": "configs/profiles/aws_grid_g2v3.json",
+  "grid": "configs/campaigns/g2v3_grid.json",
   "cloud_access": {
     "kind": "ssm",
     "instance_id": "REPLACE-cloud-instance-id",
@@ -9,7 +9,7 @@
   },
   "cloud_container": "adaptive-vlm-inference",
   "cloud_python": "docker exec adaptive-vlm-inference python",
-  "cloud_repo": "/artifacts",
+  "cloud_repo": "/app",
   "cloud_interface": "enp39s0",
   "edge_address": "10.42.1.10",
   "tc_privilege": [],
