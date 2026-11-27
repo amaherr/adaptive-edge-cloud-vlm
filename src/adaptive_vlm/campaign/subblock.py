@@ -117,7 +117,7 @@ def benchmark_arguments(
             "--adaptive-sensing",
             str(grid.resolve_adaptive("sensing_path")),
             "--adaptive-features",
-            str(grid.resolve_adaptive("features_path")),
+            str(grid.resolve_adaptive("features_path", block.task)),
             "--adaptive-network-probe",
             str(run_dir.parent / "network_pre.json"),
             "--adaptive-edge-probe",

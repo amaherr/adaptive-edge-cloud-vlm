@@ -14,6 +14,7 @@ import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -118,6 +119,33 @@ def is_default_qdisc(state: QdiscState) -> bool:
     return state.kind in {"mq", "noqueue", "fq_codel", "pfifo_fast"}
 
 
+IPERF_ATTEMPTS = 3
+
+
+def _iperf_json(execute: Runner, arguments: Sequence[str]) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads(execute(arguments))
+    return result
+
+
+def _iperf_with_summary(measure: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+    """An iperf3 JSON result with both summaries, retried a bounded number of times.
+
+    In the G2 v3 campaign one reverse run returned JSON without ``sum_received``
+    (an iperf3 error object, for example a busy server); a fresh run fixes it.
+    """
+
+    result: dict[str, Any] = {}
+    for _ in range(IPERF_ATTEMPTS):
+        result = measure()
+        end = result.get("end") or {}
+        if "sum_received" in end and "sum_sent" in end:
+            return result
+    raise RuntimeError(
+        f"iperf3 returned no summary in {IPERF_ATTEMPTS} runs: "
+        f"{str(result.get('error', result))[:300]}"
+    )
+
+
 def measure_network(
     host: str,
     iperf_port: int,
@@ -132,9 +160,8 @@ def measure_network(
     iperf = []
     for reverse in (False, True):
         command = ["iperf3", "-c", host, "-p", str(iperf_port), "-t", "8", "-O", "1"]
-        iperf.append(
-            json.loads(execute([*command, "-J", *(["-R"] if reverse else [])]))
-        )
+        arguments = [*command, "-J", *(["-R"] if reverse else [])]
+        iperf.append(_iperf_with_summary(partial(_iperf_json, execute, arguments)))
     echo = json.loads(
         execute(
             [

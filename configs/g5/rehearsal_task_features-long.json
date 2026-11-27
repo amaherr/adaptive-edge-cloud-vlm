@@ -1,0 +1,42 @@
+{
+ "schema_version": 1,
+ "task": "long",
+ "feature_source": "rehearsal fixture images (not campaign data)",
+ "tasks": {
+  "correctness-001-long": {
+   "image_bytes": 167,
+   "image_height": 4,
+   "image_width": 4
+  },
+  "correctness-002-long": {
+   "image_bytes": 167,
+   "image_height": 4,
+   "image_width": 4
+  },
+  "correctness-003-long": {
+   "image_bytes": 167,
+   "image_height": 4,
+   "image_width": 4
+  },
+  "correctness-007-long": {
+   "image_bytes": 179,
+   "image_height": 4,
+   "image_width": 4
+  },
+  "correctness-008-long": {
+   "image_bytes": 179,
+   "image_height": 4,
+   "image_width": 4
+  },
+  "correctness-010-long": {
+   "image_bytes": 208,
+   "image_height": 4,
+   "image_width": 4
+  },
+  "correctness-011-long": {
+   "image_bytes": 208,
+   "image_height": 4,
+   "image_width": 4
+  }
+ }
+}

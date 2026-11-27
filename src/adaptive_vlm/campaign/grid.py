@@ -9,9 +9,10 @@ Sub-blocks are shuffled with a fixed seed, re-drawn until no two sub-blocks of
 the same cell are adjacent.
 
 A G5 grid (amendment A4) lists ``traces`` instead: ordered segments, each a
-(condition, edge load, cloud load) state that runs as one sub-block, so the
-state changes from segment to segment while the adaptive placement runs. The
-trace order is shuffled per repetition; segments keep their order.
+(condition, edge load, cloud load[, task]) state that runs as one sub-block, so
+the state changes from segment to segment while the adaptive placement runs.
+The task defaults to the primary task (G2 v3 amendment A9 adds task switches).
+The trace order is shuffled per repetition; segments keep their order.
 """
 
 from __future__ import annotations
@@ -105,8 +106,8 @@ class Grid:
     # their cells as (condition ID, edge load level, task, cloud level).
     cloud_load_levels: tuple[str, ...] = ()
     cloud_load_cells: tuple[tuple[str, str, str, str], ...] = ()
-    # G5 traces: (trace ID, ((condition, edge load, cloud load), ...)).
-    traces: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = ()
+    # G5 traces: (trace ID, ((condition, edge load, cloud load, task), ...)).
+    traces: tuple[tuple[str, tuple[tuple[str, str, str, str], ...]], ...] = ()
     adaptive: Mapping[str, Any] | None = None
 
     @property
@@ -121,12 +122,18 @@ class Grid:
     def warmups(self) -> int:
         return int(self.payload["warmups_per_subblock"])
 
-    def resolve_adaptive(self, name: str) -> Path:
-        """A path from the grid's ``adaptive`` section, relative to the grid."""
+    def resolve_adaptive(self, name: str, task: str = PRIMARY_TASK) -> Path:
+        """A path from the grid's ``adaptive`` section, relative to the grid.
+
+        A value may also map task names to paths (per-task task features).
+        """
 
         if not self.adaptive:
             raise ValueError("this grid has no adaptive placement")
-        return (self.path.parent / str(self.adaptive[name])).resolve()
+        value = self.adaptive[name]
+        if isinstance(value, Mapping):
+            value = value[task]
+        return (self.path.parent / str(value)).resolve()
 
     def resolve(self, name: str) -> Path:
         """A path stored in the grid, relative to the grid file."""
@@ -192,13 +199,13 @@ class Grid:
                     self.conditions[condition],
                     edge,
                     repetition,
-                    PRIMARY_TASK,
+                    task,
                     cloud,
                     segment=f"{trace}-s{index}",
                 )
                 for repetition in self.repetitions
                 for trace, segments in self.traces
-                for index, (condition, edge, cloud) in enumerate(segments)
+                for index, (condition, edge, cloud, task) in enumerate(segments)
             ]
         blocks = [
             SubBlock(condition, level, repetition, task)
@@ -270,6 +277,15 @@ class Grid:
             measured += ids * placements
             warmups += self.warmups * placements
         return {"measured": measured, "warmups": warmups}
+
+
+def _segment(trace: str, segment: Sequence[Any]) -> tuple[str, str, str, str]:
+    """(condition, edge load, cloud load[, task]); the task defaults to short."""
+
+    if len(segment) not in (3, 4):
+        raise ValueError(f"trace {trace}: a segment has 3 or 4 fields: {segment}")
+    task = str(segment[3]) if len(segment) == 4 else PRIMARY_TASK
+    return (str(segment[0]), str(segment[1]), str(segment[2]), task)
 
 
 def _relative(grid_path: Path, value: str) -> Path:
@@ -404,14 +420,16 @@ def load_grid(path: Path, *, rate_fallback: bool = False) -> Grid:
     traces = tuple(
         (
             str(trace),
-            tuple((str(c), str(e), str(cl)) for c, e, cl in segments),
+            tuple(_segment(trace, segment) for segment in segments),
         )
         for trace, segments in payload.get("traces", {}).items()
     )
     for trace, segments in traces:
         if not segments or "-" in trace:
             raise ValueError(f"trace {trace} needs segments and an ID without '-'")
-        for seg_condition, seg_edge, seg_cloud in segments:
+        for seg_condition, seg_edge, seg_cloud, seg_task in segments:
+            if seg_task not in tasks:
+                raise ValueError(f"trace {trace}: unknown task {seg_task}")
             if seg_condition not in conditions:
                 raise ValueError(f"trace {trace}: unknown condition {seg_condition}")
             if seg_edge != NO_LOAD and seg_edge not in levels:
@@ -451,7 +469,12 @@ def check_split(grid: Grid, split: Mapping[str, Any], task: str = PRIMARY_TASK) 
     """
 
     if grid.traces:
-        used = {c for _, segments in grid.traces for c, _, _ in segments}
+        used = {
+            segment[0]
+            for _, segments in grid.traces
+            for segment in segments
+            if segment[3] == task
+        }
     elif task == PRIMARY_TASK:
         used = set(grid.conditions)
     else:

@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "campaign_id": "aws-vqa-g2v3-g5-pilot",
+  "description": "G5 pilot on G2 v3 (amendment A9 section 5): one trace through every sensed level and both tasks, one repetition. Pilot data are never G5 data.",
+  "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
+  "protocol_sha256": null,
+  "split_path": "../evaluation/vqa_split_v3_g5.json",
+  "experiment_config_path": "../experiments/aws_vqa_v3.yaml",
+  "edge_load_levels_path": "../edge_load/aws_levels_v1.json",
+  "correctness_protocol": "heterogeneous-v3",
+  "cloud_host": "10.42.1.20",
+  "edge_interface": "enp39s0",
+  "iperf_port": 5051,
+  "echo_port": 5052,
+  "netem_limit_packets": 10000,
+  "warmups_per_subblock": 1,
+  "require_tcp_slow_start_after_idle_off": true,
+  "verify_rates_mbps": [
+    300,
+    400,
+    500,
+    750,
+    1000
+  ],
+  "verify_rates_delay_ms": 2.5,
+  "configurations": [
+    "edge/full",
+    "cloud/raw_image",
+    "distributed/projected/synchronous",
+    "distributed/projected/bf16_zstd",
+    "distributed/projected/int8"
+  ],
+  "load_levels": [
+    "L1"
+  ],
+  "loaded_conditions": [
+    "E03",
+    "E05"
+  ],
+  "conditions": {
+    "E01": {
+      "split": "evaluation",
+      "rate_mbps": 20,
+      "added_rtt_ms": 20
+    },
+    "E02": {
+      "split": "evaluation",
+      "rate_mbps": 35,
+      "added_rtt_ms": 20
+    },
+    "E03": {
+      "split": "evaluation",
+      "rate_mbps": 175,
+      "added_rtt_ms": 5
+    },
+    "E04": {
+      "split": "evaluation",
+      "rate_mbps": 750,
+      "added_rtt_ms": 5
+    },
+    "E05": {
+      "split": "evaluation",
+      "rate_mbps": 150,
+      "added_rtt_ms": 100
+    },
+    "E06": {
+      "split": "evaluation",
+      "rate_mbps": 100,
+      "added_rtt_ms": 150
+    },
+    "G01": {
+      "split": "evaluation",
+      "rate_mbps": 1000,
+      "added_rtt_ms": 5
+    }
+  },
+  "cloud_load": {
+    "levels_path": "../cloud_load/levels_v3.json",
+    "levels": {
+      "C2": [
+        [
+          "E03",
+          "L0",
+          "short"
+        ]
+      ],
+      "C3": [
+        [
+          "E03",
+          "L0",
+          "short"
+        ]
+      ]
+    }
+  },
+  "extra_tasks": {
+    "long": {
+      "task_bucket": "vqa-long-answer-32-token-budget",
+      "experiment_config_path": "../experiments/aws_vqa_v3_long.yaml",
+      "split_path": "../evaluation/vqa_split_v3_long_g5.json",
+      "cells": [
+        [
+          "E04",
+          "L0"
+        ]
+      ]
+    }
+  },
+  "adaptive": {
+    "calibration_path": "../g5/g2v3_calibration_r3_component.json",
+    "sensing_path": "../g5/g2v3_sensing.json",
+    "features_path": {
+      "short": "../g5/g2v3_task_features-short.json",
+      "long": "../g5/g2v3_task_features-long.json"
+    },
+    "edge_probe": "torch"
+  },
+  "order_seed": 9312,
+  "repetitions": [
+    0
+  ],
+  "traces": {
+    "pilot": [
+      [
+        "E03",
+        "L0",
+        "C0",
+        "short"
+      ],
+      [
+        "E03",
+        "L1",
+        "C2",
+        "short"
+      ],
+      [
+        "E03",
+        "L0",
+        "C3",
+        "short"
+      ],
+      [
+        "E03",
+        "L0",
+        "C3",
+        "long"
+      ]
+    ]
+  }
+}

@@ -52,6 +52,48 @@ from adaptive_vlm.resource_state import (
 from adaptive_vlm.scheduler.configuration import SPEC_BY_PLACEMENT
 from adaptive_vlm.transport.tensors import TensorPayload
 
+CUDA_CHECKS = 6
+CUDA_CHECK_INTERVAL_S = 10.0
+_CUDA_CHECK = (
+    "import sys, torch\n"
+    "torch.cuda.init()\n"
+    "sys.exit(0 if torch.cuda.device_count() > 0 else 1)\n"
+)
+
+
+def wait_for_cuda(
+    checks: int = CUDA_CHECKS,
+    interval_s: float = CUDA_CHECK_INTERVAL_S,
+    run: Callable[[], int] | None = None,
+    sleep: Callable[[float], None] | None = None,
+) -> int:
+    """Wait, a bounded number of times, until a fresh process sees a CUDA GPU.
+
+    Twice in the G2 v3 campaign the edge benchmark failed at start-up with
+    "No CUDA GPUs are available", and a plain restart worked. Each check runs
+    in its own process, because a failed CUDA initialisation stays cached in
+    the process that tried it. Returns the number of checks used.
+    """
+
+    import subprocess
+    import sys
+    import time
+
+    probe = run or (
+        lambda: (
+            subprocess.run(
+                [sys.executable, "-c", _CUDA_CHECK], capture_output=True, timeout=120
+            ).returncode
+        )
+    )
+    pause = sleep or time.sleep
+    for check in range(1, checks + 1):
+        if probe() == 0:
+            return check
+        if check < checks:
+            pause(interval_s)
+    raise RuntimeError(f"no CUDA GPU visible after {checks} checks")
+
 
 def _request_ids(args: argparse.Namespace, manifest_ids: list[str]) -> list[str]:
     if args.split is None:
@@ -121,6 +163,8 @@ def run_interleaved_benchmark_command(args: argparse.Namespace) -> int:
                 )
             from adaptive_vlm.models.moondream.adapter import MoondreamAdapter
 
+            if args.edge_device.startswith("cuda"):
+                wait_for_cuda()
             with progress.phase("Loading verified shared edge model"):
                 adapter = MoondreamAdapter.from_pretrained(
                     config.model,
@@ -258,7 +302,8 @@ def _adaptive_runner(
         return None
     import hashlib
 
-    from adaptive_vlm.prediction.r2.live import AdaptiveRecord, AdaptiveRunner
+    from adaptive_vlm.prediction.r2 import live as r2_live
+    from adaptive_vlm.prediction.r3 import live as r3_live
     from adaptive_vlm.scheduler.sensing import (
         BackgroundCloudState,
         SensingConfig,
@@ -309,7 +354,10 @@ def _adaptive_runner(
         cloud_state=cloud.latest,
         network=network,
     )
-    record = AdaptiveRecord(
+    calibration = json.loads(calibration_bytes)
+    # G2 v3 (amendment A9) runs the frozen r3 model; G2 v2+ ran r2.
+    live = r3_live if calibration.get("schema") == "predictor-v2-r3" else r2_live
+    record = live.AdaptiveRecord(
         calibration_sha256=hashlib.sha256(calibration_bytes).hexdigest(),
         sensing_sha256=sensing_sha,
         network_probe_sha256=hashlib.sha256(
@@ -317,8 +365,8 @@ def _adaptive_runner(
         ).hexdigest(),
         task=features["task"],
     )
-    return AdaptiveRunner(
-        calibration=json.loads(calibration_bytes),
+    return live.AdaptiveRunner(
+        calibration=calibration,
         record=record,
         sensor=sensor,
         policies=by_id,
