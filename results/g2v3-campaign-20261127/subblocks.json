@@ -1,0 +1,2214 @@
+{
+ "E01-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:33:14.682547+00:00"
+ },
+ "E01-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:17:43.141615+00:00"
+ },
+ "E01-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T21:26:39.063554+00:00"
+ },
+ "E01-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:25:59.912570+00:00"
+ },
+ "E01-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:17:29.027538+00:00"
+ },
+ "E01-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:36:19.938881+00:00"
+ },
+ "E01-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:42:59.387965+00:00"
+ },
+ "E01-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:02:39.918545+00:00"
+ },
+ "E02-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T09:18:03.643654+00:00"
+ },
+ "E02-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:42:02.879155+00:00"
+ },
+ "E02-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T10:01:23.617331+00:00"
+ },
+ "E02-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T08:57:06.270707+00:00"
+ },
+ "E02-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T08:07:51.575753+00:00"
+ },
+ "E02-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:44:38.028719+00:00"
+ },
+ "E02-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T08:16:48.518870+00:00"
+ },
+ "E02-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:59:49.149850+00:00"
+ },
+ "E03-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:34:41.663572+00:00"
+ },
+ "E03-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:39:24.316853+00:00"
+ },
+ "E03-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T03:42:15.717649+00:00"
+ },
+ "E03-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:48:34.384622+00:00"
+ },
+ "E03-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T21:47:09.510931+00:00"
+ },
+ "E03-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T18:27:30.904418+00:00"
+ },
+ "E03-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T17:22:37.652951+00:00"
+ },
+ "E03-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T08:42:23.021644+00:00"
+ },
+ "E03-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T13:22:54.227427+00:00"
+ },
+ "E03-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T10:52:13.888229+00:00"
+ },
+ "E03-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:09:13.837046+00:00"
+ },
+ "E03-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:40:44.515045+00:00"
+ },
+ "E03-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T10:23:12.850718+00:00"
+ },
+ "E03-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T02:00:43.530341+00:00"
+ },
+ "E03-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T03:34:18.554794+00:00"
+ },
+ "E03-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:01:37.035207+00:00"
+ },
+ "E03-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:24:10.118226+00:00"
+ },
+ "E03-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T21:21:00.607057+00:00"
+ },
+ "E03-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:13:55.712933+00:00"
+ },
+ "E03-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:36:46.821354+00:00"
+ },
+ "E04-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T13:05:05.987723+00:00"
+ },
+ "E04-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T07:56:32.118761+00:00"
+ },
+ "E04-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T21:57:21.933463+00:00"
+ },
+ "E04-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:23:23.424448+00:00"
+ },
+ "E04-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T13:35:16.372990+00:00"
+ },
+ "E04-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T19:29:21.240403+00:00"
+ },
+ "E04-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T03:27:19.727937+00:00"
+ },
+ "E04-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T11:01:31.410330+00:00"
+ },
+ "E04-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T01:53:30.002021+00:00"
+ },
+ "E04-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T12:43:55.951271+00:00"
+ },
+ "E04-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T14:57:09.804776+00:00"
+ },
+ "E04-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:45:13.283155+00:00"
+ },
+ "E04-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T14:00:21.801641+00:00"
+ },
+ "E04-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:11:49.821427+00:00"
+ },
+ "E04-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:17:40.321825+00:00"
+ },
+ "E04-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:59:04.842670+00:00"
+ },
+ "E04-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:31:25.646576+00:00"
+ },
+ "E04-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:33:22.699031+00:00"
+ },
+ "E04-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:55:23.230239+00:00"
+ },
+ "E04-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:55:28.173724+00:00"
+ },
+ "E05-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:02:18.243269+00:00"
+ },
+ "E05-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T01:24:41.051865+00:00"
+ },
+ "E05-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T01:27:23.281945+00:00"
+ },
+ "E05-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:31:13.983657+00:00"
+ },
+ "E05-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:05:23.683360+00:00"
+ },
+ "E05-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:33:55.669551+00:00"
+ },
+ "E05-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:44:43.655116+00:00"
+ },
+ "E05-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T21:43:47.886193+00:00"
+ },
+ "E06-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T07:33:19.148966+00:00"
+ },
+ "E06-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:46:38.069833+00:00"
+ },
+ "E06-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:53:55.802011+00:00"
+ },
+ "E06-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:47:54.576340+00:00"
+ },
+ "E06-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T08:31:50.732799+00:00"
+ },
+ "E06-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T07:53:35.117995+00:00"
+ },
+ "E06-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:56:25.083505+00:00"
+ },
+ "E06-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:13:15.479892+00:00"
+ },
+ "T01-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T13:20:17.849382+00:00"
+ },
+ "T01-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:49:39.731629+00:00"
+ },
+ "T01-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T06:30:18.761911+00:00"
+ },
+ "T01-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T12:41:23.257412+00:00"
+ },
+ "T01-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T10:42:53.882353+00:00"
+ },
+ "T01-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T13:47:51.849025+00:00"
+ },
+ "T01-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T01:17:45.437302+00:00"
+ },
+ "T01-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T04:13:40.516596+00:00"
+ },
+ "T02-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:50:40.279228+00:00"
+ },
+ "T02-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:20:01.269256+00:00"
+ },
+ "T02-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:54:57.611200+00:00"
+ },
+ "T02-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T12:20:30.444173+00:00"
+ },
+ "T02-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T10:07:02.705454+00:00"
+ },
+ "T02-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:48:14.919751+00:00"
+ },
+ "T02-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:29:15.328911+00:00"
+ },
+ "T02-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T05:22:34.319277+00:00"
+ },
+ "T02-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:28:03.400052+00:00"
+ },
+ "T02-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:41:27.822471+00:00"
+ },
+ "T02-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T11:16:55.447102+00:00"
+ },
+ "T02-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T10:15:32.601908+00:00"
+ },
+ "T02-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T01:50:52.321683+00:00"
+ },
+ "T02-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:55:12.707545+00:00"
+ },
+ "T03-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T19:02:57.468260+00:00"
+ },
+ "T03-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:11:13.758598+00:00"
+ },
+ "T03-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:07:02.561818+00:00"
+ },
+ "T03-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T16:06:59.201931+00:00"
+ },
+ "T03-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T16:57:53.413952+00:00"
+ },
+ "T03-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T12:53:01.143807+00:00"
+ },
+ "T03-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:38:18.546120+00:00"
+ },
+ "T03-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:19:37.967423+00:00"
+ },
+ "T04-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:00:46.009975+00:00"
+ },
+ "T04-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T05:38:34.332527+00:00"
+ },
+ "T04-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T10:30:18.589956+00:00"
+ },
+ "T04-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:13:09.693048+00:00"
+ },
+ "T04-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:11:42.884645+00:00"
+ },
+ "T04-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:40:46.851796+00:00"
+ },
+ "T04-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T10:49:38.122261+00:00"
+ },
+ "T04-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T03:01:19.164973+00:00"
+ },
+ "T04-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T01:06:12.687335+00:00"
+ },
+ "T04-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T03:23:21.178169+00:00"
+ },
+ "T04-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T08:39:42.661829+00:00"
+ },
+ "T04-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:43:08.659592+00:00"
+ },
+ "T04-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:13:35.567442+00:00"
+ },
+ "T04-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:33:42.496821+00:00"
+ },
+ "T04-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:07:21.306379+00:00"
+ },
+ "T04-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T18:53:21.471604+00:00"
+ },
+ "T04-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T06:44:31.801770+00:00"
+ },
+ "T04-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:55:24.147076+00:00"
+ },
+ "T04-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T19:37:06.358482+00:00"
+ },
+ "T04-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:13:12.557068+00:00"
+ },
+ "T05-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T10:15:01.941979+00:00"
+ },
+ "T05-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:13:58.503989+00:00"
+ },
+ "T05-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T19:45:05.167585+00:00"
+ },
+ "T05-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:38:21.614261+00:00"
+ },
+ "T05-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:40:55.287582+00:00"
+ },
+ "T05-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T03:56:44.906428+00:00"
+ },
+ "T05-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T10:19:50.986800+00:00"
+ },
+ "T05-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T07:17:53.005958+00:00"
+ },
+ "T06-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:21:24.004927+00:00"
+ },
+ "T06-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T16:51:36.397535+00:00"
+ },
+ "T06-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T18:01:54.300479+00:00"
+ },
+ "T06-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T05:11:22.328422+00:00"
+ },
+ "T06-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:27:50.903513+00:00"
+ },
+ "T06-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T11:41:26.303338+00:00"
+ },
+ "T06-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:17:11.137572+00:00"
+ },
+ "T06-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T03:19:01.956016+00:00"
+ },
+ "T06-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T08:50:03.132187+00:00"
+ },
+ "T06-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:59:05.185264+00:00"
+ },
+ "T06-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:51:11.954014+00:00"
+ },
+ "T06-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T18:08:44.077279+00:00"
+ },
+ "T06-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:05:45.681654+00:00"
+ },
+ "T06-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:02:13.564188+00:00"
+ },
+ "T06-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T20:23:29.405012+00:00"
+ },
+ "T06-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T19:53:54.318503+00:00"
+ },
+ "T06-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T06:52:47.459671+00:00"
+ },
+ "T06-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:35:42.970173+00:00"
+ },
+ "T06-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:55:08.706741+00:00"
+ },
+ "T06-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T16:10:49.425513+00:00"
+ },
+ "T07-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T03:38:43.087559+00:00"
+ },
+ "T07-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T18:20:11.870621+00:00"
+ },
+ "T07-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T13:02:16.582440+00:00"
+ },
+ "T07-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T08:28:10.915151+00:00"
+ },
+ "T07-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:54:34.152192+00:00"
+ },
+ "T07-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:06:49.384006+00:00"
+ },
+ "T07-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:30:22.348056+00:00"
+ },
+ "T07-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T13:32:00.366542+00:00"
+ },
+ "T08-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:24:39.198781+00:00"
+ },
+ "T08-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:19:54.844431+00:00"
+ },
+ "T08-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T06:19:07.462186+00:00"
+ },
+ "T08-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T01:30:51.548738+00:00"
+ },
+ "T08-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T07:23:06.297282+00:00"
+ },
+ "T08-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T17:18:37.605891+00:00"
+ },
+ "T08-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T04:21:49.283750+00:00"
+ },
+ "T08-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:21:57.947268+00:00"
+ },
+ "T09-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:14:24.195999+00:00"
+ },
+ "T09-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:29:14.925429+00:00"
+ },
+ "T09-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T10:57:36.284722+00:00"
+ },
+ "T09-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T13:28:16.928065+00:00"
+ },
+ "T09-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:24:47.412287+00:00"
+ },
+ "T09-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T17:40:00.364149+00:00"
+ },
+ "T09-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T11:46:15.158888+00:00"
+ },
+ "T09-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T17:06:29.674276+00:00"
+ },
+ "T09-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:19:59.003970+00:00"
+ },
+ "T09-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T19:11:48.499744+00:00"
+ },
+ "T09-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:27:01.668603+00:00"
+ },
+ "T09-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T11:36:15.795451+00:00"
+ },
+ "T09-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:28:35.464068+00:00"
+ },
+ "T09-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:37:30.088048+00:00"
+ },
+ "T10-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:39:10.127745+00:00"
+ },
+ "T10-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T11:50:27.225879+00:00"
+ },
+ "T10-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T22:02:37.665446+00:00"
+ },
+ "T10-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:36:28.428841+00:00"
+ },
+ "T10-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:01:55.197114+00:00"
+ },
+ "T10-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T14:09:04.452685+00:00"
+ },
+ "T10-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:50:59.774755+00:00"
+ },
+ "T10-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T10:24:13.219360+00:00"
+ },
+ "T10-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:13:35.802310+00:00"
+ },
+ "T10-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:07:46.998222+00:00"
+ },
+ "T10-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:26:22.244945+00:00"
+ },
+ "T10-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T13:08:11.468041+00:00"
+ },
+ "T10-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T10:33:26.194585+00:00"
+ },
+ "T10-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:01:24.219051+00:00"
+ },
+ "T10-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T08:54:09.282797+00:00"
+ },
+ "T10-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T07:10:18.821578+00:00"
+ },
+ "T10-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T16:38:26.405437+00:00"
+ },
+ "T10-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T07:04:24.619012+00:00"
+ },
+ "T10-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:10:57.094591+00:00"
+ },
+ "T10-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T05:02:59.025491+00:00"
+ },
+ "T11-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T09:43:43.682047+00:00"
+ },
+ "T11-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T02:10:00.468931+00:00"
+ },
+ "T11-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T04:02:04.022055+00:00"
+ },
+ "T11-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T20:56:51.710718+00:00"
+ },
+ "T11-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:39:25.183780+00:00"
+ },
+ "T11-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:06:22.125328+00:00"
+ },
+ "T11-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T13:57:16.617583+00:00"
+ },
+ "T11-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:49:04.062594+00:00"
+ },
+ "T11-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T07:29:44.595979+00:00"
+ },
+ "T11-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T09:14:38.589547+00:00"
+ },
+ "T11-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T16:47:09.113788+00:00"
+ },
+ "T11-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T00:58:16.062457+00:00"
+ },
+ "T11-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T18:46:44.036036+00:00"
+ },
+ "T11-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T20:04:01.517464+00:00"
+ },
+ "T11-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T07:39:13.045756+00:00"
+ },
+ "T11-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T08:55:43.347561+00:00"
+ },
+ "T11-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T10:28:32.246064+00:00"
+ },
+ "T11-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T03:47:25.272579+00:00"
+ },
+ "T11-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T01:01:54.199813+00:00"
+ },
+ "T11-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T01:21:23.541227+00:00"
+ },
+ "T12-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:02:20.086430+00:00"
+ },
+ "T12-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T19:59:20.023671+00:00"
+ },
+ "T12-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T17:53:20.858460+00:00"
+ },
+ "T12-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T21:51:27.323029+00:00"
+ },
+ "T12-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:32:15.920659+00:00"
+ },
+ "T12-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T12:01:19.401517+00:00"
+ },
+ "T12-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T12:25:16.053213+00:00"
+ },
+ "T12-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:01:56.240335+00:00"
+ },
+ "T13-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T11:21:49.996562+00:00"
+ },
+ "T13-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T20:51:37.712800+00:00"
+ },
+ "T13-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:49:01.249459+00:00"
+ },
+ "T13-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T18:57:10.465968+00:00"
+ },
+ "T13-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T04:35:06.935086+00:00"
+ },
+ "T13-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T03:06:49.697111+00:00"
+ },
+ "T13-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T08:44:00.761415+00:00"
+ },
+ "T13-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T06:38:23.097330+00:00"
+ },
+ "T14-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T14:15:23.235394+00:00"
+ },
+ "T14-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T05:44:59.966401+00:00"
+ },
+ "T14-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T20:28:41.124724+00:00"
+ },
+ "T14-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T04:59:14.485545+00:00"
+ },
+ "T14-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T15:08:46.237523+00:00"
+ },
+ "T14-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T20:43:10.300971+00:00"
+ },
+ "T14-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-26T09:49:25.884434+00:00"
+ },
+ "T14-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 200,
+  "completed_at_utc": "2026-11-27T03:12:36.273682+00:00"
+ },
+ "V01-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T11:55:25.271926+00:00"
+ },
+ "V01-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:25:27.075327+00:00"
+ },
+ "V01-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:41:26.966855+00:00"
+ },
+ "V01-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:58:57.464605+00:00"
+ },
+ "V01-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:30:27.367025+00:00"
+ },
+ "V01-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T15:28:36.175666+00:00"
+ },
+ "V01-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T01:35:30.912282+00:00"
+ },
+ "V01-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:31:41.772742+00:00"
+ },
+ "V02-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:29:17.428346+00:00"
+ },
+ "V02-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T13:51:02.468642+00:00"
+ },
+ "V02-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T23:45:15.723218+00:00"
+ },
+ "V02-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:51:17.484758+00:00"
+ },
+ "V02-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:32:08.387150+00:00"
+ },
+ "V02-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T11:31:03.977777+00:00"
+ },
+ "V02-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:34:16.407793+00:00"
+ },
+ "V02-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:09:09.975662+00:00"
+ },
+ "V03-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:05:18.840745+00:00"
+ },
+ "V03-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:05:56.036651+00:00"
+ },
+ "V03-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:38:34.975587+00:00"
+ },
+ "V03-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:12:37.988498+00:00"
+ },
+ "V03-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T00:41:48.080872+00:00"
+ },
+ "V03-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T14:23:17.312216+00:00"
+ },
+ "V03-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T18:15:51.488988+00:00"
+ },
+ "V03-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T08:35:47.982449+00:00"
+ },
+ "V03-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T05:05:43.872009+00:00"
+ },
+ "V03-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T07:25:54.117364+00:00"
+ },
+ "V03-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T09:43:46.905575+00:00"
+ },
+ "V03-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T20:10:10.520453+00:00"
+ },
+ "V03-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T07:13:40.030925+00:00"
+ },
+ "V03-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T09:58:35.510880+00:00"
+ },
+ "V03-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:31:36.035586+00:00"
+ },
+ "V03-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:15:35.011814+00:00"
+ },
+ "V03-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T14:47:06.655025+00:00"
+ },
+ "V03-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:19:43.172321+00:00"
+ },
+ "V03-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:31:19.378012+00:00"
+ },
+ "V03-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:47:15.952863+00:00"
+ },
+ "V04-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T12:46:45.146424+00:00"
+ },
+ "V04-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:42:50.707010+00:00"
+ },
+ "V04-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T17:09:51.738038+00:00"
+ },
+ "V04-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T10:10:22.625020+00:00"
+ },
+ "V04-L0-long-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T16:20:29.696773+00:00"
+ },
+ "V04-L0-long-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T06:06:04.780371+00:00"
+ },
+ "V04-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T03:51:25.477180+00:00"
+ },
+ "V04-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-27T00:21:41.531741+00:00"
+ },
+ "V04-L0-long-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T17:34:10.825383+00:00"
+ },
+ "V04-L0-long-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 50,
+  "completed_at_utc": "2026-11-26T11:24:23.082964+00:00"
+ },
+ "V04-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T08:46:12.138046+00:00"
+ },
+ "V04-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T21:23:17.269834+00:00"
+ },
+ "V04-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:54:30.606799+00:00"
+ },
+ "V04-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T03:30:30.308911+00:00"
+ },
+ "V04-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T18:35:03.075990+00:00"
+ },
+ "V04-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T05:15:06.634808+00:00"
+ },
+ "V04-L1-Q-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T09:33:07.574524+00:00"
+ },
+ "V04-L1-Q-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T01:57:27.500075+00:00"
+ },
+ "V04-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T08:04:00.626820+00:00"
+ },
+ "V04-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T21:53:56.878791+00:00"
+ },
+ "V05-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:44:06.028629+00:00"
+ },
+ "V05-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:23:05.227319+00:00"
+ },
+ "V05-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:56:36.181004+00:00"
+ },
+ "V05-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T14:34:57.929004+00:00"
+ },
+ "V05-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T06:59:06.072411+00:00"
+ },
+ "V05-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:25:31.878667+00:00"
+ },
+ "V05-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T09:53:45.914790+00:00"
+ },
+ "V05-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:26:03.129467+00:00"
+ },
+ "V06-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T14:04:00.931857+00:00"
+ },
+ "V06-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T08:32:59.558407+00:00"
+ },
+ "V06-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T10:18:00.921470+00:00"
+ },
+ "V06-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T00:47:47.552282+00:00"
+ },
+ "V06-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T16:29:19.486995+00:00"
+ },
+ "V06-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-27T04:29:31.879377+00:00"
+ },
+ "V06-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T11:27:39.282817+00:00"
+ },
+ "V06-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "restarts": 0,
+  "measured": 100,
+  "completed_at_utc": "2026-11-26T19:32:38.986156+00:00"
+ }
+}

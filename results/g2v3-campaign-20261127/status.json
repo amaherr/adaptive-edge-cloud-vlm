@@ -1,0 +1,18 @@
+{
+  "cleanup_errors": [],
+  "error": null,
+  "measured_attempts": 45200,
+  "percent": 100.0,
+  "pid": 7,
+  "stage": "sub-block 316/316 attempt 1",
+  "state": "completed",
+  "status_counts": {
+    "ok": 45200
+  },
+  "subblock": "T10-L1-C2-r0",
+  "target_attempts": 45200,
+  "updated_at_utc": "2026-11-27T10:33:45+00:00",
+  "valid_subblocks": 316,
+  "warmup_attempts": 1580,
+  "warnings": []
+}

@@ -1,0 +1,30 @@
+{
+ "E03-L1-Q-r1-20261126T211706": {
+  "valid": false,
+  "reasons": [
+   "tenant utilization 44.916666666666664% outside [45.0, 55.0]"
+  ],
+  "completed_at_utc": "2026-11-26T21:17:06.993216+00:00"
+ },
+ "T02-L1-Q-r0-20261126T110912": {
+  "valid": false,
+  "reasons": [
+   "tenant utilization 44.88333333333333% outside [45.0, 55.0]"
+  ],
+  "completed_at_utc": "2026-11-26T11:09:12.976290+00:00"
+ },
+ "T02-L1-Q-r1-20261127T100743": {
+  "valid": false,
+  "reasons": [
+   "tenant utilization 43.55% outside [45.0, 55.0]"
+  ],
+  "completed_at_utc": "2026-11-27T10:07:43.568426+00:00"
+ },
+ "V03-L1-Q-r1-20261126T191547": {
+  "valid": false,
+  "reasons": [
+   "tenant utilization 43.9% outside [45.0, 55.0]"
+  ],
+  "completed_at_utc": "2026-11-26T19:15:47.606630+00:00"
+ }
+}
