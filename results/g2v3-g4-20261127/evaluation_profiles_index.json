@@ -1,0 +1,298 @@
+{
+  "campaign_plan_sha256": "30d08cc1590a9c60629cc83ade655de18bac03e64bcc3a97668a2c34303e755a",
+  "contract_sha256": "15c386863f32bb0c5c4e28d025b86defe7fd7569b6ecb89457814e524c9382e0",
+  "profiled_splits": [
+    "evaluation"
+  ],
+  "schema_version": 1,
+  "subblocks": {
+    "E01-L0-C2-r0": {
+      "profile_sha256": "7c6fae17a02252332bda8c54ded2534e0a29a1110afe2f59627d85f93e61b5a7",
+      "row_count": 105
+    },
+    "E01-L0-C2-r1": {
+      "profile_sha256": "bf355f5003c6e75f04d5ea7494efa037046470036cdfe0c9dd533c9059e6b3d4",
+      "row_count": 105
+    },
+    "E01-L0-r0": {
+      "profile_sha256": "dd5fb2a8500e91c1def09beb003f407991b330c4fb1cf3839bb839a36cfd8b77",
+      "row_count": 105
+    },
+    "E01-L0-r1": {
+      "profile_sha256": "f9f51397f5dc6c9359d811039faf3de6727ced949fb2eabc344df3c823875059",
+      "row_count": 105
+    },
+    "E01-L1-C2-r0": {
+      "profile_sha256": "7c4f941b2d9a0c833b719a2d96a2d57dedd89f4a0a8c4c39d0939f12b764750e",
+      "row_count": 105
+    },
+    "E01-L1-C2-r1": {
+      "profile_sha256": "363b35994f596b604c3f366e145986ad137ce6a0d72525b2235ca158495d68a7",
+      "row_count": 105
+    },
+    "E01-L1-r0": {
+      "profile_sha256": "bc9cd564643cdd0cb766a94820dbdf7f835ed2ec043f14ece838290678f04be0",
+      "row_count": 105
+    },
+    "E01-L1-r1": {
+      "profile_sha256": "d721640298f5f3f7de7345e27c9774daea1fdc0a4748da697205582eb6107f9e",
+      "row_count": 105
+    },
+    "E02-L0-C2-r0": {
+      "profile_sha256": "db2911115123baa64410733be662789d358e8ebcb787f505d2888434dc8f6577",
+      "row_count": 105
+    },
+    "E02-L0-C2-r1": {
+      "profile_sha256": "d4ecf5574e6129f7e55c75a7d27d0a945b61a00dc4e6d7a3a610db8ab208e92e",
+      "row_count": 105
+    },
+    "E02-L0-r0": {
+      "profile_sha256": "6d7a90413968915318f09a10a8187b6236a422c42014d27721e60c13623c61ec",
+      "row_count": 105
+    },
+    "E02-L0-r1": {
+      "profile_sha256": "1b2ef0a3ff97e3ca6598ae06e32889261cf069ce9fbba7d4c3491355141a7d14",
+      "row_count": 105
+    },
+    "E02-L1-C2-r0": {
+      "profile_sha256": "c72283d5e6fa402b1bdcd20d686b6eada17b383c65eb01d5d1ebdd447d322aca",
+      "row_count": 105
+    },
+    "E02-L1-C2-r1": {
+      "profile_sha256": "d048fa36955791b54ef204b6441326e5d1219b82bb7dec1830b649f4ff71940f",
+      "row_count": 105
+    },
+    "E02-L1-r0": {
+      "profile_sha256": "de4d380fe868bdfb5f89d8e9daaaadf53edab0fbf4bdd3716b5841f97ae9e209",
+      "row_count": 105
+    },
+    "E02-L1-r1": {
+      "profile_sha256": "a2a0edf2d0083aa5f83121953d6f169d66ce0dec82c5da6c2c82ab4cdf0f63d0",
+      "row_count": 105
+    },
+    "E03-L0-C2-r0": {
+      "profile_sha256": "6bf95aee81f10750f26cab26dfdb9d3e56bcbc4fae60f7ea6e1a07a511539c64",
+      "row_count": 105
+    },
+    "E03-L0-C2-r1": {
+      "profile_sha256": "419ea1a13edbe875b2bd673fb633ea54fb4a2ee290dfaa414b06a28ace4dc993",
+      "row_count": 105
+    },
+    "E03-L0-C3-r0": {
+      "profile_sha256": "78181bd3e2e5981e65fa046db130495c68ab6c5b3451ed42a28ff2dac1019190",
+      "row_count": 105
+    },
+    "E03-L0-C3-r1": {
+      "profile_sha256": "0c6546cd58091cf7515dab65f92d5e1e8af97900378eb9ca0a3de60fd296affc",
+      "row_count": 105
+    },
+    "E03-L0-long-C2-r0": {
+      "profile_sha256": "dc0a7acae5a0221712e4f4cd451e1f37e31af1040c351aef2932ff92b0b5a741",
+      "row_count": 55
+    },
+    "E03-L0-long-C2-r1": {
+      "profile_sha256": "7289c183fad38a556dfc2cb8b744c263b82d789daaf18eb689a208b41f563bed",
+      "row_count": 55
+    },
+    "E03-L0-long-C3-r0": {
+      "profile_sha256": "9d667b94b490262d88df257639d3be7162233fdfbce3d98c3be7169898e570bc",
+      "row_count": 55
+    },
+    "E03-L0-long-C3-r1": {
+      "profile_sha256": "238ce6394ba83c083530610bc083f750f932bb5069cf096a58501a7e1f86d0f3",
+      "row_count": 55
+    },
+    "E03-L0-long-r0": {
+      "profile_sha256": "d861845c41eef70cebf84d010e798337e11374f387eee8640dac77100b67ae0e",
+      "row_count": 55
+    },
+    "E03-L0-long-r1": {
+      "profile_sha256": "5125b32a4bfeef265ab3bdf7d3716b865cf3c931b9d8a3bd60536858b552059e",
+      "row_count": 55
+    },
+    "E03-L0-r0": {
+      "profile_sha256": "892b51c9a204b56ee822679fa63b2b3b248a31db30bff1e6f324d6ee0bd0ad9b",
+      "row_count": 105
+    },
+    "E03-L0-r1": {
+      "profile_sha256": "32aa43a43749451fb5c08e29a2bb570dec53ceaa3b5c8a258ccdea930539c12b",
+      "row_count": 105
+    },
+    "E03-L1-C2-r0": {
+      "profile_sha256": "d87de9d3adcd696e5b6a7c4e67a8f1d056b721083f0366178a6336f6c3f5287c",
+      "row_count": 105
+    },
+    "E03-L1-C2-r1": {
+      "profile_sha256": "de9a029c36e74cb9b10539a973f5e8f1fb33ba4923061b883f6431f6f47e7bba",
+      "row_count": 105
+    },
+    "E03-L1-C3-r0": {
+      "profile_sha256": "5c5a18ef91ef274ef19a4855c04156d5393e3847fef2b9d0b5aa77fd8e22aae2",
+      "row_count": 105
+    },
+    "E03-L1-C3-r1": {
+      "profile_sha256": "e9030eaa8b413f5a83390c3115cdabb419d89309b9a7b30dff08c279d43e7a93",
+      "row_count": 105
+    },
+    "E03-L1-Q-r0": {
+      "profile_sha256": "0a030968b3cb4000cce14b7480439f5ea06b4d2b547409c34df182a5592163d1",
+      "row_count": 105
+    },
+    "E03-L1-Q-r1": {
+      "profile_sha256": "47fe0811561f27428534b15355ea645f219b4f8f8e1c28b2b6a266989b07c030",
+      "row_count": 105
+    },
+    "E03-L1-r0": {
+      "profile_sha256": "73495505c72b2c27fd6534c0dedf143ee55dad83e61a6f83698fe5e28b7e8ac6",
+      "row_count": 105
+    },
+    "E03-L1-r1": {
+      "profile_sha256": "dcdae9152bc4217a4799b6b05714d9fb00c60357915592ac7c2daac749dbeeb3",
+      "row_count": 105
+    },
+    "E04-L0-C2-r0": {
+      "profile_sha256": "4c6d896dba1e798f55e1017bbf1d28fce712bce2a60daa441f8d9e0f61827c3b",
+      "row_count": 105
+    },
+    "E04-L0-C2-r1": {
+      "profile_sha256": "45044ef168576b7ea93f461ba3979a4b4f5a980c80ce4e295e7bd9a40e547e23",
+      "row_count": 105
+    },
+    "E04-L0-C3-r0": {
+      "profile_sha256": "cc3f56b1218290e31481a8fa5fdc0ea06ddb1a6add032fd665a0c9bf2fc5de7c",
+      "row_count": 105
+    },
+    "E04-L0-C3-r1": {
+      "profile_sha256": "27a472c4c9ca8f6c4b28a13c788b77fdc26fa9af12374a9dafdf9ac6b21d14c7",
+      "row_count": 105
+    },
+    "E04-L0-long-C2-r0": {
+      "profile_sha256": "1cc02e51694808bdbfca3ef49c85b3ca8c833b79bbd257908ea1ae502e5e258c",
+      "row_count": 55
+    },
+    "E04-L0-long-C2-r1": {
+      "profile_sha256": "68ddfd25d97e10a3ebad5c7b41ee1caccb281c29c27ede319d9927ace36eb862",
+      "row_count": 55
+    },
+    "E04-L0-long-C3-r0": {
+      "profile_sha256": "50461268afac4791a5f8bd4b581250fddb6ad1ed575304cc110723c174611f40",
+      "row_count": 55
+    },
+    "E04-L0-long-C3-r1": {
+      "profile_sha256": "37f79716d5e3e69490f234b020566140e34e58cb35558cc2effde84fb664f302",
+      "row_count": 55
+    },
+    "E04-L0-long-r0": {
+      "profile_sha256": "1cf1ed59351fbdd6244238417fdf9efc85ccbb111aa5ea229a11a9621a08254c",
+      "row_count": 55
+    },
+    "E04-L0-long-r1": {
+      "profile_sha256": "20c7182a4ef7b6de454acd61bb4eaf5e9e5d91feb38e8520968a1b03efa586e0",
+      "row_count": 55
+    },
+    "E04-L0-r0": {
+      "profile_sha256": "a60cf2c9e0fdde1244b96353e24e64604abbea4b1063bbbb00f1cc42edfdb74f",
+      "row_count": 105
+    },
+    "E04-L0-r1": {
+      "profile_sha256": "005fd27c895ec02b571ef19d8ac130028c0fb7429d06c443d716778f90f49f69",
+      "row_count": 105
+    },
+    "E04-L1-C2-r0": {
+      "profile_sha256": "902acda10dd21d5a58b119fe2556d732c8a5fd508d930c7041dfde9d19f9fbb8",
+      "row_count": 105
+    },
+    "E04-L1-C2-r1": {
+      "profile_sha256": "cdeef2c84800520d6db9d2d097e47fc7edafa4afb48d728e886afc2f4c3ad061",
+      "row_count": 105
+    },
+    "E04-L1-C3-r0": {
+      "profile_sha256": "7f5ae5a34c71b42e8109f043f4771c21fdae8b62a2bbcf7ece96332d604c7031",
+      "row_count": 105
+    },
+    "E04-L1-C3-r1": {
+      "profile_sha256": "007fec00ac0706d7b75b734edc8b65af7cb171760768278076f382b1b9f0722a",
+      "row_count": 105
+    },
+    "E04-L1-Q-r0": {
+      "profile_sha256": "3491cb365c89a5fcc2c397e582d6f9b9c2f2291395b74ac58513af077edaed10",
+      "row_count": 105
+    },
+    "E04-L1-Q-r1": {
+      "profile_sha256": "eb8fbc68a24267f2a349c0d2edb8fb1730f8005e16ee4c293fc22538349b650c",
+      "row_count": 105
+    },
+    "E04-L1-r0": {
+      "profile_sha256": "93b5fb22b54789e70a80293df788a5957843477c2033b6ee4aa7e891659a9522",
+      "row_count": 105
+    },
+    "E04-L1-r1": {
+      "profile_sha256": "e3425a4eb7a18dcc969aa5f6e42d1c223e30d6fa24941d9f50bfaf9dd2c21e9f",
+      "row_count": 105
+    },
+    "E05-L0-C2-r0": {
+      "profile_sha256": "5ef8d354f6666a47c3d72dea0cb030cf862fd0e6026d0ae0be8856f7e75acf17",
+      "row_count": 105
+    },
+    "E05-L0-C2-r1": {
+      "profile_sha256": "df1862b32275989cfc6cdbeba488d70c1c8f46f2b3457601f9e481a3cff38547",
+      "row_count": 105
+    },
+    "E05-L0-r0": {
+      "profile_sha256": "bd88c859988855cdd7523f827be9c7339bd84fe8ffbcbf11c3830675aa1575de",
+      "row_count": 105
+    },
+    "E05-L0-r1": {
+      "profile_sha256": "92a4865de36e050867803f8c8d3b510ab74e83df944507813827ae127f476af1",
+      "row_count": 105
+    },
+    "E05-L1-C2-r0": {
+      "profile_sha256": "03d968a5a57142446b3e136bea097c106eae31fa9e9a97fa2ba2dccf61479a3a",
+      "row_count": 105
+    },
+    "E05-L1-C2-r1": {
+      "profile_sha256": "953291ef8998b846300da6567b10508c653dbed2e792d232b5d39457af59f3f4",
+      "row_count": 105
+    },
+    "E05-L1-r0": {
+      "profile_sha256": "6531d04ff32d23e5d04229d27510c3d61dc56a5136d85cc177703866cde5777a",
+      "row_count": 105
+    },
+    "E05-L1-r1": {
+      "profile_sha256": "c256c607445129474004ac1303d4179622d4e3cdb899c61251dcc7a91654cfdc",
+      "row_count": 105
+    },
+    "E06-L0-C2-r0": {
+      "profile_sha256": "83cfdd3ca7e2c68a208527a3a707d9c765b286f060bf91038c4b500d74a08c20",
+      "row_count": 105
+    },
+    "E06-L0-C2-r1": {
+      "profile_sha256": "366ce3fa1059f3d39dd62f7f7c0f8a156fae1691db05e41c70b7ff25aa5124fd",
+      "row_count": 105
+    },
+    "E06-L0-r0": {
+      "profile_sha256": "22d87ea661c5b6cdbeb12114144be5e11b3ff87935d1b35f5be9d9034b1f9a9b",
+      "row_count": 105
+    },
+    "E06-L0-r1": {
+      "profile_sha256": "b362b0a4c26521522450969a1a4dcda367bb52804d8a90793177078a61f9fda9",
+      "row_count": 105
+    },
+    "E06-L1-C2-r0": {
+      "profile_sha256": "268bdf01652c5b5b6b9df8d003e8867d40eb0de8b79f46de90e6ec8db6f9bc44",
+      "row_count": 105
+    },
+    "E06-L1-C2-r1": {
+      "profile_sha256": "fcc1255a7d8bea3685e4add0175a7a6fb884e983dc1c66da954bdc4f7eecb967",
+      "row_count": 105
+    },
+    "E06-L1-r0": {
+      "profile_sha256": "bb19be252c7afda18876c3d0a2c6a42970a806d5c516ee6e52e1a4902278f011",
+      "row_count": 105
+    },
+    "E06-L1-r1": {
+      "profile_sha256": "28ee296ad00b1c2bdc50ae33b20376744f038612e4fa7097ee6fdec36704690f",
+      "row_count": 105
+    }
+  }
+}
