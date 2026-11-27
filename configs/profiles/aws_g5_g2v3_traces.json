@@ -3,7 +3,7 @@
   "campaign_id": "aws-vqa-g2v3-g5",
   "description": "G5 on G2 v3 (protocol amendment A9): four traces through the edge, cloud and split win regions, with the five configurations and the live r3 adaptive placement interleaved per request. Segments are [condition, edge load, cloud load, task]; every segment streams its split's evaluation IDs, two-crop and multi-crop mixed in seeded order. Three repetitions, 66 segments, 6,300 measured attempts.",
   "protocol_path": "../../docs/protocols/g2-v3-protocol.md",
-  "protocol_sha256": null,
+  "protocol_sha256": "0e89bdcd306e31dd25b8e223205b4af550fc44e329ed14fc67875af7686151f9",
   "split_path": "../evaluation/vqa_split_v3_g5.json",
   "experiment_config_path": "../experiments/aws_vqa_v3.yaml",
   "edge_load_levels_path": "../edge_load/aws_levels_v1.json",

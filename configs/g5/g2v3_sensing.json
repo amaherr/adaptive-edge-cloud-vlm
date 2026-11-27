@@ -1,0 +1,192 @@
+{
+ "schema": "g5-sensing",
+ "cloud_power_threshold_w": 58.4012,
+ "edge_probe_threshold_ms": 24.131805,
+ "edge_probe_matrix": 128,
+ "edge_probe_repetitions": 80,
+ "edge_probe_synchronize_each": true,
+ "cloud_poll_interval_s": 1.0,
+ "max_cloud_state_age_s": 5.0,
+ "cloud_rules": [
+  {
+   "level": "C3",
+   "reading": "gpu_compute_processes",
+   "threshold": 2.5
+  },
+  {
+   "level": "Q",
+   "reading": "gpu_memory_used_mib",
+   "threshold": 7714.4375
+  }
+ ],
+ "provenance": {
+  "rules": "r3 specification section 9; C3 by G2 v3 amendment A9",
+  "c2": {
+   "C0_p95": 51.146449999999994,
+   "C2_p05": 65.65595,
+   "overlap": false
+  },
+  "q_candidates": {
+   "gpu_memory_used_mib": {
+    "threshold": 7714.4375,
+    "misclassified": 0,
+    "C0_p95": 5326.875,
+    "Q_p05": 10102.0,
+    "overlap": false
+   },
+   "gpu_compute_processes": {
+    "threshold": 1.5,
+    "misclassified": 0,
+    "C0_p95": 1.0,
+    "Q_p05": 2.0,
+    "overlap": false
+   },
+   "gpu_utilization_percent": {
+    "threshold": 48.0,
+    "misclassified": 2928,
+    "C0_p95": 96.0,
+    "Q_p05": 0.0,
+    "overlap": true
+   }
+  },
+  "c3_candidates": {
+   "gpu_power_w": {
+    "threshold": 68.790325,
+    "C2_p95": 72.154,
+    "C3_p05": 65.42665000000001,
+    "overlap": true,
+    "misclassified": 9396,
+    "attempts": 32000,
+    "accuracy_by_level": {
+     "C0": 0.97625,
+     "C2": 0.40608333333333335,
+     "C3": 0.6485714285714286,
+     "Q": 0.9933333333333333
+    },
+    "confusion": {
+     "C0->C0": 11715,
+     "C0->C2": 249,
+     "C0->C3": 36,
+     "C2->C2": 4873,
+     "C2->C3": 7127,
+     "C3->C2": 1968,
+     "C3->C3": 3632,
+     "Q->C3": 16,
+     "Q->Q": 2384
+    }
+   },
+   "gpu_memory_used_mib": {
+    "threshold": 6426.5625,
+    "C2_p95": 6060.0,
+    "C3_p05": 6793.125,
+    "overlap": false,
+    "misclassified": 2685,
+    "attempts": 32000,
+    "accuracy_by_level": {
+     "C0": 0.97625,
+     "C2": 1.0,
+     "C3": 1.0,
+     "Q": 0.0
+    },
+    "confusion": {
+     "C0->C0": 11715,
+     "C0->C2": 285,
+     "C2->C2": 12000,
+     "C3->C3": 5600,
+     "Q->C3": 2400
+    }
+   },
+   "gpu_compute_processes": {
+    "threshold": 2.5,
+    "C2_p95": 2.0,
+    "C3_p05": 3.0,
+    "overlap": false,
+    "misclassified": 285,
+    "attempts": 32000,
+    "accuracy_by_level": {
+     "C0": 0.97625,
+     "C2": 1.0,
+     "C3": 1.0,
+     "Q": 1.0
+    },
+    "confusion": {
+     "C0->C0": 11715,
+     "C0->C2": 285,
+     "C2->C2": 12000,
+     "C3->C3": 5600,
+     "Q->Q": 2400
+    }
+   },
+   "gpu_utilization_percent": {
+    "threshold": 100.0,
+    "C2_p95": 100.0,
+    "C3_p05": 100.0,
+    "overlap": true,
+    "misclassified": 10676,
+    "attempts": 32000,
+    "accuracy_by_level": {
+     "C0": 0.9639166666666666,
+     "C2": 0.19158333333333333,
+     "C3": 1.0,
+     "Q": 0.7741666666666667
+    },
+    "confusion": {
+     "C0->C0": 11567,
+     "C0->C2": 283,
+     "C0->C3": 150,
+     "C2->C2": 2299,
+     "C2->C3": 9701,
+     "C3->C3": 5600,
+     "Q->C3": 542,
+     "Q->Q": 1858
+    }
+   }
+  },
+  "frozen_section_9_c3_power_rule": {
+   "threshold": 68.790325,
+   "C2_p95": 72.154,
+   "C3_p05": 65.42665000000001,
+   "overlap": true,
+   "misclassified": 9396,
+   "attempts": 32000,
+   "accuracy_by_level": {
+    "C0": 0.97625,
+    "C2": 0.40608333333333335,
+    "C3": 0.6485714285714286,
+    "Q": 0.9933333333333333
+   },
+   "confusion": {
+    "C0->C0": 11715,
+    "C0->C2": 249,
+    "C0->C3": 36,
+    "C2->C2": 4873,
+    "C2->C3": 7127,
+    "C3->C2": 1968,
+    "C3->C3": 3632,
+    "Q->C3": 16,
+    "Q->Q": 2384
+   }
+  },
+  "chosen_training_confusion": {
+   "misclassified": 285,
+   "attempts": 32000,
+   "accuracy_by_level": {
+    "C0": 0.97625,
+    "C2": 1.0,
+    "C3": 1.0,
+    "Q": 1.0
+   },
+   "confusion": {
+    "C0->C0": 11715,
+    "C0->C2": 285,
+    "C2->C2": 12000,
+    "C3->C3": 5600,
+    "Q->Q": 2400
+   }
+  },
+  "edge_probe_threshold_ms": "amendment A10: midpoint of the L0 maximum (23.112190 ms) and the L1 minimum (25.151420 ms) of the G5 calibration on the G2 v3 edge (60 probes each, 27 November 2026); the A4 rule's sqrt(median L0 x median L1) = 22.846280 ms was a no-go (L0 p95 23.080901 ms)",
+  "edge_probe_shape": "amendment A4a: 128 x 128 bf16 multiplies, 80 repetitions, synchronised after each",
+  "training_jsonl_sha256": "41308f7d57743efd9b10fdd355b02929782bc1c9612fd6f28677554567e2f8c7",
+  "edge_probe_calibration_sha256": "41647c33a323cc1651cd1c32a67b98c22a6d2af2e7b65a54d4b8f4c003c6210b"
+ }
+}
