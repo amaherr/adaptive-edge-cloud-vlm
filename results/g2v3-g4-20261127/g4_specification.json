@@ -1,0 +1,103 @@
+{
+ "best_static": {
+  "configuration": "cloud/raw_image",
+  "file_sha256": "3f73e3eeccfec56727fc2fa1981c260b1fae4c6ba8c7d990fa3921e24771ec17"
+ },
+ "bootstrap": {
+  "cluster": "request ID",
+  "resamples": 2000,
+  "seed": 1707
+ },
+ "calibration_sha256": "78328d221be761ddc094d89d53ede48d2fd14c0e8649df473b4aa2093c137e5d",
+ "code_sha256": {
+  "scripts/prediction/run_g4_r3.py": "87a0d6561805ee7eb9fdc098684d4f768999d2a787785921900ba31174ae2238",
+  "src/adaptive_vlm/evaluation/cell_winners.py": "ab56aba95b154d4bc7ee217a16df309a3e8d4c9db5f682ab645f72d4ed6fb9df",
+  "src/adaptive_vlm/prediction/r2/features.py": "b4af088bd8abbf42fe50f6a236825971ebb8d0a37361fd828789a9d220354cba",
+  "src/adaptive_vlm/prediction/r2/g4.py": "312dc3adece2641683f2863f164e6f51a899047cf76d372ade057f5358518f96",
+  "src/adaptive_vlm/prediction/r2/models.py": "d80c04ac9952310cf046f7cc05a30ac28ca969e88d5ed3fd4a88ab37960fd19e",
+  "src/adaptive_vlm/prediction/r3/g4.py": "37c830ea28e17e8310d7973215fe2f8799a88a06a668679d14e40d386595c8c1",
+  "src/adaptive_vlm/prediction/r3/models.py": "c80bbbad08534643a1a50bf3debb85299d16bfff294e0c8f0b8581b79c6b6ba3",
+  "src/adaptive_vlm/prediction/r3/units.py": "f03c6813af19307635be137a164390f5f012d99d0aabb1eb3097a850e577c080",
+  "src/adaptive_vlm/scheduler/configuration.py": "8d8e4f9b6a9de303ba9356015a909575d336a9c6c6a2187bf2a8e0c62004ede4",
+  "src/adaptive_vlm/scheduler/selector.py": "744ba3ab08152b39cc643242e5ba117d652d2e9ac3b5cb3a5dc16982bb6109f2"
+ },
+ "document": "docs/predictor-v2/g4-r3-specification.md",
+ "document_sha256": "82a1ddc4c048019df12e3f28cfb3e8a1d19645364955729620116b61a81097fe",
+ "fitted_conditions": [
+  "T01",
+  "T02",
+  "T03",
+  "T04",
+  "T05",
+  "T06",
+  "T07",
+  "T08",
+  "T09",
+  "T10",
+  "T11",
+  "T12",
+  "T13",
+  "T14",
+  "V01",
+  "V02",
+  "V03",
+  "V04",
+  "V05",
+  "V06"
+ ],
+ "freeze_marker_sha256": "376a941c1387d899bc83c6b2faee27183c50a29424012a5303fc26518f48714f",
+ "frozen_at_utc": "2026-11-27T17:37:43+00:00",
+ "g3_decision_sha256": "4e94c5c928b3561f90b27a65452733043129561b655946645915f4d9402fedbd",
+ "gate": {
+  "complete_blocks_min": 10,
+  "median_relative_regret_percent_max_every_load_state": 5.0,
+  "network_holdout": true,
+  "no_feasible_decisions": 0,
+  "predicted_oracle_consistent": true,
+  "unsafe_selections": 0
+ },
+ "holdout_conditions": [
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E05",
+  "E06"
+ ],
+ "model": "r3_component",
+ "scenario_criteria": {
+  "sc1_min_outright_cells": 2,
+  "sc3_min_option_share": 0.6,
+  "sc3_scenarios": {
+   "WC": {
+    "option": "cloud",
+    "oracle": "lossy"
+   },
+   "WE": {
+    "option": "edge",
+    "oracle": "lossy"
+   },
+   "WS1": {
+    "option": "split",
+    "oracle": "lossless"
+   },
+   "WS2": {
+    "option": "split",
+    "oracle": "lossy"
+   }
+  }
+ },
+ "schema": "g4-r3-specification",
+ "selection_record_sha256": "ded6c2c7739c6221673253dc1b52418b14c9379d976b2fff1e19209f4b85632f",
+ "selector": {
+  "constraints": "none",
+  "primary": "all five G2 v3 configurations, lossy oracle",
+  "secondary": "four lossless configurations, lossless oracle"
+ },
+ "source": {
+  "commit": "ae6c4d0fc5ecb0ac54c8a1a91e48b866269aa569",
+  "dirty_paths": [
+   "?? \"docs/Roadmap Making Split Inference Win.md\""
+  ]
+ }
+}
