@@ -1,0 +1,289 @@
+{
+ "groups": {
+  "cloud/raw_image|long": {
+   "coefficients": [
+    539.4458787355285,
+    1068.7826021995693,
+    2114.371354618365,
+    30.3266776670921,
+    0.894949352906055,
+    0.8539657868412138
+   ],
+   "columns": [
+    "C2",
+    "C3",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "cloud/raw_image|short": {
+   "coefficients": [
+    67.35978465387359,
+    -0.3402721351213245,
+    573.0813213226838,
+    1155.1491512445184,
+    152.08958547452633,
+    25.984186391280723,
+    1.0332309473549302,
+    1.03245920723171
+   ],
+   "columns": [
+    "L1",
+    "C2",
+    "C3",
+    "Q",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "distributed/projected/bf16_zstd|long": {
+   "coefficients": [
+    628.5538814598256,
+    808.2371639821791,
+    1584.7756429880503,
+    60.10486134080604,
+    0.700631612583777,
+    0.9955807226485868
+   ],
+   "columns": [
+    "C2",
+    "C3",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "distributed/projected/bf16_zstd|short": {
+   "coefficients": [
+    104.43147386382043,
+    120.36406331385615,
+    311.3729651134536,
+    622.4738326982651,
+    98.49085688738796,
+    65.36364984091296,
+    0.9956393679672715,
+    1.0027995065124695
+   ],
+   "columns": [
+    "L1",
+    "C2",
+    "C3",
+    "Q",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "distributed/projected/int8|long": {
+   "coefficients": [
+    614.249155990553,
+    808.7103794942764,
+    1583.5089984905155,
+    59.92273557171261,
+    0.8366211106936774,
+    0.9902674175739039
+   ],
+   "columns": [
+    "C2",
+    "C3",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "distributed/projected/int8|short": {
+   "coefficients": [
+    92.41581432571911,
+    120.55142602368915,
+    311.0359667521466,
+    620.4339643677781,
+    98.58012649824991,
+    65.15990259735264,
+    0.9917273919478227,
+    1.0025153739395944
+   ],
+   "columns": [
+    "L1",
+    "C2",
+    "C3",
+    "Q",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "distributed/projected/synchronous|long": {
+   "coefficients": [
+    610.6438255624337,
+    807.583106655947,
+    1583.5580381106383,
+    60.03209197194407,
+    0.8376700819086551,
+    0.9948310025347489
+   ],
+   "columns": [
+    "C2",
+    "C3",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "distributed/projected/synchronous|short": {
+   "coefficients": [
+    89.28233915677265,
+    120.34523211003125,
+    311.33004115404674,
+    620.2704092378135,
+    94.15830804585357,
+    65.09234535470853,
+    0.9885398591216585,
+    1.0021836808799223
+   ],
+   "columns": [
+    "L1",
+    "C2",
+    "C3",
+    "Q",
+    "crops",
+    "rtt_ms",
+    "payload_ms"
+   ]
+  },
+  "edge/full|long": {
+   "coefficients": [
+    2896.5148926381066,
+    20.940082568749972,
+    7.511076100000082,
+    60.73667612376458
+   ],
+   "columns": [
+    "C2",
+    "C3",
+    "crops"
+   ]
+  },
+  "edge/full|short": {
+   "coefficients": [
+    495.0759387316642,
+    378.7464299143381,
+    -1.5321818660714257,
+    -4.414243597470261,
+    8.652758156818948,
+    61.10931211172885
+   ],
+   "columns": [
+    "L1",
+    "C2",
+    "C3",
+    "Q",
+    "crops"
+   ]
+  }
+ },
+ "model": "r3_additive",
+ "provenance": {
+  "fitted_at_utc": "2026-11-27T16:44:58+00:00",
+  "partition_audit_sha256": "39ece004696e229b383609f579868196a8c7b0382d92b511220f48e2c0b1c73e",
+  "pooled_pilot_units_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pooling_check_sha256": "a12eb805675d0270b40feccf4f9a7575eefe0c36b461d463870b18f220b27db1",
+  "source": {
+   "commit": "5a750ac68a11135e7c75b2899a22597c801e2712",
+   "dirty_paths": [
+    "?? configs/predictor/aws_g2v3_dataset_contract.json",
+    "?? \"docs/Roadmap Making Split Inference Win.md\"",
+    "?? scripts/prediction/run_predictor_r3.py",
+    "?? src/adaptive_vlm/prediction/r3/",
+    "?? tests/prediction/test_r3.py"
+   ]
+  },
+  "training_jsonl_sha256": "41308f7d57743efd9b10fdd355b02929782bc1c9612fd6f28677554567e2f8c7",
+  "training_units_sha256": "e41620c41570509b8169ebf9b28d4d0a0ee57137e98e59a46b43587e76d616d4"
+ },
+ "request_bytes": {
+  "cloud/raw_image": {
+   "framing": 391.0
+  },
+  "distributed/projected/bf16_zstd": {
+   "multi_crop": 2122533.5,
+   "two_crop": 2127061.0
+  },
+  "distributed/projected/int8": {
+   "multi_crop": 1494941.0,
+   "two_crop": 1494943.0
+  },
+  "distributed/projected/synchronous": {
+   "multi_crop": 2986449.0,
+   "two_crop": 2986451.0
+  }
+ },
+ "schema": "predictor-v2-r3",
+ "support": {
+  "combinations": [
+   "cloud/raw_image|long|L0|C0",
+   "cloud/raw_image|long|L0|C2",
+   "cloud/raw_image|long|L0|C3",
+   "cloud/raw_image|short|L0|C0",
+   "cloud/raw_image|short|L0|C2",
+   "cloud/raw_image|short|L0|C3",
+   "cloud/raw_image|short|L1|C0",
+   "cloud/raw_image|short|L1|C2",
+   "cloud/raw_image|short|L1|C3",
+   "cloud/raw_image|short|L1|Q",
+   "distributed/projected/bf16_zstd|long|L0|C0",
+   "distributed/projected/bf16_zstd|long|L0|C2",
+   "distributed/projected/bf16_zstd|long|L0|C3",
+   "distributed/projected/bf16_zstd|short|L0|C0",
+   "distributed/projected/bf16_zstd|short|L0|C2",
+   "distributed/projected/bf16_zstd|short|L0|C3",
+   "distributed/projected/bf16_zstd|short|L1|C0",
+   "distributed/projected/bf16_zstd|short|L1|C2",
+   "distributed/projected/bf16_zstd|short|L1|C3",
+   "distributed/projected/bf16_zstd|short|L1|Q",
+   "distributed/projected/int8|long|L0|C0",
+   "distributed/projected/int8|long|L0|C2",
+   "distributed/projected/int8|long|L0|C3",
+   "distributed/projected/int8|short|L0|C0",
+   "distributed/projected/int8|short|L0|C2",
+   "distributed/projected/int8|short|L0|C3",
+   "distributed/projected/int8|short|L1|C0",
+   "distributed/projected/int8|short|L1|C2",
+   "distributed/projected/int8|short|L1|C3",
+   "distributed/projected/int8|short|L1|Q",
+   "distributed/projected/synchronous|long|L0|C0",
+   "distributed/projected/synchronous|long|L0|C2",
+   "distributed/projected/synchronous|long|L0|C3",
+   "distributed/projected/synchronous|short|L0|C0",
+   "distributed/projected/synchronous|short|L0|C2",
+   "distributed/projected/synchronous|short|L0|C3",
+   "distributed/projected/synchronous|short|L1|C0",
+   "distributed/projected/synchronous|short|L1|C2",
+   "distributed/projected/synchronous|short|L1|C3",
+   "distributed/projected/synchronous|short|L1|Q",
+   "edge/full|long|L0|C0",
+   "edge/full|long|L0|C2",
+   "edge/full|long|L0|C3",
+   "edge/full|short|L0|C0",
+   "edge/full|short|L0|C2",
+   "edge/full|short|L0|C3",
+   "edge/full|short|L1|C0",
+   "edge/full|short|L1|C2",
+   "edge/full|short|L1|C3",
+   "edge/full|short|L1|Q"
+  ],
+  "crops": [
+   2,
+   10
+  ],
+  "rtt_ms": [
+   5.325292,
+   150.50280675
+  ],
+  "uplink_bps": [
+   4966013.71548586,
+   992709244.0534592
+  ]
+ }
+}

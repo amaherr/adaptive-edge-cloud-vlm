@@ -1,0 +1,26 @@
+{
+  "schema_version": 3,
+  "description": "Predictor r3 dataset contract for the G2 v3 main campaign on the AWS pair (r3 specification section 1). Reference indexes are the paths inside the campaign image's /artifacts volume; a derivation copy points them at local copies of the same bundles (their index hashes are in results/g2v3-phase8-setup-20261125/references).",
+  "campaign_id": "aws-vqa-g2v3",
+  "feature_source": "pinned_tokenizer",
+  "model_contract_sha256": "e7ef01806bfa51ee6cedb15a3331598bc4713ff8a7538fb041fd3d0aaf294aa1",
+  "tokenizer_sha256": "0512fdcac4a5f9e7746cbefce4a468dc93bf0f93f11e701b84f8b31bff199e9c",
+  "template_source_sha256": "ee7707c9b4d091dd6d3441ceebc54a36be4023e97d0504e59b5ea7d71147854b",
+  "host_pair_id": "edge-g6f-2xlarge-l4-6q-cloud-g6-xlarge-l4-g2v3",
+  "cloud_device": "cuda",
+  "correctness_protocol": "heterogeneous-v3",
+  "same_device_reference_evidence": {
+    "short": "/artifacts/g2v3/reference/bundle/index.json",
+    "long": "/artifacts/g2v3/reference-long/bundle/index.json"
+  },
+  "require_controlled_network": true,
+  "require_clean_source": true,
+  "max_probe_age_seconds": 7200,
+  "task_buckets": {
+    "short": "vqa-short-answer-32-token-budget",
+    "long": "vqa-long-answer-32-token-budget"
+  },
+  "int8_admitted": true,
+  "int8_admission_evidence": "results/g2v3-phase8-setup-20261125/int8_confirmation/confirmation.json",
+  "max_probe_age_note": "7200 s, not r2's 3600 s: validation sub-block V02-L0-r0 was stopped by the 14 h watchdog seconds after its pre-sub-block probe (26 Nov 22:03:21 UTC) and resumed at 23:44; its attempts ran up to 6,089 s after that probe. Its post-sub-block probe (59.55 Mb/s, 20.48 ms) matches the pre probe (59.56 Mb/s, 20.43 ms). Set from the logged interruption, before any validation outcome was read."
+}

@@ -1,0 +1,26 @@
+{
+ "calibrations": {
+  "constant_median": "13ee2212d983393227540b8f39121249f119fbc06b235cfaaf44073dfbc70d0b",
+  "r3_additive": "80a83725d08b3b89f25cc1ab1989cd0be15f08efdac697dc78e073b4b93bcd5c",
+  "r3_component": "78328d221be761ddc094d89d53ede48d2fd14c0e8649df473b4aa2093c137e5d"
+ },
+ "provenance": {
+  "fitted_at_utc": "2026-11-27T16:44:58+00:00",
+  "partition_audit_sha256": "39ece004696e229b383609f579868196a8c7b0382d92b511220f48e2c0b1c73e",
+  "pooled_pilot_units_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pooling_check_sha256": "a12eb805675d0270b40feccf4f9a7575eefe0c36b461d463870b18f220b27db1",
+  "source": {
+   "commit": "5a750ac68a11135e7c75b2899a22597c801e2712",
+   "dirty_paths": [
+    "?? configs/predictor/aws_g2v3_dataset_contract.json",
+    "?? \"docs/Roadmap Making Split Inference Win.md\"",
+    "?? scripts/prediction/run_predictor_r3.py",
+    "?? src/adaptive_vlm/prediction/r3/",
+    "?? tests/prediction/test_r3.py"
+   ]
+  },
+  "training_jsonl_sha256": "41308f7d57743efd9b10fdd355b02929782bc1c9612fd6f28677554567e2f8c7",
+  "training_units_sha256": "e41620c41570509b8169ebf9b28d4d0a0ee57137e98e59a46b43587e76d616d4"
+ },
+ "units": 16000
+}

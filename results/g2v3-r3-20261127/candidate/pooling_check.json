@@ -1,0 +1,358 @@
+{
+ "checked_at_utc": "2026-11-27T16:44:47+00:00",
+ "failing_groups": [
+  "E:edge/full|short|L0#two_crop",
+  "E:edge/full|short|L1#two_crop",
+  "S:cloud/raw_image|short|C0#two_crop",
+  "S:distributed/projected/int8|short|C0#two_crop",
+  "S:distributed/projected/synchronous|short|C0#two_crop"
+ ],
+ "groups": [
+  {
+   "g2v3_median_ms": 3442.02699875,
+   "g2v3_request_cells": 80,
+   "group": "E:edge/full|long|L0#multi_crop",
+   "pilot_median_ms": 3432.14641175,
+   "pilot_request_cells": 48,
+   "relative_difference": 0.0028788361027297033,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 3014.347535,
+   "g2v3_request_cells": 80,
+   "group": "E:edge/full|long|L0#two_crop",
+   "pilot_median_ms": 3009.3138320000003,
+   "pilot_request_cells": 12,
+   "relative_difference": 0.0016727078932323215,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_request_cells": 0,
+   "group": "E:edge/full|long|L1#multi_crop",
+   "pilot_request_cells": 96,
+   "shared": false
+  },
+  {
+   "g2v3_request_cells": 0,
+   "group": "E:edge/full|long|L1#two_crop",
+   "pilot_request_cells": 24,
+   "shared": false
+  },
+  {
+   "g2v3_median_ms": 1012.80818875,
+   "g2v3_request_cells": 560,
+   "group": "E:edge/full|short|L0#multi_crop",
+   "pilot_median_ms": 1004.5422580000001,
+   "pilot_request_cells": 1152,
+   "relative_difference": 0.008228554532346949,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 626.9520725,
+   "g2v3_request_cells": 560,
+   "group": "E:edge/full|short|L0#two_crop",
+   "pilot_median_ms": 583.35967075,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.07472645768253945,
+   "shared": true,
+   "within_5_percent": false
+  },
+  {
+   "g2v3_median_ms": 1427.602771,
+   "g2v3_request_cells": 560,
+   "group": "E:edge/full|short|L1#multi_crop",
+   "pilot_median_ms": 1418.05951125,
+   "pilot_request_cells": 1152,
+   "relative_difference": 0.006729802010627755,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 959.26650375,
+   "g2v3_request_cells": 560,
+   "group": "E:edge/full|short|L1#two_crop",
+   "pilot_median_ms": 884.481981,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.08455177647084249,
+   "shared": true,
+   "within_5_percent": false
+  },
+  {
+   "g2v3_median_ms": 554.948017,
+   "g2v3_request_cells": 1280,
+   "group": "E:split|L0#multi_crop",
+   "pilot_median_ms": 546.1580247500001,
+   "pilot_request_cells": 2400,
+   "relative_difference": 0.016094228870890456,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 133.1609415,
+   "g2v3_request_cells": 1280,
+   "group": "E:split|L0#two_crop",
+   "pilot_median_ms": 133.45427949999998,
+   "pilot_request_cells": 600,
+   "relative_difference": -0.0021980411651016203,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 719.71378175,
+   "g2v3_request_cells": 1120,
+   "group": "E:split|L1#multi_crop",
+   "pilot_median_ms": 713.7869355,
+   "pilot_request_cells": 2496,
+   "relative_difference": 0.00830338292175134,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 200.26809624999999,
+   "g2v3_request_cells": 1120,
+   "group": "E:split|L1#two_crop",
+   "pilot_median_ms": 200.326462,
+   "pilot_request_cells": 624,
+   "relative_difference": -0.0002913531713049832,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 768.60575375,
+   "g2v3_request_cells": 40,
+   "group": "S:cloud/raw_image|long|C0#multi_crop",
+   "pilot_median_ms": 768.56481075,
+   "pilot_request_cells": 144,
+   "relative_difference": 5.3272020039554225e-05,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 637.2219955,
+   "g2v3_request_cells": 40,
+   "group": "S:cloud/raw_image|long|C0#two_crop",
+   "pilot_median_ms": 634.3678407499999,
+   "pilot_request_cells": 36,
+   "relative_difference": 0.0044992109729675555,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_request_cells": 40,
+   "group": "S:cloud/raw_image|long|C2#multi_crop",
+   "pilot_request_cells": 0,
+   "shared": false
+  },
+  {
+   "g2v3_request_cells": 40,
+   "group": "S:cloud/raw_image|long|C2#two_crop",
+   "pilot_request_cells": 0,
+   "shared": false
+  },
+  {
+   "g2v3_median_ms": 270.67691675000003,
+   "g2v3_request_cells": 560,
+   "group": "S:cloud/raw_image|short|C0#multi_crop",
+   "pilot_median_ms": 271.13298025,
+   "pilot_request_cells": 1152,
+   "relative_difference": -0.00168206575083361,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 147.03966,
+   "g2v3_request_cells": 560,
+   "group": "S:cloud/raw_image|short|C0#two_crop",
+   "pilot_median_ms": 138.197849,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.06397936772518079,
+   "shared": true,
+   "within_5_percent": false
+  },
+  {
+   "g2v3_median_ms": 879.1382450000001,
+   "g2v3_request_cells": 560,
+   "group": "S:cloud/raw_image|short|C2#multi_crop",
+   "pilot_median_ms": 883.2087005000001,
+   "pilot_request_cells": 1152,
+   "relative_difference": -0.004608713090910023,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 683.0290650000001,
+   "g2v3_request_cells": 560,
+   "group": "S:cloud/raw_image|short|C2#two_crop",
+   "pilot_median_ms": 663.9920892499999,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.028670485775670898,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 589.56049675,
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/int8|long|C0#multi_crop",
+   "pilot_median_ms": 588.8213390000001,
+   "pilot_request_cells": 144,
+   "relative_difference": 0.001255317531893813,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 589.4982165,
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/int8|long|C0#two_crop",
+   "pilot_median_ms": 588.47715575,
+   "pilot_request_cells": 36,
+   "relative_difference": 0.0017350898671652654,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/int8|long|C2#multi_crop",
+   "pilot_request_cells": 0,
+   "shared": false
+  },
+  {
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/int8|long|C2#two_crop",
+   "pilot_request_cells": 0,
+   "shared": false
+  },
+  {
+   "g2v3_median_ms": 92.16655,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/int8|short|C0#multi_crop",
+   "pilot_median_ms": 92.1259865,
+   "pilot_request_cells": 1152,
+   "relative_difference": 0.0004403046473755224,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 99.86249749999999,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/int8|short|C0#two_crop",
+   "pilot_median_ms": 92.04863425,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.08488842136188439,
+   "shared": true,
+   "within_5_percent": false
+  },
+  {
+   "g2v3_median_ms": 397.53621625,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/int8|short|C2#multi_crop",
+   "pilot_median_ms": 397.88680524999995,
+   "pilot_request_cells": 1152,
+   "relative_difference": -0.0008811274849380213,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 414.148012,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/int8|short|C2#two_crop",
+   "pilot_median_ms": 397.96856525,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.04065508726759924,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 589.3041762500001,
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/synchronous|long|C0#multi_crop",
+   "pilot_median_ms": 587.56264775,
+   "pilot_request_cells": 144,
+   "relative_difference": 0.0029639877665284626,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 590.18464975,
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/synchronous|long|C0#two_crop",
+   "pilot_median_ms": 587.46127775,
+   "pilot_request_cells": 36,
+   "relative_difference": 0.004635832357207524,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/synchronous|long|C2#multi_crop",
+   "pilot_request_cells": 0,
+   "shared": false
+  },
+  {
+   "g2v3_request_cells": 40,
+   "group": "S:distributed/projected/synchronous|long|C2#two_crop",
+   "pilot_request_cells": 0,
+   "shared": false
+  },
+  {
+   "g2v3_median_ms": 91.05525,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/synchronous|short|C0#multi_crop",
+   "pilot_median_ms": 91.0803055,
+   "pilot_request_cells": 1152,
+   "relative_difference": -0.00027509240183645913,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 98.79561325,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/synchronous|short|C0#two_crop",
+   "pilot_median_ms": 91.0475305,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.08509931798754289,
+   "shared": true,
+   "within_5_percent": false
+  },
+  {
+   "g2v3_median_ms": 396.3665785,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/synchronous|short|C2#multi_crop",
+   "pilot_median_ms": 397.19110475,
+   "pilot_request_cells": 1152,
+   "relative_difference": -0.002075893040250719,
+   "shared": true,
+   "within_5_percent": true
+  },
+  {
+   "g2v3_median_ms": 413.85440600000004,
+   "g2v3_request_cells": 560,
+   "group": "S:distributed/projected/synchronous|short|C2#two_crop",
+   "pilot_median_ms": 396.84112925,
+   "pilot_request_cells": 288,
+   "relative_difference": 0.042871757728726013,
+   "shared": true,
+   "within_5_percent": true
+  }
+ ],
+ "passes": false,
+ "pilot_training_sha256": "59fec5b16c544b1e6c97b0aeba48f5b2118663ab4a72dffeffa599135f861aa0",
+ "pooled_fitting_groups": [],
+ "pooled_pilot_units": 0,
+ "pooled_pilot_units_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "rule": "pass if every shared group's G2 v3 median is within 5% of the pilot's and there are at least 8 shared groups (r3 section 1)",
+ "shared_groups": 28,
+ "source": {
+  "commit": "5a750ac68a11135e7c75b2899a22597c801e2712",
+  "dirty_paths": [
+   "?? configs/predictor/aws_g2v3_dataset_contract.json",
+   "?? \"docs/Roadmap Making Split Inference Win.md\"",
+   "?? scripts/prediction/run_predictor_r3.py",
+   "?? src/adaptive_vlm/prediction/r3/",
+   "?? tests/prediction/test_r3.py"
+  ]
+ },
+ "training_jsonl_sha256": "41308f7d57743efd9b10fdd355b02929782bc1c9612fd6f28677554567e2f8c7"
+}

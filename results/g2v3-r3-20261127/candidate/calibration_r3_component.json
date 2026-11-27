@@ -1,0 +1,292 @@
+{
+ "clamped": [],
+ "coding": {
+  "distributed/projected/bf16_zstd|L0": 13.99029575,
+  "distributed/projected/bf16_zstd|L1": 14.0435455,
+  "distributed/projected/int8|L0": 4.5741925000000005,
+  "distributed/projected/int8|L1": 4.9165835,
+  "distributed/projected/synchronous|L0": 0.6396427499999999,
+  "distributed/projected/synchronous|L1": 0.6415627500000001
+ },
+ "edge": {
+  "edge/full|long|L0": [
+   2905.167353593093,
+   60.73327635860183
+  ],
+  "edge/full|short|L0": [
+   529.6932876861999,
+   54.483745510899325
+  ],
+  "edge/full|short|L1": [
+   838.6831224873777,
+   66.70986941742069
+  ],
+  "split|L0": [
+   13.503782850767209,
+   59.92408823826267
+  ],
+  "split|L1": [
+   52.703464731726854,
+   73.89835024811228
+  ]
+ },
+ "model": "r3_component",
+ "network": {
+  "cloud/raw_image": [
+   1.1580212601505835,
+   1.0109271061409169
+  ],
+  "distributed/projected/bf16_zstd": [
+   3.2362011224228127,
+   1.0026204617873677
+  ],
+  "distributed/projected/int8": [
+   2.598944580123998,
+   1.0031779210020824
+  ],
+  "distributed/projected/synchronous": [
+   4.223211611827082,
+   1.002262894764461
+  ]
+ },
+ "pooled_request_cells": {},
+ "provenance": {
+  "fitted_at_utc": "2026-11-27T16:44:58+00:00",
+  "partition_audit_sha256": "39ece004696e229b383609f579868196a8c7b0382d92b511220f48e2c0b1c73e",
+  "pooled_pilot_units_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pooling_check_sha256": "a12eb805675d0270b40feccf4f9a7575eefe0c36b461d463870b18f220b27db1",
+  "source": {
+   "commit": "5a750ac68a11135e7c75b2899a22597c801e2712",
+   "dirty_paths": [
+    "?? configs/predictor/aws_g2v3_dataset_contract.json",
+    "?? \"docs/Roadmap Making Split Inference Win.md\"",
+    "?? scripts/prediction/run_predictor_r3.py",
+    "?? src/adaptive_vlm/prediction/r3/",
+    "?? tests/prediction/test_r3.py"
+   ]
+  },
+  "training_jsonl_sha256": "41308f7d57743efd9b10fdd355b02929782bc1c9612fd6f28677554567e2f8c7",
+  "training_units_sha256": "e41620c41570509b8169ebf9b28d4d0a0ee57137e98e59a46b43587e76d616d4"
+ },
+ "request_bytes": {
+  "cloud/raw_image": {
+   "framing": 391.0
+  },
+  "distributed/projected/bf16_zstd": {
+   "multi_crop": 2122533.5,
+   "two_crop": 2127061.0
+  },
+  "distributed/projected/int8": {
+   "multi_crop": 1494941.0,
+   "two_crop": 1494943.0
+  },
+  "distributed/projected/synchronous": {
+   "multi_crop": 2986449.0,
+   "two_crop": 2986451.0
+  }
+ },
+ "residual": {
+  "cloud/raw_image|L0": 0.1551127500000078,
+  "cloud/raw_image|L1": 0.13213724999999954,
+  "distributed/projected/bf16_zstd|L0": 0.8081410000000062,
+  "distributed/projected/bf16_zstd|L1": 4.625522499999981,
+  "distributed/projected/int8|L0": 0.7979727499999996,
+  "distributed/projected/int8|L1": 4.186128250000024,
+  "distributed/projected/synchronous|L0": 0.799378000000047,
+  "distributed/projected/synchronous|L1": 4.009375750000004,
+  "edge/full|L0": 0.7323632499999917,
+  "edge/full|L1": 3.6727367500000128
+ },
+ "schema": "predictor-v2-r3",
+ "server": {
+  "cloud/raw_image|long|C0": [
+   599.4882192044623,
+   18.681409742439214
+  ],
+  "cloud/raw_image|long|C2": [
+   1602.840757904922,
+   30.52913272546452
+  ],
+  "cloud/raw_image|long|C3": [
+   2587.268749833243,
+   41.528009522163465
+  ],
+  "cloud/raw_image|short|C0": [
+   114.56637889296658,
+   17.47042640667269
+  ],
+  "cloud/raw_image|short|C2": [
+   631.0651740667781,
+   27.72598726998207
+  ],
+  "cloud/raw_image|short|C3": [
+   1160.8385168973527,
+   36.95942229871269
+  ],
+  "cloud/raw_image|short|Q": [
+   163.3141037514084,
+   35.91138424636786
+  ],
+  "distributed/projected/bf16_zstd|long|C0": [
+   593.52015425,
+   0.0
+  ],
+  "distributed/projected/bf16_zstd|long|C2": [
+   1397.94464175,
+   0.0
+  ],
+  "distributed/projected/bf16_zstd|long|C3": [
+   2171.099255,
+   0.0
+  ],
+  "distributed/projected/bf16_zstd|short|C0": [
+   95.8420455,
+   0.0
+  ],
+  "distributed/projected/bf16_zstd|short|C2": [
+   402.92443825,
+   0.0
+  ],
+  "distributed/projected/bf16_zstd|short|C3": [
+   708.0383549999999,
+   0.0
+  ],
+  "distributed/projected/bf16_zstd|short|Q": [
+   199.61781775,
+   0.0
+  ],
+  "distributed/projected/int8|long|C0": [
+   589.4982165,
+   0.0
+  ],
+  "distributed/projected/int8|long|C2": [
+   1396.04226775,
+   0.0
+  ],
+  "distributed/projected/int8|long|C3": [
+   2166.28491125,
+   0.0
+  ],
+  "distributed/projected/int8|short|C0": [
+   92.4798725,
+   0.0
+  ],
+  "distributed/projected/int8|short|C2": [
+   399.16327850000005,
+   0.0
+  ],
+  "distributed/projected/int8|short|C3": [
+   702.81774825,
+   0.0
+  ],
+  "distributed/projected/int8|short|Q": [
+   194.08452975,
+   0.0
+  ],
+  "distributed/projected/synchronous|long|C0": [
+   589.5174892499999,
+   0.0
+  ],
+  "distributed/projected/synchronous|long|C2": [
+   1392.75562675,
+   0.0
+  ],
+  "distributed/projected/synchronous|long|C3": [
+   2160.3983145,
+   0.0
+  ],
+  "distributed/projected/synchronous|short|C0": [
+   91.31081575,
+   0.0
+  ],
+  "distributed/projected/synchronous|short|C2": [
+   397.973938,
+   0.0
+  ],
+  "distributed/projected/synchronous|short|C3": [
+   701.878417,
+   0.0
+  ],
+  "distributed/projected/synchronous|short|Q": [
+   192.57775,
+   0.0
+  ]
+ },
+ "support": {
+  "combinations": [
+   "cloud/raw_image|long|L0|C0",
+   "cloud/raw_image|long|L0|C2",
+   "cloud/raw_image|long|L0|C3",
+   "cloud/raw_image|short|L0|C0",
+   "cloud/raw_image|short|L0|C2",
+   "cloud/raw_image|short|L0|C3",
+   "cloud/raw_image|short|L1|C0",
+   "cloud/raw_image|short|L1|C2",
+   "cloud/raw_image|short|L1|C3",
+   "cloud/raw_image|short|L1|Q",
+   "distributed/projected/bf16_zstd|long|L0|C0",
+   "distributed/projected/bf16_zstd|long|L0|C2",
+   "distributed/projected/bf16_zstd|long|L0|C3",
+   "distributed/projected/bf16_zstd|short|L0|C0",
+   "distributed/projected/bf16_zstd|short|L0|C2",
+   "distributed/projected/bf16_zstd|short|L0|C3",
+   "distributed/projected/bf16_zstd|short|L1|C0",
+   "distributed/projected/bf16_zstd|short|L1|C2",
+   "distributed/projected/bf16_zstd|short|L1|C3",
+   "distributed/projected/bf16_zstd|short|L1|Q",
+   "distributed/projected/int8|long|L0|C0",
+   "distributed/projected/int8|long|L0|C2",
+   "distributed/projected/int8|long|L0|C3",
+   "distributed/projected/int8|short|L0|C0",
+   "distributed/projected/int8|short|L0|C2",
+   "distributed/projected/int8|short|L0|C3",
+   "distributed/projected/int8|short|L1|C0",
+   "distributed/projected/int8|short|L1|C2",
+   "distributed/projected/int8|short|L1|C3",
+   "distributed/projected/int8|short|L1|Q",
+   "distributed/projected/synchronous|long|L0|C0",
+   "distributed/projected/synchronous|long|L0|C2",
+   "distributed/projected/synchronous|long|L0|C3",
+   "distributed/projected/synchronous|short|L0|C0",
+   "distributed/projected/synchronous|short|L0|C2",
+   "distributed/projected/synchronous|short|L0|C3",
+   "distributed/projected/synchronous|short|L1|C0",
+   "distributed/projected/synchronous|short|L1|C2",
+   "distributed/projected/synchronous|short|L1|C3",
+   "distributed/projected/synchronous|short|L1|Q",
+   "edge/full|long|L0|C0",
+   "edge/full|long|L0|C2",
+   "edge/full|long|L0|C3",
+   "edge/full|short|L0|C0",
+   "edge/full|short|L0|C2",
+   "edge/full|short|L0|C3",
+   "edge/full|short|L1|C0",
+   "edge/full|short|L1|C2",
+   "edge/full|short|L1|C3",
+   "edge/full|short|L1|Q"
+  ],
+  "crops": [
+   2,
+   10
+  ],
+  "rtt_ms": [
+   5.325292,
+   150.50280675
+  ],
+  "uplink_bps": [
+   4966013.71548586,
+   992709244.0534592
+  ]
+ },
+ "window_kib": 2048,
+ "window_search": {
+  "1024": 6.123056049269058,
+  "128": 1889.401597366617,
+  "2048": 1.1719099201689964,
+  "256": 509.3434755009299,
+  "4096": 1.1719099201689964,
+  "512": 68.63529158790091,
+  "64": 4077.391568591757,
+  "inf": 1.1719099201689964
+ }
+}
