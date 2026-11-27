@@ -1,0 +1,20 @@
+{
+ "configuration": "cloud/raw_image",
+ "median_ms": {
+  "cloud/raw_image": 697.7241815,
+  "distributed/projected/bf16_zstd": 1074.49254625,
+  "distributed/projected/int8": 1003.1542770000001,
+  "distributed/projected/synchronous": 1126.25005625,
+  "edge/full": 1007.1339204999999
+ },
+ "rule": "lowest median request-cell latency over the validation cells; configuration order breaks ties",
+ "split": "validation",
+ "units": {
+  "cloud/raw_image": 660,
+  "distributed/projected/bf16_zstd": 660,
+  "distributed/projected/int8": 660,
+  "distributed/projected/synchronous": 660,
+  "edge/full": 660
+ },
+ "validation_targets_sha256": "12e0e3f074ee132af72355d33a2ed353f216a2562d242e95cb06cfd815ae3119"
+}
