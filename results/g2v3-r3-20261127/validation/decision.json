@@ -1,0 +1,20 @@
+{
+ "candidate": "r3_component",
+ "considered": [
+  "r3_component",
+  "r3_additive"
+ ],
+ "decided_at_utc": "2026-11-27T16:47:03+00:00",
+ "g3": "passed",
+ "prediction_manifest_sha256": "53a6e328d29fc2b0f4aac9a58006f83cbd05d6a2c0aeeac785cbf86c25090bd2",
+ "rule": "select the candidate if it passes; otherwise r3_additive if it passes; otherwise G3 fails (constant_median is never selected)",
+ "selected": "r3_component",
+ "source": {
+  "commit": "cf13e24dfa5910c10fc269e1d880c359cbe4e19a",
+  "dirty_paths": [
+   "?? \"docs/Roadmap Making Split Inference Win.md\""
+  ]
+ },
+ "unsealed_at_utc": "2026-11-27T16:47:01+00:00",
+ "validation_report_sha256": "ca1c78a6556870acdb9cc38ff577cd214cce5682b6dd8a9828f1287d857048e4"
+}

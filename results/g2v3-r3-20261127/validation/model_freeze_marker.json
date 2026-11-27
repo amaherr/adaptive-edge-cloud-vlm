@@ -1,0 +1,7 @@
+{
+ "calibration_sha256": "78328d221be761ddc094d89d53ede48d2fd14c0e8649df473b4aa2093c137e5d",
+ "commit": "cf13e24dfa5910c10fc269e1d880c359cbe4e19a",
+ "decision_sha256": "4e94c5c928b3561f90b27a65452733043129561b655946645915f4d9402fedbd",
+ "frozen_at_utc": "2026-11-27T16:47:06+00:00",
+ "model": "r3_component"
+}
