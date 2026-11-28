@@ -1,0 +1,285 @@
+{
+ "calibration_sha256": "2cbc23f1b99c73d01e018f05d873b2a19d03491f2078f5c31e8ab81686ab88ba",
+ "comparison_with_frozen_r3": {
+  "clamped": {
+   "r3": [],
+   "r3_final": []
+  },
+  "combinations": {
+   "r3": 50,
+   "r3_final": 50
+  },
+  "groups": {
+   "coding": {
+    "r3": [
+     "distributed/projected/bf16_zstd|L0",
+     "distributed/projected/bf16_zstd|L1",
+     "distributed/projected/int8|L0",
+     "distributed/projected/int8|L1",
+     "distributed/projected/synchronous|L0",
+     "distributed/projected/synchronous|L1"
+    ],
+    "r3_final_added": []
+   },
+   "edge": {
+    "r3": [
+     "edge/full|long|L0",
+     "edge/full|short|L0",
+     "edge/full|short|L1",
+     "split|L0",
+     "split|L1"
+    ],
+    "r3_final_added": []
+   },
+   "residual": {
+    "r3": [
+     "cloud/raw_image|L0",
+     "cloud/raw_image|L1",
+     "distributed/projected/bf16_zstd|L0",
+     "distributed/projected/bf16_zstd|L1",
+     "distributed/projected/int8|L0",
+     "distributed/projected/int8|L1",
+     "distributed/projected/synchronous|L0",
+     "distributed/projected/synchronous|L1",
+     "edge/full|L0",
+     "edge/full|L1"
+    ],
+    "r3_final_added": []
+   },
+   "server": {
+    "r3": [
+     "cloud/raw_image|long|C0",
+     "cloud/raw_image|long|C2",
+     "cloud/raw_image|long|C3",
+     "cloud/raw_image|short|C0",
+     "cloud/raw_image|short|C2",
+     "cloud/raw_image|short|C3",
+     "cloud/raw_image|short|Q",
+     "distributed/projected/bf16_zstd|long|C0",
+     "distributed/projected/bf16_zstd|long|C2",
+     "distributed/projected/bf16_zstd|long|C3",
+     "distributed/projected/bf16_zstd|short|C0",
+     "distributed/projected/bf16_zstd|short|C2",
+     "distributed/projected/bf16_zstd|short|C3",
+     "distributed/projected/bf16_zstd|short|Q",
+     "distributed/projected/int8|long|C0",
+     "distributed/projected/int8|long|C2",
+     "distributed/projected/int8|long|C3",
+     "distributed/projected/int8|short|C0",
+     "distributed/projected/int8|short|C2",
+     "distributed/projected/int8|short|C3",
+     "distributed/projected/int8|short|Q",
+     "distributed/projected/synchronous|long|C0",
+     "distributed/projected/synchronous|long|C2",
+     "distributed/projected/synchronous|long|C3",
+     "distributed/projected/synchronous|short|C0",
+     "distributed/projected/synchronous|short|C2",
+     "distributed/projected/synchronous|short|C3",
+     "distributed/projected/synchronous|short|Q"
+    ],
+    "r3_final_added": []
+   }
+  },
+  "network": {
+   "r3": {
+    "cloud/raw_image": [
+     1.1580212601505835,
+     1.0109271061409169
+    ],
+    "distributed/projected/bf16_zstd": [
+     3.2362011224228127,
+     1.0026204617873677
+    ],
+    "distributed/projected/int8": [
+     2.598944580123998,
+     1.0031779210020824
+    ],
+    "distributed/projected/synchronous": [
+     4.223211611827082,
+     1.002262894764461
+    ]
+   },
+   "r3_final": {
+    "cloud/raw_image": [
+     1.2340954475980865,
+     1.0090931470311413
+    ],
+    "distributed/projected/bf16_zstd": [
+     3.2729754875165895,
+     1.002460660103192
+    ],
+    "distributed/projected/int8": [
+     2.63452965380327,
+     1.0029892635500497
+    ],
+    "distributed/projected/synchronous": [
+     4.274486464436109,
+     1.0020779250525336
+    ]
+   }
+  },
+  "request_bytes": {
+   "r3": {
+    "cloud/raw_image": {
+     "framing": 391.0
+    },
+    "distributed/projected/bf16_zstd": {
+     "multi_crop": 2122533.5,
+     "two_crop": 2127061.0
+    },
+    "distributed/projected/int8": {
+     "multi_crop": 1494941.0,
+     "two_crop": 1494943.0
+    },
+    "distributed/projected/synchronous": {
+     "multi_crop": 2986449.0,
+     "two_crop": 2986451.0
+    }
+   },
+   "r3_final": {
+    "cloud/raw_image": {
+     "framing": 391.0
+    },
+    "distributed/projected/bf16_zstd": {
+     "multi_crop": 2122607.0,
+     "two_crop": 2126842.0
+    },
+    "distributed/projected/int8": {
+     "multi_crop": 1494942.0,
+     "two_crop": 1494942.0
+    },
+    "distributed/projected/synchronous": {
+     "multi_crop": 2986450.0,
+     "two_crop": 2986450.0
+    }
+   }
+  },
+  "support": {
+   "r3": {
+    "crops": [
+     2,
+     10
+    ],
+    "rtt_ms": [
+     5.325292,
+     150.50280675
+    ],
+    "uplink_bps": [
+     4966013.71548586,
+     992709244.0534592
+    ]
+   },
+   "r3_final": {
+    "crops": [
+     2,
+     10
+    ],
+    "rtt_ms": [
+     5.325292,
+     150.50280675
+    ],
+    "uplink_bps": [
+     4966013.71548586,
+     992709244.0534592
+    ]
+   }
+  },
+  "window_kib": {
+   "r3": 2048,
+   "r3_final": 2048
+  }
+ },
+ "parts": {
+  "evaluation": {
+   "conditions": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06"
+   ],
+   "fitted_units": 3300,
+   "load_states": {
+    "L0/C0": 700,
+    "L0/C2": 700,
+    "L0/C3": 300,
+    "L1/C0": 600,
+    "L1/C2": 600,
+    "L1/C3": 200,
+    "L1/Q": 200
+   },
+   "tasks": {
+    "long": 300,
+    "short": 3000
+   },
+   "units": 3300
+  },
+  "training": {
+   "conditions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14"
+   ],
+   "fitted_units": 16000,
+   "load_states": {
+    "L0/C0": 3200,
+    "L0/C2": 3200,
+    "L0/C3": 1600,
+    "L1/C0": 2800,
+    "L1/C2": 2800,
+    "L1/C3": 1200,
+    "L1/Q": 1200
+   },
+   "tasks": {
+    "long": 1200,
+    "short": 14800
+   },
+   "units": 16000
+  },
+  "validation": {
+   "conditions": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06"
+   ],
+   "fitted_units": 3300,
+   "load_states": {
+    "L0/C0": 700,
+    "L0/C2": 700,
+    "L0/C3": 300,
+    "L1/C0": 600,
+    "L1/C2": 600,
+    "L1/C3": 200,
+    "L1/Q": 200
+   },
+   "tasks": {
+    "long": 300,
+    "short": 3000
+   },
+   "units": 3300
+  }
+ },
+ "source": {
+  "commit": "1caea32ee106c542cc37a4ae48e58ebd4c30791c",
+  "dirty_paths": [
+   "?? \"docs/Roadmap Making Split Inference Win.md\"",
+   "?? scripts/prediction/fit_r3_final.py"
+  ]
+ },
+ "units": 22600
+}
