@@ -1,0 +1,332 @@
+{
+ "cloud-s0-E03-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:41:55.309964+00:00"
+ },
+ "cloud-s0-E03-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:34:44.100348+00:00"
+ },
+ "cloud-s0-E03-L0-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:05:40.413128+00:00"
+ },
+ "cloud-s1-E03-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:45:07.840686+00:00"
+ },
+ "cloud-s1-E03-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:37:59.196110+00:00"
+ },
+ "cloud-s1-E03-L0-C2-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:08:53.887357+00:00"
+ },
+ "cloud-s2-E03-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:48:54.456198+00:00"
+ },
+ "cloud-s2-E03-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:41:45.842897+00:00"
+ },
+ "cloud-s2-E03-L0-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:12:41.207244+00:00"
+ },
+ "cloud-s3-E03-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:52:09.348928+00:00"
+ },
+ "cloud-s3-E03-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:44:58.749009+00:00"
+ },
+ "cloud-s3-E03-L0-C2-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:15:54.750271+00:00"
+ },
+ "cloud-s4-E03-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:54:33.273385+00:00"
+ },
+ "cloud-s4-E03-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:47:24.919237+00:00"
+ },
+ "cloud-s4-E03-L0-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:18:19.250162+00:00"
+ },
+ "mixed-s0-E05-L0-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:20:36.367688+00:00"
+ },
+ "mixed-s0-E05-L0-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:13:22.892016+00:00"
+ },
+ "mixed-s0-E05-L0-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:44:14.663162+00:00"
+ },
+ "mixed-s1-E05-L0-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:24:07.829442+00:00"
+ },
+ "mixed-s1-E05-L0-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:16:54.616358+00:00"
+ },
+ "mixed-s1-E05-L0-C2-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:47:46.875902+00:00"
+ },
+ "mixed-s2-E05-L1-C2-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:27:59.707791+00:00"
+ },
+ "mixed-s2-E05-L1-C2-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:20:44.628405+00:00"
+ },
+ "mixed-s2-E05-L1-C2-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:51:38.049399+00:00"
+ },
+ "mixed-s3-E05-L1-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:32:28.054380+00:00"
+ },
+ "mixed-s3-E05-L1-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:25:13.342255+00:00"
+ },
+ "mixed-s3-E05-L1-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:56:07.421477+00:00"
+ },
+ "mixed-s4-E05-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:36:32.097373+00:00"
+ },
+ "mixed-s4-E05-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:29:17.796637+00:00"
+ },
+ "mixed-s4-E05-L0-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:00:14.980066+00:00"
+ },
+ "mixed-s5-E05-L1-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:39:31.799514+00:00"
+ },
+ "mixed-s5-E05-L1-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:32:19.968581+00:00"
+ },
+ "mixed-s5-E05-L1-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:03:15.637542+00:00"
+ },
+ "rate-s0-E01-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T20:34:18.655617+00:00"
+ },
+ "rate-s0-E01-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:52:29.532826+00:00"
+ },
+ "rate-s0-E01-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:23:24.175636+00:00"
+ },
+ "rate-s1-E02-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T20:39:05.688038+00:00"
+ },
+ "rate-s1-E02-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:57:16.906656+00:00"
+ },
+ "rate-s1-E02-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:28:14.101282+00:00"
+ },
+ "rate-s2-E06-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T20:43:56.704733+00:00"
+ },
+ "rate-s2-E06-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:07:26.957884+00:00"
+ },
+ "rate-s2-E06-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:33:05.857083+00:00"
+ },
+ "rate-s3-E05-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T20:48:37.083996+00:00"
+ },
+ "rate-s3-E05-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:12:09.897002+00:00"
+ },
+ "rate-s3-E05-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:37:49.819376+00:00"
+ },
+ "rate-s4-E03-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T20:53:02.736381+00:00"
+ },
+ "rate-s4-E03-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:16:36.358151+00:00"
+ },
+ "rate-s4-E03-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:42:16.763250+00:00"
+ },
+ "rate-s5-E04-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T20:57:24.294420+00:00"
+ },
+ "rate-s5-E04-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:20:59.003218+00:00"
+ },
+ "rate-s5-E04-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:46:39.599699+00:00"
+ },
+ "rate-s6-G01-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:01:45.612368+00:00"
+ },
+ "rate-s6-G01-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:25:21.370229+00:00"
+ },
+ "rate-s6-G01-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-28T00:51:03.560268+00:00"
+ },
+ "task-s0-E04-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:05:26.292687+00:00"
+ },
+ "task-s0-E04-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:58:14.152085+00:00"
+ },
+ "task-s0-E04-L0-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:29:03.002289+00:00"
+ },
+ "task-s1-E04-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:09:48.077767+00:00"
+ },
+ "task-s1-E04-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:02:36.211039+00:00"
+ },
+ "task-s1-E04-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:33:26.040473+00:00"
+ },
+ "task-s2-E04-L0-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:13:28.533275+00:00"
+ },
+ "task-s2-E04-L0-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:06:17.214744+00:00"
+ },
+ "task-s2-E04-L0-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:37:07.494621+00:00"
+ },
+ "task-s3-E04-L0-long-C3-r0": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T21:17:52.634139+00:00"
+ },
+ "task-s3-E04-L0-long-C3-r1": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T22:10:39.161369+00:00"
+ },
+ "task-s3-E04-L0-long-C3-r2": {
+  "valid": true,
+  "reasons": [],
+  "completed_at_utc": "2026-11-27T23:41:30.225928+00:00"
+ }
+}

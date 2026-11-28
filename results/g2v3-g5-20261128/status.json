@@ -1,0 +1,18 @@
+{
+  "cleanup_errors": [],
+  "error": null,
+  "measured_attempts": 6300,
+  "percent": 100.0,
+  "pid": 7,
+  "stage": "sub-block 66/66 attempt 1",
+  "state": "completed",
+  "status_counts": {
+    "ok": 6300
+  },
+  "subblock": "rate-s6-G01-L0-long-C3-r2",
+  "target_attempts": 6300,
+  "updated_at_utc": "2026-11-28T00:51:15+00:00",
+  "valid_subblocks": 66,
+  "warmup_attempts": 396,
+  "warnings": []
+}

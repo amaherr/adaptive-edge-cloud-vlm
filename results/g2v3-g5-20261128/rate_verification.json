@@ -1,0 +1,50 @@
+{
+  "all_verified": true,
+  "baseline_rtt_ms": 0.30530500000000005,
+  "clear_errors": [],
+  "collected_at_utc": "2026-11-27T20:28:39.863928+00:00",
+  "delay_ms": 2.5,
+  "highest_verified_mbps": 1000.0,
+  "rates": [
+    {
+      "cloud_to_edge_receiver_bps": 297824341.3698238,
+      "echo_median_rtt_ms": 5.504215,
+      "edge_to_cloud_receiver_bps": 297809574.6751616,
+      "failures": [],
+      "rate_mbps": 300.0,
+      "verified": true
+    },
+    {
+      "cloud_to_edge_receiver_bps": 397100318.00318,
+      "echo_median_rtt_ms": 5.4586950000000005,
+      "edge_to_cloud_receiver_bps": 397038607.892175,
+      "failures": [],
+      "rate_mbps": 400.0,
+      "verified": true
+    },
+    {
+      "cloud_to_edge_receiver_bps": 496331284.0475583,
+      "echo_median_rtt_ms": 5.4743255,
+      "edge_to_cloud_receiver_bps": 496345360.68851584,
+      "failures": [],
+      "rate_mbps": 500.0,
+      "verified": true
+    },
+    {
+      "cloud_to_edge_receiver_bps": 744497779.1111194,
+      "echo_median_rtt_ms": 5.479495,
+      "edge_to_cloud_receiver_bps": 744478697.3033007,
+      "failures": [],
+      "rate_mbps": 750.0,
+      "verified": true
+    },
+    {
+      "cloud_to_edge_receiver_bps": 992670563.5029227,
+      "echo_median_rtt_ms": 5.43532,
+      "edge_to_cloud_receiver_bps": 992687790.1504153,
+      "failures": [],
+      "rate_mbps": 1000.0,
+      "verified": true
+    }
+  ]
+}
