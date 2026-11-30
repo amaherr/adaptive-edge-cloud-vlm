@@ -40,6 +40,8 @@ adaptive_vlm = ["py.typed", "transport/codecs/data/*.npz"]
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"
 testpaths = ["tests"]
+# Shared test helpers are imported as `tests.<package>.<module>`.
+pythonpath = ["."]
 
 [tool.coverage.run]
 branch = true
