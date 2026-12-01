@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 396" width="730" height="396" role="img">
+<title>G4 mean regret by load state</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="730" height="396"/>
+<text x="16.0" y="24.0" class="ink" font-size="16" text-anchor="start" font-weight="600">G4: mean regret against the measured oracle, by load state</text>
+<text x="16.0" y="44.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Evaluation cells E01-E06, 660 request-cells. The selector is the frozen r3 over all five configurations.</text>
+<polygon points="22.0,54.0 28.0,65.0 16.0,65.0" class="o-split" stroke-width="0"><title>r3 selector</title></polygon>
+<text x="32.0" y="64.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">r3 selector</text>
+<circle cx="123.2" cy="60.0" r="5" class="o-cloud" stroke-width="0"><title>always-cloud (best static)</title></circle>
+<text x="133.2" y="64.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">always-cloud (best static)</text>
+<line x1="70.0" y1="336.0" x2="690.0" y2="336.0" class="grid"/>
+<text x="64.0" y="340.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="227.6" x2="690.0" y2="227.6" class="grid"/>
+<text x="64.0" y="231.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">200</text>
+<line x1="70.0" y1="119.2" x2="690.0" y2="119.2" class="grid"/>
+<text x="64.0" y="123.2" class="muted" font-size="10" text-anchor="end" font-weight="normal">400</text>
+<path d="M87.3,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L0/C0: selector 0.0 ms</title></path>
+<text x="100.3" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<path d="M115.3,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L0/C0: always-cloud 0.0 ms</title></path>
+<text x="128.3" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<text x="114.3" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L0/C0</text>
+<path d="M175.9,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L1/C0: selector 0.0 ms</title></path>
+<text x="188.9" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<path d="M203.9,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L1/C0: always-cloud 0.0 ms</title></path>
+<text x="216.9" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<text x="202.9" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L1/C0</text>
+<path d="M264.4,336.0 V338.3 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L0/C2: selector 3.1 ms</title></path>
+<text x="277.4" y="330.3" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">3</text>
+<path d="M292.4,336.0 V306.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L0/C2: always-cloud 62.8 ms</title></path>
+<text x="305.4" y="298.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">63</text>
+<text x="291.4" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L0/C2</text>
+<path d="M353.0,336.0 V338.6 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L1/C2: selector 2.5 ms</title></path>
+<text x="366.0" y="330.6" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">2</text>
+<path d="M381.0,336.0 V338.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L1/C2: always-cloud 3.6 ms</title></path>
+<text x="394.0" y="330.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">4</text>
+<text x="380.0" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L1/C2</text>
+<path d="M441.6,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L0/C3: selector 0.0 ms</title></path>
+<text x="454.6" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<path d="M469.6,336.0 V103.6 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L0/C3: always-cloud 436.1 ms</title></path>
+<text x="482.6" y="95.6" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">436</text>
+<text x="468.6" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L0/C3</text>
+<path d="M530.1,336.0 V326.2 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L1/C3: selector 25.5 ms</title></path>
+<text x="543.1" y="318.2" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">26</text>
+<path d="M558.1,336.0 V245.2 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L1/C3: always-cloud 174.9 ms</title></path>
+<text x="571.1" y="237.2" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">175</text>
+<text x="557.1" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L1/C3</text>
+<path d="M618.7,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-split"><title>L1/Q: selector 0.0 ms</title></path>
+<text x="631.7" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<path d="M646.7,336.0 V340.0 q0,-4 4,-4 h18.0 q4,0 4,4 V336.0 Z" class="t-cloud"><title>L1/Q: always-cloud 0.0 ms</title></path>
+<text x="659.7" y="332.0" class="ink2" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<text x="645.7" y="352.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">L1/Q</text>
+<line x1="70.0" y1="336.0" x2="690.0" y2="336.0" class="axis"/>
+<text x="18.0" y="206.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal" transform="rotate(-90 18.0 206.0)">mean regret (ms)</text>
+</svg>

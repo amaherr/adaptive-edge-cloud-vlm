@@ -1,0 +1,373 @@
+{
+ "N": {
+  "N1": {
+   "cells": 60,
+   "holds": true,
+   "prediction": "the split never wins a multi-crop cell at C0, at any link up to 1 Gb/s",
+   "split_wins": []
+  },
+  "N2": {
+   "cells": 48,
+   "edge_wins": [],
+   "holds": true,
+   "prediction": "the edge never wins a long-task cell"
+  },
+  "N3": {
+   "cells": 20,
+   "edge_outright": 20,
+   "holds": true,
+   "not_edge": [],
+   "prediction": "the edge wins every short-task L0/C3 cell"
+  },
+  "N4": {
+   "cells": 20,
+   "holds": false,
+   "margin_100_ms_or_more": [
+    "T02-L1-C3|multi_crop",
+    "T02-L1-C3|two_crop",
+    "T04-L1-C3|multi_crop",
+    "T04-L1-C3|two_crop",
+    "T06-L1-C3|multi_crop",
+    "T06-L1-C3|two_crop",
+    "V03-L1-C3|two_crop"
+   ],
+   "margins_ms": {
+    "E03-L1-C3|multi_crop": 34.7,
+    "E03-L1-C3|two_crop": 80.5,
+    "E04-L1-C3|multi_crop": 10.6,
+    "E04-L1-C3|two_crop": 28.2,
+    "T02-L1-C3|multi_crop": 185.2,
+    "T02-L1-C3|two_crop": 356.8,
+    "T04-L1-C3|multi_crop": 146.8,
+    "T04-L1-C3|two_crop": 301.7,
+    "T06-L1-C3|multi_crop": 108.1,
+    "T06-L1-C3|two_crop": 109.5,
+    "T09-L1-C3|multi_crop": 65.8,
+    "T09-L1-C3|two_crop": 47.1,
+    "T10-L1-C3|multi_crop": 1.2,
+    "T10-L1-C3|two_crop": 9.5,
+    "T11-L1-C3|multi_crop": 24.0,
+    "T11-L1-C3|two_crop": 10.6,
+    "V03-L1-C3|multi_crop": 38.6,
+    "V03-L1-C3|two_crop": 102.0,
+    "V04-L1-C3|multi_crop": 14.1,
+    "V04-L1-C3|two_crop": 40.9
+   },
+   "prediction": "L1/C3 short-task cells are contested (margins under 100 ms)"
+  },
+  "N5": {
+   "c3_over_c2_cloud_penalty_median": 2.0330540075562675,
+   "c3_over_c2_cloud_penalty_range": [
+    1.9961228690513098,
+    2.0436204401866482
+   ],
+   "conditions": [
+    "E03",
+    "E04",
+    "T02",
+    "T04",
+    "T06",
+    "T09",
+    "T10",
+    "T11",
+    "V03",
+    "V04"
+   ],
+   "edge_max_shift_ms_max": 18.0121979999999,
+   "edge_max_shift_ms_median": 11.09900749999997,
+   "holds": {
+    "c3_about_twice_c2": true,
+    "edge_within_20_ms": true,
+    "split_about_half": true
+   },
+   "prediction": "C3 adds about twice C2's cloud penalty, the split pays about half of the cloud's, and the edge is unchanged within +-20 ms",
+   "split_share_of_cloud_c3_penalty_median": 0.5122571398781635
+  },
+  "N6": {
+   "by_rate": {
+    "10.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 1.0056526486040247,
+     "within": 8
+    },
+    "100.0": {
+     "cells": 24,
+     "median_measured_over_predicted": 0.9854534412358007,
+     "within": 24
+    },
+    "1000.0": {
+     "cells": 20,
+     "median_measured_over_predicted": 0.6494982190383819,
+     "within": 0
+    },
+    "120.0": {
+     "cells": 20,
+     "median_measured_over_predicted": 0.9688062883108481,
+     "within": 18
+    },
+    "15.0": {
+     "cells": 14,
+     "median_measured_over_predicted": 1.0033212889461898,
+     "within": 14
+    },
+    "150.0": {
+     "cells": 28,
+     "median_measured_over_predicted": 0.9706530754431684,
+     "within": 26
+    },
+    "175.0": {
+     "cells": 20,
+     "median_measured_over_predicted": 0.9111962045933085,
+     "within": 11
+    },
+    "20.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 1.000251025591601,
+     "within": 8
+    },
+    "200.0": {
+     "cells": 14,
+     "median_measured_over_predicted": 0.9652369555027698,
+     "within": 12
+    },
+    "25.0": {
+     "cells": 16,
+     "median_measured_over_predicted": 1.0011582363102804,
+     "within": 16
+    },
+    "300.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 0.9098383292906376,
+     "within": 4
+    },
+    "35.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 0.9975902541291447,
+     "within": 8
+    },
+    "400.0": {
+     "cells": 20,
+     "median_measured_over_predicted": 0.8538701597479073,
+     "within": 6
+    },
+    "45.0": {
+     "cells": 28,
+     "median_measured_over_predicted": 0.996215215745601,
+     "within": 27
+    },
+    "5.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 1.0063136327205875,
+     "within": 8
+    },
+    "50.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 0.9973932386267605,
+     "within": 8
+    },
+    "500.0": {
+     "cells": 20,
+     "median_measured_over_predicted": 0.8759759740698292,
+     "within": 9
+    },
+    "60.0": {
+     "cells": 8,
+     "median_measured_over_predicted": 0.986057718208613,
+     "within": 8
+    },
+    "750.0": {
+     "cells": 20,
+     "median_measured_over_predicted": 0.9260852662628892,
+     "within": 7
+    },
+    "80.0": {
+     "cells": 16,
+     "median_measured_over_predicted": 0.9824706745818166,
+     "within": 16
+    }
+   },
+   "cells": 316,
+   "holds": false,
+   "prediction": "on warm links, int8 beats the bf16 split by the payload saved / rate, within 10%",
+   "share": 0.7531645569620253,
+   "within_10_percent": 238
+  },
+  "N7": {
+   "cells": 316,
+   "consistent": 298,
+   "holds": false,
+   "inconsistent": [
+    "E03-L1-Q|two_crop",
+    "E04-L1-Q|multi_crop",
+    "E04-L1-Q|two_crop",
+    "E04-L1|multi_crop",
+    "T10-L1-C2|two_crop",
+    "T10-L1-Q|two_crop",
+    "T11-L1-Q|multi_crop",
+    "T11-L1-Q|two_crop",
+    "V04-L0-C2|multi_crop",
+    "V04-L0-C3|two_crop",
+    "V04-L0-long-C2|multi_crop",
+    "V04-L0-long-C2|two_crop",
+    "V04-L0-long-C3|multi_crop",
+    "V04-L0|multi_crop",
+    "V04-L1-C2|multi_crop",
+    "V04-L1-C3|multi_crop",
+    "V04-L1-Q|two_crop",
+    "V04-L1|two_crop"
+   ],
+   "inconsistent_by_rate": {
+    "1000.0": 2,
+    "175.0": 1,
+    "400.0": 10,
+    "500.0": 2,
+    "750.0": 3
+   },
+   "prediction": "bf16_zstd beats bf16 only below about 395 Mb/s",
+   "share": 0.9430379746835443
+  }
+ },
+ "scenarios": {
+  "WC": {
+   "by_split": {
+    "evaluation": {
+     "cells": 28,
+     "option_wins": 28
+    },
+    "training": {
+     "cells": 60,
+     "option_wins": 60
+    },
+    "validation": {
+     "cells": 24,
+     "option_wins": 24
+    }
+   },
+   "cells": 112,
+   "kept_at_w1": true,
+   "option": "cloud",
+   "option_outright": 112,
+   "option_wins": 112,
+   "oracle": "lossy",
+   "other_winners": []
+  },
+  "WE": {
+   "by_split": {
+    "evaluation": {
+     "cells": 4,
+     "option_wins": 2
+    },
+    "training": {
+     "cells": 12,
+     "option_wins": 10
+    },
+    "validation": {
+     "cells": 6,
+     "option_wins": 6
+    }
+   },
+   "cells": 22,
+   "kept_at_w1": true,
+   "option": "edge",
+   "option_outright": 15,
+   "option_wins": 18,
+   "oracle": "lossy",
+   "other_winners": [
+    "E05-L0-C2|multi_crop",
+    "E06-L0-C2|multi_crop",
+    "T02-L0-C2|multi_crop",
+    "T13-L0-C2|multi_crop"
+   ]
+  },
+  "WS1": {
+   "by_split": {
+    "evaluation": {
+     "cells": 2,
+     "option_wins": 2
+    },
+    "training": {
+     "cells": 4,
+     "option_wins": 4
+    }
+   },
+   "cells": 6,
+   "kept_at_w1": true,
+   "option": "split",
+   "option_outright": 6,
+   "option_wins": 6,
+   "oracle": "lossless",
+   "other_winners": []
+  },
+  "WS2": {
+   "by_split": {
+    "evaluation": {
+     "cells": 4,
+     "option_wins": 4
+    },
+    "training": {
+     "cells": 6,
+     "option_wins": 6
+    },
+    "validation": {
+     "cells": 4,
+     "option_wins": 4
+    }
+   },
+   "cells": 14,
+   "kept_at_w1": true,
+   "option": "split",
+   "option_outright": 14,
+   "option_wins": 14,
+   "oracle": "lossy",
+   "other_winners": []
+  },
+  "WS3": {
+   "by_split": {
+    "evaluation": {
+     "cells": 2,
+     "option_wins": 2
+    },
+    "training": {
+     "cells": 3,
+     "option_wins": 3
+    },
+    "validation": {
+     "cells": 2,
+     "option_wins": 2
+    }
+   },
+   "cells": 7,
+   "kept_at_w1": false,
+   "option": "split",
+   "option_outright": 7,
+   "option_wins": 7,
+   "oracle": "lossy",
+   "other_winners": []
+  },
+  "WS4": {
+   "applicable": false,
+   "kept_at_w1": false,
+   "option": "split",
+   "reason": "needs a compact codec (<= 150 KB) that passed Q1; none was admitted (phase 4), so no compact configuration was measured"
+  },
+  "WS5": {
+   "by_split": {
+    "evaluation": {
+     "cells": 1,
+     "option_wins": 1
+    },
+    "training": {
+     "cells": 2,
+     "option_wins": 2
+    }
+   },
+   "cells": 3,
+   "kept_at_w1": false,
+   "option": "split",
+   "option_outright": 3,
+   "option_wins": 3,
+   "oracle": "lossless",
+   "other_winners": []
+  }
+ }
+}

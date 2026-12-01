@@ -1,0 +1,1703 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 1268" width="994" height="1268" role="img">
+<title>Crossover maps: where edge, cloud and split win</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="994" height="1268"/>
+<text x="16.0" y="24.0" class="ink" font-size="16" text-anchor="start" font-weight="600">Where edge, cloud and split win (G2 v3, lossy oracle)</text>
+<text x="16.0" y="44.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Markers: measured cell winners (hollow = margin CI includes zero). Shading: the frozen r3 model's predicted winner.</text>
+<circle cx="22.0" cy="62.0" r="5" class="o-cloud" stroke-width="0"><title>cloud</title></circle>
+<text x="32.0" y="66.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">cloud</text>
+<rect x="75.0" y="57.0" width="10" height="10" rx="1.5" class="o-edge" stroke-width="0"><title>edge</title></rect>
+<text x="90.0" y="66.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">edge</text>
+<polygon points="130.8,56.0 136.8,67.0 124.8,67.0" class="o-split" stroke-width="0"><title>split (any)</title></polygon>
+<text x="140.8" y="66.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">split (any)</text>
+<circle cx="232.0" cy="62.0" r="5" class="o-cloud hollow" stroke-width="2"><title>not outright</title></circle>
+<text x="242.0" y="66.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">not outright</text>
+<text x="36.0" y="172.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L0/C0</text>
+<text x="192.0" y="96.0" class="ink" font-size="12" text-anchor="middle" font-weight="600">Short, two-crop</text>
+<rect x="92" y="104" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="228.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="225.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="222.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="219.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="216.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="212.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="209.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="206.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="203.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="200.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="196.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="193.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="190.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="187.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="184.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="180.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="177.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="174.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="171.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="168.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="164.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="161.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="158.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="155.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="152.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="148.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="145.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="142.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="139.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="136.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="132.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="129.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="126.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="123.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="120.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="116.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="113.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="110.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="107.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="104.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="123.9" y1="104.0" x2="123.9" y2="232.0" class="grid"/>
+<line x1="204.1" y1="104.0" x2="204.1" y2="232.0" class="grid"/>
+<line x1="284.2" y1="104.0" x2="284.2" y2="232.0" class="grid"/>
+<line x1="92.0" y1="201.6" x2="292.0" y2="201.6" class="grid"/>
+<line x1="92.0" y1="125.3" x2="292.0" y2="125.3" class="grid"/>
+<line x1="92.0" y1="232.0" x2="292.0" y2="232.0" class="axis"/>
+<line x1="92.0" y1="104.0" x2="92.0" y2="232.0" class="axis"/>
+<text x="88.0" y="204.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="128.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="168.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 168.0)">RTT (ms)</text>
+<circle cx="148.0" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L0|two_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 403 ms over edge</title></circle>
+<circle cx="167.5" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L0|two_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 411 ms over int8</title></circle>
+<circle cx="223.5" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L0|two_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 158 ms over int8</title></circle>
+<circle cx="274.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L0|two_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 107 ms over int8</title></circle>
+<circle cx="218.2" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L0|two_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 168 ms over int8</title></circle>
+<circle cx="204.1" cy="111.8" r="4" class="o-cloud" stroke-width="0"><title>E06-L0|two_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 205 ms over int8</title></circle>
+<circle cx="99.8" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T01-L0|two_crop (training): 5 Mb/s, 20 ms; winner cloud, margin 282 ms over edge</title></circle>
+<circle cx="138.0" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L0|two_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 406 ms over edge</title></circle>
+<circle cx="155.8" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L0|two_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 413 ms over edge</title></circle>
+<circle cx="176.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0|two_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 340 ms over int8</title></circle>
+<circle cx="196.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L0|two_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 232 ms over int8</title></circle>
+<circle cx="218.2" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L0|two_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 168 ms over int8</title></circle>
+<circle cx="242.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T07-L0|two_crop (training): 300 Mb/s, 20 ms; winner cloud, margin 131 ms over int8</title></circle>
+<circle cx="204.1" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L0|two_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 206 ms over int8</title></circle>
+<circle cx="228.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L0|two_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 151 ms over int8</title></circle>
+<circle cx="260.1" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L0|two_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 116 ms over int8</title></circle>
+<circle cx="284.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L0|two_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 103 ms over int8</title></circle>
+<circle cx="176.3" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>T12-L0|two_crop (training): 45 Mb/s, 100 ms; winner cloud, margin 339 ms over int8</title></circle>
+<circle cx="204.1" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L0|two_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 203 ms over int8</title></circle>
+<circle cx="155.8" cy="111.8" r="4" class="o-cloud" stroke-width="0"><title>T14-L0|two_crop (training): 25 Mb/s, 150 ms; winner cloud, margin 296 ms over edge</title></circle>
+<circle cx="123.9" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>V01-L0|two_crop (validation): 10 Mb/s, 20 ms; winner cloud, margin 352 ms over edge</title></circle>
+<circle cx="186.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L0|two_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 281 ms over int8</title></circle>
+<circle cx="210.4" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L0|two_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 184 ms over int8</title></circle>
+<circle cx="252.3" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L0|two_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 121 ms over int8</title></circle>
+<circle cx="196.3" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>V05-L0|two_crop (validation): 80 Mb/s, 100 ms; winner cloud, margin 235 ms over int8</title></circle>
+<circle cx="179.9" cy="111.8" r="4" class="o-cloud" stroke-width="0"><title>V06-L0|two_crop (validation): 50 Mb/s, 150 ms; winner cloud, margin 279 ms over edge</title></circle>
+<text x="418.0" y="96.0" class="ink" font-size="12" text-anchor="middle" font-weight="600">Short, multi-crop</text>
+<rect x="318" y="104" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="228.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="225.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="222.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="219.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="216.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="212.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="209.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="206.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="203.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="200.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="196.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="193.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="190.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="187.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="184.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="180.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="177.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="174.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="171.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="168.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="164.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="161.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="158.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="155.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="152.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="148.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="145.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="142.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="139.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="136.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="132.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="129.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="126.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="123.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="120.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="116.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="113.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="110.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="107.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="104.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="349.9" y1="104.0" x2="349.9" y2="232.0" class="grid"/>
+<line x1="430.1" y1="104.0" x2="430.1" y2="232.0" class="grid"/>
+<line x1="510.2" y1="104.0" x2="510.2" y2="232.0" class="grid"/>
+<line x1="318.0" y1="201.6" x2="518.0" y2="201.6" class="grid"/>
+<line x1="318.0" y1="125.3" x2="518.0" y2="125.3" class="grid"/>
+<line x1="318.0" y1="232.0" x2="518.0" y2="232.0" class="axis"/>
+<line x1="318.0" y1="104.0" x2="318.0" y2="232.0" class="axis"/>
+<circle cx="374.0" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L0|multi_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 714 ms over edge</title></circle>
+<circle cx="393.5" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L0|multi_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 696 ms over int8</title></circle>
+<circle cx="449.5" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L0|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 444 ms over int8</title></circle>
+<circle cx="500.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L0|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 396 ms over int8</title></circle>
+<circle cx="444.2" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L0|multi_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 451 ms over int8</title></circle>
+<circle cx="430.1" cy="111.8" r="4" class="o-cloud" stroke-width="0"><title>E06-L0|multi_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 503 ms over int8</title></circle>
+<circle cx="325.8" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T01-L0|multi_crop (training): 5 Mb/s, 20 ms; winner cloud, margin 444 ms over edge</title></circle>
+<circle cx="364.0" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L0|multi_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 642 ms over edge</title></circle>
+<circle cx="381.8" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L0|multi_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 662 ms over edge</title></circle>
+<circle cx="402.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 617 ms over int8</title></circle>
+<circle cx="422.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L0|multi_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 520 ms over int8</title></circle>
+<circle cx="444.2" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L0|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 453 ms over int8</title></circle>
+<circle cx="468.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T07-L0|multi_crop (training): 300 Mb/s, 20 ms; winner cloud, margin 419 ms over int8</title></circle>
+<circle cx="430.1" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L0|multi_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 500 ms over int8</title></circle>
+<circle cx="454.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L0|multi_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 446 ms over int8</title></circle>
+<circle cx="486.1" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L0|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 402 ms over int8</title></circle>
+<circle cx="510.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L0|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 394 ms over int8</title></circle>
+<circle cx="402.3" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>T12-L0|multi_crop (training): 45 Mb/s, 100 ms; winner cloud, margin 598 ms over edge</title></circle>
+<circle cx="430.1" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L0|multi_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 491 ms over int8</title></circle>
+<circle cx="381.8" cy="111.8" r="4" class="o-cloud" stroke-width="0"><title>T14-L0|multi_crop (training): 25 Mb/s, 150 ms; winner cloud, margin 553 ms over edge</title></circle>
+<circle cx="349.9" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>V01-L0|multi_crop (validation): 10 Mb/s, 20 ms; winner cloud, margin 636 ms over edge</title></circle>
+<circle cx="412.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L0|multi_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 567 ms over int8</title></circle>
+<circle cx="436.4" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L0|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 468 ms over int8</title></circle>
+<circle cx="478.3" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L0|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 411 ms over int8</title></circle>
+<circle cx="422.3" cy="125.3" r="4" class="o-cloud" stroke-width="0"><title>V05-L0|multi_crop (validation): 80 Mb/s, 100 ms; winner cloud, margin 522 ms over int8</title></circle>
+<circle cx="405.9" cy="111.8" r="4" class="o-cloud" stroke-width="0"><title>V06-L0|multi_crop (validation): 50 Mb/s, 150 ms; winner cloud, margin 570 ms over edge</title></circle>
+<text x="644.0" y="96.0" class="ink" font-size="12" text-anchor="middle" font-weight="600">Long, two-crop</text>
+<rect x="544" y="104" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="544.0" y="228.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="225.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="222.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="219.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="216.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="212.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="209.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="206.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="203.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="200.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="196.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="193.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="190.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="187.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="184.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="180.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="177.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="174.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="171.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="168.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="164.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="161.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="158.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="155.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="152.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="148.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="145.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="142.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="139.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="136.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="132.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="129.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="126.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="123.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="120.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="116.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="113.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="110.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="107.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="544.0" y="104.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="575.9" y1="104.0" x2="575.9" y2="232.0" class="grid"/>
+<line x1="656.1" y1="104.0" x2="656.1" y2="232.0" class="grid"/>
+<line x1="736.2" y1="104.0" x2="736.2" y2="232.0" class="grid"/>
+<line x1="544.0" y1="201.6" x2="744.0" y2="201.6" class="grid"/>
+<line x1="544.0" y1="125.3" x2="744.0" y2="125.3" class="grid"/>
+<line x1="544.0" y1="232.0" x2="744.0" y2="232.0" class="axis"/>
+<line x1="544.0" y1="104.0" x2="544.0" y2="232.0" class="axis"/>
+<circle cx="675.5" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L0-long|two_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 156 ms over int8</title></circle>
+<circle cx="726.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L0-long|two_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 107 ms over int8</title></circle>
+<circle cx="628.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0-long|two_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 342 ms over int8</title></circle>
+<circle cx="670.2" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L0-long|two_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 168 ms over int8</title></circle>
+<circle cx="712.1" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L0-long|two_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 113 ms over int8</title></circle>
+<circle cx="736.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L0-long|two_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 105 ms over int8</title></circle>
+<circle cx="662.4" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L0-long|two_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 190 ms over int8</title></circle>
+<circle cx="704.3" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L0-long|two_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 123 ms over int8</title></circle>
+<text x="870.0" y="96.0" class="ink" font-size="12" text-anchor="middle" font-weight="600">Long, multi-crop</text>
+<rect x="770" y="104" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="770.0" y="228.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="225.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="222.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="219.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="216.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="212.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="209.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="206.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="203.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="200.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="196.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="193.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="190.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="187.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="184.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="180.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="177.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="174.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="171.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="168.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="164.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="161.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="158.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="155.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="152.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="148.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="145.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="142.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="139.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="136.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="132.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="129.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="126.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="123.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="120.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="116.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="113.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="110.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="107.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="104.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="801.9" y1="104.0" x2="801.9" y2="232.0" class="grid"/>
+<line x1="882.1" y1="104.0" x2="882.1" y2="232.0" class="grid"/>
+<line x1="962.2" y1="104.0" x2="962.2" y2="232.0" class="grid"/>
+<line x1="770.0" y1="201.6" x2="970.0" y2="201.6" class="grid"/>
+<line x1="770.0" y1="125.3" x2="970.0" y2="125.3" class="grid"/>
+<line x1="770.0" y1="232.0" x2="970.0" y2="232.0" class="axis"/>
+<line x1="770.0" y1="104.0" x2="770.0" y2="232.0" class="axis"/>
+<circle cx="901.5" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L0-long|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 440 ms over int8</title></circle>
+<circle cx="952.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L0-long|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 396 ms over int8</title></circle>
+<circle cx="854.3" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0-long|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 616 ms over int8</title></circle>
+<circle cx="896.2" cy="178.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L0-long|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 458 ms over int8</title></circle>
+<circle cx="938.1" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L0-long|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 399 ms over int8</title></circle>
+<circle cx="962.2" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L0-long|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 390 ms over int8</title></circle>
+<circle cx="888.4" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L0-long|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 480 ms over int8</title></circle>
+<circle cx="930.3" cy="224.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L0-long|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 396 ms over int8</title></circle>
+<text x="36.0" y="334.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L1/C0</text>
+<rect x="92" y="266" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="390.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="387.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="384.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="381.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="378.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="374.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="371.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="368.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="365.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="362.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="358.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="355.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="352.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="349.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="346.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="342.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="339.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="336.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="333.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="330.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="326.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="323.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="320.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="317.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="314.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="310.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="307.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="304.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="301.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="298.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="294.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="291.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="288.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="285.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="282.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="278.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="275.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="272.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="269.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="266.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="123.9" y1="266.0" x2="123.9" y2="394.0" class="grid"/>
+<line x1="204.1" y1="266.0" x2="204.1" y2="394.0" class="grid"/>
+<line x1="284.2" y1="266.0" x2="284.2" y2="394.0" class="grid"/>
+<line x1="92.0" y1="363.6" x2="292.0" y2="363.6" class="grid"/>
+<line x1="92.0" y1="287.3" x2="292.0" y2="287.3" class="grid"/>
+<line x1="92.0" y1="394.0" x2="292.0" y2="394.0" class="axis"/>
+<line x1="92.0" y1="266.0" x2="92.0" y2="394.0" class="axis"/>
+<text x="88.0" y="366.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="290.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="330.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 330.0)">RTT (ms)</text>
+<circle cx="148.0" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L1|two_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 725 ms over edge</title></circle>
+<circle cx="167.5" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L1|two_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 487 ms over int8</title></circle>
+<circle cx="223.5" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L1|two_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 228 ms over int8</title></circle>
+<circle cx="274.2" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L1|two_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 186 ms over int8</title></circle>
+<circle cx="218.2" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L1|two_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 237 ms over int8</title></circle>
+<circle cx="204.1" cy="273.8" r="4" class="o-cloud" stroke-width="0"><title>E06-L1|two_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 276 ms over int8</title></circle>
+<circle cx="99.8" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T01-L1|two_crop (training): 5 Mb/s, 20 ms; winner cloud, margin 615 ms over edge</title></circle>
+<circle cx="138.0" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L1|two_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 733 ms over edge</title></circle>
+<circle cx="155.8" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L1|two_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 611 ms over int8</title></circle>
+<circle cx="176.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L1|two_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 412 ms over int8</title></circle>
+<circle cx="196.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L1|two_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 308 ms over int8</title></circle>
+<circle cx="218.2" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L1|two_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 237 ms over int8</title></circle>
+<circle cx="242.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T07-L1|two_crop (training): 300 Mb/s, 20 ms; winner cloud, margin 201 ms over int8</title></circle>
+<circle cx="204.1" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L1|two_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 277 ms over int8</title></circle>
+<circle cx="228.2" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L1|two_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 224 ms over int8</title></circle>
+<circle cx="260.1" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L1|two_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 189 ms over int8</title></circle>
+<circle cx="284.2" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L1|two_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 177 ms over int8</title></circle>
+<circle cx="176.3" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>T12-L1|two_crop (training): 45 Mb/s, 100 ms; winner cloud, margin 411 ms over int8</title></circle>
+<circle cx="204.1" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L1|two_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 276 ms over int8</title></circle>
+<circle cx="155.8" cy="273.8" r="4" class="o-cloud" stroke-width="0"><title>T14-L1|two_crop (training): 25 Mb/s, 150 ms; winner cloud, margin 611 ms over edge</title></circle>
+<circle cx="123.9" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>V01-L1|two_crop (validation): 10 Mb/s, 20 ms; winner cloud, margin 655 ms over edge</title></circle>
+<circle cx="186.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L1|two_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 352 ms over int8</title></circle>
+<circle cx="210.4" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L1|two_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 264 ms over int8</title></circle>
+<circle cx="252.3" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L1|two_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 197 ms over int8</title></circle>
+<circle cx="196.3" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>V05-L1|two_crop (validation): 80 Mb/s, 100 ms; winner cloud, margin 305 ms over int8</title></circle>
+<circle cx="179.9" cy="273.8" r="4" class="o-cloud" stroke-width="0"><title>V06-L1|two_crop (validation): 50 Mb/s, 150 ms; winner cloud, margin 388 ms over int8</title></circle>
+<rect x="318" y="266" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="390.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="387.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="384.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="381.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="378.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="374.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="371.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="368.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="365.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="362.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="358.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="355.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="352.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="349.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="346.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="342.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="339.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="336.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="333.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="330.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="326.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="323.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="320.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="317.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="314.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="310.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="307.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="304.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="301.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="298.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="294.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="291.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="288.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="285.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="282.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="278.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="275.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="272.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="269.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="266.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="349.9" y1="266.0" x2="349.9" y2="394.0" class="grid"/>
+<line x1="430.1" y1="266.0" x2="430.1" y2="394.0" class="grid"/>
+<line x1="510.2" y1="266.0" x2="510.2" y2="394.0" class="grid"/>
+<line x1="318.0" y1="363.6" x2="518.0" y2="363.6" class="grid"/>
+<line x1="318.0" y1="287.3" x2="518.0" y2="287.3" class="grid"/>
+<line x1="318.0" y1="394.0" x2="518.0" y2="394.0" class="axis"/>
+<line x1="318.0" y1="266.0" x2="318.0" y2="394.0" class="axis"/>
+<circle cx="374.0" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L1|multi_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 1100 ms over int8</title></circle>
+<circle cx="393.5" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L1|multi_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 874 ms over int8</title></circle>
+<circle cx="449.5" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L1|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 620 ms over int8</title></circle>
+<circle cx="500.2" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L1|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 570 ms over int8</title></circle>
+<circle cx="444.2" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L1|multi_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 622 ms over int8</title></circle>
+<circle cx="430.1" cy="273.8" r="4" class="o-cloud" stroke-width="0"><title>E06-L1|multi_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 655 ms over int8</title></circle>
+<circle cx="325.8" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T01-L1|multi_crop (training): 5 Mb/s, 20 ms; winner cloud, margin 862 ms over edge</title></circle>
+<circle cx="364.0" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L1|multi_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 1039 ms over edge</title></circle>
+<circle cx="381.8" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L1|multi_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 991 ms over int8</title></circle>
+<circle cx="402.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L1|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 787 ms over int8</title></circle>
+<circle cx="422.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L1|multi_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 705 ms over int8</title></circle>
+<circle cx="444.2" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L1|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 625 ms over int8</title></circle>
+<circle cx="468.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>T07-L1|multi_crop (training): 300 Mb/s, 20 ms; winner cloud, margin 585 ms over int8</title></circle>
+<circle cx="430.1" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L1|multi_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 664 ms over int8</title></circle>
+<circle cx="454.2" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L1|multi_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 612 ms over int8</title></circle>
+<circle cx="486.1" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L1|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 579 ms over int8</title></circle>
+<circle cx="510.2" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L1|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 567 ms over int8</title></circle>
+<circle cx="402.3" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>T12-L1|multi_crop (training): 45 Mb/s, 100 ms; winner cloud, margin 786 ms over int8</title></circle>
+<circle cx="430.1" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L1|multi_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 666 ms over int8</title></circle>
+<circle cx="381.8" cy="273.8" r="4" class="o-cloud" stroke-width="0"><title>T14-L1|multi_crop (training): 25 Mb/s, 150 ms; winner cloud, margin 950 ms over edge</title></circle>
+<circle cx="349.9" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>V01-L1|multi_crop (validation): 10 Mb/s, 20 ms; winner cloud, margin 1055 ms over edge</title></circle>
+<circle cx="412.3" cy="340.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L1|multi_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 730 ms over int8</title></circle>
+<circle cx="436.4" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L1|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 658 ms over int8</title></circle>
+<circle cx="478.3" cy="386.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L1|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 584 ms over int8</title></circle>
+<circle cx="422.3" cy="287.3" r="4" class="o-cloud" stroke-width="0"><title>V05-L1|multi_crop (validation): 80 Mb/s, 100 ms; winner cloud, margin 689 ms over int8</title></circle>
+<circle cx="405.9" cy="273.8" r="4" class="o-cloud" stroke-width="0"><title>V06-L1|multi_crop (validation): 50 Mb/s, 150 ms; winner cloud, margin 763 ms over int8</title></circle>
+<rect x="544" y="266" width="200" height="128" class="surface"/>
+<line x1="544.0" y1="394.0" x2="744.0" y2="394.0" class="axis"/>
+<text x="644.0" y="334.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<rect x="770" y="266" width="200" height="128" class="surface"/>
+<line x1="770.0" y1="394.0" x2="970.0" y2="394.0" class="axis"/>
+<text x="870.0" y="334.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<text x="36.0" y="496.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L0/C2</text>
+<rect x="92" y="428" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="552.8" width="120.0" height="3.4" class="t-edge"/>
+<rect x="212.0" y="552.8" width="80.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="549.6" width="120.0" height="3.4" class="t-edge"/>
+<rect x="212.0" y="549.6" width="80.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="546.4" width="120.0" height="3.4" class="t-edge"/>
+<rect x="212.0" y="546.4" width="80.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="543.2" width="120.0" height="3.4" class="t-edge"/>
+<rect x="212.0" y="543.2" width="80.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="540.0" width="120.0" height="3.4" class="t-edge"/>
+<rect x="212.0" y="540.0" width="80.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="536.8" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="536.8" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="533.6" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="533.6" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="530.4" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="530.4" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="527.2" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="527.2" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="524.0" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="524.0" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="520.8" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="520.8" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="517.6" width="122.5" height="3.4" class="t-edge"/>
+<rect x="214.5" y="517.6" width="77.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="514.4" width="125.0" height="3.4" class="t-edge"/>
+<rect x="217.0" y="514.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="511.2" width="125.0" height="3.4" class="t-edge"/>
+<rect x="217.0" y="511.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="508.0" width="125.0" height="3.4" class="t-edge"/>
+<rect x="217.0" y="508.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="504.8" width="125.0" height="3.4" class="t-edge"/>
+<rect x="217.0" y="504.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="501.6" width="127.5" height="3.4" class="t-edge"/>
+<rect x="219.5" y="501.6" width="72.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="498.4" width="127.5" height="3.4" class="t-edge"/>
+<rect x="219.5" y="498.4" width="72.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="495.2" width="127.5" height="3.4" class="t-edge"/>
+<rect x="219.5" y="495.2" width="72.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="492.0" width="130.0" height="3.4" class="t-edge"/>
+<rect x="222.0" y="492.0" width="70.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="488.8" width="130.0" height="3.4" class="t-edge"/>
+<rect x="222.0" y="488.8" width="70.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="485.6" width="132.5" height="3.4" class="t-edge"/>
+<rect x="224.5" y="485.6" width="67.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="482.4" width="135.0" height="3.4" class="t-edge"/>
+<rect x="227.0" y="482.4" width="65.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="479.2" width="135.0" height="3.4" class="t-edge"/>
+<rect x="227.0" y="479.2" width="65.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="476.0" width="137.5" height="3.4" class="t-edge"/>
+<rect x="229.5" y="476.0" width="62.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="472.8" width="142.5" height="3.4" class="t-edge"/>
+<rect x="234.5" y="472.8" width="57.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="469.6" width="145.0" height="3.4" class="t-edge"/>
+<rect x="237.0" y="469.6" width="55.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="466.4" width="147.5" height="3.4" class="t-edge"/>
+<rect x="239.5" y="466.4" width="52.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="463.2" width="155.0" height="3.4" class="t-edge"/>
+<rect x="247.0" y="463.2" width="45.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="460.0" width="160.0" height="3.4" class="t-edge"/>
+<rect x="252.0" y="460.0" width="40.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="456.8" width="170.0" height="3.4" class="t-edge"/>
+<rect x="262.0" y="456.8" width="30.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="453.6" width="185.0" height="3.4" class="t-edge"/>
+<rect x="277.0" y="453.6" width="15.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="450.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="447.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="444.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="440.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="437.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="434.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="431.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="428.0" width="200.0" height="3.4" class="t-edge"/>
+</g>
+<line x1="123.9" y1="428.0" x2="123.9" y2="556.0" class="grid"/>
+<line x1="204.1" y1="428.0" x2="204.1" y2="556.0" class="grid"/>
+<line x1="284.2" y1="428.0" x2="284.2" y2="556.0" class="grid"/>
+<line x1="92.0" y1="525.6" x2="292.0" y2="525.6" class="grid"/>
+<line x1="92.0" y1="449.3" x2="292.0" y2="449.3" class="grid"/>
+<line x1="92.0" y1="556.0" x2="292.0" y2="556.0" class="axis"/>
+<line x1="92.0" y1="428.0" x2="92.0" y2="556.0" class="axis"/>
+<text x="88.0" y="528.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="452.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="492.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 492.0)">RTT (ms)</text>
+<rect x="144.0" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E01-L0-C2|two_crop (evaluation): 20 Mb/s, 20 ms; winner edge, margin 133 ms over cloud</title></rect>
+<rect x="163.5" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E02-L0-C2|two_crop (evaluation): 35 Mb/s, 20 ms; winner edge, margin 129 ms over cloud</title></rect>
+<rect x="219.5" y="544.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>E03-L0-C2|two_crop (evaluation): 175 Mb/s, 5 ms; winner edge, margin 12 ms over int8</title></rect>
+<polygon points="274.2,543.6 279.2,552.6 269.2,552.6" class="o-split" stroke-width="0"><title>E04-L0-C2|two_crop (evaluation): 750 Mb/s, 5 ms; winner int8, margin 42 ms over edge</title></polygon>
+<rect x="214.2" y="445.3" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E05-L0-C2|two_crop (evaluation): 150 Mb/s, 100 ms; winner edge, margin 126 ms over int8</title></rect>
+<rect x="200.1" y="431.8" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E06-L0-C2|two_crop (evaluation): 100 Mb/s, 150 ms; winner edge, margin 196 ms over int8</title></rect>
+<rect x="95.8" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T01-L0-C2|two_crop (training): 5 Mb/s, 20 ms; winner edge, margin 264 ms over cloud</title></rect>
+<rect x="134.0" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T02-L0-C2|two_crop (training): 15 Mb/s, 20 ms; winner edge, margin 130 ms over cloud</title></rect>
+<rect x="151.8" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T03-L0-C2|two_crop (training): 25 Mb/s, 20 ms; winner edge, margin 107 ms over cloud</title></rect>
+<rect x="172.3" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T04-L0-C2|two_crop (training): 45 Mb/s, 20 ms; winner edge, margin 89 ms over cloud</title></rect>
+<rect x="192.3" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T05-L0-C2|two_crop (training): 80 Mb/s, 20 ms; winner edge, margin 81 ms over cloud</title></rect>
+<rect x="214.2" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T06-L0-C2|two_crop (training): 150 Mb/s, 20 ms; winner edge, margin 22 ms over int8</title></rect>
+<polygon points="242.3,497.6 247.3,506.6 237.3,506.6" class="o-split hollow" stroke-width="2"><title>T07-L0-C2|two_crop (training): 300 Mb/s, 20 ms; winner int8, margin 7 ms over edge</title></polygon>
+<rect x="200.1" y="544.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T08-L0-C2|two_crop (training): 100 Mb/s, 5 ms; winner edge, margin 51 ms over int8</title></rect>
+<polygon points="228.2,543.6 233.2,552.6 223.2,552.6" class="o-split hollow" stroke-width="2"><title>T09-L0-C2|two_crop (training): 200 Mb/s, 5 ms; winner int8, margin 23 ms over edge</title></polygon>
+<polygon points="260.1,543.6 265.1,552.6 255.1,552.6" class="o-split" stroke-width="0"><title>T10-L0-C2|two_crop (training): 500 Mb/s, 5 ms; winner int8, margin 29 ms over edge</title></polygon>
+<polygon points="284.2,543.6 289.2,552.6 279.2,552.6" class="o-split" stroke-width="0"><title>T11-L0-C2|two_crop (training): 1000 Mb/s, 5 ms; winner int8, margin 66 ms over edge</title></polygon>
+<rect x="172.3" y="445.3" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T12-L0-C2|two_crop (training): 45 Mb/s, 100 ms; winner edge, margin 189 ms over cloud</title></rect>
+<rect x="200.1" y="445.3" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T13-L0-C2|two_crop (training): 100 Mb/s, 100 ms; winner edge, margin 159 ms over int8</title></rect>
+<rect x="151.8" y="431.8" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T14-L0-C2|two_crop (training): 25 Mb/s, 150 ms; winner edge, margin 240 ms over cloud</title></rect>
+<rect x="119.9" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V01-L0-C2|two_crop (validation): 10 Mb/s, 20 ms; winner edge, margin 204 ms over cloud</title></rect>
+<rect x="182.3" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V02-L0-C2|two_crop (validation): 60 Mb/s, 20 ms; winner edge, margin 95 ms over cloud</title></rect>
+<rect x="206.4" y="544.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V03-L0-C2|two_crop (validation): 120 Mb/s, 5 ms; winner edge, margin 50 ms over int8</title></rect>
+<polygon points="252.3,543.6 257.3,552.6 247.3,552.6" class="o-split" stroke-width="0"><title>V04-L0-C2|two_crop (validation): 400 Mb/s, 5 ms; winner int8, margin 9 ms over edge</title></polygon>
+<rect x="192.3" y="445.3" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V05-L0-C2|two_crop (validation): 80 Mb/s, 100 ms; winner edge, margin 198 ms over cloud</title></rect>
+<rect x="175.9" y="431.8" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V06-L0-C2|two_crop (validation): 50 Mb/s, 150 ms; winner edge, margin 241 ms over cloud</title></rect>
+<rect x="318" y="428" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="552.8" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="552.8" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="549.6" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="549.6" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="546.4" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="546.4" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="543.2" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="543.2" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="540.0" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="540.0" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="536.8" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="536.8" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="533.6" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="533.6" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="530.4" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="530.4" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="527.2" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="527.2" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="524.0" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="524.0" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="520.8" width="32.5" height="3.4" class="t-edge"/>
+<rect x="350.5" y="520.8" width="167.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="517.6" width="35.0" height="3.4" class="t-edge"/>
+<rect x="353.0" y="517.6" width="165.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="514.4" width="35.0" height="3.4" class="t-edge"/>
+<rect x="353.0" y="514.4" width="165.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="511.2" width="35.0" height="3.4" class="t-edge"/>
+<rect x="353.0" y="511.2" width="165.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="508.0" width="35.0" height="3.4" class="t-edge"/>
+<rect x="353.0" y="508.0" width="165.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="504.8" width="35.0" height="3.4" class="t-edge"/>
+<rect x="353.0" y="504.8" width="165.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="501.6" width="35.0" height="3.4" class="t-edge"/>
+<rect x="353.0" y="501.6" width="165.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="498.4" width="37.5" height="3.4" class="t-edge"/>
+<rect x="355.5" y="498.4" width="162.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="495.2" width="37.5" height="3.4" class="t-edge"/>
+<rect x="355.5" y="495.2" width="162.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="492.0" width="37.5" height="3.4" class="t-edge"/>
+<rect x="355.5" y="492.0" width="162.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="488.8" width="40.0" height="3.4" class="t-edge"/>
+<rect x="358.0" y="488.8" width="160.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="485.6" width="40.0" height="3.4" class="t-edge"/>
+<rect x="358.0" y="485.6" width="160.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="482.4" width="40.0" height="3.4" class="t-edge"/>
+<rect x="358.0" y="482.4" width="160.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="479.2" width="42.5" height="3.4" class="t-edge"/>
+<rect x="360.5" y="479.2" width="157.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="476.0" width="42.5" height="3.4" class="t-edge"/>
+<rect x="360.5" y="476.0" width="157.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="472.8" width="45.0" height="3.4" class="t-edge"/>
+<rect x="363.0" y="472.8" width="155.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="469.6" width="47.5" height="3.4" class="t-edge"/>
+<rect x="365.5" y="469.6" width="152.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="466.4" width="50.0" height="3.4" class="t-edge"/>
+<rect x="368.0" y="466.4" width="150.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="463.2" width="52.5" height="3.4" class="t-edge"/>
+<rect x="370.5" y="463.2" width="147.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="460.0" width="55.0" height="3.4" class="t-edge"/>
+<rect x="373.0" y="460.0" width="145.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="456.8" width="57.5" height="3.4" class="t-edge"/>
+<rect x="375.5" y="456.8" width="142.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="453.6" width="62.5" height="3.4" class="t-edge"/>
+<rect x="380.5" y="453.6" width="137.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="450.4" width="70.0" height="3.4" class="t-edge"/>
+<rect x="388.0" y="450.4" width="130.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="447.2" width="77.5" height="3.4" class="t-edge"/>
+<rect x="395.5" y="447.2" width="122.5" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="444.0" width="90.0" height="3.4" class="t-edge"/>
+<rect x="408.0" y="444.0" width="110.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="440.8" width="110.0" height="3.4" class="t-edge"/>
+<rect x="428.0" y="440.8" width="90.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="437.6" width="180.0" height="3.4" class="t-edge"/>
+<rect x="498.0" y="437.6" width="20.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="434.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="431.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="428.0" width="200.0" height="3.4" class="t-edge"/>
+</g>
+<line x1="349.9" y1="428.0" x2="349.9" y2="556.0" class="grid"/>
+<line x1="430.1" y1="428.0" x2="430.1" y2="556.0" class="grid"/>
+<line x1="510.2" y1="428.0" x2="510.2" y2="556.0" class="grid"/>
+<line x1="318.0" y1="525.6" x2="518.0" y2="525.6" class="grid"/>
+<line x1="318.0" y1="449.3" x2="518.0" y2="449.3" class="grid"/>
+<line x1="318.0" y1="556.0" x2="518.0" y2="556.0" class="axis"/>
+<line x1="318.0" y1="428.0" x2="318.0" y2="556.0" class="axis"/>
+<circle cx="374.0" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L0-C2|multi_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 90 ms over edge</title></circle>
+<circle cx="393.5" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L0-C2|multi_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 96 ms over edge</title></circle>
+<circle cx="449.5" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L0-C2|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 149 ms over edge</title></circle>
+<circle cx="500.2" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L0-C2|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 109 ms over int8</title></circle>
+<circle cx="444.2" cy="449.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L0-C2|multi_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 53 ms over edge</title></circle>
+<circle cx="430.1" cy="435.8" r="4" class="o-cloud hollow" stroke-width="2"><title>E06-L0-C2|multi_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 16 ms over edge</title></circle>
+<rect x="321.8" y="498.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T01-L0-C2|multi_crop (training): 5 Mb/s, 20 ms; winner edge, margin 170 ms over cloud</title></rect>
+<circle cx="364.0" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L0-C2|multi_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 37 ms over edge</title></circle>
+<circle cx="381.8" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L0-C2|multi_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 67 ms over edge</title></circle>
+<circle cx="402.3" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0-C2|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 92 ms over edge</title></circle>
+<circle cx="422.3" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L0-C2|multi_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 103 ms over edge</title></circle>
+<circle cx="444.2" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L0-C2|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 128 ms over edge</title></circle>
+<circle cx="468.3" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T07-L0-C2|multi_crop (training): 300 Mb/s, 20 ms; winner cloud, margin 114 ms over edge</title></circle>
+<circle cx="430.1" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L0-C2|multi_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 121 ms over edge</title></circle>
+<circle cx="454.2" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L0-C2|multi_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 136 ms over edge</title></circle>
+<circle cx="486.1" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L0-C2|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 101 ms over int8</title></circle>
+<circle cx="510.2" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L0-C2|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 102 ms over int8</title></circle>
+<rect x="398.3" y="445.3" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T12-L0-C2|multi_crop (training): 45 Mb/s, 100 ms; winner edge, margin 17 ms over cloud</title></rect>
+<circle cx="430.1" cy="449.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L0-C2|multi_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 5 ms over edge</title></circle>
+<rect x="377.8" y="431.8" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T14-L0-C2|multi_crop (training): 25 Mb/s, 150 ms; winner edge, margin 57 ms over cloud</title></rect>
+<rect x="345.9" y="498.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>V01-L0-C2|multi_crop (validation): 10 Mb/s, 20 ms; winner edge, margin 11 ms over cloud</title></rect>
+<circle cx="412.3" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L0-C2|multi_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 113 ms over edge</title></circle>
+<circle cx="436.4" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L0-C2|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 155 ms over edge</title></circle>
+<circle cx="478.3" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L0-C2|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 116 ms over int8</title></circle>
+<rect x="418.3" y="445.3" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>V05-L0-C2|multi_crop (validation): 80 Mb/s, 100 ms; winner edge, margin -18 ms over cloud</title></rect>
+<rect x="401.9" y="431.8" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>V06-L0-C2|multi_crop (validation): 50 Mb/s, 150 ms; winner edge, margin -4 ms over cloud</title></rect>
+<rect x="544" y="428" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="544.0" y="552.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="552.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="549.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="549.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="546.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="546.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="543.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="543.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="540.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="540.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="536.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="536.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="533.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="533.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="530.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="530.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="527.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="527.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="524.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="524.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="520.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="520.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="517.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="517.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="514.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="514.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="511.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="511.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="508.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="508.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="504.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="504.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="501.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="501.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="498.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="498.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="495.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="495.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="492.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="492.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="488.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="488.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="485.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="485.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="482.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="482.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="479.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="479.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="476.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="476.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="472.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="472.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="469.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="469.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="466.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="466.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="463.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="463.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="460.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="460.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="456.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="456.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="453.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="453.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="450.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="450.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="447.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="447.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="444.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="444.0" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="440.8" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="440.8" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="437.6" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="437.6" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="434.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="434.4" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="431.2" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="431.2" width="92.5" height="3.4" class="t-split"/>
+<rect x="544.0" y="428.0" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="651.5" y="428.0" width="92.5" height="3.4" class="t-split"/>
+</g>
+<line x1="575.9" y1="428.0" x2="575.9" y2="556.0" class="grid"/>
+<line x1="656.1" y1="428.0" x2="656.1" y2="556.0" class="grid"/>
+<line x1="736.2" y1="428.0" x2="736.2" y2="556.0" class="grid"/>
+<line x1="544.0" y1="525.6" x2="744.0" y2="525.6" class="grid"/>
+<line x1="544.0" y1="449.3" x2="744.0" y2="449.3" class="grid"/>
+<line x1="544.0" y1="556.0" x2="744.0" y2="556.0" class="axis"/>
+<line x1="544.0" y1="428.0" x2="544.0" y2="556.0" class="axis"/>
+<polygon points="675.5,543.6 680.5,552.6 670.5,552.6" class="o-split" stroke-width="0"><title>E03-L0-long-C2|two_crop (evaluation): 175 Mb/s, 5 ms; winner int8, margin 62 ms over cloud</title></polygon>
+<polygon points="726.2,543.6 731.2,552.6 721.2,552.6" class="o-split" stroke-width="0"><title>E04-L0-long-C2|two_crop (evaluation): 750 Mb/s, 5 ms; winner int8, margin 114 ms over cloud</title></polygon>
+<circle cx="628.3" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0-long-C2|two_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 119 ms over int8</title></circle>
+<polygon points="670.2,497.6 675.2,506.6 665.2,506.6" class="o-split" stroke-width="0"><title>T06-L0-long-C2|two_crop (training): 150 Mb/s, 20 ms; winner int8, margin 57 ms over cloud</title></polygon>
+<polygon points="712.1,543.6 717.1,552.6 707.1,552.6" class="o-split" stroke-width="0"><title>T10-L0-long-C2|two_crop (training): 500 Mb/s, 5 ms; winner int8, margin 103 ms over cloud</title></polygon>
+<polygon points="736.2,543.6 741.2,552.6 731.2,552.6" class="o-split" stroke-width="0"><title>T11-L0-long-C2|two_crop (training): 1000 Mb/s, 5 ms; winner int8, margin 116 ms over cloud</title></polygon>
+<polygon points="662.4,543.6 667.4,552.6 657.4,552.6" class="o-split" stroke-width="0"><title>V03-L0-long-C2|two_crop (validation): 120 Mb/s, 5 ms; winner int8, margin 33 ms over cloud</title></polygon>
+<polygon points="704.3,543.6 709.3,552.6 699.3,552.6" class="o-split" stroke-width="0"><title>V04-L0-long-C2|two_crop (validation): 400 Mb/s, 5 ms; winner int8, margin 100 ms over cloud</title></polygon>
+<rect x="770" y="428" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="770.0" y="552.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="549.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="546.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="543.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="540.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="536.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="533.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="530.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="527.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="524.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="520.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="517.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="514.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="511.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="508.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="504.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="501.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="498.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="495.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="492.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="488.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="485.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="482.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="479.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="476.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="472.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="469.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="466.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="463.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="460.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="456.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="453.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="450.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="447.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="444.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="440.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="437.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="434.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="431.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="770.0" y="428.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="801.9" y1="428.0" x2="801.9" y2="556.0" class="grid"/>
+<line x1="882.1" y1="428.0" x2="882.1" y2="556.0" class="grid"/>
+<line x1="962.2" y1="428.0" x2="962.2" y2="556.0" class="grid"/>
+<line x1="770.0" y1="525.6" x2="970.0" y2="525.6" class="grid"/>
+<line x1="770.0" y1="449.3" x2="970.0" y2="449.3" class="grid"/>
+<line x1="770.0" y1="556.0" x2="970.0" y2="556.0" class="axis"/>
+<line x1="770.0" y1="428.0" x2="770.0" y2="556.0" class="axis"/>
+<circle cx="901.5" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L0-long-C2|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 146 ms over int8</title></circle>
+<circle cx="952.2" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L0-long-C2|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 95 ms over int8</title></circle>
+<circle cx="854.3" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0-long-C2|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 343 ms over int8</title></circle>
+<circle cx="896.2" cy="502.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L0-long-C2|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 142 ms over int8</title></circle>
+<circle cx="938.1" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L0-long-C2|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 107 ms over int8</title></circle>
+<circle cx="962.2" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L0-long-C2|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 95 ms over int8</title></circle>
+<circle cx="888.4" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L0-long-C2|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 163 ms over int8</title></circle>
+<circle cx="930.3" cy="548.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L0-long-C2|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 119 ms over int8</title></circle>
+<text x="36.0" y="658.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L1/C2</text>
+<rect x="92" y="590" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="714.8" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="714.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="711.6" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="711.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="708.4" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="708.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="705.2" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="705.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="702.0" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="702.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="698.8" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="698.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="695.6" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="695.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="692.4" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="692.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="689.2" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="689.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="686.0" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="686.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="682.8" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="682.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="679.6" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="679.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="676.4" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="676.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="673.2" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="673.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="670.0" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="670.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="666.8" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="666.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="663.6" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="663.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="660.4" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="660.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="657.2" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="657.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="654.0" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="654.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="650.8" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="650.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="647.6" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="647.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="644.4" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="644.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="641.2" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="641.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="638.0" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="638.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="634.8" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="634.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="631.6" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="631.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="628.4" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="628.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="625.2" width="125.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="625.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="622.0" width="2.5" height="3.4" class="t-edge"/>
+<rect x="94.5" y="622.0" width="122.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="622.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="618.8" width="2.5" height="3.4" class="t-edge"/>
+<rect x="94.5" y="618.8" width="122.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="618.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="615.6" width="5.0" height="3.4" class="t-edge"/>
+<rect x="97.0" y="615.6" width="120.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="615.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="612.4" width="5.0" height="3.4" class="t-edge"/>
+<rect x="97.0" y="612.4" width="120.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="612.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="609.2" width="7.5" height="3.4" class="t-edge"/>
+<rect x="99.5" y="609.2" width="117.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="609.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="606.0" width="10.0" height="3.4" class="t-edge"/>
+<rect x="102.0" y="606.0" width="115.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="606.0" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="602.8" width="12.5" height="3.4" class="t-edge"/>
+<rect x="104.5" y="602.8" width="112.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="602.8" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="599.6" width="15.0" height="3.4" class="t-edge"/>
+<rect x="107.0" y="599.6" width="110.0" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="599.6" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="596.4" width="17.5" height="3.4" class="t-edge"/>
+<rect x="109.5" y="596.4" width="107.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="596.4" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="593.2" width="22.5" height="3.4" class="t-edge"/>
+<rect x="114.5" y="593.2" width="102.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="593.2" width="75.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="590.0" width="27.5" height="3.4" class="t-edge"/>
+<rect x="119.5" y="590.0" width="97.5" height="3.4" class="t-cloud"/>
+<rect x="217.0" y="590.0" width="75.0" height="3.4" class="t-split"/>
+</g>
+<line x1="123.9" y1="590.0" x2="123.9" y2="718.0" class="grid"/>
+<line x1="204.1" y1="590.0" x2="204.1" y2="718.0" class="grid"/>
+<line x1="284.2" y1="590.0" x2="284.2" y2="718.0" class="grid"/>
+<line x1="92.0" y1="687.6" x2="292.0" y2="687.6" class="grid"/>
+<line x1="92.0" y1="611.3" x2="292.0" y2="611.3" class="grid"/>
+<line x1="92.0" y1="718.0" x2="292.0" y2="718.0" class="axis"/>
+<line x1="92.0" y1="590.0" x2="92.0" y2="718.0" class="axis"/>
+<text x="88.0" y="690.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="614.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="654.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 654.0)">RTT (ms)</text>
+<circle cx="148.0" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L1-C2|two_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 148 ms over edge</title></circle>
+<circle cx="167.5" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L1-C2|two_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 241 ms over edge</title></circle>
+<circle cx="223.5" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L1-C2|two_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 9 ms over int8</title></circle>
+<polygon points="274.2,705.6 279.2,714.6 269.2,714.6" class="o-split" stroke-width="0"><title>E04-L1-C2|two_crop (evaluation): 750 Mb/s, 5 ms; winner int8, margin 42 ms over cloud</title></polygon>
+<circle cx="218.2" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L1-C2|two_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 20 ms over int8</title></circle>
+<circle cx="204.1" cy="597.8" r="4" class="o-cloud" stroke-width="0"><title>E06-L1-C2|two_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 53 ms over int8</title></circle>
+<circle cx="99.8" cy="664.6" r="4" class="o-cloud hollow" stroke-width="2"><title>T01-L1-C2|two_crop (training): 5 Mb/s, 20 ms; winner cloud, margin 47 ms over edge</title></circle>
+<circle cx="138.0" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L1-C2|two_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 195 ms over edge</title></circle>
+<circle cx="155.8" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L1-C2|two_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 196 ms over edge</title></circle>
+<circle cx="176.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L1-C2|two_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 191 ms over int8</title></circle>
+<circle cx="196.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L1-C2|two_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 83 ms over int8</title></circle>
+<circle cx="218.2" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L1-C2|two_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 18 ms over int8</title></circle>
+<polygon points="242.3,659.6 247.3,668.6 237.3,668.6" class="o-split" stroke-width="0"><title>T07-L1-C2|two_crop (training): 300 Mb/s, 20 ms; winner int8, margin 19 ms over cloud</title></polygon>
+<circle cx="204.1" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L1-C2|two_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 54 ms over int8</title></circle>
+<polygon points="228.2,705.6 233.2,714.6 223.2,714.6" class="o-split" stroke-width="0"><title>T09-L1-C2|two_crop (training): 200 Mb/s, 5 ms; winner int8, margin 4 ms over cloud</title></polygon>
+<polygon points="260.1,705.6 265.1,714.6 255.1,714.6" class="o-split" stroke-width="0"><title>T10-L1-C2|two_crop (training): 500 Mb/s, 5 ms; winner int8, margin 27 ms over cloud</title></polygon>
+<polygon points="284.2,705.6 289.2,714.6 279.2,714.6" class="o-split" stroke-width="0"><title>T11-L1-C2|two_crop (training): 1000 Mb/s, 5 ms; winner int8, margin 46 ms over cloud</title></polygon>
+<circle cx="176.3" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>T12-L1-C2|two_crop (training): 45 Mb/s, 100 ms; winner cloud, margin 128 ms over edge</title></circle>
+<circle cx="204.1" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L1-C2|two_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 58 ms over int8</title></circle>
+<circle cx="155.8" cy="597.8" r="4" class="o-cloud" stroke-width="0"><title>T14-L1-C2|two_crop (training): 25 Mb/s, 150 ms; winner cloud, margin 51 ms over edge</title></circle>
+<circle cx="123.9" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>V01-L1-C2|two_crop (validation): 10 Mb/s, 20 ms; winner cloud, margin 93 ms over edge</title></circle>
+<circle cx="186.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L1-C2|two_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 123 ms over int8</title></circle>
+<circle cx="210.4" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L1-C2|two_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 36 ms over int8</title></circle>
+<polygon points="252.3,705.6 257.3,714.6 247.3,714.6" class="o-split" stroke-width="0"><title>V04-L1-C2|two_crop (validation): 400 Mb/s, 5 ms; winner int8, margin 26 ms over cloud</title></polygon>
+<circle cx="196.3" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>V05-L1-C2|two_crop (validation): 80 Mb/s, 100 ms; winner cloud, margin 89 ms over int8</title></circle>
+<circle cx="179.9" cy="597.8" r="4" class="o-cloud" stroke-width="0"><title>V06-L1-C2|two_crop (validation): 50 Mb/s, 150 ms; winner cloud, margin 92 ms over edge</title></circle>
+<rect x="318" y="590" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="714.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="711.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="708.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="705.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="702.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="698.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="695.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="692.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="689.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="686.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="682.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="679.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="676.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="673.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="670.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="666.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="663.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="660.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="657.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="654.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="650.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="647.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="644.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="641.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="638.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="634.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="631.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="628.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="625.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="622.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="618.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="615.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="612.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="609.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="606.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="602.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="599.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="596.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="593.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="590.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="349.9" y1="590.0" x2="349.9" y2="718.0" class="grid"/>
+<line x1="430.1" y1="590.0" x2="430.1" y2="718.0" class="grid"/>
+<line x1="510.2" y1="590.0" x2="510.2" y2="718.0" class="grid"/>
+<line x1="318.0" y1="687.6" x2="518.0" y2="687.6" class="grid"/>
+<line x1="318.0" y1="611.3" x2="518.0" y2="611.3" class="grid"/>
+<line x1="318.0" y1="718.0" x2="518.0" y2="718.0" class="axis"/>
+<line x1="318.0" y1="590.0" x2="318.0" y2="718.0" class="axis"/>
+<circle cx="374.0" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>E01-L1-C2|multi_crop (evaluation): 20 Mb/s, 20 ms; winner cloud, margin 514 ms over edge</title></circle>
+<circle cx="393.5" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>E02-L1-C2|multi_crop (evaluation): 35 Mb/s, 20 ms; winner cloud, margin 588 ms over int8</title></circle>
+<circle cx="449.5" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L1-C2|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 330 ms over int8</title></circle>
+<circle cx="500.2" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L1-C2|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 263 ms over int8</title></circle>
+<circle cx="444.2" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>E05-L1-C2|multi_crop (evaluation): 150 Mb/s, 100 ms; winner cloud, margin 331 ms over int8</title></circle>
+<circle cx="430.1" cy="597.8" r="4" class="o-cloud" stroke-width="0"><title>E06-L1-C2|multi_crop (evaluation): 100 Mb/s, 150 ms; winner cloud, margin 369 ms over int8</title></circle>
+<circle cx="325.8" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T01-L1-C2|multi_crop (training): 5 Mb/s, 20 ms; winner cloud, margin 211 ms over edge</title></circle>
+<circle cx="364.0" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L1-C2|multi_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 459 ms over edge</title></circle>
+<circle cx="381.8" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T03-L1-C2|multi_crop (training): 25 Mb/s, 20 ms; winner cloud, margin 443 ms over edge</title></circle>
+<circle cx="402.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L1-C2|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 498 ms over int8</title></circle>
+<circle cx="422.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T05-L1-C2|multi_crop (training): 80 Mb/s, 20 ms; winner cloud, margin 388 ms over int8</title></circle>
+<circle cx="444.2" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L1-C2|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 335 ms over int8</title></circle>
+<circle cx="468.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>T07-L1-C2|multi_crop (training): 300 Mb/s, 20 ms; winner cloud, margin 291 ms over int8</title></circle>
+<circle cx="430.1" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>T08-L1-C2|multi_crop (training): 100 Mb/s, 5 ms; winner cloud, margin 366 ms over int8</title></circle>
+<circle cx="454.2" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L1-C2|multi_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 296 ms over int8</title></circle>
+<circle cx="486.1" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L1-C2|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 298 ms over int8</title></circle>
+<circle cx="510.2" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L1-C2|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 256 ms over int8</title></circle>
+<circle cx="402.3" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>T12-L1-C2|multi_crop (training): 45 Mb/s, 100 ms; winner cloud, margin 392 ms over edge</title></circle>
+<circle cx="430.1" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>T13-L1-C2|multi_crop (training): 100 Mb/s, 100 ms; winner cloud, margin 368 ms over int8</title></circle>
+<circle cx="381.8" cy="597.8" r="4" class="o-cloud" stroke-width="0"><title>T14-L1-C2|multi_crop (training): 25 Mb/s, 150 ms; winner cloud, margin 318 ms over edge</title></circle>
+<circle cx="349.9" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>V01-L1-C2|multi_crop (validation): 10 Mb/s, 20 ms; winner cloud, margin 432 ms over edge</title></circle>
+<circle cx="412.3" cy="664.6" r="4" class="o-cloud" stroke-width="0"><title>V02-L1-C2|multi_crop (validation): 60 Mb/s, 20 ms; winner cloud, margin 429 ms over int8</title></circle>
+<circle cx="436.4" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L1-C2|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 348 ms over int8</title></circle>
+<circle cx="478.3" cy="710.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L1-C2|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 294 ms over int8</title></circle>
+<circle cx="422.3" cy="611.3" r="4" class="o-cloud" stroke-width="0"><title>V05-L1-C2|multi_crop (validation): 80 Mb/s, 100 ms; winner cloud, margin 410 ms over int8</title></circle>
+<circle cx="405.9" cy="597.8" r="4" class="o-cloud" stroke-width="0"><title>V06-L1-C2|multi_crop (validation): 50 Mb/s, 150 ms; winner cloud, margin 430 ms over edge</title></circle>
+<rect x="544" y="590" width="200" height="128" class="surface"/>
+<line x1="544.0" y1="718.0" x2="744.0" y2="718.0" class="axis"/>
+<text x="644.0" y="658.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<rect x="770" y="590" width="200" height="128" class="surface"/>
+<line x1="770.0" y1="718.0" x2="970.0" y2="718.0" class="axis"/>
+<text x="870.0" y="658.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<text x="36.0" y="820.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L0/C3</text>
+<rect x="92" y="752" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="876.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="873.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="870.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="867.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="864.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="860.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="857.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="854.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="851.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="848.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="844.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="841.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="838.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="835.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="832.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="828.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="825.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="822.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="819.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="816.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="812.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="809.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="806.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="803.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="800.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="796.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="793.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="790.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="787.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="784.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="780.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="777.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="774.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="771.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="768.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="764.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="761.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="758.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="755.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="752.0" width="200.0" height="3.4" class="t-edge"/>
+</g>
+<line x1="123.9" y1="752.0" x2="123.9" y2="880.0" class="grid"/>
+<line x1="204.1" y1="752.0" x2="204.1" y2="880.0" class="grid"/>
+<line x1="284.2" y1="752.0" x2="284.2" y2="880.0" class="grid"/>
+<line x1="92.0" y1="849.6" x2="292.0" y2="849.6" class="grid"/>
+<line x1="92.0" y1="773.3" x2="292.0" y2="773.3" class="grid"/>
+<line x1="92.0" y1="880.0" x2="292.0" y2="880.0" class="axis"/>
+<line x1="92.0" y1="752.0" x2="92.0" y2="880.0" class="axis"/>
+<text x="88.0" y="852.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="776.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="816.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 816.0)">RTT (ms)</text>
+<rect x="219.5" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E03-L0-C3|two_crop (evaluation): 175 Mb/s, 5 ms; winner edge, margin 308 ms over int8</title></rect>
+<rect x="270.2" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E04-L0-C3|two_crop (evaluation): 750 Mb/s, 5 ms; winner edge, margin 276 ms over int8</title></rect>
+<rect x="134.0" y="822.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T02-L0-C3|two_crop (training): 15 Mb/s, 20 ms; winner edge, margin 691 ms over cloud</title></rect>
+<rect x="172.3" y="822.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T04-L0-C3|two_crop (training): 45 Mb/s, 20 ms; winner edge, margin 541 ms over int8</title></rect>
+<rect x="214.2" y="822.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T06-L0-C3|two_crop (training): 150 Mb/s, 20 ms; winner edge, margin 335 ms over int8</title></rect>
+<rect x="224.2" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T09-L0-C3|two_crop (training): 200 Mb/s, 5 ms; winner edge, margin 316 ms over int8</title></rect>
+<rect x="256.1" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T10-L0-C3|two_crop (training): 500 Mb/s, 5 ms; winner edge, margin 276 ms over int8</title></rect>
+<rect x="280.2" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T11-L0-C3|two_crop (training): 1000 Mb/s, 5 ms; winner edge, margin 261 ms over int8</title></rect>
+<rect x="206.4" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V03-L0-C3|two_crop (validation): 120 Mb/s, 5 ms; winner edge, margin 367 ms over int8</title></rect>
+<rect x="248.3" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V04-L0-C3|two_crop (validation): 400 Mb/s, 5 ms; winner edge, margin 295 ms over int8</title></rect>
+<rect x="318" y="752" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="876.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="873.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="870.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="867.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="864.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="860.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="857.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="854.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="851.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="848.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="844.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="841.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="838.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="835.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="832.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="828.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="825.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="822.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="819.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="816.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="812.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="809.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="806.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="803.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="800.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="796.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="793.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="790.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="787.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="784.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="780.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="777.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="774.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="771.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="768.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="764.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="761.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="758.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="755.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="752.0" width="200.0" height="3.4" class="t-edge"/>
+</g>
+<line x1="349.9" y1="752.0" x2="349.9" y2="880.0" class="grid"/>
+<line x1="430.1" y1="752.0" x2="430.1" y2="880.0" class="grid"/>
+<line x1="510.2" y1="752.0" x2="510.2" y2="880.0" class="grid"/>
+<line x1="318.0" y1="849.6" x2="518.0" y2="849.6" class="grid"/>
+<line x1="318.0" y1="773.3" x2="518.0" y2="773.3" class="grid"/>
+<line x1="318.0" y1="880.0" x2="518.0" y2="880.0" class="axis"/>
+<line x1="318.0" y1="752.0" x2="318.0" y2="880.0" class="axis"/>
+<rect x="445.5" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E03-L0-C3|multi_crop (evaluation): 175 Mb/s, 5 ms; winner edge, margin 295 ms over int8</title></rect>
+<rect x="496.2" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E04-L0-C3|multi_crop (evaluation): 750 Mb/s, 5 ms; winner edge, margin 265 ms over int8</title></rect>
+<rect x="360.0" y="822.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T02-L0-C3|multi_crop (training): 15 Mb/s, 20 ms; winner edge, margin 603 ms over cloud</title></rect>
+<rect x="398.3" y="822.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T04-L0-C3|multi_crop (training): 45 Mb/s, 20 ms; winner edge, margin 545 ms over cloud</title></rect>
+<rect x="440.2" y="822.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T06-L0-C3|multi_crop (training): 150 Mb/s, 20 ms; winner edge, margin 346 ms over int8</title></rect>
+<rect x="450.2" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T09-L0-C3|multi_crop (training): 200 Mb/s, 5 ms; winner edge, margin 326 ms over int8</title></rect>
+<rect x="482.1" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T10-L0-C3|multi_crop (training): 500 Mb/s, 5 ms; winner edge, margin 287 ms over int8</title></rect>
+<rect x="506.2" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T11-L0-C3|multi_crop (training): 1000 Mb/s, 5 ms; winner edge, margin 271 ms over int8</title></rect>
+<rect x="432.4" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V03-L0-C3|multi_crop (validation): 120 Mb/s, 5 ms; winner edge, margin 353 ms over int8</title></rect>
+<rect x="474.3" y="868.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V04-L0-C3|multi_crop (validation): 400 Mb/s, 5 ms; winner edge, margin 287 ms over int8</title></rect>
+<rect x="544" y="752" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="544.0" y="876.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="876.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="873.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="873.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="870.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="870.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="867.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="867.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="864.0" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="864.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="860.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="860.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="857.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="857.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="854.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="854.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="851.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="851.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="848.0" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="848.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="844.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="844.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="841.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="841.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="838.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="838.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="835.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="835.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="832.0" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="832.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="828.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="828.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="825.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="825.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="822.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="822.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="819.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="819.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="816.0" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="816.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="812.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="812.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="809.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="809.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="806.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="806.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="803.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="803.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="800.0" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="800.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="796.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="796.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="793.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="793.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="790.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="790.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="787.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="787.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="784.0" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="784.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="780.8" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="780.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="777.6" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="777.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="774.4" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="774.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="771.2" width="70.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="771.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="768.0" width="2.5" height="3.4" class="t-edge"/>
+<rect x="546.5" y="768.0" width="67.5" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="768.0" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="764.8" width="2.5" height="3.4" class="t-edge"/>
+<rect x="546.5" y="764.8" width="67.5" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="764.8" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="761.6" width="5.0" height="3.4" class="t-edge"/>
+<rect x="549.0" y="761.6" width="65.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="761.6" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="758.4" width="7.5" height="3.4" class="t-edge"/>
+<rect x="551.5" y="758.4" width="62.5" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="758.4" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="755.2" width="10.0" height="3.4" class="t-edge"/>
+<rect x="554.0" y="755.2" width="60.0" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="755.2" width="130.0" height="3.4" class="t-split"/>
+<rect x="544.0" y="752.0" width="12.5" height="3.4" class="t-edge"/>
+<rect x="556.5" y="752.0" width="57.5" height="3.4" class="t-cloud"/>
+<rect x="614.0" y="752.0" width="130.0" height="3.4" class="t-split"/>
+</g>
+<line x1="575.9" y1="752.0" x2="575.9" y2="880.0" class="grid"/>
+<line x1="656.1" y1="752.0" x2="656.1" y2="880.0" class="grid"/>
+<line x1="736.2" y1="752.0" x2="736.2" y2="880.0" class="grid"/>
+<line x1="544.0" y1="849.6" x2="744.0" y2="849.6" class="grid"/>
+<line x1="544.0" y1="773.3" x2="744.0" y2="773.3" class="grid"/>
+<line x1="544.0" y1="880.0" x2="744.0" y2="880.0" class="axis"/>
+<line x1="544.0" y1="752.0" x2="544.0" y2="880.0" class="axis"/>
+<text x="575.9" y="894.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">10</text>
+<text x="656.1" y="894.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">100</text>
+<text x="736.2" y="894.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">1000</text>
+<text x="644.0" y="907.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">rate (Mb/s)</text>
+<polygon points="675.5,867.6 680.5,876.6 670.5,876.6" class="o-split" stroke-width="0"><title>E03-L0-long-C3|two_crop (evaluation): 175 Mb/s, 5 ms; winner int8, margin 294 ms over cloud</title></polygon>
+<polygon points="726.2,867.6 731.2,876.6 721.2,876.6" class="o-split" stroke-width="0"><title>E04-L0-long-C3|two_crop (evaluation): 750 Mb/s, 5 ms; winner int8, margin 346 ms over cloud</title></polygon>
+<polygon points="628.3,821.6 633.3,830.6 623.3,830.6" class="o-split" stroke-width="0"><title>T04-L0-long-C3|two_crop (training): 45 Mb/s, 20 ms; winner int8, margin 114 ms over cloud</title></polygon>
+<polygon points="670.2,821.6 675.2,830.6 665.2,830.6" class="o-split" stroke-width="0"><title>T06-L0-long-C3|two_crop (training): 150 Mb/s, 20 ms; winner int8, margin 285 ms over cloud</title></polygon>
+<polygon points="712.1,867.6 717.1,876.6 707.1,876.6" class="o-split" stroke-width="0"><title>T10-L0-long-C3|two_crop (training): 500 Mb/s, 5 ms; winner int8, margin 333 ms over cloud</title></polygon>
+<polygon points="736.2,867.6 741.2,876.6 731.2,876.6" class="o-split" stroke-width="0"><title>T11-L0-long-C3|two_crop (training): 1000 Mb/s, 5 ms; winner int8, margin 346 ms over cloud</title></polygon>
+<polygon points="662.4,867.6 667.4,876.6 657.4,876.6" class="o-split" stroke-width="0"><title>V03-L0-long-C3|two_crop (validation): 120 Mb/s, 5 ms; winner int8, margin 272 ms over cloud</title></polygon>
+<polygon points="704.3,867.6 709.3,876.6 699.3,876.6" class="o-split" stroke-width="0"><title>V04-L0-long-C3|two_crop (validation): 400 Mb/s, 5 ms; winner int8, margin 332 ms over cloud</title></polygon>
+<rect x="770" y="752" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="770.0" y="876.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="876.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="873.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="873.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="870.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="870.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="867.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="867.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="864.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="864.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="860.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="860.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="857.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="857.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="854.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="854.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="851.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="851.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="848.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="848.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="844.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="844.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="841.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="841.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="838.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="838.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="835.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="835.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="832.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="832.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="828.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="828.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="825.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="825.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="822.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="822.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="819.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="819.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="816.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="816.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="812.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="812.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="809.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="809.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="806.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="806.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="803.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="803.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="800.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="800.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="796.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="796.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="793.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="793.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="790.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="790.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="787.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="787.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="784.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="784.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="780.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="780.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="777.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="777.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="774.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="774.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="771.2" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="771.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="768.0" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="768.0" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="764.8" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="764.8" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="761.6" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="761.6" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="758.4" width="85.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="758.4" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="755.2" width="2.5" height="3.4" class="t-edge"/>
+<rect x="772.5" y="755.2" width="82.5" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="755.2" width="115.0" height="3.4" class="t-split"/>
+<rect x="770.0" y="752.0" width="5.0" height="3.4" class="t-edge"/>
+<rect x="775.0" y="752.0" width="80.0" height="3.4" class="t-cloud"/>
+<rect x="855.0" y="752.0" width="115.0" height="3.4" class="t-split"/>
+</g>
+<line x1="801.9" y1="752.0" x2="801.9" y2="880.0" class="grid"/>
+<line x1="882.1" y1="752.0" x2="882.1" y2="880.0" class="grid"/>
+<line x1="962.2" y1="752.0" x2="962.2" y2="880.0" class="grid"/>
+<line x1="770.0" y1="849.6" x2="970.0" y2="849.6" class="grid"/>
+<line x1="770.0" y1="773.3" x2="970.0" y2="773.3" class="grid"/>
+<line x1="770.0" y1="880.0" x2="970.0" y2="880.0" class="axis"/>
+<line x1="770.0" y1="752.0" x2="770.0" y2="880.0" class="axis"/>
+<text x="801.9" y="894.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">10</text>
+<text x="882.1" y="894.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">100</text>
+<text x="962.2" y="894.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">1000</text>
+<text x="870.0" y="907.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">rate (Mb/s)</text>
+<polygon points="901.5,867.6 906.5,876.6 896.5,876.6" class="o-split" stroke-width="0"><title>E03-L0-long-C3|multi_crop (evaluation): 175 Mb/s, 5 ms; winner int8, margin 156 ms over cloud</title></polygon>
+<polygon points="952.2,867.6 957.2,876.6 947.2,876.6" class="o-split" stroke-width="0"><title>E04-L0-long-C3|multi_crop (evaluation): 750 Mb/s, 5 ms; winner int8, margin 212 ms over cloud</title></polygon>
+<circle cx="854.3" cy="826.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L0-long-C3|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 12 ms over int8</title></circle>
+<polygon points="896.2,821.6 901.2,830.6 891.2,830.6" class="o-split" stroke-width="0"><title>T06-L0-long-C3|multi_crop (training): 150 Mb/s, 20 ms; winner int8, margin 157 ms over cloud</title></polygon>
+<polygon points="938.1,867.6 943.1,876.6 933.1,876.6" class="o-split" stroke-width="0"><title>T10-L0-long-C3|multi_crop (training): 500 Mb/s, 5 ms; winner int8, margin 189 ms over cloud</title></polygon>
+<polygon points="962.2,867.6 967.2,876.6 957.2,876.6" class="o-split" stroke-width="0"><title>T11-L0-long-C3|multi_crop (training): 1000 Mb/s, 5 ms; winner int8, margin 221 ms over cloud</title></polygon>
+<polygon points="888.4,867.6 893.4,876.6 883.4,876.6" class="o-split" stroke-width="0"><title>V03-L0-long-C3|multi_crop (validation): 120 Mb/s, 5 ms; winner int8, margin 137 ms over cloud</title></polygon>
+<polygon points="930.3,867.6 935.3,876.6 925.3,876.6" class="o-split" stroke-width="0"><title>V04-L0-long-C3|multi_crop (validation): 400 Mb/s, 5 ms; winner int8, margin 188 ms over cloud</title></polygon>
+<text x="36.0" y="982.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L1/C3</text>
+<rect x="92" y="914" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="1038.8" width="137.5" height="3.4" class="t-edge"/>
+<rect x="229.5" y="1038.8" width="62.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="1035.6" width="137.5" height="3.4" class="t-edge"/>
+<rect x="229.5" y="1035.6" width="62.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="1032.4" width="140.0" height="3.4" class="t-edge"/>
+<rect x="232.0" y="1032.4" width="60.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="1029.2" width="140.0" height="3.4" class="t-edge"/>
+<rect x="232.0" y="1029.2" width="60.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="1026.0" width="140.0" height="3.4" class="t-edge"/>
+<rect x="232.0" y="1026.0" width="60.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="1022.8" width="140.0" height="3.4" class="t-edge"/>
+<rect x="232.0" y="1022.8" width="60.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="1019.6" width="140.0" height="3.4" class="t-edge"/>
+<rect x="232.0" y="1019.6" width="60.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="1016.4" width="140.0" height="3.4" class="t-edge"/>
+<rect x="232.0" y="1016.4" width="60.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="1013.2" width="142.5" height="3.4" class="t-edge"/>
+<rect x="234.5" y="1013.2" width="57.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="1010.0" width="142.5" height="3.4" class="t-edge"/>
+<rect x="234.5" y="1010.0" width="57.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="1006.8" width="142.5" height="3.4" class="t-edge"/>
+<rect x="234.5" y="1006.8" width="57.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="1003.6" width="142.5" height="3.4" class="t-edge"/>
+<rect x="234.5" y="1003.6" width="57.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="1000.4" width="145.0" height="3.4" class="t-edge"/>
+<rect x="237.0" y="1000.4" width="55.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="997.2" width="145.0" height="3.4" class="t-edge"/>
+<rect x="237.0" y="997.2" width="55.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="994.0" width="147.5" height="3.4" class="t-edge"/>
+<rect x="239.5" y="994.0" width="52.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="990.8" width="147.5" height="3.4" class="t-edge"/>
+<rect x="239.5" y="990.8" width="52.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="987.6" width="150.0" height="3.4" class="t-edge"/>
+<rect x="242.0" y="987.6" width="50.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="984.4" width="150.0" height="3.4" class="t-edge"/>
+<rect x="242.0" y="984.4" width="50.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="981.2" width="152.5" height="3.4" class="t-edge"/>
+<rect x="244.5" y="981.2" width="47.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="978.0" width="155.0" height="3.4" class="t-edge"/>
+<rect x="247.0" y="978.0" width="45.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="974.8" width="157.5" height="3.4" class="t-edge"/>
+<rect x="249.5" y="974.8" width="42.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="971.6" width="162.5" height="3.4" class="t-edge"/>
+<rect x="254.5" y="971.6" width="37.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="968.4" width="165.0" height="3.4" class="t-edge"/>
+<rect x="257.0" y="968.4" width="35.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="965.2" width="170.0" height="3.4" class="t-edge"/>
+<rect x="262.0" y="965.2" width="30.0" height="3.4" class="t-split"/>
+<rect x="92.0" y="962.0" width="177.5" height="3.4" class="t-edge"/>
+<rect x="269.5" y="962.0" width="22.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="958.8" width="187.5" height="3.4" class="t-edge"/>
+<rect x="279.5" y="958.8" width="12.5" height="3.4" class="t-split"/>
+<rect x="92.0" y="955.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="952.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="949.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="946.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="942.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="939.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="936.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="933.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="930.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="926.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="923.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="920.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="917.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="92.0" y="914.0" width="200.0" height="3.4" class="t-edge"/>
+</g>
+<line x1="123.9" y1="914.0" x2="123.9" y2="1042.0" class="grid"/>
+<line x1="204.1" y1="914.0" x2="204.1" y2="1042.0" class="grid"/>
+<line x1="284.2" y1="914.0" x2="284.2" y2="1042.0" class="grid"/>
+<line x1="92.0" y1="1011.6" x2="292.0" y2="1011.6" class="grid"/>
+<line x1="92.0" y1="935.3" x2="292.0" y2="935.3" class="grid"/>
+<line x1="92.0" y1="1042.0" x2="292.0" y2="1042.0" class="axis"/>
+<line x1="92.0" y1="914.0" x2="92.0" y2="1042.0" class="axis"/>
+<text x="88.0" y="1014.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="938.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="978.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 978.0)">RTT (ms)</text>
+<rect x="219.5" y="1030.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>E03-L1-C3|two_crop (evaluation): 175 Mb/s, 5 ms; winner edge, margin 81 ms over int8</title></rect>
+<rect x="270.2" y="1030.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>E04-L1-C3|two_crop (evaluation): 750 Mb/s, 5 ms; winner edge, margin 28 ms over int8</title></rect>
+<rect x="134.0" y="984.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T02-L1-C3|two_crop (training): 15 Mb/s, 20 ms; winner edge, margin 357 ms over cloud</title></rect>
+<rect x="172.3" y="984.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T04-L1-C3|two_crop (training): 45 Mb/s, 20 ms; winner edge, margin 302 ms over int8</title></rect>
+<rect x="214.2" y="984.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T06-L1-C3|two_crop (training): 150 Mb/s, 20 ms; winner edge, margin 109 ms over int8</title></rect>
+<rect x="224.2" y="1030.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T09-L1-C3|two_crop (training): 200 Mb/s, 5 ms; winner edge, margin 47 ms over int8</title></rect>
+<polygon points="260.1,1029.6 265.1,1038.6 255.1,1038.6" class="o-split hollow" stroke-width="2"><title>T10-L1-C3|two_crop (training): 500 Mb/s, 5 ms; winner int8, margin 9 ms over edge</title></polygon>
+<polygon points="284.2,1029.6 289.2,1038.6 279.2,1038.6" class="o-split hollow" stroke-width="2"><title>T11-L1-C3|two_crop (training): 1000 Mb/s, 5 ms; winner int8, margin 11 ms over edge</title></polygon>
+<rect x="206.4" y="1030.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V03-L1-C3|two_crop (validation): 120 Mb/s, 5 ms; winner edge, margin 102 ms over int8</title></rect>
+<rect x="248.3" y="1030.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>V04-L1-C3|two_crop (validation): 400 Mb/s, 5 ms; winner edge, margin 41 ms over int8</title></rect>
+<rect x="318" y="914" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="1038.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1035.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1032.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1029.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1026.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1022.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1019.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1016.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1013.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1010.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1006.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1003.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="1000.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="997.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="994.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="990.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="987.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="984.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="981.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="978.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="974.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="971.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="968.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="965.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="962.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="958.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="955.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="952.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="949.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="946.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="942.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="939.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="936.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="933.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="930.0" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="926.8" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="923.6" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="920.4" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="917.2" width="200.0" height="3.4" class="t-edge"/>
+<rect x="318.0" y="914.0" width="200.0" height="3.4" class="t-edge"/>
+</g>
+<line x1="349.9" y1="914.0" x2="349.9" y2="1042.0" class="grid"/>
+<line x1="430.1" y1="914.0" x2="430.1" y2="1042.0" class="grid"/>
+<line x1="510.2" y1="914.0" x2="510.2" y2="1042.0" class="grid"/>
+<line x1="318.0" y1="1011.6" x2="518.0" y2="1011.6" class="grid"/>
+<line x1="318.0" y1="935.3" x2="518.0" y2="935.3" class="grid"/>
+<line x1="318.0" y1="1042.0" x2="518.0" y2="1042.0" class="axis"/>
+<line x1="318.0" y1="914.0" x2="318.0" y2="1042.0" class="axis"/>
+<rect x="445.5" y="1030.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>E03-L1-C3|multi_crop (evaluation): 175 Mb/s, 5 ms; winner edge, margin 35 ms over cloud</title></rect>
+<polygon points="500.2,1029.6 505.2,1038.6 495.2,1038.6" class="o-split hollow" stroke-width="2"><title>E04-L1-C3|multi_crop (evaluation): 750 Mb/s, 5 ms; winner int8, margin 11 ms over edge</title></polygon>
+<rect x="360.0" y="984.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T02-L1-C3|multi_crop (training): 15 Mb/s, 20 ms; winner edge, margin 185 ms over cloud</title></rect>
+<rect x="398.3" y="984.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T04-L1-C3|multi_crop (training): 45 Mb/s, 20 ms; winner edge, margin 147 ms over cloud</title></rect>
+<rect x="440.2" y="984.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T06-L1-C3|multi_crop (training): 150 Mb/s, 20 ms; winner edge, margin 108 ms over cloud</title></rect>
+<rect x="450.2" y="1030.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T09-L1-C3|multi_crop (training): 200 Mb/s, 5 ms; winner edge, margin 66 ms over cloud</title></rect>
+<rect x="482.1" y="1030.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>T10-L1-C3|multi_crop (training): 500 Mb/s, 5 ms; winner edge, margin 1 ms over int8</title></rect>
+<rect x="506.2" y="1030.6" width="8" height="8" rx="1.5" class="o-edge" stroke-width="0"><title>T11-L1-C3|multi_crop (training): 1000 Mb/s, 5 ms; winner edge, margin 24 ms over int8</title></rect>
+<rect x="432.4" y="1030.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>V03-L1-C3|multi_crop (validation): 120 Mb/s, 5 ms; winner edge, margin 39 ms over cloud</title></rect>
+<rect x="474.3" y="1030.6" width="8" height="8" rx="1.5" class="o-edge hollow" stroke-width="2"><title>V04-L1-C3|multi_crop (validation): 400 Mb/s, 5 ms; winner edge, margin 14 ms over int8</title></rect>
+<rect x="544" y="914" width="200" height="128" class="surface"/>
+<line x1="544.0" y1="1042.0" x2="744.0" y2="1042.0" class="axis"/>
+<text x="644.0" y="982.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<rect x="770" y="914" width="200" height="128" class="surface"/>
+<line x1="770.0" y1="1042.0" x2="970.0" y2="1042.0" class="axis"/>
+<text x="870.0" y="982.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<text x="36.0" y="1144.0" class="ink" font-size="13" text-anchor="middle" font-weight="600">L1/Q</text>
+<rect x="92" y="1076" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="92.0" y="1200.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1197.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1194.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1191.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1188.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1184.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1181.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1178.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1175.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1172.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1168.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1165.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1162.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1159.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1156.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1152.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1149.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1146.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1143.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1140.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1136.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1133.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1130.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1127.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1124.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1120.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1117.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1114.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1111.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1108.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1104.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1101.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1098.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1095.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1092.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1088.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1085.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1082.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1079.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="92.0" y="1076.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="123.9" y1="1076.0" x2="123.9" y2="1204.0" class="grid"/>
+<line x1="204.1" y1="1076.0" x2="204.1" y2="1204.0" class="grid"/>
+<line x1="284.2" y1="1076.0" x2="284.2" y2="1204.0" class="grid"/>
+<line x1="92.0" y1="1173.6" x2="292.0" y2="1173.6" class="grid"/>
+<line x1="92.0" y1="1097.3" x2="292.0" y2="1097.3" class="grid"/>
+<line x1="92.0" y1="1204.0" x2="292.0" y2="1204.0" class="axis"/>
+<line x1="92.0" y1="1076.0" x2="92.0" y2="1204.0" class="axis"/>
+<text x="123.9" y="1218.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">10</text>
+<text x="204.1" y="1218.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">100</text>
+<text x="284.2" y="1218.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">1000</text>
+<text x="192.0" y="1231.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">rate (Mb/s)</text>
+<text x="88.0" y="1176.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">10</text>
+<text x="88.0" y="1100.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">100</text>
+<text x="70.0" y="1140.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal" transform="rotate(-90 70.0 1140.0)">RTT (ms)</text>
+<circle cx="223.5" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L1-Q|two_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 175 ms over int8</title></circle>
+<circle cx="274.2" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L1-Q|two_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 266 ms over int8</title></circle>
+<circle cx="138.0" cy="1150.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L1-Q|two_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 615 ms over edge</title></circle>
+<circle cx="176.3" cy="1150.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L1-Q|two_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 435 ms over int8</title></circle>
+<circle cx="218.2" cy="1150.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L1-Q|two_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 241 ms over int8</title></circle>
+<circle cx="228.2" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L1-Q|two_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 255 ms over int8</title></circle>
+<circle cx="260.1" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L1-Q|two_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 276 ms over bf16+zstd</title></circle>
+<circle cx="284.2" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L1-Q|two_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 242 ms over bf16+zstd</title></circle>
+<circle cx="210.4" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L1-Q|two_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 237 ms over bf16+zstd</title></circle>
+<circle cx="252.3" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L1-Q|two_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 278 ms over bf16+zstd</title></circle>
+<rect x="318" y="1076" width="200" height="128" class="surface"/>
+<g class="region">
+<rect x="318.0" y="1200.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1197.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1194.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1191.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1188.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1184.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1181.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1178.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1175.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1172.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1168.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1165.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1162.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1159.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1156.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1152.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1149.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1146.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1143.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1140.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1136.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1133.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1130.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1127.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1124.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1120.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1117.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1114.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1111.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1108.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1104.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1101.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1098.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1095.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1092.0" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1088.8" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1085.6" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1082.4" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1079.2" width="200.0" height="3.4" class="t-cloud"/>
+<rect x="318.0" y="1076.0" width="200.0" height="3.4" class="t-cloud"/>
+</g>
+<line x1="349.9" y1="1076.0" x2="349.9" y2="1204.0" class="grid"/>
+<line x1="430.1" y1="1076.0" x2="430.1" y2="1204.0" class="grid"/>
+<line x1="510.2" y1="1076.0" x2="510.2" y2="1204.0" class="grid"/>
+<line x1="318.0" y1="1173.6" x2="518.0" y2="1173.6" class="grid"/>
+<line x1="318.0" y1="1097.3" x2="518.0" y2="1097.3" class="grid"/>
+<line x1="318.0" y1="1204.0" x2="518.0" y2="1204.0" class="axis"/>
+<line x1="318.0" y1="1076.0" x2="318.0" y2="1204.0" class="axis"/>
+<text x="349.9" y="1218.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">10</text>
+<text x="430.1" y="1218.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">100</text>
+<text x="510.2" y="1218.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">1000</text>
+<text x="418.0" y="1231.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">rate (Mb/s)</text>
+<circle cx="449.5" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>E03-L1-Q|multi_crop (evaluation): 175 Mb/s, 5 ms; winner cloud, margin 416 ms over int8</title></circle>
+<circle cx="500.2" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>E04-L1-Q|multi_crop (evaluation): 750 Mb/s, 5 ms; winner cloud, margin 484 ms over int8</title></circle>
+<circle cx="364.0" cy="1150.6" r="4" class="o-cloud" stroke-width="0"><title>T02-L1-Q|multi_crop (training): 15 Mb/s, 20 ms; winner cloud, margin 836 ms over edge</title></circle>
+<circle cx="402.3" cy="1150.6" r="4" class="o-cloud" stroke-width="0"><title>T04-L1-Q|multi_crop (training): 45 Mb/s, 20 ms; winner cloud, margin 636 ms over int8</title></circle>
+<circle cx="444.2" cy="1150.6" r="4" class="o-cloud" stroke-width="0"><title>T06-L1-Q|multi_crop (training): 150 Mb/s, 20 ms; winner cloud, margin 464 ms over int8</title></circle>
+<circle cx="454.2" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>T09-L1-Q|multi_crop (training): 200 Mb/s, 5 ms; winner cloud, margin 447 ms over int8</title></circle>
+<circle cx="486.1" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>T10-L1-Q|multi_crop (training): 500 Mb/s, 5 ms; winner cloud, margin 498 ms over bf16</title></circle>
+<circle cx="510.2" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>T11-L1-Q|multi_crop (training): 1000 Mb/s, 5 ms; winner cloud, margin 450 ms over int8</title></circle>
+<circle cx="436.4" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>V03-L1-Q|multi_crop (validation): 120 Mb/s, 5 ms; winner cloud, margin 473 ms over int8</title></circle>
+<circle cx="478.3" cy="1196.6" r="4" class="o-cloud" stroke-width="0"><title>V04-L1-Q|multi_crop (validation): 400 Mb/s, 5 ms; winner cloud, margin 462 ms over bf16</title></circle>
+<rect x="544" y="1076" width="200" height="128" class="surface"/>
+<line x1="544.0" y1="1204.0" x2="744.0" y2="1204.0" class="axis"/>
+<text x="644.0" y="1144.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+<rect x="770" y="1076" width="200" height="128" class="surface"/>
+<line x1="770.0" y1="1204.0" x2="970.0" y2="1204.0" class="axis"/>
+<text x="870.0" y="1144.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal">not measured</text>
+</svg>

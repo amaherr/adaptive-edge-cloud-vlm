@@ -1,0 +1,15 @@
+load_state,policy,request_cells,mean_regret_ms
+L0/C0,selector,140,0.0
+L0/C0,always_cloud,140,0.0
+L1/C0,selector,120,0.0
+L1/C0,always_cloud,120,0.0
+L0/C2,selector,140,3.1072740964285703
+L0/C2,always_cloud,140,62.78499969999999
+L1/C2,selector,120,2.4971917666666665
+L1/C2,always_cloud,120,3.6288822124999998
+L0/C3,selector,60,0.0
+L0/C3,always_cloud,60,436.13485106666667
+L1/C3,selector,40,25.549727412500012
+L1/C3,always_cloud,40,174.88250125
+L1/Q,selector,40,0.0
+L1/Q,always_cloud,40,0.0

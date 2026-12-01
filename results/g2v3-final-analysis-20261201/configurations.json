@@ -1,0 +1,653 @@
+{
+ "cloud/raw_image": {
+  "attempts": 9040,
+  "by_task_and_cloud_load": {
+   "long|C0": {
+    "server_ms": {
+     "mean": 703.04881045,
+     "median": 703.7659325,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 150832.32916666666,
+     "median": 154460.0,
+     "n": 240
+    }
+   },
+   "long|C2": {
+    "server_ms": {
+     "mean": 1767.9497017083334,
+     "median": 1780.028067,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 150837.86666666667,
+     "median": 154466.0,
+     "n": 240
+    }
+   },
+   "long|C3": {
+    "server_ms": {
+     "mean": 2810.4503674375,
+     "median": 2843.462351,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 150841.05833333332,
+     "median": 154474.0,
+     "n": 240
+    }
+   },
+   "short|C0": {
+    "server_ms": {
+     "mean": 212.0039051615625,
+     "median": 231.33507099999997,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 143185.8490625,
+     "median": 135786.5,
+     "n": 3200
+    }
+   },
+   "short|C2": {
+    "server_ms": {
+     "mean": 784.8331312284375,
+     "median": 829.4399215000001,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 143187.9603125,
+     "median": 135798.5,
+     "n": 3200
+    }
+   },
+   "short|C3": {
+    "server_ms": {
+     "mean": 1365.984728128125,
+     "median": 1437.740276,
+     "n": 1280
+    },
+    "wire_bytes": {
+     "mean": 142695.93828125,
+     "median": 135802.0,
+     "n": 1280
+    }
+   },
+   "short|Q": {
+    "server_ms": {
+     "mean": 366.427145671875,
+     "median": 393.1074115,
+     "n": 640
+    },
+    "wire_bytes": {
+     "mean": 142687.6734375,
+     "median": 135800.5,
+     "n": 640
+    }
+   }
+  },
+  "by_task_and_crop_class": {
+   "long|multi_crop": {
+    "server_ms": {
+     "mean": 1866.6218544305555,
+     "median": 1864.2539225,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 172978.125,
+     "median": 178287.5,
+     "n": 360
+    }
+   },
+   "long|two_crop": {
+    "server_ms": {
+     "mean": 1654.3440653,
+     "median": 1651.338897,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 128696.04444444444,
+     "median": 122367.0,
+     "n": 360
+    }
+   },
+   "short|multi_crop": {
+    "server_ms": {
+     "mean": 716.2935643454327,
+     "median": 863.0630329999999,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 168544.371875,
+     "median": 170155.0,
+     "n": 4160
+    }
+   },
+   "short|two_crop": {
+    "server_ms": {
+     "mean": 527.1805562512019,
+     "median": 659.6440645,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 117601.56610576923,
+     "median": 113595.0,
+     "n": 4160
+    }
+   }
+  }
+ },
+ "distributed/projected/bf16_zstd": {
+  "attempts": 9040,
+  "by_task_and_cloud_load": {
+   "long|C0": {
+    "server_ms": {
+     "mean": 592.9793923458333,
+     "median": 592.2136165,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 2127459.2625,
+     "median": 2127599.5,
+     "n": 240
+    }
+   },
+   "long|C2": {
+    "server_ms": {
+     "mean": 1395.5904559416667,
+     "median": 1385.9369000000002,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 2127464.325,
+     "median": 2127602.5,
+     "n": 240
+    }
+   },
+   "long|C3": {
+    "server_ms": {
+     "mean": 2170.8425044333335,
+     "median": 2158.0205065,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 2127468.75,
+     "median": 2127609.5,
+     "n": 240
+    }
+   },
+   "short|C0": {
+    "server_ms": {
+     "mean": 102.9889877190625,
+     "median": 96.0818625,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 2127291.608125,
+     "median": 2127104.0,
+     "n": 3200
+    }
+   },
+   "short|C2": {
+    "server_ms": {
+     "mean": 415.075146731875,
+     "median": 403.558309,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 2127295.384375,
+     "median": 2127107.0,
+     "n": 3200
+    }
+   },
+   "short|C3": {
+    "server_ms": {
+     "mean": 726.807239515625,
+     "median": 709.0139055,
+     "n": 1280
+    },
+    "wire_bytes": {
+     "mean": 2127308.83046875,
+     "median": 2127112.5,
+     "n": 1280
+    }
+   },
+   "short|Q": {
+    "server_ms": {
+     "mean": 199.698265046875,
+     "median": 192.2662225,
+     "n": 640
+    },
+    "wire_bytes": {
+     "mean": 2127301.50625,
+     "median": 2127103.5,
+     "n": 640
+    }
+   }
+  },
+  "by_task_and_crop_class": {
+   "long|multi_crop": {
+    "server_ms": {
+     "mean": 1386.8562846777777,
+     "median": 1385.792146,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 2125374.591666667,
+     "median": 2125375.5,
+     "n": 360
+    }
+   },
+   "long|two_crop": {
+    "server_ms": {
+     "mean": 1386.0852838027777,
+     "median": 1386.237793,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 2129553.6333333333,
+     "median": 2129603.5,
+     "n": 360
+    }
+   },
+   "short|multi_crop": {
+    "server_ms": {
+     "mean": 321.97630043774035,
+     "median": 396.2345775,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 2125173.3247596156,
+     "median": 2125229.0,
+     "n": 4160
+    }
+   },
+   "short|two_crop": {
+    "server_ms": {
+     "mean": 330.8903789980769,
+     "median": 396.5943675,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 2129419.6182692307,
+     "median": 2129689.0,
+     "n": 4160
+    }
+   }
+  }
+ },
+ "distributed/projected/int8": {
+  "attempts": 9040,
+  "by_task_and_cloud_load": {
+   "long|C0": {
+    "server_ms": {
+     "mean": 589.5855148166667,
+     "median": 589.5768390000001,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 1497852.0458333334,
+     "median": 1497851.0,
+     "n": 240
+    }
+   },
+   "long|C2": {
+    "server_ms": {
+     "mean": 1392.3013863541667,
+     "median": 1382.108431,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 1497857.2875,
+     "median": 1497858.0,
+     "n": 240
+    }
+   },
+   "long|C3": {
+    "server_ms": {
+     "mean": 2166.2883628,
+     "median": 2153.3306825,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 1497861.7208333334,
+     "median": 1497861.0,
+     "n": 240
+    }
+   },
+   "short|C0": {
+    "server_ms": {
+     "mean": 99.60882901312499,
+     "median": 92.689603,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 1497529.650625,
+     "median": 1497528.0,
+     "n": 3200
+    }
+   },
+   "short|C2": {
+    "server_ms": {
+     "mean": 411.4072265553125,
+     "median": 399.8170365,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 1497533.383125,
+     "median": 1497531.0,
+     "n": 3200
+    }
+   },
+   "short|C3": {
+    "server_ms": {
+     "mean": 721.4459773867187,
+     "median": 703.9141465,
+     "n": 1280
+    },
+    "wire_bytes": {
+     "mean": 1497538.82734375,
+     "median": 1497537.0,
+     "n": 1280
+    }
+   },
+   "short|Q": {
+    "server_ms": {
+     "mean": 199.18194321875,
+     "median": 189.3803025,
+     "n": 640
+    },
+    "wire_bytes": {
+     "mean": 1497531.6703125,
+     "median": 1497529.0,
+     "n": 640
+    }
+   }
+  },
+  "by_task_and_crop_class": {
+   "long|multi_crop": {
+    "server_ms": {
+     "mean": 1383.0975569055554,
+     "median": 1382.4114224999998,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 1497850.927777778,
+     "median": 1497852.0,
+     "n": 360
+    }
+   },
+   "long|two_crop": {
+    "server_ms": {
+     "mean": 1382.3526190750001,
+     "median": 1381.8235260000001,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 1497863.1083333334,
+     "median": 1497865.0,
+     "n": 360
+    }
+   },
+   "short|multi_crop": {
+    "server_ms": {
+     "mean": 317.9121921466346,
+     "median": 392.65711150000004,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 1497528.9555288462,
+     "median": 1497528.0,
+     "n": 4160
+    }
+   },
+   "short|two_crop": {
+    "server_ms": {
+     "mean": 327.8038349048077,
+     "median": 393.062446,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 1497536.351201923,
+     "median": 1497534.0,
+     "n": 4160
+    }
+   }
+  }
+ },
+ "distributed/projected/synchronous": {
+  "attempts": 9040,
+  "by_task_and_cloud_load": {
+   "long|C0": {
+    "server_ms": {
+     "mean": 588.720241125,
+     "median": 589.3671595000001,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 2989330.4625,
+     "median": 2989331.5,
+     "n": 240
+    }
+   },
+   "long|C2": {
+    "server_ms": {
+     "mean": 1391.2228484625,
+     "median": 1381.4240559999998,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 2989335.6041666665,
+     "median": 2989336.5,
+     "n": 240
+    }
+   },
+   "long|C3": {
+    "server_ms": {
+     "mean": 2165.2458381,
+     "median": 2151.7871115,
+     "n": 240
+    },
+    "wire_bytes": {
+     "mean": 2989340.2333333334,
+     "median": 2989341.0,
+     "n": 240
+    }
+   },
+   "short|C0": {
+    "server_ms": {
+     "mean": 98.46451293718751,
+     "median": 91.507769,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 2989006.1428125,
+     "median": 2989004.0,
+     "n": 3200
+    }
+   },
+   "short|C2": {
+    "server_ms": {
+     "mean": 410.277283655625,
+     "median": 398.62681799999996,
+     "n": 3200
+    },
+    "wire_bytes": {
+     "mean": 2989009.870625,
+     "median": 2989008.0,
+     "n": 3200
+    }
+   },
+   "short|C3": {
+    "server_ms": {
+     "mean": 720.2726826507812,
+     "median": 702.9701955,
+     "n": 1280
+    },
+    "wire_bytes": {
+     "mean": 2989015.32265625,
+     "median": 2989013.0,
+     "n": 1280
+    }
+   },
+   "short|Q": {
+    "server_ms": {
+     "mean": 192.1100779734375,
+     "median": 183.5622525,
+     "n": 640
+    },
+    "wire_bytes": {
+     "mean": 2989008.06875,
+     "median": 2989005.0,
+     "n": 640
+    }
+   }
+  },
+  "by_task_and_crop_class": {
+   "long|multi_crop": {
+    "server_ms": {
+     "mean": 1382.16465285,
+     "median": 1381.180876,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 2989333.0166666666,
+     "median": 2989331.0,
+     "n": 360
+    }
+   },
+   "long|two_crop": {
+    "server_ms": {
+     "mean": 1381.294632275,
+     "median": 1381.4944919999998,
+     "n": 360
+    },
+    "wire_bytes": {
+     "mean": 2989337.85,
+     "median": 2989341.5,
+     "n": 360
+    }
+   },
+   "short|multi_crop": {
+    "server_ms": {
+     "mean": 316.27740127548077,
+     "median": 391.492726,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 2989005.477403846,
+     "median": 2989004.0,
+     "n": 4160
+    }
+   },
+   "short|two_crop": {
+    "server_ms": {
+     "mean": 326.24020276129806,
+     "median": 392.0337905,
+     "n": 4160
+    },
+    "wire_bytes": {
+     "mean": 2989012.7966346154,
+     "median": 2989010.0,
+     "n": 4160
+    }
+   }
+  }
+ },
+ "edge/full": {
+  "attempts": 9040,
+  "by_task_and_cloud_load": {
+   "long|C0": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 240
+    }
+   },
+   "long|C2": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 240
+    }
+   },
+   "long|C3": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 240
+    }
+   },
+   "short|C0": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 3200
+    }
+   },
+   "short|C2": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 3200
+    }
+   },
+   "short|C3": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 1280
+    }
+   },
+   "short|Q": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 640
+    }
+   }
+  },
+  "by_task_and_crop_class": {
+   "long|multi_crop": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 360
+    }
+   },
+   "long|two_crop": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 360
+    }
+   },
+   "short|multi_crop": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 4160
+    }
+   },
+   "short|two_crop": {
+    "server_ms": null,
+    "wire_bytes": {
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 4160
+    }
+   }
+  }
+ }
+}

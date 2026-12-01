@@ -2,7 +2,7 @@
 
 Start with the [project README](../README.md) for the overview. This folder documents the system and the experimental approach: the protocols, the specifications, the design of each component, the usage guide and the runbook.
 
-This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign, under the [G2 v3 protocol](protocols/g2-v3-protocol.md). The G2 v2+ campaign on AWS and the G3, G4 and G5 evaluations built on it are its **pilot study**. Their sealed records stay on `main` at commit `58d9674` and are cited from there.
+**G2 v3** is the main campaign, run under the [G2 v3 protocol](protocols/g2-v3-protocol.md) and complete: the campaign, G3, G4, G5 and the final analysis. The G2 v2+ campaign on AWS and the G3, G4 and G5 evaluations built on it are its **pilot study**. Their sealed records are cited at commit `58d9674` and its tags.
 
 ## G2 v3 gates
 
@@ -17,9 +17,14 @@ This branch, `feature/g2v3-main-campaign`, prepares **G2 v3**, the main campaign
 | C1: loads live, fast rates verified, prompt rules executed, manifest frozen | 6 | **Code and data part passed**: C3 workers and the tenant load pass their liveness tests; the rules selected P1 (80.75%) and E1; the 80-request manifest is frozen and the pilot manifest removed (amendment A4, [record](../results/g2v3-requests-20261125/README.md)). Live checks on the AWS pair (C3 band, rates to 1 Gb/s) run in the phase 8 preflight |
 | R1: mixed loopback rehearsal with every configuration, codec and load generator, 0 correctness mismatches | 7 | **Passed**: 10/10 sub-blocks valid, 0 mismatches; supervisor, tenant and C3-worker faults recovered; protocol faults tested (amendment A5, [record](../results/g2v3-rehearsal-20261125/README.md)) |
 | WR: edge, cloud and split each win a pilot cell outright | 8 | **Passed** on the first round: split 6 cells (lossless and int8, long task at L0/C3), edge 7, cloud 26; C3 = two workers (5.43×), Q = one tenant (52.8%); grid frozen and tagged `g2v3-freeze` (amendment A8, [record](../results/g2v3-pilot-20261126/README.md)) |
-| G2v3, G5r3 | 9–10 | Not started |
+| **G2v3**: every sub-block passes the validity, rate, C3 and tenant gates | 9 | **Passed**: 316 of 316 sub-blocks valid, 45,200 attempts; tag `g2v3-campaign` ([record](../results/g2v3-campaign-20261127/README.md)) |
+| **G3**: r3 validated once on the validation cells | 10 | **Passed**: `r3_component` selected, P90 APE 3.8–11.7%, top-1 96.2%; pooling check failed, so G2 v3 data only; tag `g2v3-g3-passed` ([record](../results/g2v3-r3-20261127/README.md)) |
+| **G4** (SC4): median relative regret ≤ 5% in every load state, evaluation cells | 10 | **Passed**: 0.0% in all seven load states; SC1 and SC2 pass, SC3 fails on WE (58.75%); tag `g2v3-g4-passed` ([record](../results/g2v3-g4-20261127/README.md)) |
+| **G5r3** (SC4 + SC5): live traces through all three win regions | 10 | **Passed**: 176 ms faster than always-cloud (CI 161–194), 2.65% median regret, cloud 404 / edge 330 / split 316; amendments A9 and A10; tag `g2v3-g5-passed` ([record](../results/g2v3-g5-20261128/README.md)) |
+| r3-final, the deployment model | 10 | Fitted on all 22,600 request-cells; tag `g2v3-r3-final` ([record](../results/g2v3-r3-final-20261128/README.md)) |
+| Final analysis: SC1–SC7, quality, predictions, crossover maps, figures | 11 | SC1, SC2, SC4–SC7 pass; SC3 fails on one scenario ([record](../results/g2v3-final-analysis-20261201/README.md), [deviations register](protocols/g2-v3-deviations.md)) |
 
-## Pilot results (G2 v2+, on `main` at `58d9674`)
+## Pilot results (G2 v2+, at commit `58d9674`)
 
 | Gate | Result | Record |
 | --- | --- | --- |
@@ -33,16 +38,19 @@ The pilot's [final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/
 ## Start here
 
 - [Usage guide](usage.md): installation, every execution path, the CLI reference and running on two machines.
-- [Reproducing the results](reproducibility.md): where the pilot's analysis commands live, and where G2 v3's will.
+- [Reproducing the results](reproducibility.md): the commands for every G2 v3 record, and where the pilot's live.
 
 ## Protocols and specifications
 
-- [G2 v3 protocol](protocols/g2-v3-protocol.md): the main campaign's research question, factors, win scenarios, predictions, success criteria, analysis plan, gates, budget and repository check.
+- [G2 v3 protocol](protocols/g2-v3-protocol.md): the main campaign's research question, factors, win scenarios, predictions, success criteria, analysis plan, gates, budget and repository check, with amendments A1–A8 inside it.
+- G2 v3 amendments in their own files, so the pinned protocol keeps its hash: [A9](protocols/g2-v3-amendment-a9.md) (G5 on r3: traces, sensing, pilot, gate) and [A10](protocols/g2-v3-amendment-a10.md) (the edge-probe threshold).
+- [G2 v3 deviations register](protocols/g2-v3-deviations.md): every change after freezing, every failed criterion, and the limitations.
 - [G2 v2 protocol](protocols/g2-v2-protocol.md): the pilot's design (prompt and long-task rules, dataset, splits, network grid, loads, validity gates), with amendments A1, A2a and A2b inside it. On this branch, passages about an earlier testbed were removed; the tags record the version the pilot ran under.
 - Pilot amendments, in order: [A3](protocols/g2-v2-amendment-a3.md) (exposure of the validation and evaluation cells), [A4](protocols/g2-v2-amendment-a4.md) (G5: live adaptive policy, traces, gate), [A4a](protocols/g2-v2-amendment-a4a.md) (edge-probe shape), [A4b](protocols/g2-v2-amendment-a4b.md) (background cloud sensing).
 - [Predictor V2 r2 specification](predictor-v2/r2-specification.md): the G3 models, fitting, coverage and gate, written before fitting.
 - [Predictor r3 specification](predictor-v2/r3-specification.md): the G2 v3 predictor (crop count, codec bytes and time, warm network, C3 and tenant load), the pilot-pooling check and the G5 sensing rules, frozen at gate S1 before any G2 v3 data.
-- [G4 specification](predictor-v2/g4-specification.md): the selector evaluation, written before the evaluation cells were opened.
+- [G4 specification on r3](predictor-v2/g4-r3-specification.md): G2 v3's selector evaluation and scenario criteria, frozen before the evaluation cells were opened.
+- [G4 specification](predictor-v2/g4-specification.md): the pilot's selector evaluation (r2).
 
 ## Design
 
@@ -60,7 +68,7 @@ The pilot's [final analysis](https://github.com/amaherr/adaptive-edge-cloud-vlm/
 
 ## Results
 
-Each G2 v3 record is a folder under [`results/`](../results/) with its own README and checksums. The pilot's records are on `main` at commit `58d9674`.
+Each G2 v3 record is a folder under [`results/`](../results/) with its own README and checksums. The pilot's records are at commit `58d9674`.
 
 | Folder | Content |
 | --- | --- |
@@ -72,6 +80,12 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | [g2v3-rehearsal-20261125](../results/g2v3-rehearsal-20261125/README.md) | Phase 7: loopback integration rehearsal with injected faults (gate R1) |
 | [g2v3-phase8-setup-20261125](../results/g2v3-phase8-setup-20261125/README.md) | Phase 8, sessions 1 and 2: the rebuilt AWS testbed, references, int8 confirmation, warm-transfer and codec checks |
 | [g2v3-pilot-20261126](../results/g2v3-pilot-20261126/README.md) | Phase 8, session 3: C3 and Q calibration, the 4,000-attempt pilot and gate WR |
+| [g2v3-campaign-20261127](../results/g2v3-campaign-20261127/README.md) | Phase 9: the main campaign (gate G2v3), interruptions, invalid attempts, data mirror |
+| [g2v3-r3-20261127](../results/g2v3-r3-20261127/README.md) | Phase 10: r3 partitions, pooling check, fit, training review, sealed predictions and the single validation pass (G3) |
+| [g2v3-g4-20261127](../results/g2v3-g4-20261127/README.md) | Phase 10: the frozen selector on the evaluation cells (G4) and scenario criteria SC1–SC3 |
+| [g2v3-g5-20261128](../results/g2v3-g5-20261128/README.md) | Phase 10: the live r3 policy on traces (G5r3), pilot, calibration and references |
+| [g2v3-r3-final-20261128](../results/g2v3-r3-final-20261128/README.md) | Phase 10: r3-final, the deployment model |
+| [g2v3-final-analysis-20261201](../results/g2v3-final-analysis-20261201/README.md) | Phase 11: SC1–SC7, quality, cell tables, costs, N predictions, scenarios and the thesis figures |
 
 ## Removed documents
 

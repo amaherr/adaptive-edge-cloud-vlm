@@ -1,0 +1,15 @@
+{
+ "short": {
+  "request_ids": 80,
+  "one_answer_per_configuration_everywhere": 80,
+  "lossless_configurations_identical": 80,
+  "int8_equals_lossless": 80
+ },
+ "long": {
+  "request_ids": 40,
+  "one_answer_per_configuration_everywhere": 40,
+  "lossless_configurations_identical": 40,
+  "int8_equals_lossless": 28
+ },
+ "scope": "every successful measured attempt of the G2 v3 main campaign (all cells, both repetitions)"
+}

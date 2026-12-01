@@ -207,3 +207,15 @@ Never delete lock files, `shaping_active.json`, journals or `invalid/` to force 
 2. **Derive and analyse:** the commands per table are in [Reproducing the results](../reproducibility.md).
 3. **Commit the record** under `results/<campaign>-<date>/` with `SHA256SUMS`, and tag the campaign commit.
 4. **Tear down:** plan `-destroy` in `cloud-v1`, review, apply. The retained stack, the host image and the state bucket carry `prevent_destroy`: to remove them, verify the local mirror and an off-machine backup first, empty the versioned buckets and ECR, lift the protection locally (never in a commit), and destroy through reviewed plans.
+
+## 10. Lessons from G2 v3
+
+Problems met in phases 8–10, each of which cost time once:
+
+- **Don't build an image while references run on the same host.** The edge bootstrap prunes every unused image (`docker image prune -af`) before it builds. That deleted the image the reference steps were using, and the following build ran out of disk without its layer cache. Build first, then run references, or build on a host that runs nothing else.
+- **The hosts aren't logged in to ECR between bootstraps.** `docker run <repository>@sha256:…` works only while that image is local. After a prune, re-run the bootstrap (which logs in and pulls) rather than expecting a pull.
+- **Keep 5 GB free on the cloud root.** The 30 GB root holds about two images. Remove the previous campaign image after switching, or preflight stops with "insufficient free disk space on cloud".
+- **Run analysis containers as root, read-only.** The supervisor writes sub-block plans readable only by root (mode 600), so an analysis run as uid 10001 cannot read them.
+- **The AWS login lasts about 12 hours.** A session driver that outlives it cannot stop the run before the 14 h watchdog, and the watchdog then stops both hosts mid-sub-block. Renew the login before a long session, or plan the restart inside the login's lifetime.
+- **Don't copy files through SSM output.** SSM truncates long output, and printing adds a trailing newline that changes the file's hash. Move files through S3 instead.
+- **Keep a failed campaign container's log.** Start the supervisor without `--rm` and save `docker logs` before each restart; the first unexplained failure of the main campaign was lost because its container removed itself.

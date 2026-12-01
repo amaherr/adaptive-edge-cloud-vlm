@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 608" width="830" height="608" role="img">
+<title>G5 traces: adaptive, always-cloud and oracle latency</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="830" height="608"/>
+<text x="16.0" y="24.0" class="ink" font-size="16" text-anchor="start" font-weight="600">G5: live adaptive policy along each trace (mean over 3 repetitions)</text>
+<line x1="16" y1="50" x2="38" y2="50" class="s-split" stroke-width="2"/>
+<text x="44.0" y="54.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">adaptive</text>
+<line x1="113.6" y1="50" x2="135.6" y2="50" class="s-cloud" stroke-width="2"/>
+<text x="141.6" y="54.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">always-cloud</text>
+<line x1="240.0" y1="50" x2="262.0" y2="50" class="s-ink" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="268.0" y="54.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">oracle</text>
+<text x="70.0" y="88.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Cloud-load steps (E03, short)</text>
+<line x1="70.0" y1="270.0" x2="400.0" y2="270.0" class="grid"/>
+<text x="64.0" y="274.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="215.3" x2="400.0" y2="215.3" class="grid"/>
+<text x="64.0" y="219.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">500</text>
+<line x1="70.0" y1="160.5" x2="400.0" y2="160.5" class="grid"/>
+<text x="64.0" y="164.5" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,000</text>
+<line x1="70.0" y1="105.8" x2="400.0" y2="105.8" class="grid"/>
+<text x="64.0" y="109.8" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,500</text>
+<line x1="70.0" y1="270.0" x2="400.0" y2="270.0" class="axis"/>
+<text x="97.5" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E03 L0</text>
+<text x="166.2" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E03 L0 C2</text>
+<text x="235.0" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E03 L0 C3</text>
+<text x="303.8" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E03 L0 C2</text>
+<text x="372.5" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E03 L0</text>
+<path d="M97.5,242.3 L166.2,183.4 L235.0,174.5 L303.8,183.4 L372.5,242.5" fill="none" class="s-split" stroke-width="2"/>
+<circle cx="97.5" cy="242.3" r="4" class="o-split ring" stroke-width="2"><title>cloud segment 0 (E03-L0): adaptive 253 ms</title></circle>
+<circle cx="166.2" cy="183.4" r="4" class="o-split ring" stroke-width="2"><title>cloud segment 1 (E03-L0-C2): adaptive 791 ms</title></circle>
+<circle cx="235.0" cy="174.5" r="4" class="o-split ring" stroke-width="2"><title>cloud segment 2 (E03-L0-C3): adaptive 873 ms</title></circle>
+<circle cx="303.8" cy="183.4" r="4" class="o-split ring" stroke-width="2"><title>cloud segment 3 (E03-L0-C2): adaptive 791 ms</title></circle>
+<circle cx="372.5" cy="242.5" r="4" class="o-split ring" stroke-width="2"><title>cloud segment 4 (E03-L0): adaptive 251 ms</title></circle>
+<path d="M97.5,244.9 L166.2,182.4 L235.0,118.2 L303.8,182.1 L372.5,244.7" fill="none" class="s-cloud" stroke-width="2"/>
+<circle cx="97.5" cy="244.9" r="4" class="o-cloud ring" stroke-width="2"><title>cloud segment 0 (E03-L0): always-cloud 230 ms</title></circle>
+<circle cx="166.2" cy="182.4" r="4" class="o-cloud ring" stroke-width="2"><title>cloud segment 1 (E03-L0-C2): always-cloud 800 ms</title></circle>
+<circle cx="235.0" cy="118.2" r="4" class="o-cloud ring" stroke-width="2"><title>cloud segment 2 (E03-L0-C3): always-cloud 1386 ms</title></circle>
+<circle cx="303.8" cy="182.1" r="4" class="o-cloud ring" stroke-width="2"><title>cloud segment 3 (E03-L0-C2): always-cloud 802 ms</title></circle>
+<circle cx="372.5" cy="244.7" r="4" class="o-cloud ring" stroke-width="2"><title>cloud segment 4 (E03-L0): always-cloud 231 ms</title></circle>
+<path d="M97.5,244.9 L166.2,186.5 L235.0,176.7 L303.8,186.3 L372.5,244.7" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="97.5" cy="244.9" r="4" class="o-ink ring" stroke-width="2"><title>cloud segment 0 (E03-L0): oracle 230 ms</title></circle>
+<circle cx="166.2" cy="186.5" r="4" class="o-ink ring" stroke-width="2"><title>cloud segment 1 (E03-L0-C2): oracle 763 ms</title></circle>
+<circle cx="235.0" cy="176.7" r="4" class="o-ink ring" stroke-width="2"><title>cloud segment 2 (E03-L0-C3): oracle 852 ms</title></circle>
+<circle cx="303.8" cy="186.3" r="4" class="o-ink ring" stroke-width="2"><title>cloud segment 3 (E03-L0-C2): oracle 764 ms</title></circle>
+<circle cx="372.5" cy="244.7" r="4" class="o-ink ring" stroke-width="2"><title>cloud segment 4 (E03-L0): oracle 231 ms</title></circle>
+<text x="24.0" y="185.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal" transform="rotate(-90 24.0 185.0)">latency (ms)</text>
+<text x="470.0" y="88.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Task switches (E04, L0/C3)</text>
+<line x1="470.0" y1="270.0" x2="800.0" y2="270.0" class="grid"/>
+<text x="464.0" y="274.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">0</text>
+<line x1="470.0" y1="215.9" x2="800.0" y2="215.9" class="grid"/>
+<text x="464.0" y="219.9" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,000</text>
+<line x1="470.0" y1="161.7" x2="800.0" y2="161.7" class="grid"/>
+<text x="464.0" y="165.7" class="muted" font-size="10" text-anchor="end" font-weight="normal">2,000</text>
+<line x1="470.0" y1="107.6" x2="800.0" y2="107.6" class="grid"/>
+<text x="464.0" y="111.6" class="muted" font-size="10" text-anchor="end" font-weight="normal">3,000</text>
+<line x1="470.0" y1="270.0" x2="800.0" y2="270.0" class="axis"/>
+<text x="504.7" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E04 L0 C3</text>
+<text x="591.6" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E04 L0 long C3</text>
+<text x="678.4" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E04 L0 C3</text>
+<text x="765.3" y="284.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E04 L0 long C3</text>
+<path d="M504.7,222.7 L591.6,132.2 L678.4,222.7 L765.3,132.3" fill="none" class="s-split" stroke-width="2"/>
+<circle cx="504.7" cy="222.7" r="4" class="o-split ring" stroke-width="2"><title>task segment 0 (E04-L0-C3): adaptive 874 ms</title></circle>
+<circle cx="591.6" cy="132.2" r="4" class="o-split ring" stroke-width="2"><title>task segment 1 (E04-L0-long-C3): adaptive 2546 ms</title></circle>
+<circle cx="678.4" cy="222.7" r="4" class="o-split ring" stroke-width="2"><title>task segment 2 (E04-L0-C3): adaptive 873 ms</title></circle>
+<circle cx="765.3" cy="132.3" r="4" class="o-split ring" stroke-width="2"><title>task segment 3 (E04-L0-long-C3): adaptive 2543 ms</title></circle>
+<path d="M504.7,195.2 L591.6,118.2 L678.4,195.2 L765.3,118.3" fill="none" class="s-cloud" stroke-width="2"/>
+<circle cx="504.7" cy="195.2" r="4" class="o-cloud ring" stroke-width="2"><title>task segment 0 (E04-L0-C3): always-cloud 1382 ms</title></circle>
+<circle cx="591.6" cy="118.2" r="4" class="o-cloud ring" stroke-width="2"><title>task segment 1 (E04-L0-long-C3): always-cloud 2803 ms</title></circle>
+<circle cx="678.4" cy="195.2" r="4" class="o-cloud ring" stroke-width="2"><title>task segment 2 (E04-L0-C3): always-cloud 1382 ms</title></circle>
+<circle cx="765.3" cy="118.3" r="4" class="o-cloud ring" stroke-width="2"><title>task segment 3 (E04-L0-long-C3): always-cloud 2803 ms</title></circle>
+<path d="M504.7,223.8 L591.6,133.4 L678.4,223.9 L765.3,133.4" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="504.7" cy="223.8" r="4" class="o-ink ring" stroke-width="2"><title>task segment 0 (E04-L0-C3): oracle 853 ms</title></circle>
+<circle cx="591.6" cy="133.4" r="4" class="o-ink ring" stroke-width="2"><title>task segment 1 (E04-L0-long-C3): oracle 2522 ms</title></circle>
+<circle cx="678.4" cy="223.9" r="4" class="o-ink ring" stroke-width="2"><title>task segment 2 (E04-L0-C3): oracle 851 ms</title></circle>
+<circle cx="765.3" cy="133.4" r="4" class="o-ink ring" stroke-width="2"><title>task segment 3 (E04-L0-long-C3): oracle 2523 ms</title></circle>
+<text x="70.0" y="342.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Rate ramp, long at L0/C3: E01 20 to G01 1,000 Mb/s</text>
+<line x1="70.0" y1="524.0" x2="400.0" y2="524.0" class="grid"/>
+<text x="64.0" y="528.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="472.7" x2="400.0" y2="472.7" class="grid"/>
+<text x="64.0" y="476.7" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,000</text>
+<line x1="70.0" y1="421.3" x2="400.0" y2="421.3" class="grid"/>
+<text x="64.0" y="425.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">2,000</text>
+<line x1="70.0" y1="370.0" x2="400.0" y2="370.0" class="grid"/>
+<text x="64.0" y="374.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">3,000</text>
+<line x1="70.0" y1="524.0" x2="400.0" y2="524.0" class="axis"/>
+<text x="89.4" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E01</text>
+<text x="137.9" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E02</text>
+<text x="186.5" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E06</text>
+<text x="235.0" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05</text>
+<text x="283.5" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E03</text>
+<text x="332.1" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E04</text>
+<text x="380.6" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">G01</text>
+<path d="M89.4,375.6 L137.9,377.8 L186.5,380.6 L235.0,385.3 L283.5,390.7 L332.1,393.4 L380.6,393.6" fill="none" class="s-split" stroke-width="2"/>
+<circle cx="89.4" cy="375.6" r="4" class="o-split ring" stroke-width="2"><title>rate segment 0 (E01-L0-long-C3): adaptive 2891 ms</title></circle>
+<circle cx="137.9" cy="377.8" r="4" class="o-split ring" stroke-width="2"><title>rate segment 1 (E02-L0-long-C3): adaptive 2848 ms</title></circle>
+<circle cx="186.5" cy="380.6" r="4" class="o-split ring" stroke-width="2"><title>rate segment 2 (E06-L0-long-C3): adaptive 2793 ms</title></circle>
+<circle cx="235.0" cy="385.3" r="4" class="o-split ring" stroke-width="2"><title>rate segment 3 (E05-L0-long-C3): adaptive 2702 ms</title></circle>
+<circle cx="283.5" cy="390.7" r="4" class="o-split ring" stroke-width="2"><title>rate segment 4 (E03-L0-long-C3): adaptive 2597 ms</title></circle>
+<circle cx="332.1" cy="393.4" r="4" class="o-split ring" stroke-width="2"><title>rate segment 5 (E04-L0-long-C3): adaptive 2545 ms</title></circle>
+<circle cx="380.6" cy="393.6" r="4" class="o-split ring" stroke-width="2"><title>rate segment 6 (G01-L0-long-C3): adaptive 2541 ms</title></circle>
+<path d="M89.4,376.7 L137.9,377.8 L186.5,372.2 L235.0,375.0 L283.5,379.8 L332.1,380.0 L380.6,380.1" fill="none" class="s-cloud" stroke-width="2"/>
+<circle cx="89.4" cy="376.7" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 0 (E01-L0-long-C3): always-cloud 2870 ms</title></circle>
+<circle cx="137.9" cy="377.8" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 1 (E02-L0-long-C3): always-cloud 2849 ms</title></circle>
+<circle cx="186.5" cy="372.2" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 2 (E06-L0-long-C3): always-cloud 2957 ms</title></circle>
+<circle cx="235.0" cy="375.0" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 3 (E05-L0-long-C3): always-cloud 2903 ms</title></circle>
+<circle cx="283.5" cy="379.8" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 4 (E03-L0-long-C3): always-cloud 2809 ms</title></circle>
+<circle cx="332.1" cy="380.0" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 5 (E04-L0-long-C3): always-cloud 2805 ms</title></circle>
+<circle cx="380.6" cy="380.1" r="4" class="o-cloud ring" stroke-width="2"><title>rate segment 6 (G01-L0-long-C3): always-cloud 2804 ms</title></circle>
+<path d="M89.4,376.7 L137.9,378.9 L186.5,381.8 L235.0,386.3 L283.5,391.9 L332.1,394.6 L380.6,394.6" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="89.4" cy="376.7" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 0 (E01-L0-long-C3): oracle 2870 ms</title></circle>
+<circle cx="137.9" cy="378.9" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 1 (E02-L0-long-C3): oracle 2826 ms</title></circle>
+<circle cx="186.5" cy="381.8" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 2 (E06-L0-long-C3): oracle 2770 ms</title></circle>
+<circle cx="235.0" cy="386.3" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 3 (E05-L0-long-C3): oracle 2683 ms</title></circle>
+<circle cx="283.5" cy="391.9" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 4 (E03-L0-long-C3): oracle 2574 ms</title></circle>
+<circle cx="332.1" cy="394.6" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 5 (E04-L0-long-C3): oracle 2521 ms</title></circle>
+<circle cx="380.6" cy="394.6" r="4" class="o-ink ring" stroke-width="2"><title>rate segment 6 (G01-L0-long-C3): oracle 2520 ms</title></circle>
+<text x="24.0" y="439.0" class="muted" font-size="11" text-anchor="middle" font-weight="normal" transform="rotate(-90 24.0 439.0)">latency (ms)</text>
+<text x="470.0" y="342.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Edge and cloud load (E05, short)</text>
+<line x1="470.0" y1="524.0" x2="800.0" y2="524.0" class="grid"/>
+<text x="464.0" y="528.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">0</text>
+<line x1="470.0" y1="472.8" x2="800.0" y2="472.8" class="grid"/>
+<text x="464.0" y="476.8" class="muted" font-size="10" text-anchor="end" font-weight="normal">500</text>
+<line x1="470.0" y1="421.7" x2="800.0" y2="421.7" class="grid"/>
+<text x="464.0" y="425.7" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,000</text>
+<line x1="470.0" y1="370.5" x2="800.0" y2="370.5" class="grid"/>
+<text x="464.0" y="374.5" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,500</text>
+<line x1="470.0" y1="524.0" x2="800.0" y2="524.0" class="axis"/>
+<text x="492.8" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05 L0</text>
+<text x="549.7" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05 L0 C2</text>
+<text x="606.6" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05 L1 C2</text>
+<text x="663.4" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05 L1 C3</text>
+<text x="720.3" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05 L0 C3</text>
+<text x="777.2" y="538.0" class="muted" font-size="9" text-anchor="middle" font-weight="normal">E05 L1</text>
+<path d="M492.8,488.4 L549.7,437.9 L606.6,427.7 L663.4,393.6 L720.3,434.8 L777.2,487.0" fill="none" class="s-split" stroke-width="2"/>
+<circle cx="492.8" cy="488.4" r="4" class="o-split ring" stroke-width="2"><title>mixed segment 0 (E05-L0): adaptive 348 ms</title></circle>
+<circle cx="549.7" cy="437.9" r="4" class="o-split ring" stroke-width="2"><title>mixed segment 1 (E05-L0-C2): adaptive 841 ms</title></circle>
+<circle cx="606.6" cy="427.7" r="4" class="o-split ring" stroke-width="2"><title>mixed segment 2 (E05-L1-C2): adaptive 941 ms</title></circle>
+<circle cx="663.4" cy="393.6" r="4" class="o-split ring" stroke-width="2"><title>mixed segment 3 (E05-L1-C3): adaptive 1275 ms</title></circle>
+<circle cx="720.3" cy="434.8" r="4" class="o-split ring" stroke-width="2"><title>mixed segment 4 (E05-L0-C3): adaptive 872 ms</title></circle>
+<circle cx="777.2" cy="487.0" r="4" class="o-split ring" stroke-width="2"><title>mixed segment 5 (E05-L1): adaptive 361 ms</title></circle>
+<path d="M492.8,490.5 L549.7,432.2 L606.6,431.9 L663.4,372.2 L720.3,372.2 L777.2,490.6" fill="none" class="s-cloud" stroke-width="2"/>
+<circle cx="492.8" cy="490.5" r="4" class="o-cloud ring" stroke-width="2"><title>mixed segment 0 (E05-L0): always-cloud 327 ms</title></circle>
+<circle cx="549.7" cy="432.2" r="4" class="o-cloud ring" stroke-width="2"><title>mixed segment 1 (E05-L0-C2): always-cloud 897 ms</title></circle>
+<circle cx="606.6" cy="431.9" r="4" class="o-cloud ring" stroke-width="2"><title>mixed segment 2 (E05-L1-C2): always-cloud 900 ms</title></circle>
+<circle cx="663.4" cy="372.2" r="4" class="o-cloud ring" stroke-width="2"><title>mixed segment 3 (E05-L1-C3): always-cloud 1483 ms</title></circle>
+<circle cx="720.3" cy="372.2" r="4" class="o-cloud ring" stroke-width="2"><title>mixed segment 4 (E05-L0-C3): always-cloud 1483 ms</title></circle>
+<circle cx="777.2" cy="490.6" r="4" class="o-cloud ring" stroke-width="2"><title>mixed segment 5 (E05-L1): always-cloud 327 ms</title></circle>
+<path d="M492.8,490.5 L549.7,440.1 L606.6,432.0 L663.4,396.9 L720.3,436.8 L777.2,490.6" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="492.8" cy="490.5" r="4" class="o-ink ring" stroke-width="2"><title>mixed segment 0 (E05-L0): oracle 327 ms</title></circle>
+<circle cx="549.7" cy="440.1" r="4" class="o-ink ring" stroke-width="2"><title>mixed segment 1 (E05-L0-C2): oracle 820 ms</title></circle>
+<circle cx="606.6" cy="432.0" r="4" class="o-ink ring" stroke-width="2"><title>mixed segment 2 (E05-L1-C2): oracle 899 ms</title></circle>
+<circle cx="663.4" cy="396.9" r="4" class="o-ink ring" stroke-width="2"><title>mixed segment 3 (E05-L1-C3): oracle 1242 ms</title></circle>
+<circle cx="720.3" cy="436.8" r="4" class="o-ink ring" stroke-width="2"><title>mixed segment 4 (E05-L0-C3): oracle 852 ms</title></circle>
+<circle cx="777.2" cy="490.6" r="4" class="o-ink ring" stroke-width="2"><title>mixed segment 5 (E05-L1): oracle 327 ms</title></circle>
+</svg>

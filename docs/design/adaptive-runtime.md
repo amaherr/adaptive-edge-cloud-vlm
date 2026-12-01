@@ -2,6 +2,14 @@
 
 The live adaptive policy evaluated in G5: before each request it senses the system state, predicts the latency of every configuration with the frozen `r2_component` model, picks the fastest, and runs it. This page describes the code. The rules it implements are fixed in [amendment A4](../protocols/g2-v2-amendment-a4.md), with [A4a](../protocols/g2-v2-amendment-a4a.md) (edge-probe shape) and [A4b](../protocols/g2-v2-amendment-a4b.md) (background cloud sensing); the results are in the [G5 record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/g5-aws-20261120/README.md).
 
+**G2 v3 (r3).** The same runtime runs the frozen `r3_component` in G2 v3's G5. The benchmark picks `prediction/r3/live.py` when the calibration's schema is `predictor-v2-r3`. The differences from the r2 policy described below:
+- **Configurations:** the five G2 v3 configurations; `bf16_zstd` replaces the retired `prompt_first`.
+- **Cloud sensing:** ordered rules before the C2 power rule. C3 is read from the number of GPU compute processes, and the tenant load Q from GPU memory in use ([amendment A9](../protocols/g2-v3-amendment-a9.md)).
+- **Edge probe:** the threshold is 24.13 ms ([A10](../protocols/g2-v3-amendment-a10.md)).
+- **Tasks:** traces may switch tasks, and each segment reads its own task's features.
+
+The G2 v3 results are in the [G5 record](../../results/g2v3-g5-20261128/README.md).
+
 It replaces the prototype path of [adaptive execution](adaptive-execution.md) and the [live monitor](live-monitor-and-trace-replay.md) for the AWS campaigns. Those still describe the local `adaptive-benchmark` command, which uses the schema-1 predictor and the three original configurations.
 
 ## The five configurations

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 608" width="850" height="608" role="img">
+<title>Latency breakdown by stage in three cells</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="850" height="608"/>
+<text x="16.0" y="24.0" class="ink" font-size="16" text-anchor="start" font-weight="600">Where the time goes: measured stage medians in one cell of each win region</text>
+<text x="16.0" y="44.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Training cells; stages from the r3 targets. Bars stack in pipeline order; the total is the request-cell median latency.</text>
+<rect x="16" y="58" width="12" height="12" rx="2" fill="#cde2fb"/>
+<text x="33.0" y="69.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">edge compute</text>
+<rect x="130.0" y="58" width="12" height="12" rx="2" fill="#86b6ef"/>
+<text x="147.0" y="69.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">coding</text>
+<rect x="202.0" y="58" width="12" height="12" rx="2" fill="#3987e5"/>
+<text x="219.0" y="69.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">network</text>
+<rect x="281.0" y="58" width="12" height="12" rx="2" fill="#1c5cab"/>
+<text x="298.0" y="69.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">cloud server</text>
+<rect x="395.0" y="58" width="12" height="12" rx="2" fill="#0d366b"/>
+<text x="412.0" y="69.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">client other</text>
+<text x="16.0" y="100.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Cloud wins: 1 Gb/s, no load, short, two-crop</text>
+<text x="102.0" y="125.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">edge</text>
+<rect x="110.0" y="113.0" width="571.5" height="16" fill="#cde2fb"><title>edge edge compute: 625 ms</title></rect>
+<rect x="683.5" y="113.0" width="0.5" height="16" fill="#0d366b"><title>edge client other: 1 ms</title></rect>
+<text x="690.1" y="125.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">626 ms</text>
+<text x="102.0" y="147.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">cloud</text>
+<rect x="110.0" y="135.0" width="5.1" height="16" fill="#3987e5"><title>cloud network: 8 ms</title></rect>
+<rect x="117.1" y="135.0" width="131.6" height="16" fill="#1c5cab"><title>cloud cloud server: 146 ms</title></rect>
+<text x="256.9" y="147.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">154 ms</text>
+<text x="102.0" y="169.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16</text>
+<rect x="110.0" y="157.0" width="119.3" height="16" fill="#cde2fb"><title>bf16 edge compute: 132 ms</title></rect>
+<rect x="231.3" y="157.0" width="0.5" height="16" fill="#86b6ef"><title>bf16 coding: 1 ms</title></rect>
+<rect x="231.9" y="157.0" width="29.5" height="16" fill="#3987e5"><title>bf16 network: 34 ms</title></rect>
+<rect x="263.4" y="157.0" width="88.9" height="16" fill="#1c5cab"><title>bf16 cloud server: 99 ms</title></rect>
+<rect x="354.3" y="157.0" width="0.5" height="16" fill="#0d366b"><title>bf16 client other: 1 ms</title></rect>
+<text x="362.2" y="169.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">268 ms</text>
+<text x="102.0" y="191.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16+zstd</text>
+<rect x="110.0" y="179.0" width="119.0" height="16" fill="#cde2fb"><title>bf16+zstd edge compute: 132 ms</title></rect>
+<rect x="231.0" y="179.0" width="11.0" height="16" fill="#86b6ef"><title>bf16+zstd coding: 14 ms</title></rect>
+<rect x="244.0" y="179.0" width="22.2" height="16" fill="#3987e5"><title>bf16+zstd network: 26 ms</title></rect>
+<rect x="268.2" y="179.0" width="92.6" height="16" fill="#1c5cab"><title>bf16+zstd cloud server: 103 ms</title></rect>
+<rect x="362.9" y="179.0" width="0.5" height="16" fill="#0d366b"><title>bf16+zstd client other: 1 ms</title></rect>
+<text x="371.7" y="191.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">279 ms</text>
+<text x="102.0" y="213.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">int8</text>
+<rect x="110.0" y="201.0" width="118.3" height="16" fill="#cde2fb"><title>int8 edge compute: 131 ms</title></rect>
+<rect x="230.3" y="201.0" width="2.2" height="16" fill="#86b6ef"><title>int8 coding: 5 ms</title></rect>
+<rect x="234.5" y="201.0" width="16.9" height="16" fill="#3987e5"><title>int8 network: 21 ms</title></rect>
+<rect x="253.4" y="201.0" width="89.6" height="16" fill="#1c5cab"><title>int8 cloud server: 100 ms</title></rect>
+<rect x="345.0" y="201.0" width="0.5" height="16" fill="#0d366b"><title>int8 client other: 1 ms</title></rect>
+<text x="353.9" y="213.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">259 ms</text>
+<text x="16.0" y="264.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Edge wins: 15 Mb/s, heavy cloud load (C3), short, multi-crop</text>
+<text x="102.0" y="289.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">edge</text>
+<rect x="110.0" y="277.0" width="196.9" height="16" fill="#cde2fb"><title>edge edge compute: 1000 ms</title></rect>
+<text x="315.0" y="289.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">1,001 ms</text>
+<text x="102.0" y="311.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">cloud</text>
+<rect x="110.0" y="299.0" width="20.9" height="16" fill="#3987e5"><title>cloud network: 115 ms</title></rect>
+<rect x="132.9" y="299.0" width="296.8" height="16" fill="#1c5cab"><title>cloud cloud server: 1502 ms</title></rect>
+<text x="438.1" y="311.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">1,619 ms</text>
+<text x="102.0" y="333.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16</text>
+<rect x="110.0" y="321.0" width="107.7" height="16" fill="#cde2fb"><title>bf16 edge compute: 552 ms</title></rect>
+<rect x="219.8" y="321.0" width="322.3" height="16" fill="#3987e5"><title>bf16 network: 1631 ms</title></rect>
+<rect x="544.2" y="321.0" width="137.9" height="16" fill="#1c5cab"><title>bf16 cloud server: 703 ms</title></rect>
+<text x="690.1" y="333.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,886 ms</text>
+<text x="102.0" y="355.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16+zstd</text>
+<rect x="110.0" y="343.0" width="108.2" height="16" fill="#cde2fb"><title>bf16+zstd edge compute: 554 ms</title></rect>
+<rect x="220.2" y="343.0" width="0.7" height="16" fill="#86b6ef"><title>bf16+zstd coding: 14 ms</title></rect>
+<rect x="222.9" y="343.0" width="229.8" height="16" fill="#3987e5"><title>bf16+zstd network: 1166 ms</title></rect>
+<rect x="454.7" y="343.0" width="139.3" height="16" fill="#1c5cab"><title>bf16+zstd cloud server: 711 ms</title></rect>
+<text x="602.0" y="355.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,444 ms</text>
+<text x="102.0" y="377.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">int8</text>
+<rect x="110.0" y="365.0" width="107.7" height="16" fill="#cde2fb"><title>int8 edge compute: 552 ms</title></rect>
+<rect x="219.7" y="365.0" width="0.5" height="16" fill="#86b6ef"><title>int8 coding: 4 ms</title></rect>
+<rect x="220.6" y="365.0" width="162.6" height="16" fill="#3987e5"><title>int8 network: 828 ms</title></rect>
+<rect x="385.2" y="365.0" width="138.4" height="16" fill="#1c5cab"><title>int8 cloud server: 706 ms</title></rect>
+<text x="532.0" y="377.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,091 ms</text>
+<text x="16.0" y="428.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Split wins: 1 Gb/s, C3, long task, two-crop</text>
+<text x="102.0" y="453.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">edge</text>
+<rect x="110.0" y="441.0" width="571.9" height="16" fill="#cde2fb"><title>edge edge compute: 3009 ms</title></rect>
+<text x="690.1" y="453.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">3,010 ms</text>
+<text x="102.0" y="475.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">cloud</text>
+<rect x="110.0" y="463.0" width="0.5" height="16" fill="#3987e5"><title>cloud network: 8 ms</title></rect>
+<rect x="111.5" y="463.0" width="508.2" height="16" fill="#1c5cab"><title>cloud cloud server: 2675 ms</title></rect>
+<text x="627.8" y="475.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,683 ms</text>
+<text x="102.0" y="497.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16</text>
+<rect x="110.0" y="485.0" width="23.6" height="16" fill="#cde2fb"><title>bf16 edge compute: 134 ms</title></rect>
+<rect x="135.7" y="485.0" width="4.5" height="16" fill="#3987e5"><title>bf16 network: 34 ms</title></rect>
+<rect x="142.2" y="485.0" width="412.8" height="16" fill="#1c5cab"><title>bf16 cloud server: 2175 ms</title></rect>
+<text x="563.6" y="497.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,347 ms</text>
+<text x="102.0" y="519.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16+zstd</text>
+<rect x="110.0" y="507.0" width="23.8" height="16" fill="#cde2fb"><title>bf16+zstd edge compute: 135 ms</title></rect>
+<rect x="135.8" y="507.0" width="0.6" height="16" fill="#86b6ef"><title>bf16+zstd coding: 14 ms</title></rect>
+<rect x="138.4" y="507.0" width="3.0" height="16" fill="#3987e5"><title>bf16+zstd network: 26 ms</title></rect>
+<rect x="143.4" y="507.0" width="413.4" height="16" fill="#1c5cab"><title>bf16+zstd cloud server: 2178 ms</title></rect>
+<text x="565.1" y="519.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,355 ms</text>
+<text x="102.0" y="541.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">int8</text>
+<rect x="110.0" y="529.0" width="23.5" height="16" fill="#cde2fb"><title>int8 edge compute: 134 ms</title></rect>
+<rect x="135.5" y="529.0" width="0.5" height="16" fill="#86b6ef"><title>int8 coding: 5 ms</title></rect>
+<rect x="136.4" y="529.0" width="1.9" height="16" fill="#3987e5"><title>int8 network: 20 ms</title></rect>
+<rect x="140.3" y="529.0" width="413.3" height="16" fill="#1c5cab"><title>int8 cloud server: 2177 ms</title></rect>
+<text x="562.1" y="541.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2,339 ms</text>
+</svg>

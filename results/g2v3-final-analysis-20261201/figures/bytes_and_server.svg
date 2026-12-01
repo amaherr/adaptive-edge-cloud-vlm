@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 354" width="930" height="354" role="img">
+<title>Bytes on the wire and cloud server time per configuration</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="930" height="354"/>
+<text x="16.0" y="24.0" class="ink" font-size="16" text-anchor="start" font-weight="600">What each configuration costs: bytes on the wire and cloud server time</text>
+<text x="16.0" y="44.0" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Medians over all successful G2 v3 attempts, short task (multi-crop images).</text>
+<text x="120.0" y="70.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Request + response bytes (MB)</text>
+<line x1="120.0" y1="84.0" x2="120.0" y2="284.0" class="grid"/>
+<text x="120.0" y="298.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">0</text>
+<line x1="223.1" y1="84.0" x2="223.1" y2="284.0" class="grid"/>
+<text x="223.1" y="298.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">1</text>
+<line x1="326.2" y1="84.0" x2="326.2" y2="284.0" class="grid"/>
+<text x="326.2" y="298.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">2</text>
+<line x1="429.4" y1="84.0" x2="429.4" y2="284.0" class="grid"/>
+<text x="429.4" y="298.0" class="muted" font-size="10" text-anchor="middle" font-weight="normal">3</text>
+<text x="112.0" y="108.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">edge</text>
+<text x="126.0" y="108.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">0 (local)</text>
+<text x="112.0" y="148.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">cloud</text>
+<rect x="120" y="132.0" width="17.5" height="24.0" rx="2" class="t-cloud"><title>cloud: 0.170 MB</title></rect>
+<text x="143.5" y="148.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">0.17 MB</text>
+<text x="112.0" y="188.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16</text>
+<rect x="120" y="172.0" width="308.2" height="24.0" rx="2" class="t-split"><title>bf16: 2.989 MB</title></rect>
+<text x="434.2" y="188.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2.99 MB</text>
+<text x="112.0" y="228.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">bf16+zstd</text>
+<rect x="120" y="212.0" width="219.2" height="24.0" rx="2" class="t-split"><title>bf16+zstd: 2.125 MB</title></rect>
+<text x="345.2" y="228.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">2.13 MB</text>
+<text x="112.0" y="268.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">int8</text>
+<rect x="120" y="252.0" width="154.4" height="24.0" rx="2" class="t-split"><title>int8: 1.498 MB</title></rect>
+<text x="280.4" y="268.0" class="ink2" font-size="10" text-anchor="start" font-weight="normal">1.50 MB</text>
+<line x1="120.0" y1="84.0" x2="120.0" y2="284.0" class="axis"/>
+<text x="570.0" y="70.0" class="ink" font-size="13" text-anchor="start" font-weight="600">Cloud server time per request (ms), by cloud load</text>
+<line x1="570.0" y1="284.0" x2="900.0" y2="284.0" class="grid"/>
+<text x="564.0" y="288.0" class="muted" font-size="10" text-anchor="end" font-weight="normal">0</text>
+<line x1="570.0" y1="220.8" x2="900.0" y2="220.8" class="grid"/>
+<text x="564.0" y="224.8" class="muted" font-size="10" text-anchor="end" font-weight="normal">500</text>
+<line x1="570.0" y1="157.5" x2="900.0" y2="157.5" class="grid"/>
+<text x="564.0" y="161.5" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,000</text>
+<line x1="570.0" y1="94.3" x2="900.0" y2="94.3" class="grid"/>
+<text x="564.0" y="98.3" class="muted" font-size="10" text-anchor="end" font-weight="normal">1,500</text>
+<rect x="579.2" y="254.7" width="14.5" height="29.3" rx="2" class="t-cloud"><title>cloud at C0: 231 ms</title></rect>
+<rect x="595.8" y="272.4" width="14.5" height="11.6" rx="2" class="t-split"><title>bf16 at C0: 92 ms</title></rect>
+<rect x="612.2" y="271.8" width="14.5" height="12.2" rx="2" class="t-split"><title>bf16+zstd at C0: 96 ms</title></rect>
+<rect x="628.8" y="272.3" width="14.5" height="11.7" rx="2" class="t-split"><title>int8 at C0: 93 ms</title></rect>
+<text x="611.2" y="298.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">C0</text>
+<rect x="661.8" y="234.3" width="14.5" height="49.7" rx="2" class="t-cloud"><title>cloud at Q: 393 ms</title></rect>
+<rect x="678.2" y="260.8" width="14.5" height="23.2" rx="2" class="t-split"><title>bf16 at Q: 184 ms</title></rect>
+<rect x="694.8" y="259.7" width="14.5" height="24.3" rx="2" class="t-split"><title>bf16+zstd at Q: 192 ms</title></rect>
+<rect x="711.2" y="260.1" width="14.5" height="23.9" rx="2" class="t-split"><title>int8 at Q: 189 ms</title></rect>
+<text x="693.8" y="298.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">Q</text>
+<rect x="744.2" y="179.1" width="14.5" height="104.9" rx="2" class="t-cloud"><title>cloud at C2: 829 ms</title></rect>
+<rect x="760.8" y="233.6" width="14.5" height="50.4" rx="2" class="t-split"><title>bf16 at C2: 399 ms</title></rect>
+<rect x="777.2" y="233.0" width="14.5" height="51.0" rx="2" class="t-split"><title>bf16+zstd at C2: 404 ms</title></rect>
+<rect x="793.8" y="233.4" width="14.5" height="50.6" rx="2" class="t-split"><title>int8 at C2: 400 ms</title></rect>
+<text x="776.2" y="298.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">C2</text>
+<rect x="826.8" y="102.2" width="14.5" height="181.8" rx="2" class="t-cloud"><title>cloud at C3: 1438 ms</title></rect>
+<rect x="843.2" y="195.1" width="14.5" height="88.9" rx="2" class="t-split"><title>bf16 at C3: 703 ms</title></rect>
+<rect x="859.8" y="194.3" width="14.5" height="89.7" rx="2" class="t-split"><title>bf16+zstd at C3: 709 ms</title></rect>
+<rect x="876.2" y="195.0" width="14.5" height="89.0" rx="2" class="t-split"><title>int8 at C3: 704 ms</title></rect>
+<text x="858.8" y="298.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">C3</text>
+<line x1="570.0" y1="284.0" x2="900.0" y2="284.0" class="axis"/>
+<text x="570.0" y="318.0" class="muted" font-size="10" text-anchor="start" font-weight="normal">Bars per load, left to right: cloud, bf16, bf16+zstd, int8 (splits share a colour).</text>
+</svg>

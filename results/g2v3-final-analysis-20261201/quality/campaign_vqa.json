@@ -1,0 +1,1190 @@
+{
+ "annotations_sha256": "0564650e712b34c246e4ad142894692bf2e45dee8e9cc6ebb2cedbe85731c4bf",
+ "evaluator": "GT-Vision-Lab/VQA a013f0043c1e2cdc995922dfe257f7149aa9af06",
+ "manifest_sha256": "3aff15c4fcdf2d500b6fcad4929c580d6c452d2b812ba3678fd4353eeac79c6d",
+ "questions_sha256": "f34d9c9909dea76700d361baddd63dd47b4494945097459b542d9fe840244811",
+ "schema_version": 1,
+ "splits": {
+  "evaluation": {
+   "configurations": {
+    "cloud/raw_image": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 84.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 76.15,
+        "yes/no": 100.0
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are they": 100.0,
+        "could": 100.0,
+        "do you": 100.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 100.0,
+        "what are": 60.0,
+        "what color is the": 50.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "0ac74330048fa9589815e1b88fba9c172611d3df092973ad6fd44ad0c0ce6199",
+      "predictions_sha256": "65ad02369b122fb918445fe2e3d18302bb15137222243dccd989ee111216cd39"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 59.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 68.46,
+        "yes/no": 33.33
+       },
+       "perQuestionType": {
+        "are the": 0.0,
+        "are they": 0.0,
+        "could": 100.0,
+        "do you": 0.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 0.0,
+        "what are": 60.0,
+        "what color is the": 0.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "9045c82cf3ab24da9b7e3f201ed2053b4ce6abc8d171e68dd4959afb8fb5125c",
+      "predictions_sha256": "544f5fa5de29203508069d0bcc9f6d5a703fe29563f620c78b606a6f902f2f20"
+     }
+    },
+    "distributed/projected/bf16_zstd": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 84.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 76.15,
+        "yes/no": 100.0
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are they": 100.0,
+        "could": 100.0,
+        "do you": 100.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 100.0,
+        "what are": 60.0,
+        "what color is the": 50.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "0ac74330048fa9589815e1b88fba9c172611d3df092973ad6fd44ad0c0ce6199",
+      "predictions_sha256": "65ad02369b122fb918445fe2e3d18302bb15137222243dccd989ee111216cd39"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 59.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 68.46,
+        "yes/no": 33.33
+       },
+       "perQuestionType": {
+        "are the": 0.0,
+        "are they": 0.0,
+        "could": 100.0,
+        "do you": 0.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 0.0,
+        "what are": 60.0,
+        "what color is the": 0.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "9045c82cf3ab24da9b7e3f201ed2053b4ce6abc8d171e68dd4959afb8fb5125c",
+      "predictions_sha256": "544f5fa5de29203508069d0bcc9f6d5a703fe29563f620c78b606a6f902f2f20"
+     }
+    },
+    "distributed/projected/int8": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 84.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 76.15,
+        "yes/no": 100.0
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are they": 100.0,
+        "could": 100.0,
+        "do you": 100.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 100.0,
+        "what are": 60.0,
+        "what color is the": 50.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "0ac74330048fa9589815e1b88fba9c172611d3df092973ad6fd44ad0c0ce6199",
+      "predictions_sha256": "65ad02369b122fb918445fe2e3d18302bb15137222243dccd989ee111216cd39"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 59.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 68.46,
+        "yes/no": 33.33
+       },
+       "perQuestionType": {
+        "are the": 0.0,
+        "are they": 0.0,
+        "could": 100.0,
+        "do you": 0.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 0.0,
+        "what are": 60.0,
+        "what color is the": 0.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "9045c82cf3ab24da9b7e3f201ed2053b4ce6abc8d171e68dd4959afb8fb5125c",
+      "predictions_sha256": "544f5fa5de29203508069d0bcc9f6d5a703fe29563f620c78b606a6f902f2f20"
+     }
+    },
+    "distributed/projected/synchronous": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 84.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 76.15,
+        "yes/no": 100.0
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are they": 100.0,
+        "could": 100.0,
+        "do you": 100.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 100.0,
+        "what are": 60.0,
+        "what color is the": 50.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "0ac74330048fa9589815e1b88fba9c172611d3df092973ad6fd44ad0c0ce6199",
+      "predictions_sha256": "65ad02369b122fb918445fe2e3d18302bb15137222243dccd989ee111216cd39"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 59.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 68.46,
+        "yes/no": 33.33
+       },
+       "perQuestionType": {
+        "are the": 0.0,
+        "are they": 0.0,
+        "could": 100.0,
+        "do you": 0.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 0.0,
+        "what are": 60.0,
+        "what color is the": 0.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "9045c82cf3ab24da9b7e3f201ed2053b4ce6abc8d171e68dd4959afb8fb5125c",
+      "predictions_sha256": "544f5fa5de29203508069d0bcc9f6d5a703fe29563f620c78b606a6f902f2f20"
+     }
+    },
+    "edge/full": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 84.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 76.15,
+        "yes/no": 100.0
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are they": 100.0,
+        "could": 100.0,
+        "do you": 100.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 100.0,
+        "what are": 60.0,
+        "what color is the": 50.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "0ac74330048fa9589815e1b88fba9c172611d3df092973ad6fd44ad0c0ce6199",
+      "predictions_sha256": "65ad02369b122fb918445fe2e3d18302bb15137222243dccd989ee111216cd39"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 59.5,
+       "perAnswerType": {
+        "number": 100.0,
+        "other": 68.46,
+        "yes/no": 33.33
+       },
+       "perQuestionType": {
+        "are the": 0.0,
+        "are they": 0.0,
+        "could": 100.0,
+        "do you": 0.0,
+        "does the": 100.0,
+        "how many": 100.0,
+        "is this a": 0.0,
+        "what are": 60.0,
+        "what color is the": 0.0,
+        "what is": 100.0,
+        "what is on the": 15.0,
+        "what is the": 100.0,
+        "what is this": 100.0,
+        "what kind of": 100.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "9045c82cf3ab24da9b7e3f201ed2053b4ce6abc8d171e68dd4959afb8fb5125c",
+      "predictions_sha256": "544f5fa5de29203508069d0bcc9f6d5a703fe29563f620c78b606a6f902f2f20"
+     }
+    }
+   },
+   "parity": {
+    "cloud/raw_image vs distributed/projected/bf16_zstd": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs distributed/projected/int8": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs distributed/projected/int8": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/int8 vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/int8 vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/synchronous vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    }
+   },
+   "request_ids": 20
+  },
+  "training": {
+   "configurations": {
+    "cloud/raw_image": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.5,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 65.56,
+        "yes/no": 87.86
+       },
+       "perQuestionType": {
+        "do": 100.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 100.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 100.0,
+        "is there": 15.0,
+        "is this": 100.0,
+        "is this a": 100.0,
+        "is this person": 100.0,
+        "none of the above": 100.0,
+        "was": 100.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 100.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "aed1edb44dc5b5700fc01b2654a47f1158db041792c6164f40e54391bb15d0ff",
+      "predictions_sha256": "b506c4c5b376d313972a6d609c1f85469284cedc958a6ad27ba0c2256616c46c"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 45.0,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 54.44,
+        "yes/no": 23.57
+       },
+       "perQuestionType": {
+        "do": 0.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 0.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 0.0,
+        "is there": 15.0,
+        "is this": 66.67,
+        "is this a": 0.0,
+        "is this person": 0.0,
+        "none of the above": 0.0,
+        "was": 0.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 0.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "cca5370760fe1ba8058bc57e0f8705797ba7abf5bb8dc1703f8bbdc482d97511",
+      "predictions_sha256": "7ab8d72e63b710d360569f024a87b6de0390cc71b335343e9957f90906823b0b"
+     }
+    },
+    "distributed/projected/bf16_zstd": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.5,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 65.56,
+        "yes/no": 87.86
+       },
+       "perQuestionType": {
+        "do": 100.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 100.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 100.0,
+        "is there": 15.0,
+        "is this": 100.0,
+        "is this a": 100.0,
+        "is this person": 100.0,
+        "none of the above": 100.0,
+        "was": 100.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 100.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "aed1edb44dc5b5700fc01b2654a47f1158db041792c6164f40e54391bb15d0ff",
+      "predictions_sha256": "b506c4c5b376d313972a6d609c1f85469284cedc958a6ad27ba0c2256616c46c"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 45.0,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 54.44,
+        "yes/no": 23.57
+       },
+       "perQuestionType": {
+        "do": 0.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 0.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 0.0,
+        "is there": 15.0,
+        "is this": 66.67,
+        "is this a": 0.0,
+        "is this person": 0.0,
+        "none of the above": 0.0,
+        "was": 0.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 0.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "cca5370760fe1ba8058bc57e0f8705797ba7abf5bb8dc1703f8bbdc482d97511",
+      "predictions_sha256": "7ab8d72e63b710d360569f024a87b6de0390cc71b335343e9957f90906823b0b"
+     }
+    },
+    "distributed/projected/int8": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.5,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 65.56,
+        "yes/no": 87.86
+       },
+       "perQuestionType": {
+        "do": 100.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 100.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 100.0,
+        "is there": 15.0,
+        "is this": 100.0,
+        "is this a": 100.0,
+        "is this person": 100.0,
+        "none of the above": 100.0,
+        "was": 100.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 100.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "aed1edb44dc5b5700fc01b2654a47f1158db041792c6164f40e54391bb15d0ff",
+      "predictions_sha256": "b506c4c5b376d313972a6d609c1f85469284cedc958a6ad27ba0c2256616c46c"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 45.0,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 54.44,
+        "yes/no": 23.57
+       },
+       "perQuestionType": {
+        "do": 0.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 0.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 0.0,
+        "is there": 15.0,
+        "is this": 66.67,
+        "is this a": 0.0,
+        "is this person": 0.0,
+        "none of the above": 0.0,
+        "was": 0.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 0.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "cca5370760fe1ba8058bc57e0f8705797ba7abf5bb8dc1703f8bbdc482d97511",
+      "predictions_sha256": "7ab8d72e63b710d360569f024a87b6de0390cc71b335343e9957f90906823b0b"
+     }
+    },
+    "distributed/projected/synchronous": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.5,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 65.56,
+        "yes/no": 87.86
+       },
+       "perQuestionType": {
+        "do": 100.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 100.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 100.0,
+        "is there": 15.0,
+        "is this": 100.0,
+        "is this a": 100.0,
+        "is this person": 100.0,
+        "none of the above": 100.0,
+        "was": 100.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 100.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "aed1edb44dc5b5700fc01b2654a47f1158db041792c6164f40e54391bb15d0ff",
+      "predictions_sha256": "b506c4c5b376d313972a6d609c1f85469284cedc958a6ad27ba0c2256616c46c"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 45.0,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 54.44,
+        "yes/no": 23.57
+       },
+       "perQuestionType": {
+        "do": 0.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 0.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 0.0,
+        "is there": 15.0,
+        "is this": 66.67,
+        "is this a": 0.0,
+        "is this person": 0.0,
+        "none of the above": 0.0,
+        "was": 0.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 0.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "cca5370760fe1ba8058bc57e0f8705797ba7abf5bb8dc1703f8bbdc482d97511",
+      "predictions_sha256": "7ab8d72e63b710d360569f024a87b6de0390cc71b335343e9957f90906823b0b"
+     }
+    },
+    "edge/full": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.5,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 65.56,
+        "yes/no": 87.86
+       },
+       "perQuestionType": {
+        "do": 100.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 100.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 100.0,
+        "is there": 15.0,
+        "is this": 100.0,
+        "is this a": 100.0,
+        "is this person": 100.0,
+        "none of the above": 100.0,
+        "was": 100.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 100.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "aed1edb44dc5b5700fc01b2654a47f1158db041792c6164f40e54391bb15d0ff",
+      "predictions_sha256": "b506c4c5b376d313972a6d609c1f85469284cedc958a6ad27ba0c2256616c46c"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 45.0,
+       "perAnswerType": {
+        "number": 61.25,
+        "other": 54.44,
+        "yes/no": 23.57
+       },
+       "perQuestionType": {
+        "do": 0.0,
+        "how": 30.0,
+        "how many": 55.71,
+        "how many people are in": 100.0,
+        "is": 0.0,
+        "is it": 100.0,
+        "is that a": 100.0,
+        "is the man": 0.0,
+        "is there": 15.0,
+        "is this": 66.67,
+        "is this a": 0.0,
+        "is this person": 0.0,
+        "none of the above": 0.0,
+        "was": 0.0,
+        "what": 0.0,
+        "what are": 30.0,
+        "what are the": 100.0,
+        "what color is the": 100.0,
+        "what is": 65.0,
+        "what is the": 30.0,
+        "what is the person": 0.0,
+        "what kind of": 66.67,
+        "why": 30.0
+       }
+      },
+      "official_sha256": "cca5370760fe1ba8058bc57e0f8705797ba7abf5bb8dc1703f8bbdc482d97511",
+      "predictions_sha256": "7ab8d72e63b710d360569f024a87b6de0390cc71b335343e9957f90906823b0b"
+     }
+    }
+   },
+   "parity": {
+    "cloud/raw_image vs distributed/projected/bf16_zstd": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs distributed/projected/int8": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs distributed/projected/int8": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/int8 vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/int8 vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/synchronous vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    }
+   },
+   "request_ids": 40
+  },
+  "validation": {
+   "configurations": {
+    "cloud/raw_image": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 98.89
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 100.0,
+        "do": 100.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 95.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "b540dedb95118624615c2a6fa3c5a1bc4a1ff3794b272938f214398ffe4f676b",
+      "predictions_sha256": "53237258945608132a266c810165981db7a05bd223fa9669d28cebe822bb7b26"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 57.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 65.56
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 0.0,
+        "do": 0.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 45.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "55c76daec6fc73528954d728ad0f676d9fc6b0f0642517f25c68a6c307ba876e",
+      "predictions_sha256": "53be19657aab8e708592133ac11d763496fe2b47b23a5223ecde57496876b37d"
+     }
+    },
+    "distributed/projected/bf16_zstd": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 98.89
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 100.0,
+        "do": 100.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 95.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "b540dedb95118624615c2a6fa3c5a1bc4a1ff3794b272938f214398ffe4f676b",
+      "predictions_sha256": "53237258945608132a266c810165981db7a05bd223fa9669d28cebe822bb7b26"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 57.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 65.56
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 0.0,
+        "do": 0.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 45.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "55c76daec6fc73528954d728ad0f676d9fc6b0f0642517f25c68a6c307ba876e",
+      "predictions_sha256": "53be19657aab8e708592133ac11d763496fe2b47b23a5223ecde57496876b37d"
+     }
+    },
+    "distributed/projected/int8": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 98.89
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 100.0,
+        "do": 100.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 95.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "b540dedb95118624615c2a6fa3c5a1bc4a1ff3794b272938f214398ffe4f676b",
+      "predictions_sha256": "53237258945608132a266c810165981db7a05bd223fa9669d28cebe822bb7b26"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 57.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 65.56
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 0.0,
+        "do": 0.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 45.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "55c76daec6fc73528954d728ad0f676d9fc6b0f0642517f25c68a6c307ba876e",
+      "predictions_sha256": "53be19657aab8e708592133ac11d763496fe2b47b23a5223ecde57496876b37d"
+     }
+    },
+    "distributed/projected/synchronous": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 98.89
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 100.0,
+        "do": 100.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 95.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "b540dedb95118624615c2a6fa3c5a1bc4a1ff3794b272938f214398ffe4f676b",
+      "predictions_sha256": "53237258945608132a266c810165981db7a05bd223fa9669d28cebe822bb7b26"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 57.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 65.56
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 0.0,
+        "do": 0.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 45.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "55c76daec6fc73528954d728ad0f676d9fc6b0f0642517f25c68a6c307ba876e",
+      "predictions_sha256": "53be19657aab8e708592133ac11d763496fe2b47b23a5223ecde57496876b37d"
+     }
+    },
+    "edge/full": {
+     "lowercased": {
+      "accuracy_percent": {
+       "overall": 72.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 98.89
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 100.0,
+        "do": 100.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 95.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "b540dedb95118624615c2a6fa3c5a1bc4a1ff3794b272938f214398ffe4f676b",
+      "predictions_sha256": "53237258945608132a266c810165981db7a05bd223fa9669d28cebe822bb7b26"
+     },
+     "unchanged": {
+      "accuracy_percent": {
+       "overall": 57.0,
+       "perAnswerType": {
+        "number": 10.0,
+        "other": 65.0,
+        "yes/no": 65.56
+       },
+       "perQuestionType": {
+        "are the": 100.0,
+        "are there": 0.0,
+        "do": 0.0,
+        "does the": 100.0,
+        "how many people are": 15.0,
+        "is it": 100.0,
+        "is there": 45.0,
+        "is there a": 100.0,
+        "is this": 100.0,
+        "what": 0.0,
+        "what animal is": 100.0,
+        "what are": 30.0,
+        "what color is": 100.0,
+        "what color is the": 100.0,
+        "what is the": 0.0,
+        "what is the man": 0.0,
+        "what is this": 90.0,
+        "what type of": 100.0
+       }
+      },
+      "official_sha256": "55c76daec6fc73528954d728ad0f676d9fc6b0f0642517f25c68a6c307ba876e",
+      "predictions_sha256": "53be19657aab8e708592133ac11d763496fe2b47b23a5223ecde57496876b37d"
+     }
+    }
+   },
+   "parity": {
+    "cloud/raw_image vs distributed/projected/bf16_zstd": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs distributed/projected/int8": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "cloud/raw_image vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs distributed/projected/int8": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/bf16_zstd vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/int8 vs distributed/projected/synchronous": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/int8 vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    },
+    "distributed/projected/synchronous vs edge/full": {
+     "accuracy_difference_pp": 0.0,
+     "questions_differing": 0,
+     "within_2pp": true
+    }
+   },
+   "request_ids": 20
+  }
+ }
+}
