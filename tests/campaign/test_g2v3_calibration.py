@@ -1,4 +1,4 @@
-"""Phase 8 calibration rules for C3 and the tenant load (section 4.3, A4)."""
+"""Calibration rules for C3 and the tenant load (section 4.3, A4)."""
 
 from __future__ import annotations
 

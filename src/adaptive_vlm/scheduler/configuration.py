@@ -6,7 +6,7 @@ The G2 v3 configuration space (protocol section 4.1, amendment A2):
   ``cloud/raw_image`` and the bf16 split, sent as is or byte-plane + zstd
   coded (``bf16_zstd``, token-identical to the bf16 split);
 - the lossy int8 split, admitted by the pilot's quality rule and re-confirmed
-  by the phase 4 screen.
+  by the lossy codec screen.
 
 No compact codec and no ``cloud/jpeg_lossy`` quality passed gate Q1, so A2
 rules 5 and 7 leave them out. ``distributed/projected/prompt_first`` is

@@ -1,4 +1,4 @@
-"""G2 v3 phase 2: win-region simulator, pilot backtest and scenario margins.
+"""G2 v3 scenario design: win-region simulator, pilot backtest and scenario margins.
 
 Steps (``all`` runs them in order into one record folder):
 
@@ -452,7 +452,7 @@ MEMBERSHIP: dict[str, Callable[[dict[str, Any]], bool]] = {
 COMPACT = "distributed/projected/compact150"
 # Configuration sets a scenario is judged on: the lossless ones; those that
 # exist today (int8 passed the pilot's quality rule); and with the
-# hypothetical compact codec, which phase 4 must still admit under Q1.
+# hypothetical compact codec, which the lossy codec screen must still admit under Q1.
 ORACLES = {
     "lossless": {"lossless_only": True, "allowed": None},
     "int8": {"lossless_only": False, "allowed": {EDGE, CLOUD, SYNC, INT8}},

@@ -1,4 +1,4 @@
-"""Phase 10: the bounded retries the G2 v3 campaign showed are needed."""
+"""The bounded retries the G2 v3 campaign showed are needed."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Load Phase 1 policies once so manual routing needs no model reload."""
+"""Load the prototype's three policies once so manual routing needs no model reload."""
 
 from __future__ import annotations
 

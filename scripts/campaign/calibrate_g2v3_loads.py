@@ -1,4 +1,4 @@
-"""Phase 8: calibrate C3 and the tenant load Q on the AWS pair (section 4.3).
+"""Calibrate C3 and the tenant load Q on the AWS pair (section 4.3).
 
 Run on the edge, inside the campaign image, with the cloud service up, the
 link unshaped and no edge load, using the campaign settings (for the cloud

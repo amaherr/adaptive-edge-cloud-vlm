@@ -1,4 +1,4 @@
-"""Phase 7 in CI: the G2 v3 loopback rehearsal grid under the real supervisor.
+"""Gate R1 in CI: the G2 v3 loopback rehearsal grid under the real supervisor.
 
 The fake model behind a protocol-version-2 server, all five configurations,
 the edge load, C2, C3 with two workers and two tenants (Q). The cloud and

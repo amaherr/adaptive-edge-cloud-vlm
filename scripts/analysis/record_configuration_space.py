@@ -1,11 +1,11 @@
 """Record the G2 v3 configuration space and freeze the r3 specification.
 
-Phase 5 (gate S1). Writes one JSON record with:
+Gate S1. Writes one JSON record with:
 
 - the five configurations, in their stable order, with option, payload,
   server path and quality floor (``scheduler.configuration``);
 - the main campaign's size with five configurations (protocol section 7);
-- the SHA-256 of the r3 specification and of the phase 4 screen record.
+- the SHA-256 of the r3 specification and of the lossy codec screen record.
 
 Run from the repository root::
 

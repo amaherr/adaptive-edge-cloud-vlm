@@ -161,7 +161,9 @@ def main() -> int:
     }
     write_json_atomic(args.output_dir / "phase1_smoke.json", report)
     if not all_equal or not all_match_baseline:
-        raise RuntimeError("Phase 1 outputs differ; inspect phase1_smoke.json")
+        raise RuntimeError(
+            "resident configuration outputs differ; inspect phase1_smoke.json"
+        )
     print(
         json.dumps(
             {

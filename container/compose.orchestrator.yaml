@@ -1,10 +1,10 @@
-# G2 v2+ campaign supervisor on the edge (roadmap decision D4), in its own file
+# The campaign supervisor on the edge (every AWS campaign), in its own file
 # so starting it never needs the benchmark service's variables (found in D6).
 #   CAMPAIGN_SETTINGS=/artifacts/settings/<file>.json docker compose \
 #     --env-file /etc/adaptive-vlm.env -f container/compose.orchestrator.yaml up -d
 services:
   orchestrator:
-    # G2 v2+ campaign supervisor (roadmap decision D4). It runs the interleaved
+    # The campaign supervisor (every AWS campaign). It runs the interleaved
     # benchmark and edge load worker as children on the GPU, shapes the edge
     # interface with tc and reaches the cloud host through SSM.
     image: ${APP_IMAGE:?Set the shared ECR repository@sha256 digest}

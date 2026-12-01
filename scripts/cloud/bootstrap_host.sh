@@ -1,5 +1,5 @@
 #!/bin/bash
-# Phase C4-C6 host bootstrap, sent through SSM (AWS-RunShellScript, as root).
+# Host bootstrap (image, data and model cache), sent through SSM (AWS-RunShellScript, as root).
 #
 #   bootstrap_host.sh edge  <commit> <bucket> <created-iso> <ecr-repository-url>
 #   bootstrap_host.sh cloud <commit> <bucket> <image-ref repository@sha256:...>

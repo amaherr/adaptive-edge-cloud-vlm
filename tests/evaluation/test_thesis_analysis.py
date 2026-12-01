@@ -1,4 +1,4 @@
-"""Phase 7 split, failure accounting, and official-format export contracts."""
+"""The prototype's split, failure accounting, and official-format export contracts."""
 
 from __future__ import annotations
 

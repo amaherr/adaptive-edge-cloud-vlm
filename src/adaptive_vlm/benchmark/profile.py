@@ -203,7 +203,7 @@ def build_profile(
     ):
         raise ValueError("uncontrolled network cannot claim measured bandwidth/RTT")
     if spec.get("requested_max_new_tokens") != 32:
-        raise ValueError("Phase 2 requires pinned 32-token generation contract")
+        raise ValueError("profiles require the pinned 32-token generation contract")
     if not run_dirs:
         raise ValueError("at least one benchmark run is required")
 

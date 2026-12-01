@@ -1,4 +1,4 @@
-"""Phase 4 lossy codec screen (G2 v3 amendment A2).
+"""The lossy codec screen (G2 v3 amendment A2, gate Q1).
 
 Three steps, each in its own process so a 4 GiB GPU holds one model half:
 

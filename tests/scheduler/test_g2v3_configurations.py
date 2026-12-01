@@ -1,4 +1,4 @@
-"""The G2 v3 configuration space and its quality floors (phase 5)."""
+"""The G2 v3 configuration space and its quality floors (gate S1)."""
 
 from __future__ import annotations
 

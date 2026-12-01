@@ -1,4 +1,4 @@
-"""Phase 7 final analysis: G5 breakdowns and the thesis figures.
+"""The test run's final analysis: G5 breakdowns and the thesis figures.
 
 Steps:
 

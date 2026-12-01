@@ -1,6 +1,6 @@
 """Predict the winning configuration of every AWS cell (amendment A2a-5, E5).
 
-Inputs are phase E runs on the AWS pair (``artifacts/phase-e``):
+Inputs are the test run's calibration runs on the AWS pair (``artifacts/phase-e``):
 
 * the unshaped profile ``prof-<task>-<edge level>-<cloud level>``: all five
   configurations on 20 calibration questions, per task (``p1`` short, ``e1``

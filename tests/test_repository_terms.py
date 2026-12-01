@@ -3,7 +3,7 @@
 Every tracked file is searched for the pattern below. A match is allowed only
 under the protocol's list: this test and the protocol itself; VQA content in
 JSON and JSONL files (questions and answers are about the images); and
-``2070`` inside a longer number or digest. Gate C1 (phase 6) removed the
+``2070`` inside a longer number or digest. Gate C1 removed the
 pilot manifest and its allowance.
 """
 

@@ -1,4 +1,4 @@
-"""Phase 8 calibration of the G2 v3 cloud loads (protocol section 4.3, A4).
+"""Calibration of the G2 v3 cloud loads (protocol section 4.3, A4).
 
 Both rules are defined by system targets only, never by which option wins:
 

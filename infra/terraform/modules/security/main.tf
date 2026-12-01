@@ -68,7 +68,7 @@ resource "aws_iam_role_policy" "app" {
     { Effect = "Allow", Action = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability"], Resource = var.ecr_arn },
     { Effect = "Allow", Action = ["s3:ListBucket"], Resource = var.bucket_arn, Condition = { StringLike = { "s3:prefix" = ["cloud-v1/*"] } } },
     { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject"], Resource = "${var.bucket_arn}/cloud-v1/${each.key}/*" },
-    # Phase C5: both hosts seed their data volume from the shared prefix.
+    # Host bootstrap: both hosts seed their data volume from the shared prefix.
     { Effect = "Allow", Action = ["s3:GetObject"], Resource = "${var.bucket_arn}/cloud-v1/data/*" }
   ] })
 }
@@ -80,7 +80,7 @@ resource "aws_iam_role_policy" "edge_ssm" {
     { Effect = "Allow", Action = ["ssm:SendCommand"], Resource = "arn:aws:ssm:${data.aws_region.current.name}::document/AWS-RunShellScript" },
     { Effect = "Allow", Action = ["ssm:SendCommand"], Resource = "arn:aws:ec2:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:instance/*", Condition = { StringEquals = { "ssm:resourceTag/Role" = "cloud", "ssm:resourceTag/Project" = "adaptive-edge-cloud-vlm" } } },
     { Effect = "Allow", Action = ["ssm:GetCommandInvocation", "ssm:ListCommandInvocations"], Resource = "*" },
-    # Phase C4: the edge builds the app image from a committed source archive
+    # Image build: the edge builds the app image from a committed source archive
     # and pushes it; both hosts then run it by digest (D5).
     { Effect = "Allow", Action = ["ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage"], Resource = var.ecr_arn }
   ] })

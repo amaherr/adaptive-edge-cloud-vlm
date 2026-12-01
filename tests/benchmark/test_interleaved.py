@@ -209,7 +209,7 @@ def test_runner_writes_profile_ready_runs(tmp_path: Path) -> None:
         rows = _journal(tmp_path, placement)
         assert len(rows) == 1 + 2 * len(IDS)
         assert all(row["status"] == "ok" for row in rows)
-        # The retired stage hook leaves no fields behind (G2 v3 phase 5).
+        # The retired stage hook leaves no fields behind (G2 v3 configuration space).
         assert not any("stage_prepare_ms" in row for row in rows)
         assert summary["placements"][placement]["measured_attempts"] == 2 * len(IDS)
     assert len(log) == 3 * (1 + 2 * len(IDS))

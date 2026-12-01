@@ -41,7 +41,7 @@ variable "enable_private_endpoints" {
   }
 }
 variable "build_http_egress" {
-  description = "Phase C4 only: let the edge reach Debian's HTTP mirrors while it builds the image; turn off after."
+  description = "Image build only: let the edge reach Debian's HTTP mirrors while it builds the image; turn off after."
   type        = bool
   default     = false
 }

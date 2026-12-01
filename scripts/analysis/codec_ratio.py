@@ -1,4 +1,4 @@
-"""Phase 3: lossless codec ratio and time on real projected tensors.
+"""Lossless transport step: codec ratio and time on real projected tensors.
 
 Runs the pinned vision encoder and projector on every request of a manifest
 (default: the pilot's short task, read from commit 58d9674 by
@@ -11,7 +11,7 @@ arrives sooner,
     rate < bytes saved x 8 / (encode ms + decode ms).
 
 Times are from the host that runs this (``--device`` and the CPU); the
-campaign hosts' times are measured again in the phase 8 pilot. Run from the
+campaign hosts' times are measured again in the pilot on AWS. Run from the
 repository root in the model environment::
 
     .venv-model/bin/python scripts/analysis/codec_ratio.py --output <file>

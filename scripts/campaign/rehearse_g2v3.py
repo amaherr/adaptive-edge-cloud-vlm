@@ -1,4 +1,4 @@
-"""Phase 7 loopback rehearsal of G2 v3 with injected faults (gate R1).
+"""The loopback integration rehearsal of G2 v3 with injected faults (gate R1).
 
 Runs the full supervisor on ``configs/campaigns/g2v3_loopback_rehearsal.json``:
 the fake model behind a protocol-version-2 ``adaptive-server``, all five

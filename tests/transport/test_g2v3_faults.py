@@ -1,6 +1,6 @@
-"""Phase 7 fault injection: a dropped connection mid-tensor, a codec mismatch
-and stale cloud sensing. Each fault must fail one attempt cleanly, leave the
-server serving, and be visible in what is recorded."""
+"""Integration-rehearsal fault injection: a dropped connection mid-tensor, a
+codec mismatch and stale cloud sensing. Each fault must fail one attempt
+cleanly, leave the server serving, and be visible in what is recorded."""
 
 from __future__ import annotations
 

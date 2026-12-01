@@ -1,7 +1,7 @@
 """The pilot's request files, read from ``main`` at commit ``58d9674``.
 
 Gate C1 removed the pilot manifest and its configs from this branch (G2 v3
-protocol section 14). The phase 3 and 4 analyses still need the pilot's
+protocol section 14). The transport and codec-screen analyses still need the pilot's
 short-task requests and split, so they read them from the commit:
 
 - the split, found among the commit's ``configs/evaluation/`` files by its

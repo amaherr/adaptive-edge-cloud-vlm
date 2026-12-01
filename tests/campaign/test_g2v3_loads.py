@@ -34,7 +34,7 @@ def test_c3_candidates_follow_the_protocol(tmp_path: Path) -> None:
     payload = json.loads(LEVELS_V3.read_text())
     assert payload["candidate_order"] == ["C3a", "C3b", "C3c"]
     assert payload["c3_band_server_time_ratio"] == [5.0, 6.0]
-    # Phase 8 calibrated C3 to candidate C3b (amendment A8).
+    # The calibration chose candidate C3b for C3 (amendment A8).
     assert set(load_levels(LEVELS_V3, no_load="C0")) == {"C2", "C3"}
     assert load_levels(LEVELS_V3, no_load="C0")["C3"].workers == 2
     calibrated = tmp_path / "levels.json"

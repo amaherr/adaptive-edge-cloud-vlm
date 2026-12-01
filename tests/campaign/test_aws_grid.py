@@ -68,7 +68,7 @@ def test_grid_preflight_settings_and_calibrated_loads() -> None:
     assert grid.payload["order_seed"] == 8231
     edge = load_levels(grid.resolve("edge_load_levels_path"))
     assert set(edge) == {"L1"} and edge["L1"].generator == IN_PROCESS
-    # Calibrated in phase 8 (amendment A8): C3b and one tenant at 187.5 ms.
+    # Calibrated before the pilot (amendment A8): C3b and one tenant at 187.5 ms.
     c3 = grid.cloud_loads()["C3"]
     assert (c3.workers, c3.working_set_mib, c3.busy_ms, c3.idle_ms) == (2, 512, 20, 0)
     q = grid.tenant_load()

@@ -1,4 +1,4 @@
-"""G2 v2+ baseline report tables and figures (roadmap phase 2).
+"""G2 v2+ (test run) baseline report tables and figures.
 
 Training cells only for everything that reads latency (amendment A3). The
 inputs are the campaign folder and the training oracle produced by

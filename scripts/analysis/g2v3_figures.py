@@ -1,5 +1,5 @@
 # ruff: noqa: E501  (inline SVG markup strings)
-"""Thesis figures for G2 v3 (phase 11), as static SVG with light and dark modes.
+"""Thesis figures for G2 v3 (final analysis), as static SVG with light and dark modes.
 
   crossover_maps.svg        where edge, cloud and split win: every measured
                             cell (rate x added RTT) per load state, task and

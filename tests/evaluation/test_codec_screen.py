@@ -1,4 +1,4 @@
-"""The phase 4 screen's selection rule (G2 v3 amendment A2, rule 7)."""
+"""The lossy codec screen's selection rule (G2 v3 amendment A2, rule 7)."""
 
 from __future__ import annotations
 

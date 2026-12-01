@@ -1,4 +1,4 @@
-"""Phase 11 final analysis of the G2 v3 main campaign (protocol section 12).
+"""The final analysis of the G2 v3 main campaign (protocol section 12).
 
 Reads every valid sub-block of the campaign (all three splits; G4 has opened
 them) and writes, into ``--output``:
@@ -46,7 +46,7 @@ CONFIGURATIONS = (
     "distributed/projected/int8",
 )
 BF16, ZSTD, INT8 = CONFIGURATIONS[2:]
-N7_THRESHOLD_MBPS = 395.0  # amendment A1: the phase 3 threshold
+N7_THRESHOLD_MBPS = 395.0  # amendment A1: the lossless-transport threshold
 
 Row = dict[str, Any]
 

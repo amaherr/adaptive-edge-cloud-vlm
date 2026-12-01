@@ -309,7 +309,7 @@ def _group(
 
 
 # --------------------------------------------------------------------------
-# Phase 7: paired breakdowns, communication, overhead, stability
+# Final analysis (test run): paired breakdowns, communication, overhead, stability
 
 
 def _paired(

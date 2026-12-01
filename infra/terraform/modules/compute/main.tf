@@ -32,7 +32,7 @@ variable "edge_instance_type" {
 variable "cloud_instance_type" {
   type = string
   validation {
-    # Note A2a-2: g6.xlarge unless phase D shows the CPU headroom guard failing.
+    # Note A2a-2: g6.xlarge unless the CPU headroom guard fails on the pair.
     condition     = contains(["g6.xlarge", "g6.2xlarge"], var.cloud_instance_type)
     error_message = "Cloud must be g6.xlarge or g6.2xlarge (protocol A2a-2)."
   }
