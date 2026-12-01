@@ -98,7 +98,7 @@ It was fitted on training conditions only and frozen before validation ([specifi
 
 The edge is a virtual, resource-constrained GPU and the network is emulated, so the thesis reports results for this pair and these conditions.
 
-**The pilot study, G2 v2+,** motivated G2 v3. It used the same pair, cold connections and no C3 load, and there the split never won. Its records are on `main` at commit `58d9674`, under tags `g2v2plus-campaign` to `final-analysis`.
+**The test run, G2 v2+** (18–21 November 2026), motivated G2 v3. It used the same pair, cold connections, links up to 200 Mb/s and no C3 load, and there the split never won. Its records are on `main` at commit `58d9674`, under tags `g2v2plus-campaign` to `final-analysis`. [The experiment](docs/experiment.md) explains what it showed and what changed.
 
 ## Repository layout
 
@@ -108,7 +108,7 @@ src/adaptive_vlm/
   execution/       Edge, cloud and split execution policies
   transport/       Versioned framed TCP protocol, persistent connections, tensor codecs (bf16+zstd, int8)
   scheduler/       Configuration space, selector, live sensing
-  prediction/      common (campaign data), r2 (pilot predictor), r3 (G2 v3 predictor, G4, live policy, G5 analysis)
+  prediction/      common (campaign data), r2 (test-run predictor), r3 (main-run predictor, G4, live policy, G5 analysis)
   benchmark/       Fixed, interleaved and adaptive runners; edge, cloud and tenant load generators
   campaign/        Grids, sub-block gates, supervisor, SSM runner, classified shaping, S3 checkpoints
   evaluation/      Cell winners, oracles and paired analyses
@@ -149,6 +149,9 @@ Every G2 v3 table and figure can be regenerated from the archived campaign data 
 | Topic | Where |
 | --- | --- |
 | Status of every gate, and an index of all documents | [docs/README.md](docs/README.md) |
+| The experiment: why the main run was designed this way, how it was carried out, what it found | [docs/experiment.md](docs/experiment.md) |
+| Every package, module, script and config | [Code reference](docs/code-reference.md) |
+| The AWS deployment: Terraform, network, IAM, monitoring, cost, with a deployment diagram | [Infrastructure](docs/infrastructure.md) |
 | Experimental protocol | [G2 v3](docs/protocols/g2-v3-protocol.md), amendments [A9](docs/protocols/g2-v3-amendment-a9.md) and [A10](docs/protocols/g2-v3-amendment-a10.md), [deviations register](docs/protocols/g2-v3-deviations.md) |
 | Predictor and selector specifications | [r3](docs/predictor-v2/r3-specification.md), [G4 on r3](docs/predictor-v2/g4-r3-specification.md) |
 | Design of the adaptive runtime, selector and container | [docs/design/](docs/README.md#design) |

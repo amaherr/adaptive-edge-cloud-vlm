@@ -1,4 +1,4 @@
-# G2 v3 pilot and gate WR (phase 8, 25–26 November 2026)
+# G2 v3 pilot and gate WR (25–26 November 2026)
 
 **Gate WR passed on the first round**, so no adjustment round was needed. Edge, cloud and split each win pilot cells outright, and the target of one lossless and one lossy split win is met. The grid is frozen on this basis ([amendment A8](../../docs/protocols/g2-v3-protocol.md)). Pilot data are discarded afterwards and are never campaign data (section 11).
 

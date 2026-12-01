@@ -1,8 +1,8 @@
 # Usage guide
 
-How to install the project, run each execution path on one machine or on two hosts, and use every command of the `adaptive-vlm` CLI. The campaign procedure is in the [AWS campaign runbook](runbooks/aws-campaign.md); regenerating results is in [Reproducing the results](reproducibility.md).
+How to install the project, run each execution path on one machine or on two hosts, and use every command of the `adaptive-vlm` CLI. The campaign procedure is in the [AWS campaign runbook](runbooks/aws-campaign.md); regenerating results is in [Reproducing the results](reproducibility.md); how the code is organised is in the [code reference](code-reference.md).
 
-Many commands below belong to the **local prototype**: the first, single-machine version of the system, with three configurations, CPU or loopback hosts and the schema-1 predictor. They still work and are tested. The AWS campaigns use `interleaved-benchmark`, the campaign supervisor and the r2 pipeline instead (see [Interleaved placements](#interleaved-placements-g2-v2-g2-v2-and-g5)).
+Many commands below belong to the **local prototype**: the first, single-machine version of the system, with three configurations, CPU or loopback hosts and the schema-1 predictor. They still work and are tested. The AWS runs use `interleaved-benchmark`, the campaign supervisor and the r3 pipeline (r2 in the test run) instead (see [Interleaved placements](#interleaved-placements-every-aws-campaign)).
 
 ## Contents
 
@@ -26,7 +26,7 @@ One pinned model, [Moondream2](../configs/model/moondream2.yaml) at revision `9a
 | `distributed/projected/bf16_zstd` | `distributed_bf16_zstd` (protocol version 2) | Same as synchronous, then byte-plane + zstd coding | Decodes losslessly, then as synchronous | Prompt and the coded BF16 tensor |
 | `distributed/projected/int8` | `distributed_int8` | Same, then per-row int8 quantisation | Dequantises to BF16, then as synchronous | int8 tensor and one fp16 scale per row |
 
-The local prototype commands (`benchmark`, `adaptive-infer`, `adaptive-benchmark`) use the first three; `interleaved-benchmark` and the G2 v3 campaign use all five. The pilot also ran `distributed/projected/prompt_first`, now retired (G2 v3 protocol amendment A3). The adaptive policy (G5) is a sixth placement of `interleaved-benchmark`; see [Adaptive runtime](design/adaptive-runtime.md).
+The local prototype commands (`benchmark`, `adaptive-infer`, `adaptive-benchmark`) use the first three; `interleaved-benchmark` and the main run use all five. The test run also ran `distributed/projected/prompt_first`, now retired (G2 v3 protocol amendment A3). The adaptive policy (G5) is a sixth placement of `interleaved-benchmark`; see [Adaptive runtime](design/adaptive-runtime.md).
 
 For the split paths, the adapter captures the tensor after the vision encoder and projector, **before** the language model's image prefill: BF16 `[729, 2048]`, 729 visual tokens and 2,985,984 raw bytes. The model's public image-encoding API is not the boundary, because it continues into prefill. The cloud does not recompute vision, and the edge does not generate tokens. The [split boundary](design/split-boundary.md) note documents the other candidate boundaries, none of which is executable. The loader builds the full checkpoint before pruning unneeded modules, so **load-time RAM is not partitioned**, even though the steady-state components are.
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ### Transport
 
-The wire protocol (`src/adaptive_vlm/transport/`) uses versioned, length-prefixed frames with bounded JSON metadata, a binary payload and a SHA-256 checksum. The client checks the model contract fingerprint and protocol version; bad frames, mismatched contracts, timeouts and server errors are rejected and recorded. The server handles one request at a time, matching the batch-size-one latency experiment. `adaptive-server` accepts both raw images and projected tensors, so one loaded model serves every remote configuration. There is **no TLS, authentication or authorisation**: use it only on a private network (see [Using a separate cloud machine](#using-a-separate-cloud-machine)).
+The wire protocol (`src/adaptive_vlm/transport/`) uses versioned, length-prefixed frames with bounded JSON metadata, a binary payload and a SHA-256 checksum ([frame layout](code-reference.md#transport-wire-protocol-server-client-codecs)). Version 2 keeps persistent, pre-warmed connections for any number of sequential requests; the main run used it for every configuration. The client checks the model contract fingerprint and protocol version; bad frames, mismatched contracts, timeouts and server errors are rejected and recorded. The server handles one request at a time, matching the batch-size-one latency experiment. `adaptive-server` accepts both raw images and projected tensors, so one loaded model serves every remote configuration. There is **no TLS, authentication or authorisation**: use it only on a private network (see [Using a separate cloud machine](#using-a-separate-cloud-machine)).
 
 On one machine, the cloud role is a separate server process bound to `127.0.0.1:5050`. That validates the component separation, the TCP framing, the health checks and the exact application bytes, but not an independent cloud GPU or a real link. Only one cloud-role server can use port 5050 at a time.
 
@@ -232,9 +232,9 @@ Choose **fresh** run directories; an existing directory is refused unless `--res
 
 For a fast 100-request storage and scheduling run without Moondream, use `fake_benchmark.yaml`, `--mode edge`, `--manifest data/manifests/benchmark_fixture.jsonl`, `--warmups 10` and `--repetitions 1`. That fixture has no task-quality references.
 
-### Interleaved placements (G2 v2, G2 v2+ and G5)
+### Interleaved placements (every AWS campaign)
 
-`interleaved-benchmark` is the measurement command of every campaign since G2 v2. For each request it runs every selected placement back to back, in a seeded random order, so slow drift affects all placements alike.
+`interleaved-benchmark` is the measurement command of every AWS campaign. For each request it runs every selected placement back to back, in a seeded random order, so slow drift affects all placements alike.
 - **Placements:** `--placements` chooses among `edge`, `cloud`, `distributed`, `distributed_bf16_zstd` and `distributed_int8` (default: the first three; `distributed_bf16_zstd` needs transport protocol version 2). The `--adaptive-*` options add the G5 adaptive policy as a sixth placement.
 - **One edge model** serves `edge/full` and the vision half of every split placement. Its weights stay resident, so no placement switch costs anything.
 - **Output:** one run directory per placement under `--run-dir`, each accepted by `profile-runs`, plus the global order in `interleave.json`.
@@ -243,18 +243,18 @@ For a fast 100-request storage and scheduling run without Moondream, use `fake_b
 
 ~~~bash
 # Start adaptive-server (fake or Moondream) first; then:
-.venv-model/bin/adaptive-vlm interleaved-benchmark   --config configs/experiments/aws_vqa_v3.yaml   --run-dir artifacts/example-interleaved   --split configs/evaluation/vqa_split_v3.json --split-name training   --placements edge cloud distributed distributed_prompt_first distributed_int8   --order-seed 5113 --repetition-indices 0   --artifact-manifest configs/model/moondream2_artifact.yaml   --cache-dir .model-cache --offline
+.venv-model/bin/adaptive-vlm interleaved-benchmark   --config configs/experiments/aws_vqa_v3.yaml   --run-dir artifacts/example-interleaved   --split configs/evaluation/vqa_split_v3.json --split-name training   --placements edge cloud distributed distributed_bf16_zstd distributed_int8   --order-seed 5113 --repetition-indices 0   --artifact-manifest configs/model/moondream2_artifact.yaml   --cache-dir .model-cache --offline
 ~~~
 
-In the campaigns, `scripts/campaign/run_g2v2_campaign.py` builds these commands per sub-block from the grid and settings, shapes the link and drives the loads; see the [AWS campaign runbook](runbooks/aws-campaign.md). To try the whole supervisor locally with fake hosts and injected faults:
+In the campaigns, `scripts/campaign/run_g2v2_campaign.py` (the supervisor for every campaign) builds these commands per sub-block from the grid and settings, shapes the link and drives the loads; see the [AWS campaign runbook](runbooks/aws-campaign.md). To try the whole supervisor locally with the fake model, real load processes and injected faults:
 
 ~~~bash
-.venv-model/bin/python scripts/campaign/rehearse_g2v2_faults.py   --settings configs/campaigns/g5_loopback_rehearsal.json --fresh
+.venv-model/bin/python scripts/campaign/rehearse_g2v3.py --fresh
 ~~~
 
 ### Analysis of the AWS campaigns
 
-The G2 v2+ derivations, the r2 predictor (G3), the G4 evaluation, the G5 analysis and the final figures run from scripts under `scripts/campaign/` and `scripts/prediction/`. The commands, inputs and outputs for every table and figure are in [Reproducing the results](reproducibility.md).
+The main run's derivations, the r3 predictor (G3), the G4 evaluation, the G5 analysis, the final analysis and the figures run from scripts under `scripts/prediction/`, `scripts/campaign/` and `scripts/analysis/`. The commands, inputs and outputs for every table and figure are in [Reproducing the results](reproducibility.md).
 
 ### Profiling fixed-policy runs
 
@@ -275,7 +275,7 @@ Fit the component predictor and evaluate the frozen request holdout from a local
 
 ~~~bash
 .venv/bin/adaptive-vlm calibrate-predictor \
-  --profile artifacts/phase2/2026-10-26/local-1/profile/profile.jsonl \
+  --profile <local profile>/profile.jsonl \
   --split configs/predictor/local_holdout.json \
   --output-dir artifacts/example-predictor
 ~~~
@@ -288,12 +288,12 @@ Evaluate the pure selector on frozen local predictions and matched observed outc
 
 ~~~bash
 .venv/bin/adaptive-vlm evaluate-selector \
-  --predictions artifacts/phase3/2026-10-26/clean-1/predictions.jsonl \
+  --predictions <prototype calibration run>/predictions.jsonl \
   --specification configs/oracle/local_holdout.json \
   --output-dir artifacts/example-selector
 ~~~
 
-Read `evaluation.json` for regret, top-choice agreement, uncertainty, exclusions, and gate flags. `decisions.jsonl` preserves each candidate prediction and reason beside the retrospective measured oracle. The [selector contract](design/selector-and-oracle.md) defines eligibility and pairing. The local prototype never met its G3 or G4 targets, so the prototype's `adaptive-benchmark` requires a diagnostic override. (The thesis gates G3 and G4 passed later on AWS with the r2 pipeline.)
+Read `evaluation.json` for regret, top-choice agreement, uncertainty, exclusions, and gate flags. `decisions.jsonl` preserves each candidate prediction and reason beside the retrospective measured oracle. The [selector contract](design/selector-and-oracle.md) defines eligibility and pairing. The local prototype never met its G3 or G4 targets, so the prototype's `adaptive-benchmark` requires a diagnostic override. (The thesis gates G3 and G4 passed later on AWS, with r2 in the test run and r3 in the main run.)
 
 ### Prototype adaptive run
 
@@ -303,7 +303,7 @@ With the pinned Moondream cache, start `adaptive-server` with `configs/experimen
 .venv-model/bin/adaptive-vlm adaptive-benchmark \
   --config configs/experiments/local_campaign.yaml \
   --manifest data/manifests/correctness.jsonl \
-  --calibration artifacts/phase3/2026-10-26/clean-1/calibration.json \
+  --calibration <prototype calibration run>/calibration.json \
   --replay configs/adaptive/local_replay_health.json \
   --run-dir artifacts/example-adaptive \
   --artifact-manifest configs/model/moondream2_artifact.yaml \
@@ -350,11 +350,11 @@ The frozen [paired evaluation protocol](design/evaluation-protocol.md) defines t
 ~~~bash
 .venv/bin/adaptive-vlm analyze-thesis \
   --specification configs/evaluation/local_thesis_diagnostic.json \
-  --adaptive-run artifacts/phase5/2026-10-26/local-1 \
-  --fixed-runs artifacts/phase2/2026-10-26/local-1/edge \
-    artifacts/phase2/2026-10-26/local-1/cloud \
-    artifacts/phase2/2026-10-26/local-1/distributed \
-  --output-dir artifacts/phase7-reproduction
+  --adaptive-run <local adaptive run> \
+  --fixed-runs <local runs>/edge \
+    <local runs>/cloud \
+    <local runs>/distributed \
+  --output-dir artifacts/thesis-diagnostic
 ~~~
 
 `report.json` contains validation-only best-static choice, paired latency/SLA intervals, failure counts, bytes, prediction error and measured-oracle regret. `paired_trials.jsonl` keeps the request-level evidence. Each input file and the frozen specification is hashed. This 2-request local holdout was already inspected, so its intervals are descriptive, not independent evidence.
@@ -405,7 +405,7 @@ The parser and command routing live in `cli.py`; command execution lives in [`co
 | `prepare-vqa-eval-subset` | `--manifest PATH --questions PATH --annotations PATH --output-dir DIR` | Writes official-schema question/annotation files for exactly the frozen IDs. |
 | `export-vqa-predictions` | `--manifest PATH --run-dir DIR --output PATH` | `--repetition N` (0); writes official-format answers and provenance. |
 
-`--config` references an experiment YAML, not a model YAML. `--artifact-manifest` references [the pinned artifact manifest](../configs/model/moondream2_artifact.yaml); it is distinct from the request `--manifest` used by `benchmark`. `--device` places the cloud server's model/text stage; `--vision-device` and `--text-device` name edge-side placements. `--offline` forbids model downloads and is appropriate only after the cache is populated. `--bind-host` controls the listening interface, while `transport.host` in the config is the client-reachable address. `-v` adds detail; core phase milestones and benchmark trials are already visible by default.
+`--config` references an experiment YAML, not a model YAML. `--artifact-manifest` references [the pinned artifact manifest](../configs/model/moondream2_artifact.yaml); it is distinct from the request `--manifest` used by `benchmark`. `--device` places the cloud server's model/text stage; `--vision-device` and `--text-device` name edge-side placements. `--offline` forbids model downloads and is appropriate only after the cache is populated. `--bind-host` controls the listening interface, while `transport.host` in the config is the client-reachable address. `-v` adds detail; core progress milestones and benchmark trials are already visible by default.
 
 ## Using a separate cloud machine
 
@@ -419,9 +419,9 @@ These are the manual steps for a second Linux machine as the cloud, with the one
 6. Stop that server. For distributed, start `distributed-server` on the cloud using the site distributed YAML. Then run `distributed-infer` or `benchmark --mode distributed` on the edge with its verified vision model and cache. The server holds the text role; the edge sends the projected tensor.
 7. Run `edge` on the edge as a local reference, then `compare-runs` over the three matching manifests. Archive the raw run directories, both host inventories, server readiness metadata, model/dependency hashes, and network topology. Investigate every token mismatch; CPU/GPU floating-point differences are possible. Measure bandwidth/RTT independently before drawing network-performance conclusions.
 
-The actual cloud host, real-link G4 correctness, network-condition campaign, and any cross-device task-quality result remain pending.
+The unattended two-host campaigns on AWS automate all of this; their correctness rules across two different GPUs are in [correctness criteria](design/correctness-criteria.md).
 
-## Cloud loads (G2 v3)
+## Cloud loads (main run)
 
 The supervisor drives both cloud loads through its cloud runner; each control command prints one JSON object.
 

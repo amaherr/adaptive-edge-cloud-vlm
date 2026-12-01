@@ -1,5 +1,7 @@
 # G2 v2 protocol, amendment A4: G5, the live adaptive policy on dynamic traces
 
+> **Test-run document.** This amendment governed the test run's G5 (20–21 November 2026), and its rule text below is unchanged; the original is at tag `g5-freeze`. The main run's G5 follows [amendment A9](g2-v3-amendment-a9.md), which keeps this design (a sixth interleaved placement, traces of ordered segments, the per-request oracle) and replaces the predictor, sensing rules, traces and gate.
+
 **Dated 20 November 2026.** Written after G4 passed and before any G5 measurement. Like [A3](g2-v2-amendment-a3.md), this is a separate file, so the pinned [protocol](g2-v2-protocol.md) and its hash stay unchanged.
 
 **Two stages:**

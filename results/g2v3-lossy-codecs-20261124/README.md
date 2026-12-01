@@ -1,4 +1,4 @@
-# G2 v3 lossy payload codecs (phase 4, 24–25 November 2026)
+# G2 v3 lossy payload codecs (24–25 November 2026)
 
 **Gate Q1 screen: no compact codec passes, and no `cloud/jpeg_lossy` control passes.** The candidates, the screen data and the rule were fixed in [amendment A2](../../docs/protocols/g2-v3-protocol.md) and committed (`8cbfbd7`) before any lossy codec was implemented or run. Under A2 rule 7:
 
@@ -57,8 +57,8 @@ So compact payloads lose quality through dimensionality and token reduction, not
 
 ## Consequences for G2 v3
 
-- **The main campaign has five configurations:** `edge/full`, `cloud/raw_image`, `distributed/projected/synchronous`, `distributed/projected/bf16_zstd` and `distributed/projected/int8`. No compact codec passed (A2 rule 7), and no JPEG quality passed, so there is no `cloud/jpeg_lossy` control to run (A2 rule 5). The protocol's section 7.2 size shrinks accordingly. Phase 5 records the configuration space.
-- **Scenarios:** WS4 is dropped. Phase 2 had not kept it either, since no cell cleared the margin rule. The split rests on WS1 (lossless) and WS2 (int8).
+- **The main campaign has five configurations:** `edge/full`, `cloud/raw_image`, `distributed/projected/synchronous`, `distributed/projected/bf16_zstd` and `distributed/projected/int8`. No compact codec passed (A2 rule 7), and no JPEG quality passed, so there is no `cloud/jpeg_lossy` control to run (A2 rule 5). The protocol's section 7.2 size shrinks accordingly. The next step, configuration space, records it.
+- **Scenarios:** WS4 is dropped. Scenario design had not kept it either, since no cell cleared the margin rule. The split rests on WS1 (lossless) and WS2 (int8).
 
 ## Files
 

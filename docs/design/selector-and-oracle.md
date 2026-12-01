@@ -4,7 +4,7 @@ The selector is a pure decision function in `src/adaptive_vlm/scheduler/selector
 
 ## Selection rules
 
-1. Enumerate configurations in registry order: edge/full, cloud/raw image, distributed/projected synchronous, then (five-configuration set) bf16_zstd and int8. The pilot's r2 replay uses the pilot's order, with prompt-first in fourth place. Missing or duplicate snapshots are an input error.
+1. Enumerate configurations in registry order: edge/full, cloud/raw image, distributed/projected synchronous, then (five-configuration set) bf16_zstd and int8. The test run's r2 replay uses that run's order, with the retired prompt-first split in fourth place. Missing or duplicate snapshots are an input error.
 2. Exclude unavailable executors, unhealthy endpoints, missing/invalid/nonfinite/nonpositive predictions, unknown or below-floor quality when a floor is requested, and unknown or excessive edge memory for edge/split when a memory budget is requested. Every exclusion remains in `CandidateDecision` with its reason and full prediction. The existing `CapabilityRegistry` supplies model fingerprint, remote path/readiness, loaded policy, and memory checks; the selector still validates its own inputs.
 3. Choose the lowest predicted total latency from feasible candidates. Registry order breaks exact ties. If an SLA is set and no feasible prediction meets it, choose the fastest safe candidate with status `sla_unmet`; the status is visible to the caller. If no candidate is feasible, return `selected_configuration_id=null` and `no_feasible_candidate`. The selector never silently dispatches.
 
@@ -26,13 +26,13 @@ The full G4 gate is evaluable only for a declared `controlled-testbed` campaign 
 
 ```bash
 .venv/bin/adaptive-vlm evaluate-selector \
-  --predictions artifacts/phase3/2026-10-26/clean-1/predictions.jsonl \
+  --predictions <prototype calibration run>/predictions.jsonl \
   --specification configs/oracle/local_holdout.json \
-  --output-dir artifacts/phase4-replay
+  --output-dir artifacts/selector-replay
 ```
 
 The output directory must be new. Read `evaluation.json` for aggregate metrics and gate flags, then `decisions.jsonl` for each complete decision and any incomplete block. For a new two-host campaign, point the command at a **new** prediction file and a new frozen oracle specification with its SHA-256, calibration ID, held-out IDs, availability snapshot and evidence scope. Do not edit the local diagnostic specification to pretend it describes the new host.
 
 ## Use in G4 and G5
 
-The same `select` function is the thesis selector. `prediction/r2/g4.py` `decide` feeds it frozen `r2_component` predictions for all five configurations, with no SLA, quality floor or memory budget, so it picks the lowest predicted latency. G4 evaluated it offline against the measured oracle on the unseen evaluation networks ([G4 specification](../predictor-v2/g4-specification.md), [result](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/aws-campaign-20261119/g4/README.md)); G5 ran it live ([adaptive runtime](adaptive-runtime.md)). Those evaluations use their own oracle code in `prediction/r2/`; the `evaluate-selector` command above belongs to the local prototype.
+The same `select` function is the thesis selector. In the main run, `prediction/r3/g4.py` `decide` feeds it frozen `r3_component` predictions for all five configurations, with no SLA, quality floor or memory budget, so it picks the lowest predicted latency. G4 evaluated it offline against the measured oracle on the unseen evaluation cells ([G4 specification on r3](../predictor-v2/g4-r3-specification.md), [result](../../results/g2v3-g4-20261127/README.md)); G5 ran it live ([adaptive runtime](adaptive-runtime.md)). The test run did the same with `r2_component` (`prediction/r2/g4.py`, [G4 specification](../predictor-v2/g4-specification.md)). Those evaluations use their own oracle code in `prediction/r3/` and `prediction/r2/`; the `evaluate-selector` command above belongs to the local prototype.

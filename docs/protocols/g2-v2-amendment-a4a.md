@@ -1,5 +1,7 @@
 # G2 v2 protocol, amendment A4a: the edge-probe shape after the pilot no-go
 
+> **Test-run document.** This amendment governed the test run's G5 (20 November 2026), and its rule text below is unchanged; the original is at tag `g5-freeze`. The main run kept its probe shape (80 synchronised 128 × 128 bf16 multiplies) through [A9](g2-v3-amendment-a9.md); the threshold rule was replaced by [A10](g2-v3-amendment-a10.md).
+
 **Dated 20 November 2026.** Written after the A4 section 5 calibration returned a no-go, and before any G5 pilot or campaign data was collected. [A4](g2-v2-amendment-a4.md) requires a dated amendment in this case. Everything in A4 other than the probe shape is unchanged.
 
 ## 1. The no-go

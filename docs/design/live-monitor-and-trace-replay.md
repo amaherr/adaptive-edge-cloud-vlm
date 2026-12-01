@@ -30,10 +30,10 @@ An edge memory budget requires a measured peak argument; unknown or excessive ed
 .venv/bin/adaptive-vlm replay-network-trace \
   --calibration configs/network_traces/synthetic_calibration.json \
   --trace configs/network_traces/synthetic_trace.json \
-  --output-dir artifacts/phase6-trace-replay
+  --output-dir artifacts/trace-replay
 
-.venv/bin/adaptive-vlm analyze-monitor artifacts/phase6-live-run \
-  --output artifacts/phase6-live-run/monitor_analysis.json
+.venv/bin/adaptive-vlm analyze-monitor artifacts/live-run \
+  --output artifacts/live-run/monitor_analysis.json
 ```
 
 The server and client commands are in the [usage guide](../usage.md#prototype-network-trace-replay-and-live-monitor). The trace output contains `evaluation.json` and `decisions.jsonl`; the live run contains its adaptive-run plan/rows/summary plus `monitor_analysis.json`.

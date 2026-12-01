@@ -1,10 +1,10 @@
-# G2 v3 requests and prompt rules (phase 6, 25 November 2026)
+# G2 v3 requests and prompt rules (25 November 2026)
 
 **Gate C1, code and data part: passed.** The rules of protocol section 3.3 selected **P1** and **E1**, so the pilot prompts carry over. The 80-request manifest, its splits and the 40-request long task are frozen. Amendment A4 records every number below.
 
 ## How it was made
 
-The commands are in [docs/reproducibility.md](../../docs/reproducibility.md) (phase 6): `build_g2v3_requests.py` (candidates, walk, calibration, requests) and `run_g2v3_prompt_rules.py` (vision, text, score).
+The commands are in [docs/reproducibility.md](../../docs/reproducibility.md) (requests and prompt rules): `build_g2v3_requests.py` (candidates, walk, calibration, requests) and `run_g2v3_prompt_rules.py` (vision, text, score).
 
 ## Requests
 

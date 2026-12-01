@@ -1,4 +1,4 @@
-# G2 v3 final analysis (phase 11, 1 December 2026)
+# G2 v3 final analysis (1 December 2026)
 
 The protocol's analysis plan (section 12) applied to the complete G2 v3 main campaign. Covered here: the success criteria SC1–SC7, quality, cell winners in both oracles, the costs of each configuration (bytes on the wire and cloud server time), every N prediction and win scenario, and the thesis figures.
 
@@ -16,7 +16,7 @@ Sources: the [main campaign](../g2v3-campaign-20261127/README.md) (316 valid sub
 | SC6 | Lossless configurations token-identical; every lossy one used passed Q1 | **Pass** | Quality, below |
 | SC7 | No outcome tuning | **Pass, with disclosure:** scenarios are defined by system targets, and every change came before the data it governs | Register section 1 |
 
-**Gates:** G3, G4 and G5r3 all passed. With SC3 failing on one scenario, the roadmap's "Wins are consistent" goal is met for three of the four kept scenarios.
+**Gates:** G3, G4 and G5r3 all passed. With SC3 failing on one scenario, consistent wins are shown for three of the four kept scenarios.
 
 ## Quality ([quality/](quality/))
 

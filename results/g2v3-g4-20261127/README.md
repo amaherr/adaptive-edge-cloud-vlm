@@ -1,4 +1,4 @@
-# G4 on G2 v3: the frozen r3 selector on the evaluation cells (phase 10, 27 November 2026)
+# G4 on G2 v3: the frozen r3 selector on the evaluation cells (27 November 2026)
 
 **G4 passed.** The frozen `r3_component` selector's median relative regret is **0.0% in every load state** (limit 5%, SC4). Its mean regret is 2.7 ms against the measured oracle, and it is 61.6 ms faster per request than the best static policy (always-cloud). **SC1 and SC2 pass. SC3 fails** on one of four scenarios: in WE the edge is the oracle choice in 58.75% of attempt pairs, against a 60% threshold.
 
@@ -97,7 +97,7 @@ Margins are in ms over the runner-up of another option. The compressed split (`b
 | WS2, split | E03 and E04 long L0/C3 | Lossy | 40 | **100%** (int8 39, `bf16_zstd` 1) |
 
 - **Why WE falls short:** in WE the edge wins both two-crop cells outright: E05 by 126 ms (87–129) and E06 by 196 ms (175–216). On multi-crop, the cloud wins E05 outright by 53 ms (31–97), and E06 is within noise at 16 ms (−15 to 58).
-- **The pattern was known:** the pilot had already measured that the cloud wins multi-crop cells at C2. The phase 2 W1 record declared WE over both crop classes. The criterion is reported as failed. Per SC7, nothing is re-declared after the outcome.
+- **The pattern was known:** the test run had already measured that the cloud wins multi-crop cells at C2. The scenario-design (W1) record declared WE over both crop classes. The criterion is reported as failed. Per SC7, nothing is re-declared after the outcome.
 
 ## Not in this record
 

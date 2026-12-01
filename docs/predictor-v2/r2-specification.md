@@ -1,5 +1,7 @@
 # Predictor V2 r2: predeclared specification (G3 on the G2 v2+ AWS campaign)
 
+> **Test-run document.** This specification governed the test run's predictor (G3 on G2 v2+, 20 November 2026), and its rules below are unchanged (only links, and mentions of an earlier testbed, were edited for gate X1); the original is at tag `g3-r2-specification`. The main run's predictor is [r3](r3-specification.md).
+
 **Frozen 20 November 2026, before any r2 fit was run.** This document fixes the r2 inputs, models, fitting procedure, training review, validation protocol, G3 gate, model-choice rule and fallback. Nothing here may change after the single validation pass. Any later attempt is a new, separately frozen revision (r3) on data that r2 has not scored.
 
 Background:

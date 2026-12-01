@@ -1,8 +1,6 @@
 # Container runtime contract
 
-How the application runs on the AWS pair: one image, the services built from it, and what each may do. It applies to both AWS campaigns, G2 v2+ and G5. The procedure that uses it is the [AWS campaign runbook](../runbooks/aws-campaign.md); the infrastructure decisions behind it are listed there under [Design decisions](../runbooks/aws-campaign.md#design-decisions).
-
-This page merges the two earlier contract versions. Version 1 (5 November 2026) was written for the abandoned `cloud-vqa-v1` campaign. Version 2 (17 November 2026) added the orchestrator and SSM control for G2 v2+. Every rule of version 1 that version 2 kept is included here.
+How the application runs on the AWS pair: one image, the services built from it, and what each may do. It applies to every AWS campaign: the main run (G2 v3 and its G5) and the test run (G2 v2+ and its G5). The procedure that uses it is the [AWS campaign runbook](../runbooks/aws-campaign.md); the AWS resources and the decisions behind them are in [Infrastructure](../infrastructure.md).
 
 ## Image
 
@@ -36,10 +34,10 @@ Only `/models/modules` is overlaid with the writable `artifacts/runtime-cache/mo
 
 | Host | Service | Compose file | User | Capabilities | GPU |
 | --- | --- | --- | --- | --- | --- |
-| cloud | `inference`, container `adaptive-vlm-inference`: `adaptive-server --report-resource-state --load-heartbeat …` on port 5050 | `compose.cloud.yaml` | 10001 | none | yes |
+| cloud | `inference`, container `adaptive-vlm-inference`: `adaptive-server --report-resource-state --load-heartbeat … --tenant-heartbeat …` on port 5050 | `compose.cloud.yaml` | 10001 | none | yes |
 | cloud | `iperf` (iperf3 server, port 5051) and `echo` (`tcp_rtt_probe.py server`, port 5052) | `compose.cloud.yaml` | 10001 | none | no |
 | edge | `benchmark`: smoke and diagnostic runs | `compose.edge.yaml` | 10001 | none | yes |
-| edge | **`orchestrator`**: `scripts/campaign/run_g2v2_campaign.py run --settings …` | `compose.orchestrator.yaml` | **0** | **`NET_ADMIN`, `DAC_OVERRIDE` only** | yes |
+| edge | **`orchestrator`**: `scripts/campaign/run_g2v2_campaign.py run --settings …` (the supervisor for every campaign; the name dates from its first protocol) | `compose.orchestrator.yaml` | **0** | **`NET_ADMIN`, `DAC_OVERRIDE` only** | yes |
 
 Common to every service:
 - read-only root filesystem, all capabilities dropped (except the orchestrator's two), `no-new-privileges`, no Docker socket;
@@ -56,7 +54,8 @@ Common to every service:
 All cloud control runs through SSM `AWS-RunShellScript` on the cloud **host**, as root. The edge role may send it only to the instance tagged `Role=cloud`:
 - `tc` for the cloud side of the shaping (no `sudo` needed);
 - `docker inspect` and `docker exec adaptive-vlm-inference python …`;
-- the cloud load: `docker exec adaptive-vlm-inference python -m adaptive_vlm.benchmark.cloud_load start|status|stop|reap`. The worker runs detached inside the inference container, as user 10001, on the cloud GPU. It writes its heartbeat to the container's tmpfs `/tmp/adaptive-vlm-cloud-load/heartbeat.json`, which the server reads (`--load-heartbeat`) and reports in every response;
+- the cloud load: `docker exec adaptive-vlm-inference python -m adaptive_vlm.benchmark.cloud_load start|status|stop|reap`. The workers run detached inside the inference container, as user 10001, on the cloud GPU. They write their heartbeats to the container's tmpfs `/tmp/adaptive-vlm-cloud-load/heartbeat.json`, which the server reads (`--load-heartbeat`) and reports in every response;
+- the tenant load Q: `docker exec adaptive-vlm-inference python -m adaptive_vlm.benchmark.tenant_load start|status|stop|reap|utilization`, with heartbeats in `/tmp/adaptive-vlm-tenant-load/` (`--tenant-heartbeat`);
 - the watchdog heartbeat `touch`.
 
 Commands are sent per sub-block or per heartbeat interval, never per request. Root in an SSM shell cannot signal processes inside a container (AppArmor confinement), so every kill goes through `docker exec`.
@@ -71,5 +70,6 @@ Shaping is classified on the **host** interface: a prio qdisc with flower filter
 | --- | --- |
 | `/srv/adaptive-vlm/artifacts/job.heartbeat` / `/artifacts/job.heartbeat` | Watchdog heartbeat. The orchestrator touches it on the edge and through SSM on the cloud; without it the watchdog stops an idle instance after 15 minutes |
 | `/artifacts/settings/*.json` | Campaign settings, made from `configs/campaigns/*_aws.example.json` |
-| `/artifacts/g2v2plus/campaign/`, `/artifacts/g5/campaign/` | Campaign outputs; every valid sub-block is copied to S3 with a SHA-256 receipt |
-| `/artifacts/g2v2/`, `/artifacts/g5/reference/` | Same-device reference bundles |
+| `/artifacts/g2v3/campaign/`, `/artifacts/g2v3/pilot/`, `/artifacts/g5v3/campaign/` | Main-run campaign outputs; every valid sub-block is copied to S3 with a SHA-256 receipt (test run: `/artifacts/g2v2plus/`, `/artifacts/g5/`) |
+| `/artifacts/g2v3/reference/`, `/artifacts/g2v3/reference-long/`, `/artifacts/g5v3/reference/` | Same-device reference bundles |
+| `/artifacts/g2v3/calibration/` | C3 and Q calibration results |

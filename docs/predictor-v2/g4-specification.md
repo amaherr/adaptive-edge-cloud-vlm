@@ -1,5 +1,7 @@
 # G4: the r2 selector against the measured oracle (predeclared)
 
+> **Test-run document.** This specification governed the test run's G4 (20 November 2026), and its rules below are unchanged (only links, and mentions of an earlier testbed, were edited for gate X1); the original is at tag `g4-specification`. The main run's G4 follows the [G4 specification on r3](g4-r3-specification.md).
+
 **Frozen 20 November 2026, before any evaluation cell (E01–E05) was profiled or opened.**
 - **Machine-readable copy:** `results/aws-campaign-20261119/g4/g4_specification.json`. It pins by SHA-256 every input and the selection code; its own SHA-256 is recorded in the freeze commit and is required by the evaluation command.
 - **Evaluation:** `scripts/prediction/run_g4_r2.py evaluate`. It refuses to run if the specification, the code or the calibration differ from what was frozen, or if an evaluation already exists.

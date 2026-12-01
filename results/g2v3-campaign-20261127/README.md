@@ -1,10 +1,10 @@
-# G2 v3 main campaign (phase 9, 26–27 November 2026)
+# G2 v3 main campaign (26–27 November 2026)
 
 **Gate G2v3 passed.** All **316 sub-blocks are valid** and all **45,200 measured attempts** finished with status `ok`. Every sub-block passed the section 8 validity gates and the new rate, C3 and tenant gates. Four tenant sub-blocks needed a second attempt, as the protocol allows (see "Invalid attempts" below).
 
 ## Run
 
-- **Grid:** [g2v3_grid.json](../../configs/campaigns/g2v3_grid.json), frozen at phase 8 ([amendment A8](../../docs/protocols/g2-v3-protocol.md)). Grid SHA-256 `b5b63d3b…f706`, protocol SHA-256 `0e89bdcd…151f9` (pinned).
+- **Grid:** [g2v3_grid.json](../../configs/campaigns/g2v3_grid.json), frozen after the pilot ([amendment A8](../../docs/protocols/g2-v3-protocol.md)). Grid SHA-256 `b5b63d3b…f706`, protocol SHA-256 `0e89bdcd…151f9` (pinned).
 - **Code:** commit `0e7bcb7` (tag `g2v3-freeze`), clean tree. Image `adaptive-vlm-cloud-v1@sha256:8c3b1291f319eaa295f1f3718013ab3c8e33faa422e53da8c65445d03fb32cfb`, built from that commit.
 - **Size:** 45,200 measured and 1,580 warm-up attempts. Configuration order is interleaved and seeded per request, as in the pilot.
 - **Preflight:** passed on 26 November at 08:23 UTC. That covered the rates ([rate_verification.json](rate_verification.json)), the slow-start setting and the GPU correctness smoke on all three placements. Host checks are in [host_preflight.json](host_preflight.json).
@@ -21,7 +21,7 @@ None of these changed the data. The supervisor resumes from its checkpoint, and 
 | 27 Nov 01:36 | `T02-L1-r0`: the pre-sub-block iperf3 run (cloud to edge) returned JSON without `sum_received`, so `network.measure()` raised `KeyError` | Auto-resumed; valid |
 | 27 Nov 07:49 | `E06-L1-C2-r1`: benchmark exited 2, with `No CUDA GPUs are available` on the edge | Auto-resumed; valid |
 
-The 23:46 failure had the same exit code and timing as the 07:49 one, so it was very likely the same transient edge GPU error. Both code paths fail closed. Phase 10 should add a bounded retry for the iperf3 summary and for CUDA initialization; the frozen campaign code was not changed.
+The 23:46 failure had the same exit code and timing as the 07:49 one, so it was very likely the same transient edge GPU error. Both code paths fail closed. Bounded retries for the iperf3 summary and for CUDA initialization were added afterwards, before G5 (deviation D8); the frozen campaign code was not changed.
 
 ## Invalid attempts ([invalid.json](invalid.json))
 

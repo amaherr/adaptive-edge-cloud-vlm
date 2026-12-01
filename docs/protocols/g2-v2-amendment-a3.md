@@ -1,5 +1,7 @@
 # G2 v2 protocol, amendment A3: aggregate exposure of the validation and evaluation cells
 
+> **Test-run document.** This amendment governed the test run (G2 v2+, 18–21 November 2026), and its rules below are unchanged (only links, and mentions of an earlier testbed, were edited for gate X1); the original is at tag `g3-r2-specification`. The main run sealed its validation and evaluation cells by its own rules ([G2 v3 protocol](g2-v3-protocol.md) and the [r3 specification](../predictor-v2/r3-specification.md)).
+
 **Dated 20 November 2026.** Written after the G2 v2+ campaign finished and before any derived table, Predictor V2 r2 fit or selector design.
 
 This amendment is a separate file on purpose. The [protocol](g2-v2-protocol.md) is pinned by SHA-256 (`a972ecdc595ab664c9914987c5aeaf71aba50daffcc86e02df2598315bf0e1d5`) in the [campaign grid](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/configs/profiles/aws_network_grid_v2plus.json) and in every campaign preflight. Editing it would break the verification of the finished run. The protocol text stays exactly as frozen.

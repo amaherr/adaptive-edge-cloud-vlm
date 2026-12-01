@@ -1,5 +1,7 @@
 # G2 v2 protocol, amendment A4b: cloud sensing off the decision path after the pilot no-go
 
+> **Test-run document.** This amendment governed the test run's G5 (20 November 2026), and its rule text below is unchanged; the original is at tag `g5-freeze`. The main run's G5 kept this background cloud sensing unchanged through [A9](g2-v3-amendment-a9.md).
+
 **Dated 20 November 2026.** Written after the first G5 pilot returned a no-go, and before any G5 campaign data was collected. A4 and A4a are unchanged except as stated here.
 
 ## 1. The no-go

@@ -1,4 +1,4 @@
-# Predictor r3 and gate G3 (phase 10, 27 November 2026)
+# Predictor r3 and gate G3 (27 November 2026)
 
 **G3 passed. `r3_component` is selected and frozen** ([freeze marker](validation/model_freeze_marker.json): calibration `78328d22…7e5d`, commit `cf13e24`). Every rule comes from the [r3 specification](../../docs/predictor-v2/r3-specification.md), frozen at gate S1. The data are the [G2 v3 main campaign](../g2v3-campaign-20261127/README.md).
 
@@ -7,7 +7,7 @@
 **Derivation.** The profile and partition commands (`scripts/campaign/derive_g2v2_tables.py features`, `profiles --splits training validation`, `partitions`) ran from `git archive g2v3-freeze` (commit `0e7bcb7`), not the working tree. The reference verifier hashes every module under `src/`, and the r3 modules would change that hash.
 - The campaign stored container paths (`/app/…`): the grid in the campaign plan and the dataset manifest in the run plans. [derive_wrapper.py](derivation/derive_wrapper.py) maps them onto the extract at runtime and runs the unchanged script. No file in the extract is modified.
 - The workspace is a private directory (mode 700) on the workstation.
-- The reference bundles came from the S3 mirror. Their index hashes match the [phase 8 record](../g2v3-phase8-setup-20261125/references/): short `c5f0d756…`, long `4f487c2d…`.
+- The reference bundles came from the S3 mirror. Their index hashes match the [testbed record](../g2v3-phase8-setup-20261125/references/): short `c5f0d756…`, long `4f487c2d…`.
 
 **Contract** ([aws_g2v3_dataset_contract.json](../../configs/predictor/aws_g2v3_dataset_contract.json)). It is r2's contract with the G2 v3 identifiers and int8 evidence, with one change: `max_probe_age_seconds` is 7,200, not 3,600.
 - Validation sub-block `V02-L0-r0` was stopped by the 14 h watchdog 13 s after its pre-sub-block probe (26 Nov 22:03:21 UTC). It resumed at 23:44, so its attempts ran up to 6,089 s after that probe.
@@ -26,7 +26,7 @@
 - Evaluation (E01–E06, 6,600 attempts) was only counted from the run plans. It was never profiled or opened (`evaluation_profiles_opened: []`).
 
 **Isolation record.** Before the single pass, no validation latency or outcome was printed or used:
-- The phase 9 cell-winner look read the T sub-blocks only.
+- The main campaign's cell-winner look read the T sub-blocks only.
 - To find the probe-age failure, a script parsed the V sub-blocks' journals and printed only sub-block IDs and the gaps between attempt start times and their probe times.
 - For `V02-L0-r0`, the pre and post network probes and the sub-block's validity flag were read. Those are network measurements, not outcomes.
 

@@ -1,4 +1,4 @@
-# r3-final: the deployment model (phase 10, 28 November 2026)
+# r3-final: the deployment model (28 November 2026)
 
 **r3-final is the deployment artifact.** It is `r3_component` refitted on all G2 v3 data after G4 and G5, as the [r3 specification](../../docs/predictor-v2/r3-specification.md) section 10 requires. It is **never used for a reported number**: every G3, G4 and G5 result uses the frozen r3 (calibration `78328d22…7e5d`, [G3 record](../g2v3-r3-20261127/README.md)).
 

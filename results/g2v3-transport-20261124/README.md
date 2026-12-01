@@ -1,8 +1,8 @@
-# G2 v3 lossless transport (phase 3, 24 November 2026)
+# G2 v3 lossless transport (24 November 2026)
 
-**Gate L1: lossless part passed; the warm-versus-cold check at 20 ms RTT is deferred** to the phase 7 rehearsal or, at the latest, the AWS pair before the phase 8 pilot ([amendment A1](../../docs/protocols/g2-v3-protocol.md#a1-warm-up-policy-n7-threshold-and-the-l1-transfer-check-24-november-2026-phase-3-before-any-g2-v3-measurement)). Nothing here was measured on a campaign host. The codec times come from the development host and are measured again in the phase 8 pilot.
+**Gate L1: lossless part passed; the warm-versus-cold check at 20 ms RTT is deferred** to the integration rehearsal or, at the latest, the AWS pair before the pilot ([amendment A1](../../docs/protocols/g2-v3-protocol.md#a1-warm-up-policy-n7-threshold-and-the-l1-transfer-check-24-november-2026-phase-3-before-any-g2-v3-measurement)). Nothing here was measured on a campaign host. The codec times come from the development host and are measured again in the pilot on AWS.
 
-## What phase 3 added
+## What this step added
 
 | Piece | Where |
 | --- | --- |
@@ -12,7 +12,7 @@
 | Cloud and split policies use the pool under version 2 and report `network_connection_reused`; version 1 rows keep the pilot's metric set | [execution/](../../src/adaptive_vlm/execution/) |
 | Lossless codec `bf16-planes-zstd-v1` (byte-plane split + zstd) and its registry; split payload format `bf16_zstd` | [transport/codecs/](../../src/adaptive_vlm/transport/codecs/) |
 
-The configuration-space entry `distributed/projected/bf16_zstd` and its quality metadata are phase 5 work. Faster edge vision through CUDA graphs or `torch.compile` was optional and was not attempted.
+The configuration-space entry `distributed/projected/bf16_zstd` and its quality metadata belong to the configuration-space step. Faster edge vision through CUDA graphs or `torch.compile` was optional and was not attempted.
 
 ## Lossless codec on the pilot's tensors
 

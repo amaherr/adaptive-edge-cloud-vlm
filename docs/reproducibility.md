@@ -1,25 +1,25 @@
 # Reproducing the results
 
-G2 v3 is the main campaign ([protocol](protocols/g2-v3-protocol.md)). Each G2 v3 record is committed under `results/` with its checksums; this page lists the commands that regenerate it.
+G2 v3 is the main run ([protocol](protocols/g2-v3-protocol.md), [the experiment](experiment.md)). Each of its records is committed under `results/` with its checksums; this page lists the commands that regenerate them, step by step in the order the main run took.
 
 **Data you need:**
-- **Phases 2–7:** only the committed files, plus the pilot's inputs from commit `58d9674`.
-- **Phases 8–11:** the archived campaign data, which is not in the repository. The AWS bucket no longer exists; everything is in the [G2 v3 archive](../results/archive-g2v3-20261201/README.md)'s mirror tarball (`aws-s3-mirror-g2v3-20261201.tar.gz`, SHA-256 `b9109212…`):
+- **From scenario design to the integration rehearsal:** only the committed files, plus the test run's inputs from commit `58d9674`.
+- **From the AWS testbed to the final analysis:** the archived campaign data, which is not in the repository. The AWS bucket no longer exists; everything is in the [G2 v3 archive](../results/archive-g2v3-20261201/README.md)'s mirror tarball (`aws-s3-mirror-g2v3-20261201.tar.gz`, SHA-256 `b9109212…`):
   - the main campaign: `cloud-v1/edge/g2v3-main-full/` in the mirror, or the archive inside it, `g2v3-campaign-20261127.tar.gz` (SHA-256 `5b2364d6…`), unpacked to `artifacts/g2v3-main/`;
   - G5: `cloud-v1/edge/g5v3-full/`, or `g2v3-g5-20261128.tar.gz` (SHA-256 `8e938ad1…`), unpacked to `artifacts/g5v3/`;
   - the r3 workspace (`<ws>` below), with the sealed files the G3 record pins: the archive's derived tarball (`derived-g2v3-20261201.tar.gz`, SHA-256 `a7e3e1b8…`).
 
 None of the analyses below needs a GPU or AWS.
 
-## Phase 2: scenario design
+## Scenario design (gate W1)
 
 ```bash
 .venv/bin/python scripts/analysis/whatif_split.py all
 ```
 
-`extract` reads the pilot's committed files from `main` at `58d9674` through `git show`, plus two archived inputs that are not in the repository: the pilot's derived training profiles (`artifacts/g2v2plus-aws-campaign-derived/profiles/`) and its campaign `network_baseline.json`. Their hashes are in `pilot_inputs.json`. `backtest` and `design` need only `pilot_inputs.json` and the committed r2 calibration. Neither needs a GPU or AWS.
+`extract` reads the test run's committed files from `main` at `58d9674` through `git show`, plus two archived inputs that are not in the repository: the test run's derived training profiles (`artifacts/g2v2plus-aws-campaign-derived/profiles/`) and its campaign `network_baseline.json`. Their hashes are in `pilot_inputs.json`. `backtest` and `design` need only `pilot_inputs.json` and the committed r2 calibration. Neither needs a GPU or AWS.
 
-## Phase 3: lossless transport
+## Lossless transport (gate L1)
 
 ```bash
 .venv-model/bin/python scripts/analysis/codec_ratio.py --output <file>          # needs a CUDA GPU and the pinned model
@@ -27,19 +27,19 @@ None of the analyses below needs a GPU or AWS.
 .venv/bin/python scripts/network/warm_transfer_check.py --netem-delay-ms 10 ...  # gate L1, needs sudo tc
 ```
 
-## Phase 4: lossy codec screen
+## Lossy codec screen (gate Q1)
 
-The commands are in the [phase 4 record](../results/g2v3-lossy-codecs-20261124/README.md). The `vision` and `text` steps need a CUDA GPU and the pinned model; `score` needs the official evaluator under PyPy 2.7.
+The commands are in the [lossy codec record](../results/g2v3-lossy-codecs-20261124/README.md). The `vision` and `text` steps need a CUDA GPU and the pinned model; `score` needs the official evaluator under PyPy 2.7.
 
-## Phase 5: configuration space and the r3 freeze
+## Configuration space and the r3 freeze (gate S1)
 
 ```bash
 .venv/bin/python scripts/analysis/record_configuration_space.py --output <file>
 ```
 
-It reads the configuration registry, the r3 specification and the phase 4 screen record; no GPU or AWS.
+It reads the configuration registry, the r3 specification and the codec screen record; no GPU or AWS.
 
-## Phase 6: requests and prompt rules
+## Requests and prompt rules (gate C1)
 
 ```bash
 .venv/bin/python scripts/vqa/build_g2v3_requests.py candidates
@@ -51,9 +51,9 @@ It reads the configuration registry, the r3 specification and the phase 4 screen
 .venv/bin/python scripts/vqa/build_g2v3_requests.py requests --short <selected> --long <selected>
 ```
 
-`candidates` and `calibration` read the pilot's manifests from `main` at `58d9674` through `git show`, to exclude their questions and images. The phase 3 and 4 scripts read the pilot's short-task requests the same way (`scripts/analysis/pilot_inputs.py`), because gate C1 removed them from this branch.
+`candidates` and `calibration` read the test run's manifests from `main` at `58d9674` through `git show`, to exclude their questions and images. The transport and codec scripts read the test run's short-task requests the same way (`scripts/analysis/pilot_inputs.py`), because gate C1 removed them from the repository.
 
-## Phase 7: integration rehearsal (gate R1)
+## Integration rehearsal (gate R1)
 
 ```bash
 .venv-model/bin/python scripts/campaign/rehearse_g2v3.py --fresh
@@ -61,19 +61,19 @@ It reads the configuration registry, the r3 specification and the phase 4 screen
 
 It runs the supervisor over loopback with the fake model and the real load processes on the CPU, injects the supervisor, C3-worker and tenant faults, and writes `artifacts/g2v3-rehearsal-report.json`. No GPU, no shaping. The protocol-level faults are in `tests/transport/test_g2v3_faults.py`, and the CI version of the rehearsal is `tests/campaign/test_g2v3_rehearsal.py`.
 
-## Phase 8: testbed, calibration and pilot (AWS)
+## AWS testbed, calibration and pilot (gate WR)
 
-The commands are in the [AWS runbook](runbooks/aws-campaign.md) section 5 and in the [phase 8 setup](../results/g2v3-phase8-setup-20261125/README.md) and [pilot](../results/g2v3-pilot-20261126/README.md) records. Gate WR re-scores a pilot output:
+The commands are in the [AWS runbook](runbooks/aws-campaign.md) section 5 and in the [testbed](../results/g2v3-phase8-setup-20261125/README.md) and [pilot](../results/g2v3-pilot-20261126/README.md) records. Gate WR re-scores a pilot output:
 
 ```bash
 .venv/bin/python scripts/analysis/gate_wr.py --campaign <pilot output> --output <file>
 ```
 
-## Phase 9: the main campaign
+## Main campaign (gate G2v3)
 
 The campaign itself needs the AWS pair (runbook sections 6–9). Its record ([campaign](../results/g2v3-campaign-20261127/README.md)) summarises `status.json` and every sub-block's `validation_report.json` from the archive.
 
-## Phase 10: G3, G4, G5 and r3-final
+## Predictor r3, offline selection, live adaptation and r3-final (G3, G4, G5)
 
 The r3 derivation runs from an extract of `git archive g2v3-freeze`, because the reference verifier hashes every module under `src/`. The [r3 record](../results/g2v3-r3-20261127/README.md) section 1 gives the commands and its [`derive_wrapper.py`](../results/g2v3-r3-20261127/derivation/derive_wrapper.py). In outline:
 
@@ -94,7 +94,7 @@ python derive_wrapper.py features|profiles|partitions --campaign artifacts/g2v3-
 - **Single-pass steps:** `validate` and `evaluate` refuse to run a second time, so a re-run uses a fresh output folder.
 - **G5 sensing:** the rules come from `scripts/campaign/build_g5_sensing.py --training <ws>/partitions/training.jsonl`.
 
-## Phase 11: final analysis and figures
+## Final analysis and figures
 
 ```bash
 .venv/bin/python scripts/vqa/score_campaign_vqa.py --campaign artifacts/g2v3-main/campaign   --split-file configs/evaluation/vqa_split_v3.json --manifest data/manifests/vqa_v2_g2v3/vqa_v2_g2v3.jsonl   --questions <VQA questions> --annotations <VQA annotations> --vqa-root <GT-Vision-Lab/VQA a013f00>   --python2 <PyPy 2.7> --work-dir <dir> --output <file> --splits training validation evaluation --unseal-evaluation
@@ -104,11 +104,11 @@ python derive_wrapper.py features|profiles|partitions --campaign artifacts/g2v3-
 
 The outputs are the [final analysis](../results/g2v3-final-analysis-20261201/README.md): its JSON tables, its quality files, and six SVG figures with their CSVs.
 
-## The pilot study (G2 v2+, G3, G4, G5)
+## The test run (G2 v2+, G3, G4, G5)
 
-The pilot's sealed records, archived data inventory and analysis commands are at commit `58d9674`. To reproduce any pilot table or figure, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.
+The test run's sealed records, archived data inventory and analysis commands are at commit `58d9674`. To reproduce any of its tables or figures, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.
 
-Each pilot result is pinned by a git tag whose message records the image digest or the protocol and specification hashes:
+Each test-run result is pinned by a git tag whose message records the image digest or the protocol and specification hashes:
 
 | Tag | What it pins |
 | --- | --- |
@@ -120,7 +120,7 @@ Each pilot result is pinned by a git tag whose message records the image digest 
 
 G2 v3's tags: `g2v3-protocol` (gate P0), `g2v3-freeze` (the frozen grid and image source), `g2v3-campaign`, `g2v3-g3-passed`, `g2v3-g4-passed`, `g2v3-g5-passed` and `g2v3-r3-final`.
 
-The protocol text was edited for G2 v3 (passages about an earlier testbed removed), so its SHA-256 differs from the hash those tags record. The version the pilot ran under is the one at the tags.
+The protocol text was edited for G2 v3 (passages about an earlier testbed removed), so its SHA-256 differs from the hash those tags record. The version the test run used is the one at the tags.
 
 ## Tests
 

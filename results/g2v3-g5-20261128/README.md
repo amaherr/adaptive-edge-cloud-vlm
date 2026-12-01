@@ -1,4 +1,4 @@
-# G5 on G2 v3: the live r3 adaptive policy on dynamic traces (phase 10, 27–28 November 2026)
+# G5 on G2 v3: the live r3 adaptive policy on dynamic traces (27–28 November 2026)
 
 **Gate G5r3 passed.** On 1,050 live requests along four traces through the edge, cloud and split win regions, the adaptive policy:
 - is **176 ms faster per request than always-cloud** (the best static policy; 95% CI −194 to −161 ms);

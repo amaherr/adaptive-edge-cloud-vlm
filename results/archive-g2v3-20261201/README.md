@@ -1,6 +1,6 @@
 # G2 v3 archive, cost and teardown (1 December 2026)
 
-After phase 11, the G2 v3 data on AWS was copied, verified, packed into two tarballs and restore-tested. Then every AWS resource of the project was destroyed. **The local mirror and the two tarballs are now the only copies of the raw data.**
+After the final analysis, the G2 v3 data on AWS was copied, verified, packed into two tarballs and restore-tested. Then every AWS resource of the project was destroyed. **The local mirror and the two tarballs are now the only copies of the raw data.**
 
 ## What is archived
 
@@ -69,16 +69,16 @@ From Cost Explorer on 1 December 2026, before the teardown:
 
 | Period | USD |
 | --- | ---: |
-| Usage, 1–23 November (the pilot G2 v2+, G5 and the earlier testbed work) | 59.54 |
-| **Usage, 24–30 November (G2 v3: phase 8 setup and pilot, main campaign, G5)** | **52.41** |
+| Usage, 1–23 November (the test run G2 v2+, its G5 and the earlier testbed work) | 59.54 |
+| **Usage, 24–30 November (G2 v3: testbed setup and pilot, main campaign, G5)** | **52.41** |
 | Tax, November | 15.67 |
 | **November total** | **127.62** |
 
 - **Where it went:** EC2 compute was 96% of the G2 v3 spend (USD 49.99). The rest was volumes and snapshots (1.64), the public IPv4 addresses (0.39), ECR (0.20) and S3 (0.16).
-- **Against the plan:** under the phase 8 estimate of USD 60–70, and the account stayed under the USD 165 stop, with no budget action triggered.
+- **Against the plan:** under the testbed-setup estimate of USD 60–70, and the account stayed under the USD 165 stop, with no budget action triggered.
 - **The days of the main campaign:** 26 and 27 November, at USD 22.86 and 20.53.
 - **December:** today's charges were not yet in Cost Explorer: about 25 minutes of both hosts, one day of storage, and the 1.2 GB bucket download. They should come to under USD 2 before tax. Nothing accrues after the teardown.
-- **P against today's figure:** the spend before phase 8, P = USD 67.88, was read on 25 November. Cost Explorer now gives USD 59.54 of usage plus USD 15.67 of tax for 1–23 November, so the two figures cover slightly different charges.
+- **P against today's figure:** the spend before the testbed setup, P = USD 67.88, was read on 25 November. Cost Explorer now gives USD 59.54 of usage plus USD 15.67 of tax for 1–23 November, so the two figures cover slightly different charges.
 
 ## Teardown
 
@@ -116,7 +116,7 @@ The hash files name the tarballs without a folder, so verify the copy from the f
 sha256sum -c aws-s3-mirror-g2v3-20261201.tar.gz.sha256 derived-g2v3-20261201.tar.gz.sha256
 ```
 
-Copy the pilot's tarballs as well, if you haven't yet; they are listed in its [archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md).
+Copy the test run's tarballs as well, if you haven't yet; they are listed in its [archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md).
 
 ## Files
 

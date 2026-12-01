@@ -1,4 +1,4 @@
-# G2 v3 integration rehearsal (phase 7, 25 November 2026)
+# G2 v3 integration rehearsal (25 November 2026)
 
 **Gate R1 passed.** A mixed loopback rehearsal with every configuration, codec and load generator completed with **0 correctness mismatches**, every sub-block valid, and no load process left running. Amendment A5 of the [protocol](../../docs/protocols/g2-v3-protocol.md) declares the design. This is an engineering check on the development host, unshaped, with the fake model; it is never reported as a testbed.
 
@@ -35,8 +35,8 @@ The protocol-level faults are tests in [test_g2v3_faults.py](../../tests/transpo
 
 ## Not covered here
 
-- **Shaping:** `tc netem` needs a password on this host. The warm-versus-cold transfer check of gate L1 (amendment A1 rule 4) runs on the AWS pair before the phase 8 pilot.
-- **Real-model correctness:** the same-device references and their check run with the pinned model on the campaign hosts (phase 8 preflight).
+- **Shaping:** `tc netem` needs a password on this host. The warm-versus-cold transfer check of gate L1 (amendment A1 rule 4) runs on the AWS pair before the pilot.
+- **Real-model correctness:** the same-device references and their check run with the pinned model on the campaign hosts (testbed preflight).
 
 ## Files
 

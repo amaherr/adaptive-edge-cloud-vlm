@@ -1,6 +1,6 @@
-# G2 v3 phase 8 setup: the AWS testbed and the checks before the pilot (25 November 2026)
+# G2 v3 testbed setup: the AWS testbed and the checks before the pilot (25 November 2026)
 
-Sessions 1 and 2 of phase 8 ([amendment A6](../../docs/protocols/g2-v3-protocol.md)). Every AWS resource of the pilot study was deleted on 21 November, so the testbed was rebuilt from the Terraform stacks. **No pilot or campaign attempt has been measured yet.**
+The first two AWS sessions before the pilot ([amendment A6](../../docs/protocols/g2-v3-protocol.md)). Every AWS resource of the test run (G2 v2+) was deleted on 21 November, so the testbed was rebuilt from the Terraform stacks. **No pilot or campaign attempt has been measured yet.**
 
 ## The testbed
 
@@ -17,7 +17,7 @@ Sessions 1 and 2 of phase 8 ([amendment A6](../../docs/protocols/g2-v3-protocol.
 - **Cloud capacity:** `g6.xlarge` had no capacity in us-east-1d at first. A retry loop got it on the fifth attempt, about 8 minutes later.
 - **Watchdog stop:** the idle watchdog stopped both instances once, before the heartbeat keepers ran. Nothing was lost.
 
-**Budget, a deviation from A6 rule 6.** The rule sets the budget to P + 150 USD with the stop at P + 140, where P is the spend before phase 8. Cost Explorer gave P = USD 67.88. The account owner chose to keep the tighter USD 180 budget instead, with alerts at 60, 110 and 150 and the instance stop at USD 165. G2 v3 therefore has about USD 97 before the stop rather than 140. Phases 8–10 are estimated at USD 60–70.
+**Budget, a deviation from A6 rule 6.** The rule sets the budget to P + 150 USD with the stop at P + 140, where P is the spend before the testbed setup. Cost Explorer gave P = USD 67.88. The account owner chose to keep the tighter USD 180 budget instead, with alerts at 60, 110 and 150 and the instance stop at USD 165. G2 v3 therefore has about USD 97 before the stop rather than 140. Phases 8–10 are estimated at USD 60–70.
 
 ## Checks (all passed)
 
@@ -43,7 +43,7 @@ Sessions 1 and 2 of phase 8 ([amendment A6](../../docs/protocols/g2-v3-protocol.
 - **Times:** encode on the edge 13.2 ms (median), decode on the cloud 4.3 ms.
 - **N7 threshold:** 863,724 × 8 bits ÷ 17.5 ms ≈ **395 Mb/s**, recomputed for these hosts. `bf16_zstd` is predicted to beat the bf16 split only below it. On the development host it was 564 Mb/s.
 
-## Still to do in phase 8
+## Still to do before the main campaign
 
 - **Calibration:** C3 and Q.
 - **Preflight:** the rate verification at 300–1,000 Mb/s runs in it.

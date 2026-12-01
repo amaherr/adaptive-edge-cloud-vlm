@@ -1,4 +1,4 @@
-# G2 v3 configuration space, sensing and the r3 freeze (phase 5, 25 November 2026)
+# G2 v3 configuration space, sensing and the r3 freeze (25 November 2026)
 
 **Gate S1 passed.** The [r3 specification](../../docs/predictor-v2/r3-specification.md) is frozen with SHA-256 `d6b93b8a10c79982fd6ba1b869cce2044502bf316a34ec07a039d89719596660`, before any G2 v3 measurement exists. The protocol records it in [amendment A3](../../docs/protocols/g2-v3-protocol.md).
 
@@ -9,11 +9,11 @@
   --output results/g2v3-configuration-space-20261125/configuration_space.json
 ```
 
-The script reads the configuration registry (`scheduler/configuration.py`), the r3 specification and the phase 4 screen record. It needs no GPU, AWS or measured data.
+The script reads the configuration registry (`scheduler/configuration.py`), the r3 specification and the lossy codec screen record. It needs no GPU, AWS or measured data.
 
 ## Configuration space
 
-After gate Q1 (phase 4), the main campaign has five configurations ([configuration_space.json](configuration_space.json)):
+After gate Q1 (the lossy codec screen), the main campaign has five configurations ([configuration_space.json](configuration_space.json)):
 
 | Configuration | Option | Payload | Quality floor |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ After gate Q1 (phase 4), the main campaign has five configurations ([configurati
 | `cloud/raw_image` | Cloud | the JPEG | Lossless |
 | `distributed/projected/synchronous` | Split | bf16 tensor, 2.99 MB | Lossless |
 | `distributed/projected/bf16_zstd` | Split | bf16, byte planes + zstd (median ratio 0.711) | Lossless |
-| `distributed/projected/int8` | Split | int8 tensor, 1.49 MB | Within 1.0 pp official VQA and ≥ 95% identical answers ([phase 4 screen](../g2v3-lossy-codecs-20261124/screen/screen.json): 98.5%) |
+| `distributed/projected/int8` | Split | int8 tensor, 1.49 MB | Within 1.0 pp official VQA and ≥ 95% identical answers ([codec screen](../g2v3-lossy-codecs-20261124/screen/screen.json): 98.5%) |
 
 - **Left out:** no compact codec and no `cloud/jpeg_lossy` quality passed Q1 (A2 rules 5 and 7).
 - **Retired:** `distributed/projected/prompt_first`. Its server path, wire messages, execution policy and CLI options are removed. Its ID remains only so the pilot predictor r2 can replay pilot records.
@@ -54,5 +54,5 @@ Every profile row adds:
 
 | File | Content |
 | --- | --- |
-| [configuration_space.json](configuration_space.json) | The five configurations with quality floors, the retired ID, the campaign size for five and seven configurations, and the SHA-256 of the r3 specification and the phase 4 screen |
+| [configuration_space.json](configuration_space.json) | The five configurations with quality floors, the retired ID, the campaign size for five and seven configurations, and the SHA-256 of the r3 specification and the lossy codec screen |
 | [SHA256SUMS](SHA256SUMS) | Checksums |
