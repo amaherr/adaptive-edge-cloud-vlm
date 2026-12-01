@@ -23,6 +23,7 @@ Start with the [project README](../README.md) for the overview. This folder docu
 | **G5r3** (SC4 + SC5): live traces through all three win regions | 10 | **Passed**: 176 ms faster than always-cloud (CI 161–194), 2.65% median regret, cloud 404 / edge 330 / split 316; amendments A9 and A10; tag `g2v3-g5-passed` ([record](../results/g2v3-g5-20261128/README.md)) |
 | r3-final, the deployment model | 10 | Fitted on all 22,600 request-cells; tag `g2v3-r3-final` ([record](../results/g2v3-r3-final-20261128/README.md)) |
 | Final analysis: SC1–SC7, quality, predictions, crossover maps, figures | 11 | SC1, SC2, SC4–SC7 pass; SC3 fails on one scenario ([record](../results/g2v3-final-analysis-20261201/README.md), [deviations register](protocols/g2-v3-deviations.md)) |
+| Archive, cost and teardown | after 11 | Bucket mirrored and verified (41,273 objects, 0 problems), two tarballs restore-tested; G2 v3 cost USD 52.41 before tax; nothing left on AWS ([record](../results/archive-g2v3-20261201/README.md)) |
 
 ## Pilot results (G2 v2+, at commit `58d9674`)
 
@@ -86,6 +87,7 @@ Each G2 v3 record is a folder under [`results/`](../results/) with its own READM
 | [g2v3-g5-20261128](../results/g2v3-g5-20261128/README.md) | Phase 10: the live r3 policy on traces (G5r3), pilot, calibration and references |
 | [g2v3-r3-final-20261128](../results/g2v3-r3-final-20261128/README.md) | Phase 10: r3-final, the deployment model |
 | [g2v3-final-analysis-20261201](../results/g2v3-final-analysis-20261201/README.md) | Phase 11: SC1–SC7, quality, cell tables, costs, N predictions, scenarios and the thesis figures |
+| [archive-g2v3-20261201](../results/archive-g2v3-20261201/README.md) | After phase 11: the verified data mirror, backup tarballs and restore test, the AWS cost, and the teardown of every AWS resource |
 
 ## Removed documents
 

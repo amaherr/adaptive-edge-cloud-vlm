@@ -4,7 +4,7 @@ How the two AWS campaigns were run, and how to run one again: G2 v2+ (the static
 
 To **regenerate the thesis tables and figures** from the archived data you need none of this: see [Reproducing the results](../reproducibility.md). This runbook is for collecting new measurements.
 
-> **State since 21 November 2026: nothing exists on AWS.** Every stack was destroyed after the archive was verified, including the retained stack (artifact bucket, ECR repository, budget, data volumes), the host image and the Terraform state bucket. The raw data now lives only in the local mirror and its backup tarball ([archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md)). A new run starts from step 1 with a fresh `bootstrap` state bucket, and the campaign images must be rebuilt, which gives new digests.
+> **State since 1 December 2026: nothing exists on AWS.** After G2 v3, as after the pilot on 21 November, every stack was destroyed once the archive was verified. That includes the retained stack (artifact bucket, ECR repository, budget, data volumes), the host image and the Terraform state bucket. The raw data now lives only in the local mirrors and their backup tarballs: [G2 v3 archive record](../../results/archive-g2v3-20261201/README.md), [pilot archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md). A new run starts from step 1 with a fresh `bootstrap` state bucket, and the campaign images must be rebuilt, which gives new digests.
 
 Related documents:
 - [Container runtime contract](../design/container-runtime.md): the image, the services and their permissions.
@@ -36,7 +36,7 @@ Both run one AMI (Ubuntu 22.04, GRID driver 580.159.03, Docker, NVIDIA Container
 | Shaping | Classified netem on peer IP and ports 5050–5052 | SSM, S3 and ECR traffic stays unshaped (checked: a 60 MB S3 sync at 5 Mb/s took 2.2 s) |
 | Egress | A public IPv4 with no inbound rules, plus the free S3 gateway endpoint; no interface endpoints | Interface endpoints would cost about $51 a month even with compute stopped |
 | Checkpoints | Every valid sub-block copied to S3 with a SHA-256 receipt | The data volume stays the primary copy; S3 survives an instance loss |
-| Cost | $180 ceiling with alerts and a $165 stop action, on-demand only, a 15-minute idle watchdog, 30 GiB root and 20 GiB data volumes | The spot quota was 0; the whole project cost $67 (1–21 November 2026) |
+| Cost | $180 ceiling with alerts and a $165 stop action, on-demand only, a 15-minute idle watchdog, 30 GiB root and 20 GiB data volumes | The spot quota was 0; the pilot cost $67 (1–21 November 2026) and G2 v3 $52 before tax (24–30 November; [cost](../../results/archive-g2v3-20261201/README.md#cost-costjson)) |
 
 ## Prerequisites (on the workstation)
 
@@ -203,7 +203,7 @@ Never delete lock files, `shaping_active.json`, journals or `invalid/` to force 
 
 ## 9. After the run
 
-1. **Copy the data volumes to S3** (`cloud-v1/{edge,cloud}/ebs-final/`), then **mirror the bucket** to `artifacts/aws-s3-mirror/` and verify every object by key, size and MD5. The [archive record](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md) shows the result for both campaigns.
+1. **Copy the data volumes to S3** (`cloud-v1/{edge,cloud}/ebs-final/`), then **mirror the bucket** to `artifacts/aws-s3-mirror/` and verify every object by key, size and MD5. The archive records show the result: [G2 v3](../../results/archive-g2v3-20261201/README.md) and [the pilot](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/results/archive-20261121/README.md).
 2. **Derive and analyse:** the commands per table are in [Reproducing the results](../reproducibility.md).
 3. **Commit the record** under `results/<campaign>-<date>/` with `SHA256SUMS`, and tag the campaign commit.
 4. **Tear down:** plan `-destroy` in `cloud-v1`, review, apply. The retained stack, the host image and the state bucket carry `prevent_destroy`: to remove them, verify the local mirror and an off-machine backup first, empty the versioned buckets and ECR, lift the protection locally (never in a commit), and destroy through reviewed plans.

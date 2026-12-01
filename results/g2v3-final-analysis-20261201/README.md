@@ -124,8 +124,8 @@ Static SVG; each figure adapts to light and dark mode and carries per-mark toolt
 ```
 
 **Inputs:**
-- the campaign mirror (`artifacts/g2v3-main/`, from `s3://…/cloud-v1/edge/g2v3-main-full/`);
-- the r3 partitions (G3 record section 1);
+- the campaign mirror (`artifacts/g2v3-main/`, from `cloud-v1/edge/g2v3-main-full/` in the [archive](../archive-g2v3-20261201/README.md)'s mirror tarball);
+- the r3 partitions (G3 record section 1; in the archive's derived tarball);
 - the committed G3, G4 and G5 records.
 
 | File | Content |

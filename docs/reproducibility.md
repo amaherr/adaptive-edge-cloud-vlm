@@ -4,9 +4,10 @@ G2 v3 is the main campaign ([protocol](protocols/g2-v3-protocol.md)). Each G2 v3
 
 **Data you need:**
 - **Phases 2–7:** only the committed files, plus the pilot's inputs from commit `58d9674`.
-- **Phases 8–11:** the archived campaign data, which is not in the repository:
-  - the main campaign: `s3://<artifact bucket>/cloud-v1/edge/g2v3-main-full/` or its archive `g2v3-campaign-20261127.tar.gz` (SHA-256 `5b2364d6…`), unpacked to `artifacts/g2v3-main/`;
-  - G5: `…/g5v3-full/` or `g2v3-g5-20261128.tar.gz` (SHA-256 `8e938ad1…`), unpacked to `artifacts/g5v3/`.
+- **Phases 8–11:** the archived campaign data, which is not in the repository. The AWS bucket no longer exists; everything is in the [G2 v3 archive](../results/archive-g2v3-20261201/README.md)'s mirror tarball (`aws-s3-mirror-g2v3-20261201.tar.gz`, SHA-256 `b9109212…`):
+  - the main campaign: `cloud-v1/edge/g2v3-main-full/` in the mirror, or the archive inside it, `g2v3-campaign-20261127.tar.gz` (SHA-256 `5b2364d6…`), unpacked to `artifacts/g2v3-main/`;
+  - G5: `cloud-v1/edge/g5v3-full/`, or `g2v3-g5-20261128.tar.gz` (SHA-256 `8e938ad1…`), unpacked to `artifacts/g5v3/`;
+  - the r3 workspace (`<ws>` below), with the sealed files the G3 record pins: the archive's derived tarball (`derived-g2v3-20261201.tar.gz`, SHA-256 `a7e3e1b8…`).
 
 None of the analyses below needs a GPU or AWS.
 

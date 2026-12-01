@@ -1,0 +1,100 @@
+{
+ "bucket": "terraform output 'bucket' (artifact bucket, us-east-1)",
+ "by_prefix": {
+  "cloud-v1/cloud/ebs-final": {
+   "bytes": 2276776,
+   "md5_ok": 41,
+   "multipart_size_ok": 0,
+   "objects": 41
+  },
+  "cloud-v1/cloud/g2v3": {
+   "bytes": 547333,
+   "md5_ok": 21,
+   "multipart_size_ok": 0,
+   "objects": 21
+  },
+  "cloud-v1/cloud/g5v3": {
+   "bytes": 267931,
+   "md5_ok": 8,
+   "multipart_size_ok": 0,
+   "objects": 8
+  },
+  "cloud-v1/data/dataset": {
+   "bytes": 45169481,
+   "md5_ok": 315,
+   "multipart_size_ok": 0,
+   "objects": 315
+  },
+  "cloud-v1/data/source": {
+   "bytes": 21036272,
+   "md5_ok": 8,
+   "multipart_size_ok": 0,
+   "objects": 8
+  },
+  "cloud-v1/edge/ebs-final": {
+   "bytes": 376197591,
+   "md5_ok": 13807,
+   "multipart_size_ok": 0,
+   "objects": 13807
+  },
+  "cloud-v1/edge/g2v3": {
+   "bytes": 289491128,
+   "md5_ok": 9697,
+   "multipart_size_ok": 0,
+   "objects": 9697
+  },
+  "cloud-v1/edge/g2v3-from-cloud": {
+   "bytes": 268104,
+   "md5_ok": 8,
+   "multipart_size_ok": 0,
+   "objects": 8
+  },
+  "cloud-v1/edge/g2v3-main-full": {
+   "bytes": 314157273,
+   "md5_ok": 9897,
+   "multipart_size_ok": 1,
+   "objects": 9898
+  },
+  "cloud-v1/edge/g2v3-pilot": {
+   "bytes": 26070323,
+   "md5_ok": 1191,
+   "multipart_size_ok": 0,
+   "objects": 1191
+  },
+  "cloud-v1/edge/g2v3-pilot-full": {
+   "bytes": 26372975,
+   "md5_ok": 1255,
+   "multipart_size_ok": 0,
+   "objects": 1255
+  },
+  "cloud-v1/edge/g5v3": {
+   "bytes": 53340853,
+   "md5_ok": 2449,
+   "multipart_size_ok": 0,
+   "objects": 2449
+  },
+  "cloud-v1/edge/g5v3-from-cloud": {
+   "bytes": 267931,
+   "md5_ok": 8,
+   "multipart_size_ok": 0,
+   "objects": 8
+  },
+  "cloud-v1/edge/g5v3-full": {
+   "bytes": 60932812,
+   "md5_ok": 2567,
+   "multipart_size_ok": 0,
+   "objects": 2567
+  }
+ },
+ "local_files_not_in_bucket": 0,
+ "objects_csv_sha256": "f24e350dabe64a0bf541766b47381ebf161c0a167ca473d564e765b3b5c0ce0c",
+ "schema_version": 1,
+ "total": {
+  "bytes": 1216396783,
+  "md5_ok": 41272,
+  "multipart_size_ok": 1,
+  "objects": 41273,
+  "problems": 0
+ },
+ "verified_at_utc": "2026-12-01T17:23:46+00:00"
+}
