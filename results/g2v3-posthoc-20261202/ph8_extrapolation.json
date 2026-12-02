@@ -1,0 +1,170 @@
+{
+ "fast_links": {
+  "full_model": {
+   "errors": {
+    "log_error_sd": {
+     "bf16": 0.05531625432549244,
+     "bf16_zstd": 0.04435390868876726,
+     "cloud": 0.08455124469927797,
+     "edge": 0.08770837670365846,
+     "int8": 0.04715454906666564
+    },
+    "median_ape_percent": {
+     "bf16": 1.1109851473759846,
+     "bf16_zstd": 1.0186959688490016,
+     "cloud": 2.4031985770427244,
+     "edge": 4.864265744935219,
+     "int8": 1.1931068371853337
+    },
+    "p90_ape_percent": {
+     "bf16": 8.405277803668225,
+     "bf16_zstd": 7.5577883411872175,
+     "cloud": 9.443437792180228,
+     "edge": 13.025882456916886,
+     "int8": 8.061844335155662
+    },
+    "ranked_request_cells": 170,
+    "top1_agreement_percent": 93.52941176470588,
+    "unsupported_predictions": 0
+   },
+   "selection": {
+    "mean_latency_ms": 809.4745595088235,
+    "mean_regret_ms": 4.098244967647059,
+    "mean_relative_regret_percent": 0.3407473695205537,
+    "median_relative_regret_percent": 0.0,
+    "request_cells": 170,
+    "top1_agreement_percent": 93.52941176470588
+   }
+  },
+  "held_out_model": {
+   "errors": {
+    "log_error_sd": {
+     "bf16": 0.057684503656541236,
+     "bf16_zstd": 0.045010460220085216,
+     "cloud": 0.08741450116957378,
+     "edge": 0.08765732475574073,
+     "int8": 0.05275394432664086
+    },
+    "median_ape_percent": {
+     "bf16": 1.1040300275347381,
+     "bf16_zstd": 0.994145850143933,
+     "cloud": 2.4040977705333826,
+     "edge": 4.97024851165268,
+     "int8": 1.3411922893980819
+    },
+    "p90_ape_percent": {
+     "bf16": 8.583046568129214,
+     "bf16_zstd": 8.001552980452836,
+     "cloud": 9.552585585803445,
+     "edge": 12.953029059384304,
+     "int8": 8.521813962048162
+    },
+    "ranked_request_cells": 170,
+    "top1_agreement_percent": 93.52941176470588,
+    "unsupported_predictions": 0
+   },
+   "selection": {
+    "mean_latency_ms": 809.4745595088235,
+    "mean_regret_ms": 4.098244967647059,
+    "mean_relative_regret_percent": 0.3407473695205537,
+    "median_relative_regret_percent": 0.0,
+    "request_cells": 170,
+    "top1_agreement_percent": 93.52941176470588
+   }
+  },
+  "left_out_of_training": [
+   "T10",
+   "T11"
+  ],
+  "network_window_kib": 2048,
+  "tested_on": [
+   "E04"
+  ],
+  "training_units_kept": 12600
+ },
+ "long_rtt": {
+  "full_model": {
+   "errors": {
+    "log_error_sd": {
+     "bf16": 0.024455720728780928,
+     "bf16_zstd": 0.02552459284188823,
+     "cloud": 0.04091264167529381,
+     "edge": 0.09498477092711917,
+     "int8": 0.02685947166014271
+    },
+    "median_ape_percent": {
+     "bf16": 0.9210372957142091,
+     "bf16_zstd": 0.9371217581369198,
+     "cloud": 2.8620453062332913,
+     "edge": 6.484680085754365,
+     "int8": 1.088456538690955
+    },
+    "p90_ape_percent": {
+     "bf16": 4.136364406999989,
+     "bf16_zstd": 4.704194046461446,
+     "cloud": 6.744498836453493,
+     "edge": 14.714835286930525,
+     "int8": 4.881882184052883
+    },
+    "ranked_request_cells": 160,
+    "top1_agreement_percent": 90.0,
+    "unsupported_predictions": 0
+   },
+   "selection": {
+    "mean_latency_ms": 617.196379634375,
+    "mean_regret_ms": 3.0364652156250016,
+    "mean_relative_regret_percent": 0.3222068019680029,
+    "median_relative_regret_percent": 0.0,
+    "request_cells": 160,
+    "top1_agreement_percent": 90.0
+   }
+  },
+  "held_out_model": {
+   "errors": {
+    "log_error_sd": {
+     "bf16": 0.03150939044327953,
+     "bf16_zstd": 0.03349353435960328,
+     "cloud": 0.04106464232995516,
+     "edge": 0.09506653077926894,
+     "int8": 0.036763814674333845
+    },
+    "median_ape_percent": {
+     "bf16": 4.619378577433391,
+     "bf16_zstd": 4.72620397874884,
+     "cloud": 2.84155758593353,
+     "edge": 6.448805022429859,
+     "int8": 5.151253435083591
+    },
+    "p90_ape_percent": {
+     "bf16": 8.939512598203496,
+     "bf16_zstd": 9.50578374018836,
+     "cloud": 6.728455246462742,
+     "edge": 14.617457538870813,
+     "int8": 10.300944802177172
+    },
+    "ranked_request_cells": 160,
+    "top1_agreement_percent": 96.25,
+    "unsupported_predictions": 0
+   },
+   "selection": {
+    "mean_latency_ms": 615.93221079375,
+    "mean_regret_ms": 1.7722963750000005,
+    "mean_relative_regret_percent": 0.16139566637488148,
+    "median_relative_regret_percent": 0.0,
+    "request_cells": 160,
+    "top1_agreement_percent": 96.25
+   }
+  },
+  "left_out_of_training": [
+   "T12",
+   "T13",
+   "T14"
+  ],
+  "network_window_kib": 1024,
+  "tested_on": [
+   "E05",
+   "E06"
+  ],
+  "training_units_kept": 13600
+ }
+}

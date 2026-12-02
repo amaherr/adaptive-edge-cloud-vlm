@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Selection regret against added prediction noise</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="720" height="420"/>
+<text x="70.0" y="22.0" class="ink" font-size="14" text-anchor="start" font-weight="600">Selection regret against added prediction noise</text>
+<line x1="70.0" y1="360.0" x2="490.0" y2="360.0" class="grid"/>
+<text x="62.0" y="364.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="243.6" x2="490.0" y2="243.6" class="grid"/>
+<text x="62.0" y="247.6" class="ink2" font-size="11" text-anchor="end" font-weight="normal">20</text>
+<line x1="70.0" y1="127.3" x2="490.0" y2="127.3" class="grid"/>
+<text x="62.0" y="131.3" class="ink2" font-size="11" text-anchor="end" font-weight="normal">40</text>
+<text x="70.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0</text>
+<text x="175.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0.25</text>
+<text x="280.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0.5</text>
+<text x="385.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0.75</text>
+<text x="490.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">1</text>
+<line x1="94.3" y1="40.0" x2="94.3" y2="360.0" class="s-ink" stroke-dasharray="2 3" stroke-width="1"/>
+<text x="98.3" y="52.0" class="ink2" font-size="11" text-anchor="start" font-weight="normal">r3's own error (0.06)</text>
+<line x1="70.0" y1="360.0" x2="490.0" y2="360.0" class="axis"/>
+<polygon points="70.0,360.0 91.0,360.0 112.0,360.0 154.0,360.0 196.0,360.0 280.0,354.5 385.0,320.0 490.0,270.9 490.0,315.8 385.0,344.2 280.0,360.0 196.0,360.0 154.0,360.0 112.0,360.0 91.0,360.0 70.0,360.0" class="f-ink" opacity="0.15"/>
+<line x1="70.0" y1="330.9" x2="490.0" y2="330.9" class="s-ink" stroke-dasharray="4 3" stroke-width="1"/>
+<text x="486.0" y="324.9" class="ink2" font-size="11" text-anchor="end" font-weight="normal">G4 limit 5%</text>
+<path d="M70.0,360.0 L91.0,360.0 L112.0,360.0 L154.0,360.0 L196.0,360.0 L280.0,360.0 L385.0,331.7 L490.0,294.0" fill="none" class="s-cloud" stroke-width="2"><title>median relative regret</title></path>
+<text x="498.0" y="298.0" class="t-cloud" font-size="12" text-anchor="start" font-weight="normal">median relative regret</text>
+<path d="M70.0,358.5 L91.0,356.1 L112.0,350.7 L154.0,331.1 L196.0,301.3 L280.0,222.5 L385.0,133.3 L490.0,68.8" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="6 4"><title>mean relative regret</title></path>
+<text x="498.0" y="72.8" class="ink2" font-size="12" text-anchor="start" font-weight="normal">mean relative regret</text>
+<text x="280.0" y="402.0" class="ink2" font-size="12" text-anchor="middle" font-weight="normal">added noise sigma (standard deviation of log prediction error)</text>
+<text x="18.0" y="200.0" class="ink2" font-size="12" text-anchor="middle" font-weight="normal" transform="rotate(-90 18.0 200.0)">relative regret (%)</text>
+</svg>

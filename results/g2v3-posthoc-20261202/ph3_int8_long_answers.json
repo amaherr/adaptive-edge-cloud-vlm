@@ -1,0 +1,543 @@
+{
+ "all_mean_rouge_l_f1": 0.9333774169381418,
+ "classes": {
+  "B": 4,
+  "C": 8
+ },
+ "differing": 12,
+ "differing_mean_rouge_l_f1": 0.7779247231271393,
+ "differing_median_first_differing_word": 20.0,
+ "differing_median_word_levenshtein": 8.5,
+ "identical": 28,
+ "pairs": [
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A red stop sign stands on the left side of the frame, contrasting with the dry, light brown grass. On the right side, two red lamp posts rise above the ground, one adorned with a white flag. A yellow",
+    "lossless": "A red stop sign stands on the left side of the frame, contrasting with the dry, light brown grass. On the right side, two red lamp posts rise above the ground, one adorned with a white flag. A yellow"
+   },
+   "request_id": "vqa-v2-val2014-104965000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "C",
+   "first_differing_word": 5,
+   "identical": false,
+   "length_difference_words": 1,
+   "output_text": {
+    "int8": "In a snowy landscape, a lone skier stands poised for adventure. The skier is dressed in a vibrant red ski suit with bold white stripes on the sleeves and legs, and is wearing",
+    "lossless": "In a snowy landscape, a skier stands poised for action, dressed in a vibrant red ski suit that contrasts with the white snow. The skier holds a pair of ski poles and"
+   },
+   "request_id": "vqa-v2-val2014-132024007-long",
+   "rouge_l_f1": 0.6153846153846154,
+   "word_levenshtein": 18
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A brown horse and a smaller, partially visible brown horse stand behind a black metal fence, in front of a red brick building. The building features an arched entrance and multiple windows, including",
+    "lossless": "A brown horse and a smaller, partially visible brown horse stand behind a black metal fence, in front of a red brick building. The building features an arched entrance and multiple windows, including"
+   },
+   "request_id": "vqa-v2-val2014-157577002-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In the heart of a bustling beach, a lively game of frisbee is taking place. A young boy is energetically running towards the red frisbee, while a man is throwing it, with the",
+    "lossless": "In the heart of a bustling beach, a lively game of frisbee is taking place. A young boy is energetically running towards the red frisbee, while a man is throwing it, with the"
+   },
+   "request_id": "vqa-v2-val2014-172690002-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A white Isuzu truck, adorned with vibrant stripes of green, red, and yellow, is parked on the side of a paved road. The truck's flatbed is loaded with a large pile of",
+    "lossless": "A white Isuzu truck, adorned with vibrant stripes of green, red, and yellow, is parked on the side of a paved road. The truck's flatbed is loaded with a large pile of"
+   },
+   "request_id": "vqa-v2-val2014-188439004-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A group of young travelers, wearing khaki scout uniforms, are scattered across the tiled floor of an airport terminal. Several are lying down, possibly in exhaustion, while others are sitting up. Their backpacks and",
+    "lossless": "A group of young travelers, wearing khaki scout uniforms, are scattered across the tiled floor of an airport terminal. Several are lying down, possibly in exhaustion, while others are sitting up. Their backpacks and"
+   },
+   "request_id": "vqa-v2-val2014-196421001-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A vibrant red bus is parked on the side of a street in a quaint town. The bus, adorned with a playful cartoon design of birds and cars, is promoting the Hampshire County Council's",
+    "lossless": "A vibrant red bus is parked on the side of a street in a quaint town. The bus, adorned with a playful cartoon design of birds and cars, is promoting the Hampshire County Council's"
+   },
+   "request_id": "vqa-v2-val2014-197130001-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A baseball player in a white and black striped uniform with \"Yankees\" on the front is poised to swing a black bat. He is wearing a black helmet and black baseball gloves, along with black socks",
+    "lossless": "A baseball player in a white and black striped uniform with \"Yankees\" on the front is poised to swing a black bat. He is wearing a black helmet and black baseball gloves, along with black socks"
+   },
+   "request_id": "vqa-v2-val2014-204067008-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A tall, black and white vase with a unique, slightly dripping appearance sits on a stainless steel kitchen counter. The vase is filled with a mix of wilted and dried flowers, including pink and yellow",
+    "lossless": "A tall, black and white vase with a unique, slightly dripping appearance sits on a stainless steel kitchen counter. The vase is filled with a mix of wilted and dried flowers, including pink and yellow"
+   },
+   "request_id": "vqa-v2-val2014-205474013-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In the center of the image, a laptop computer, possibly a MacBook, sits open on a dark-colored carpeted surface. Its screen displays a webpage filled with images and text. The laptop is placed on a",
+    "lossless": "In the center of the image, a laptop computer, possibly a MacBook, sits open on a dark-colored carpeted surface. Its screen displays a webpage filled with images and text. The laptop is placed on a"
+   },
+   "request_id": "vqa-v2-val2014-210920002-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A diverse group of people, some standing and others sitting, are captured in a moment of camaraderie in a snowy field. They are all dressed in winter attire, with some wearing colorful jackets",
+    "lossless": "A diverse group of people, some standing and others sitting, are captured in a moment of camaraderie in a snowy field. They are all dressed in winter attire, with some wearing colorful jackets"
+   },
+   "request_id": "vqa-v2-val2014-217223000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In the greenish-blue water, a kiteboarder in a black wetsuit is harnessing the power of a red kite. The kite is flying high in the sky,",
+    "lossless": "In the greenish-blue water, a kiteboarder in a black wetsuit is harnessing the power of a red kite. The kite is flying high in the sky,"
+   },
+   "request_id": "vqa-v2-val2014-217951001-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A young girl in a vibrant blue and white tennis dress is immersed in a game of tennis on a lush green court. She is wearing a pink baseball cap and white sneakers. Her right hand grips a",
+    "lossless": "A young girl in a vibrant blue and white tennis dress is immersed in a game of tennis on a lush green court. She is wearing a pink baseball cap and white sneakers. Her right hand grips a"
+   },
+   "request_id": "vqa-v2-val2014-219164000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "B",
+   "first_differing_word": 30,
+   "identical": false,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A man dressed in a gray jacket and black helmet is riding a white horse in a sandy arena, guiding it with reins. The horse is in motion, kicking up dust, with its tail flowing behind",
+    "lossless": "A man dressed in a gray jacket and black helmet is riding a white horse in a sandy arena, guiding it with reins. The horse is in motion, kicking up some sand as they traverse the"
+   },
+   "request_id": "vqa-v2-val2014-250870014-long",
+   "rouge_l_f1": 0.8333333333333334,
+   "word_levenshtein": 6
+  },
+  {
+   "class": "C",
+   "first_differing_word": 29,
+   "identical": false,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A woman in a vibrant blue suit is walking away from the camera, pulling a black rolling suitcase. Behind her, several individuals are visible, including a man in a black shirt standing near luggage",
+    "lossless": "A woman in a vibrant blue suit is walking away from the camera, pulling a black rolling suitcase. Behind her, several individuals are visible, including a man in a gray shirt standing near luggage"
+   },
+   "request_id": "vqa-v2-val2014-256601002-long",
+   "rouge_l_f1": 0.9705882352941176,
+   "word_levenshtein": 1
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In a verdant landscape, a majestic giraffe stands tall, its body adorned with a tapestry of brown spots that contrast against the lush greenery of the surrounding trees and bushes. The giraffe's long neck",
+    "lossless": "In a verdant landscape, a majestic giraffe stands tall, its body adorned with a tapestry of brown spots that contrast against the lush greenery of the surrounding trees and bushes. The giraffe's long neck"
+   },
+   "request_id": "vqa-v2-val2014-271148000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A Ducati motorcycle, featuring a vibrant black and orange color scheme, is parked on a concrete pier overlooking the ocean. The motorcycle, facing towards the left side of the image, has a black seat",
+    "lossless": "A Ducati motorcycle, featuring a vibrant black and orange color scheme, is parked on a concrete pier overlooking the ocean. The motorcycle, facing towards the left side of the image, has a black seat"
+   },
+   "request_id": "vqa-v2-val2014-283380010-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A man stands next to a partially constructed wooden boat in what appears to be a rural setting. The boat, made of wooden planks and featuring a wooden seat or back area, rests on the ground with the man leaning against",
+    "lossless": "A man stands next to a partially constructed wooden boat in what appears to be a rural setting. The boat, made of wooden planks and featuring a wooden seat or back area, rests on the ground with the man leaning against"
+   },
+   "request_id": "vqa-v2-val2014-295412000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "B",
+   "first_differing_word": 6,
+   "identical": false,
+   "length_difference_words": 1,
+   "output_text": {
+    "int8": "Two bicycles, one primarily white with other colors and the other dark-colored, are parked next to a vibrant red street lamp on a sunlit street corner. In the background, a brick building with a traditional architectural style",
+    "lossless": "Two bicycles, one primarily white with a silver/grey frame and the other dark-colored, are parked next to a vibrant red street lamp on a sunlit street corner. In the background, a brick building with a"
+   },
+   "request_id": "vqa-v2-val2014-307892005-long",
+   "rouge_l_f1": 0.88,
+   "word_levenshtein": 7
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In a commercial kitchen, a chef wearing a dark-colored shirt and gloves is preparing a falafel wrap. The wooden counter is adorned with various ingredients and tools, including metal trays filled with",
+    "lossless": "In a commercial kitchen, a chef wearing a dark-colored shirt and gloves is preparing a falafel wrap. The wooden counter is adorned with various ingredients and tools, including metal trays filled with"
+   },
+   "request_id": "vqa-v2-val2014-327038004-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "B",
+   "first_differing_word": 24,
+   "identical": false,
+   "length_difference_words": -3,
+   "output_text": {
+    "int8": "A round pizza rests on a black and white checkered paper. The pizza has a golden brown crust and a vibrant green pesto base. Scattered across the pizza are artichoke hearts, red bell",
+    "lossless": "A round pizza rests on a black and white checkered paper. The pizza has a golden brown crust and a vibrant green pesto base, which appears to be spinach-based. Scattered across the pizza are artich"
+   },
+   "request_id": "vqa-v2-val2014-331692021-long",
+   "rouge_l_f1": 0.8405797101449276,
+   "word_levenshtein": 10
+  },
+  {
+   "class": "C",
+   "first_differing_word": 0,
+   "identical": false,
+   "length_difference_words": -6,
+   "output_text": {
+    "int8": "A round white plate in the center of the image holds a sandwich and a side of potato chips. The sandwich, which is a bagel sandwich, is made with a dark brown, seeded bagel filled with fresh",
+    "lossless": "In the center of the image, a sandwich and a side of chips are arranged on a white plate. The sandwich, held together by a bite, is made with a sesame seed bun and filled with fresh lettuce and what appears to be"
+   },
+   "request_id": "vqa-v2-val2014-345881017-long",
+   "rouge_l_f1": 0.575,
+   "word_levenshtein": 27
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A black and white cat with a white chest and paws, and dark markings on its head and back, is peeking into the top left corner of a white cardboard box. The cat's head is tilted to the",
+    "lossless": "A black and white cat with a white chest and paws, and dark markings on its head and back, is peeking into the top left corner of a white cardboard box. The cat's head is tilted to the"
+   },
+   "request_id": "vqa-v2-val2014-363325003-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A black and white photograph captures a wooden boardwalk extending into a sandy beach. A wooden bench is situated on the left side of the boardwalk, with a person seated on it. The boardwalk features a series of benches lining",
+    "lossless": "A black and white photograph captures a wooden boardwalk extending into a sandy beach. A wooden bench is situated on the left side of the boardwalk, with a person seated on it. The boardwalk features a series of benches lining"
+   },
+   "request_id": "vqa-v2-val2014-385322000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "B",
+   "first_differing_word": 29,
+   "identical": false,
+   "length_difference_words": -1,
+   "output_text": {
+    "int8": "A light green and white train is in motion, crossing a bustling urban bridge in a cityscape. The sturdy bridge, constructed from metal and supported by a concrete structure, elegantly spans the",
+    "lossless": "A light green and white train is in motion, crossing a bustling urban bridge in a cityscape. The sturdy bridge, constructed from metal and supported by a concrete structure, carries multiple cars, including"
+   },
+   "request_id": "vqa-v2-val2014-393093004-long",
+   "rouge_l_f1": 0.8923076923076922,
+   "word_levenshtein": 4
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A majestic sailboat with a sleek black hull and a white superstructure is peacefully docked in a serene harbor. The boat is adorned with numerous sails, perfectly catching the wind. A",
+    "lossless": "A majestic sailboat with a sleek black hull and a white superstructure is peacefully docked in a serene harbor. The boat is adorned with numerous sails, perfectly catching the wind. A"
+   },
+   "request_id": "vqa-v2-val2014-397483000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A round, dark gray or black table with a speckled surface sits outdoors. On the table, a partially eaten pastry, possibly a cupcake, is placed on a white plate. A small",
+    "lossless": "A round, dark gray or black table with a speckled surface sits outdoors. On the table, a partially eaten pastry, possibly a cupcake, is placed on a white plate. A small"
+   },
+   "request_id": "vqa-v2-val2014-409088000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "C",
+   "first_differing_word": 16,
+   "identical": false,
+   "length_difference_words": -8,
+   "output_text": {
+    "int8": "A city street is captured in a vibrant image, showcasing a variety of vehicles and infrastructure. The street is wet, possibly from recent rain, and has a yellow taxi, a white bus numbered 180",
+    "lossless": "A city street is captured in a vibrant image, showcasing a variety of vehicles and infrastructure. A white bus with a blue stripe and the number 180 prominently displayed is traveling on the right side of the street. To the left, a"
+   },
+   "request_id": "vqa-v2-val2014-423617001-long",
+   "rouge_l_f1": 0.5263157894736842,
+   "word_levenshtein": 25
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "An industrial train yard is situated in a hilly landscape. Under a cloudy sky, multiple train cars are visible, primarily in shades of brown and red, with some gray and blue cars as well",
+    "lossless": "An industrial train yard is situated in a hilly landscape. Under a cloudy sky, multiple train cars are visible, primarily in shades of brown and red, with some gray and blue cars as well"
+   },
+   "request_id": "vqa-v2-val2014-435034015-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In the center of the image, a man stands confidently, dressed in a blue and white plaid shirt, black pants, and a black tie. He is holding a dark-colored object in his right hand, his gaze directed towards the camera",
+    "lossless": "In the center of the image, a man stands confidently, dressed in a blue and white plaid shirt, black pants, and a black tie. He is holding a dark-colored object in his right hand, his gaze directed towards the camera"
+   },
+   "request_id": "vqa-v2-val2014-444324002-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A tall clock tower, constructed from dark stone, stands majestically against an overcast, light gray sky. The tower's facade features intricate architectural details, including a large",
+    "lossless": "A tall clock tower, constructed from dark stone, stands majestically against an overcast, light gray sky. The tower's facade features intricate architectural details, including a large"
+   },
+   "request_id": "vqa-v2-val2014-454623000-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "C",
+   "first_differing_word": 24,
+   "identical": false,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A vibrant kite festival is taking place on a bustling sandy beach. The sky is filled with a multitude of colorful kites, including a yellow dragon kite and a red kite with a zigzag pattern",
+    "lossless": "A vibrant kite festival is taking place on a bustling sandy beach. The sky is filled with a multitude of colorful kites, including a large red and yellow kite that resembles a dragon, a green"
+   },
+   "request_id": "vqa-v2-val2014-483311001-long",
+   "rouge_l_f1": 0.8000000000000002,
+   "word_levenshtein": 10
+  },
+  {
+   "class": "C",
+   "first_differing_word": 13,
+   "identical": false,
+   "length_difference_words": -4,
+   "output_text": {
+    "int8": "A majestic white cockatoo is captured in mid-flight, its wings spread wide and wings a vibrant yellow-cream color. The bird's body is angled downwards, suggesting",
+    "lossless": "A majestic white cockatoo is captured in mid-flight, its wings spread wide in a display of its impressive wingspan. The bird's feathers are primarily white with some hints of yellow"
+   },
+   "request_id": "vqa-v2-val2014-498381001-long",
+   "rouge_l_f1": 0.5666666666666667,
+   "word_levenshtein": 16
+  },
+  {
+   "class": "C",
+   "first_differing_word": 8,
+   "identical": false,
+   "length_difference_words": 1,
+   "output_text": {
+    "int8": "A silver Vauxhall car with the license plate \"FX61553\" is driving away from the camera on the right side of a residential street. The street is lined with brick houses and bare",
+    "lossless": "A silver Vauxhall car with the license plate \"FX61 GZC\" is driving away from the camera on the right side of a residential street. The street is lined with brick houses"
+   },
+   "request_id": "vqa-v2-val2014-499388006-long",
+   "rouge_l_f1": 0.9206349206349206,
+   "word_levenshtein": 4
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A young baseball player in a vibrant red jersey with white stripes and a matching red helmet is captured mid-swing, gripping a black bat with both hands. The player's stance and gaze suggest",
+    "lossless": "A young baseball player in a vibrant red jersey with white stripes and a matching red helmet is captured mid-swing, gripping a black bat with both hands. The player's stance and gaze suggest"
+   },
+   "request_id": "vqa-v2-val2014-514586002-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A black and white cat is near a surface that could be a desk, its attention focused on a silver Dell Inspiron laptop screen. The laptop is open and displaying text. The cat is positioned",
+    "lossless": "A black and white cat is near a surface that could be a desk, its attention focused on a silver Dell Inspiron laptop screen. The laptop is open and displaying text. The cat is positioned"
+   },
+   "request_id": "vqa-v2-val2014-52290002-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A light brown teddy bear with black ears and paws sits on a black tablecloth in the center of a room. The teddy bear holds a small, dark gray or black camera",
+    "lossless": "A light brown teddy bear with black ears and paws sits on a black tablecloth in the center of a room. The teddy bear holds a small, dark gray or black camera"
+   },
+   "request_id": "vqa-v2-val2014-525988001-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "A group of at least five majestic gray elephants, their backs adorned with vibrant red and orange blankets, are crossing a murky brown river in a lush forest. Each elephant carries a single person seated on a",
+    "lossless": "A group of at least five majestic gray elephants, their backs adorned with vibrant red and orange blankets, are crossing a murky brown river in a lush forest. Each elephant carries a single person seated on a"
+   },
+   "request_id": "vqa-v2-val2014-526762001-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": null,
+   "first_differing_word": null,
+   "identical": true,
+   "length_difference_words": 0,
+   "output_text": {
+    "int8": "In the center of the image, a light brown teddy bear with a dark brown nose and mouth sits on a light-colored wooden floor. The teddy bear appears to be looking towards a wooden toy work",
+    "lossless": "In the center of the image, a light brown teddy bear with a dark brown nose and mouth sits on a light-colored wooden floor. The teddy bear appears to be looking towards a wooden toy work"
+   },
+   "request_id": "vqa-v2-val2014-570169009-long",
+   "rouge_l_f1": 1.0,
+   "word_levenshtein": 0
+  },
+  {
+   "class": "C",
+   "first_differing_word": 32,
+   "identical": false,
+   "length_difference_words": -2,
+   "output_text": {
+    "int8": "In the black and white photo, a vintage bus is the central focus, parked on the side of a paved road. The bus displays a sign on its front that reads \"EAST MILK\", indicating",
+    "lossless": "In the black and white photo, a vintage bus is the central focus, parked on the side of a paved road. The bus displays a sign on its front that reads \"EAST BUS\". In the background"
+   },
+   "request_id": "vqa-v2-val2014-577866000-long",
+   "rouge_l_f1": 0.9142857142857143,
+   "word_levenshtein": 4
+  }
+ ],
+ "rater": "the assistant that wrote the plan; re-rate from the pairs below",
+ "requests": 40,
+ "rubric": {
+  "A": "same meaning",
+  "B": "same content, a minor detail or phrasing changed",
+  "C": "a factual detail changed (object, colour, count, action or position)",
+  "D": "wrong or garbled"
+ },
+ "unqualified_long_task_lossy_wins": false
+}

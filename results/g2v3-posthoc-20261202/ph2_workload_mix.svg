@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Adaptive gain against the share of time under cloud load</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="720" height="420"/>
+<text x="70.0" y="22.0" class="ink" font-size="14" text-anchor="start" font-weight="600">Adaptive gain against the share of time under cloud load</text>
+<line x1="70.0" y1="360.0" x2="490.0" y2="360.0" class="grid"/>
+<text x="62.0" y="364.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">-50</text>
+<line x1="70.0" y1="280.0" x2="490.0" y2="280.0" class="grid"/>
+<text x="62.0" y="284.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="200.0" x2="490.0" y2="200.0" class="grid"/>
+<text x="62.0" y="204.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">50</text>
+<line x1="70.0" y1="120.0" x2="490.0" y2="120.0" class="grid"/>
+<text x="62.0" y="124.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">100</text>
+<line x1="70.0" y1="40.0" x2="490.0" y2="40.0" class="grid"/>
+<text x="62.0" y="44.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">150</text>
+<text x="70.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0</text>
+<text x="175.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">25</text>
+<text x="280.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">50</text>
+<text x="385.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">75</text>
+<text x="490.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">100</text>
+<line x1="70.0" y1="360.0" x2="490.0" y2="360.0" class="axis"/>
+<line x1="70.0" y1="280.0" x2="490.0" y2="280.0" class="axis"/>
+<path d="M70.0,314.4 L91.0,302.7 L112.0,291.0 L133.0,279.3 L154.0,267.6 L175.0,255.9 L196.0,244.3 L217.0,232.6 L238.0,220.9 L259.0,209.2 L280.0,197.5 L301.0,185.8 L322.0,174.1 L343.0,162.5 L364.0,150.8 L385.0,139.1 L406.0,127.4 L427.0,115.7 L448.0,104.0 L469.0,92.3 L490.0,80.6" fill="none" class="s-cloud" stroke-width="2"><title>short, all loads</title></path>
+<text x="498.0" y="97.6" class="t-cloud" font-size="12" text-anchor="start" font-weight="normal">short, all loads</text>
+<path d="M70.0,314.4 L91.0,312.3 L112.0,310.2 L133.0,308.1 L154.0,306.0 L175.0,303.9 L196.0,301.8 L217.0,299.7 L238.0,297.6 L259.0,295.6 L280.0,293.5 L301.0,291.4 L322.0,289.3 L343.0,287.2 L364.0,285.1 L385.0,283.0 L406.0,280.9 L427.0,278.8 L448.0,276.7 L469.0,274.7 L490.0,272.6" fill="none" class="s-cloud" stroke-width="2" stroke-dasharray="6 4"><title>short, C2 only</title></path>
+<text x="498.0" y="285.9" class="t-cloud" font-size="12" text-anchor="start" font-weight="normal">short, C2 only</text>
+<path d="M70.0,314.4 L91.0,302.6 L112.0,290.8 L133.0,279.0 L154.0,267.2 L175.0,255.4 L196.0,243.6 L217.0,231.8 L238.0,220.0 L259.0,208.3 L280.0,196.5 L301.0,184.7 L322.0,172.9 L343.0,161.1 L364.0,149.3 L385.0,137.5 L406.0,125.7 L427.0,113.9 L448.0,102.1 L469.0,90.3 L490.0,78.6" fill="none" class="s-split" stroke-width="2"><title>long, vs always-cloud</title></path>
+<text x="498.0" y="82.6" class="t-split" font-size="12" text-anchor="start" font-weight="normal">long, vs always-cloud</text>
+<path d="M70.0,314.4 L91.0,302.6 L112.0,290.8 L133.0,279.0 L154.0,267.2 L175.0,255.4 L196.0,243.6 L217.0,231.8 L238.0,220.0 L259.0,208.3 L280.0,196.5 L301.0,184.7 L322.0,172.9 L343.0,161.1 L364.0,149.3 L385.0,168.8 L406.0,188.4 L427.0,208.1 L448.0,227.7 L469.0,247.3 L490.0,266.9" fill="none" class="s-split" stroke-width="2" stroke-dasharray="6 4"><title>long, vs best static</title></path>
+<text x="498.0" y="270.9" class="t-split" font-size="12" text-anchor="start" font-weight="normal">long, vs best static</text>
+<text x="280.0" y="402.0" class="ink2" font-size="12" text-anchor="middle" font-weight="normal">share of time with the cloud loaded (%)</text>
+<text x="18.0" y="200.0" class="ink2" font-size="12" text-anchor="middle" font-weight="normal" transform="rotate(-90 18.0 200.0)">gain per request, overhead included (ms)</text>
+</svg>

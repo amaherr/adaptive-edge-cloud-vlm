@@ -1,0 +1,32 @@
+{
+ "rater": "the assistant that wrote the plan (Claude), rating int8 against the lossless answer only; no image was viewed, so a class says whether int8 changed what the answer states, not which answer is true",
+ "rated_at": "2026-12-02",
+ "classes": {
+  "vqa-v2-val2014-132024007-long": "C",
+  "vqa-v2-val2014-250870014-long": "B",
+  "vqa-v2-val2014-256601002-long": "C",
+  "vqa-v2-val2014-307892005-long": "B",
+  "vqa-v2-val2014-331692021-long": "B",
+  "vqa-v2-val2014-345881017-long": "C",
+  "vqa-v2-val2014-393093004-long": "B",
+  "vqa-v2-val2014-423617001-long": "C",
+  "vqa-v2-val2014-483311001-long": "C",
+  "vqa-v2-val2014-498381001-long": "C",
+  "vqa-v2-val2014-499388006-long": "C",
+  "vqa-v2-val2014-577866000-long": "C"
+ },
+ "reasons": {
+  "vqa-v2-val2014-132024007-long": "int8 adds a clothing detail (white stripes on sleeves and legs) that the lossless answer does not state",
+  "vqa-v2-val2014-250870014-long": "'kicking up some sand' becomes 'kicking up dust'; the continuation differs only in wording",
+  "vqa-v2-val2014-256601002-long": "a man's shirt changes from gray to black",
+  "vqa-v2-val2014-307892005-long": "'a silver/grey frame' becomes the vaguer 'other colors'",
+  "vqa-v2-val2014-331692021-long": "drops 'which appears to be spinach-based'; otherwise the same",
+  "vqa-v2-val2014-345881017-long": "the sandwich bread changes from a sesame seed bun to a dark seeded bagel",
+  "vqa-v2-val2014-393093004-long": "the last clause differs where the 32-token answer is cut off",
+  "vqa-v2-val2014-423617001-long": "adds a wet street and a yellow taxi and drops the bus's blue stripe and position",
+  "vqa-v2-val2014-483311001-long": "the kites change: a red and yellow dragon kite and a green kite become a yellow dragon kite and a red zigzag kite",
+  "vqa-v2-val2014-498381001-long": "the bird's colour changes from white with hints of yellow to yellow-cream wings",
+  "vqa-v2-val2014-499388006-long": "the licence plate text changes from 'FX61 GZC' to 'FX61553'",
+  "vqa-v2-val2014-577866000-long": "the bus sign changes from 'EAST BUS' to 'EAST MILK'"
+ }
+}

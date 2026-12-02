@@ -1,0 +1,18 @@
+{
+ "g4_decisions_sha256": "43ba9a8a2a793337f672e427a93fea1979b2fa13d822ea9411c142b8c26d02be",
+ "outputs": {
+  "PH1": "ph1_baselines.json",
+  "PH10": "ph10_robustness.json",
+  "PH2": "ph2_workload_mix.json",
+  "PH3": "ph3_int8_long_answers.json",
+  "PH4": "ph4_capacity.json",
+  "PH5": "ph5_ablations.json",
+  "PH6": "ph6_error_tolerance.json",
+  "PH7": "ph7_sensing.json",
+  "PH8": "ph8_extrapolation.json",
+  "PH9": "ph9_analytical_model.json"
+ },
+ "plan": "docs/protocols/g2-v3-posthoc-plan.md",
+ "plan_sha256": "19a4c40710a36ed5047c3119d9980912f4c4d0a805a82d24266e73b429de1a06",
+ "r3_component_sha256": "78328d221be761ddc094d89d53ede48d2fd14c0e8649df473b4aa2093c137e5d"
+}

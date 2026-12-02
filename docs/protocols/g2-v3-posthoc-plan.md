@@ -155,7 +155,7 @@ Each variant is reported against `full`.
 
 ## PH8. Extrapolation of the network model
 
-**Question.** Does r3's physical network term carry beyond the link conditions it was fitted on?
+**Question.** Does r3's physics-based network term carry beyond the link conditions it was fitted on?
 
 **Method.** Refit `r3_component` on the training units without:
 

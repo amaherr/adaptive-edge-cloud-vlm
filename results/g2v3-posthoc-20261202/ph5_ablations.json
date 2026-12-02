@@ -1,0 +1,219 @@
+{
+ "full": {
+  "evaluation_selection": {
+   "mean_latency_ms": 706.2325263575758,
+   "mean_regret_ms": 2.661621942424243,
+   "mean_relative_regret_percent": 0.26130724517310555,
+   "median_relative_regret_percent": 0.0,
+   "request_cells": 660,
+   "top1_agreement_percent": 92.72727272727273
+  },
+  "validation": {
+   "log_error_sd": {
+    "bf16": 0.02860153008920661,
+    "bf16_zstd": 0.028411478857007018,
+    "cloud": 0.05513893803383124,
+    "edge": 0.07165738222048501,
+    "int8": 0.030754193616121604
+   },
+   "median_ape_percent": {
+    "bf16": 0.5983377485370186,
+    "bf16_zstd": 0.6428452591886982,
+    "cloud": 2.6637114184530954,
+    "edge": 5.646691772294603,
+    "int8": 0.7046841533797075
+   },
+   "p90_ape_percent": {
+    "bf16": 3.8784494622810746,
+    "bf16_zstd": 3.7980766711844742,
+    "cloud": 6.903393281730553,
+    "edge": 11.66516673681502,
+    "int8": 4.12731488581684
+   },
+   "ranked_request_cells": 660,
+   "top1_agreement_percent": 96.21212121212122,
+   "unsupported_predictions": 0
+  }
+ },
+ "load_blind_cloud": {
+  "evaluation_selection": {
+   "mean_latency_ms": 768.7770435643939,
+   "mean_regret_ms": 65.20613914924242,
+   "mean_relative_regret_percent": 10.715539915804287,
+   "median_relative_regret_percent": 0.0,
+   "request_cells": 660,
+   "top1_agreement_percent": 74.24242424242425
+  },
+  "validation": {
+   "log_error_sd": {
+    "bf16": 0.2517046980854101,
+    "bf16_zstd": 0.26012262896473554,
+    "cloud": 0.6487461893748298,
+    "edge": 0.07165738222048501,
+    "int8": 0.2768824698781817
+   },
+   "median_ape_percent": {
+    "bf16": 20.650995106349086,
+    "bf16_zstd": 21.380421376408066,
+    "cloud": 52.72298324251944,
+    "edge": 5.646691772294603,
+    "int8": 21.764647342063682
+   },
+   "p90_ape_percent": {
+    "bf16": 48.31467508470122,
+    "bf16_zstd": 54.43346217557206,
+    "cloud": 183.89463128822652,
+    "edge": 11.66516673681502,
+    "int8": 62.939503406252435
+   },
+   "ranked_request_cells": 660,
+   "top1_agreement_percent": 72.72727272727273,
+   "unsupported_predictions": 0
+  }
+ },
+ "load_blind_edge": {
+  "evaluation_selection": {
+   "mean_latency_ms": 712.8106535287878,
+   "mean_regret_ms": 9.239749113636362,
+   "mean_relative_regret_percent": 1.281748819315325,
+   "median_relative_regret_percent": 0.0,
+   "request_cells": 660,
+   "top1_agreement_percent": 87.87878787878788
+  },
+  "validation": {
+   "log_error_sd": {
+    "bf16": 0.06269364663103855,
+    "bf16_zstd": 0.0647680858262329,
+    "cloud": 0.05513893803383124,
+    "edge": 0.19815043249814218,
+    "int8": 0.07226744025476313
+   },
+   "median_ape_percent": {
+    "bf16": 4.871819333523376,
+    "bf16_zstd": 5.10905985180484,
+    "cloud": 2.6637114184530954,
+    "edge": 15.795411570917418,
+    "int8": 5.702002094678591
+   },
+   "p90_ape_percent": {
+    "bf16": 9.457802235130009,
+    "bf16_zstd": 9.658729279971958,
+    "cloud": 6.903393281730553,
+    "edge": 40.285688231999046,
+    "int8": 10.316613764239703
+   },
+   "ranked_request_cells": 660,
+   "top1_agreement_percent": 87.12121212121212,
+   "unsupported_predictions": 0
+  }
+ },
+ "no_crop": {
+  "evaluation_selection": {
+   "mean_latency_ms": 719.9043084484848,
+   "mean_regret_ms": 16.33340403333333,
+   "mean_relative_regret_percent": 1.9933310368154968,
+   "median_relative_regret_percent": 0.0,
+   "request_cells": 660,
+   "top1_agreement_percent": 81.66666666666667
+  },
+  "validation": {
+   "log_error_sd": {
+    "bf16": 0.2494688114886273,
+    "bf16_zstd": 0.2608416288202859,
+    "cloud": 0.21360211388811537,
+    "edge": 0.2646410248378074,
+    "int8": 0.28095754185744737
+   },
+   "median_ape_percent": {
+    "bf16": 21.382255383879055,
+    "bf16_zstd": 22.68446835532098,
+    "cloud": 16.111147790665974,
+    "edge": 18.376876720650554,
+    "int8": 24.295268081435808
+   },
+   "p90_ape_percent": {
+    "bf16": 37.742944878166206,
+    "bf16_zstd": 40.88252789480374,
+    "cloud": 45.813842524061,
+    "edge": 62.93345507098463,
+    "int8": 45.59835583342873
+   },
+   "ranked_request_cells": 660,
+   "top1_agreement_percent": 83.63636363636364,
+   "unsupported_predictions": 0
+  }
+ },
+ "refit_reproduces_frozen_terms": true,
+ "window_cold": {
+  "evaluation_selection": {
+   "mean_latency_ms": 708.3040196712121,
+   "mean_regret_ms": 4.733115256060605,
+   "mean_relative_regret_percent": 0.4976607086064955,
+   "median_relative_regret_percent": 0.0,
+   "request_cells": 660,
+   "top1_agreement_percent": 85.15151515151516
+  },
+  "validation": {
+   "log_error_sd": {
+    "bf16": 0.21138714955500906,
+    "bf16_zstd": 0.21877053946131012,
+    "cloud": 0.10095590735725003,
+    "edge": 0.07165738222048501,
+    "int8": 0.22574520624170774
+   },
+   "median_ape_percent": {
+    "bf16": 9.202463030961958,
+    "bf16_zstd": 8.585815233068415,
+    "cloud": 4.849402684904931,
+    "edge": 5.646691772294603,
+    "int8": 9.118249850977351
+   },
+   "p90_ape_percent": {
+    "bf16": 47.77974086304158,
+    "bf16_zstd": 50.996339889820405,
+    "cloud": 17.060759191111337,
+    "edge": 11.66516673681502,
+    "int8": 52.632772274743
+   },
+   "ranked_request_cells": 660,
+   "top1_agreement_percent": 86.66666666666667,
+   "unsupported_predictions": 0
+  }
+ },
+ "window_inf": {
+  "evaluation_selection": {
+   "mean_latency_ms": 706.2325263575758,
+   "mean_regret_ms": 2.661621942424243,
+   "mean_relative_regret_percent": 0.26130724517310555,
+   "median_relative_regret_percent": 0.0,
+   "request_cells": 660,
+   "top1_agreement_percent": 92.72727272727273
+  },
+  "validation": {
+   "log_error_sd": {
+    "bf16": 0.02860153008920661,
+    "bf16_zstd": 0.028411478857007018,
+    "cloud": 0.05513893803383124,
+    "edge": 0.07165738222048501,
+    "int8": 0.030754193616121604
+   },
+   "median_ape_percent": {
+    "bf16": 0.5983377485370186,
+    "bf16_zstd": 0.6428452591886982,
+    "cloud": 2.6637114184530954,
+    "edge": 5.646691772294603,
+    "int8": 0.7046841533797075
+   },
+   "p90_ape_percent": {
+    "bf16": 3.8784494622810746,
+    "bf16_zstd": 3.7980766711844742,
+    "cloud": 6.903393281730553,
+    "edge": 11.66516673681502,
+    "int8": 4.12731488581684
+   },
+   "ranked_request_cells": 660,
+   "top1_agreement_percent": 96.21212121212122,
+   "unsupported_predictions": 0
+  }
+ }
+}

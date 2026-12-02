@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Mean latency against load from many clients (short task, 1 Gb/s, model)</title>
+
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.region rect { shape-rendering: crispEdges; }
+.surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; }
+.muted { fill: #898781; } .grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; } .ring { stroke: #fcfcfb; }
+.o-cloud { fill: #2a78d6; stroke: #2a78d6; } .o-edge { fill: #eb6834; stroke: #eb6834; }
+.o-split { fill: #1baf7a; stroke: #1baf7a; }
+.t-cloud { fill: #2a78d6; } .t-edge { fill: #eb6834; } .t-split { fill: #1baf7a; }
+.s-cloud { stroke: #2a78d6; } .s-edge { stroke: #eb6834; } .s-split { stroke: #1baf7a; }
+.s-ink { stroke: #52514e; } .f-ink { fill: #52514e; }
+.o-ink { fill: #52514e; stroke: #52514e; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.region { opacity: 0.16; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+  .o-cloud { fill: #3987e5; stroke: #3987e5; } .o-edge { fill: #d95926; stroke: #d95926; }
+  .o-split { fill: #199e70; stroke: #199e70; }
+  .t-cloud { fill: #3987e5; } .t-edge { fill: #d95926; } .t-split { fill: #199e70; }
+  .s-cloud { stroke: #3987e5; } .s-edge { stroke: #d95926; } .s-split { stroke: #199e70; }
+  .s-ink { stroke: #c3c2b7; } .f-ink { fill: #c3c2b7; } .hollow { fill: #1a1a19; }
+  .o-ink { fill: #c3c2b7; stroke: #c3c2b7; }
+  .region { opacity: 0.22; }
+}
+</style>
+<rect class="surface" width="720" height="420"/>
+<text x="70.0" y="22.0" class="ink" font-size="14" text-anchor="start" font-weight="600">Mean latency against load from many clients (short task, 1 Gb/s, model)</text>
+<line x1="70.0" y1="360.0" x2="490.0" y2="360.0" class="grid"/>
+<text x="62.0" y="364.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="232.0" x2="490.0" y2="232.0" class="grid"/>
+<text x="62.0" y="236.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">1000</text>
+<line x1="70.0" y1="104.0" x2="490.0" y2="104.0" class="grid"/>
+<text x="62.0" y="108.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">2000</text>
+<text x="70.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0</text>
+<text x="238.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">2</text>
+<text x="406.0" y="378.0" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">4</text>
+<line x1="70.0" y1="360.0" x2="490.0" y2="360.0" class="axis"/>
+<path d="M70.0,331.8 L79.9,331.4 L89.7,331.0 L99.6,330.6 L109.4,330.2 L119.3,329.7 L129.1,329.2 L139.0,328.7 L148.8,328.1 L158.7,327.5 L168.6,326.9 L178.4,326.2 L188.3,325.5 L198.1,324.7 L208.0,323.9 L217.8,323.0 L227.7,322.0 L237.6,320.9 L247.4,319.8 L257.3,318.5 L267.1,317.1 L277.0,315.6 L286.8,313.9 L296.7,311.9 L306.5,309.8 L316.4,307.4 L326.3,304.6 L336.1,301.4 L346.0,297.7 L355.8,293.3 L365.7,288.1 L375.5,281.7 L385.4,273.8 L395.2,263.7 L405.1,250.3 L415.0,231.8 L424.8,204.5 L434.7,160.0 L444.5,75.2" fill="none" class="s-cloud" stroke-width="2"><title>always-cloud</title></path>
+<text x="452.5" y="79.2" class="t-cloud" font-size="12" text-anchor="start" font-weight="normal">always-cloud</text>
+<path d="M70.0,300.0 L79.9,299.9 L89.7,299.8 L99.6,299.8 L109.4,299.7 L119.3,299.6 L129.1,299.5 L139.0,299.4 L148.8,299.3 L158.7,299.2 L168.6,299.1 L178.4,299.0 L188.3,298.9 L198.1,298.8 L208.0,298.7 L217.8,298.6 L227.7,298.5 L237.6,298.4 L247.4,298.3 L257.3,298.1 L267.1,298.0 L277.0,297.9 L286.8,297.8 L296.7,297.6 L306.5,297.5 L316.4,297.3 L326.3,297.2 L336.1,297.0 L346.0,296.8 L355.8,296.7 L365.7,296.5 L375.5,296.3 L385.4,296.1 L395.2,295.9 L405.1,295.7 L415.0,295.5 L424.8,295.3 L434.7,295.1 L444.5,294.8 L454.4,294.6 L464.2,294.3" fill="none" class="s-split" stroke-width="2"><title>always-int8 split</title></path>
+<text x="472.2" y="312.3" class="t-split" font-size="12" text-anchor="start" font-weight="normal">always-int8 split</text>
+<path d="M70.0,298.8 L79.9,298.8 L89.7,298.7 L99.6,298.6 L109.4,298.5 L119.3,298.5 L129.1,298.4 L139.0,298.3 L148.8,298.2 L158.7,298.1 L168.6,298.0 L178.4,297.9 L188.3,297.8 L198.1,297.7 L208.0,297.6 L217.8,297.5 L227.7,297.4 L237.6,297.3 L247.4,297.2 L257.3,297.0 L267.1,296.9 L277.0,296.8 L286.8,296.7 L296.7,296.5 L306.5,296.4 L316.4,296.2 L326.3,296.1 L336.1,295.9 L346.0,295.8 L355.8,295.6 L365.7,295.4 L375.5,295.3 L385.4,295.1 L395.2,294.9 L405.1,294.7 L415.0,294.5 L424.8,294.3 L434.7,294.1 L444.5,293.8 L454.4,293.6 L464.2,293.3" fill="none" class="s-split" stroke-width="2" stroke-dasharray="6 4"><title>always-bf16 split</title></path>
+<text x="472.2" y="297.3" class="t-split" font-size="12" text-anchor="start" font-weight="normal">always-bf16 split</text>
+<text x="280.0" y="402.0" class="ink2" font-size="12" text-anchor="middle" font-weight="normal">arrival rate at one cloud GPU (requests/s)</text>
+<text x="18.0" y="200.0" class="ink2" font-size="12" text-anchor="middle" font-weight="normal" transform="rotate(-90 18.0 200.0)">mean latency (ms)</text>
+</svg>

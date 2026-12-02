@@ -104,6 +104,14 @@ python derive_wrapper.py features|profiles|partitions --campaign artifacts/g2v3-
 
 The outputs are the [final analysis](../results/g2v3-final-analysis-20261201/README.md): its JSON tables, its quality files, and six SVG figures with their CSVs.
 
+## Post-hoc analyses
+
+```bash
+.venv/bin/python scripts/analysis/g2v3_posthoc.py --campaign artifacts/g2v3-main/campaign   --g5-campaign artifacts/g5v3/campaign --workspace <ws> --output results/g2v3-posthoc-20261202
+```
+
+It runs PH1–PH10 of the [post-hoc plan](protocols/g2-v3-posthoc-plan.md) in about two minutes, reading the PH3 rubric classes from `ph3_ratings.json` in the output folder; every draw is seeded, so a rerun reproduces the [record](../results/g2v3-posthoc-20261202/README.md) byte for byte.
+
 ## The test run (G2 v2+, G3, G4, G5)
 
 The test run's sealed records, archived data inventory and analysis commands are at commit `58d9674`. To reproduce any of its tables or figures, check that commit out and follow its [reproducibility guide](https://github.com/amaherr/adaptive-edge-cloud-vlm/blob/58d9674/docs/reproducibility.md). None of it needs a GPU or AWS.

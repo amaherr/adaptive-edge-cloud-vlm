@@ -37,6 +37,7 @@ Start with the [project README](../README.md) for the overview. This folder docu
 | r3-final, the deployment model | r3-final | Fitted on all 22,600 request-cells; tag `g2v3-r3-final` ([record](../results/g2v3-r3-final-20261128/README.md)) |
 | SC1–SC7 | Final analysis | SC1, SC2, SC4–SC7 pass; SC3 fails on one scenario (WE, 58.75%) ([record](../results/g2v3-final-analysis-20261201/README.md), [deviations register](protocols/g2-v3-deviations.md)) |
 | — | Archive and teardown | Bucket mirrored and verified (41,273 objects, 0 problems), two tarballs restore-tested; main run cost USD 52.41 before tax; nothing left on AWS ([record](../results/archive-g2v3-20261201/README.md)) |
+| — | Post-hoc analyses (exploratory) | Ten analyses run once from a plan frozen beforehand: baselines, workload mix, int8 long-answer quality, capacity, ablations, error tolerance, sensing, extrapolation, the analytical model, robustness ([plan](protocols/g2-v3-posthoc-plan.md), [record](../results/g2v3-posthoc-20261202/README.md)) |
 
 ## Test-run results (G2 v2+, at commit `58d9674`)
 
@@ -56,6 +57,7 @@ These are frozen rule documents: each was committed before the data it governs, 
 - [G2 v3 protocol](protocols/g2-v3-protocol.md): the main run's research question, factors, win scenarios, predictions, success criteria, analysis plan, gates, budget and repository check, with amendments A1–A8 inside it.
 - G2 v3 amendments in their own files, so the pinned protocol keeps its hash: [A9](protocols/g2-v3-amendment-a9.md) (G5 on r3: traces, sensing, pilot, gate) and [A10](protocols/g2-v3-amendment-a10.md) (the edge-probe threshold).
 - [G2 v3 deviations register](protocols/g2-v3-deviations.md): every change after freezing, every failed criterion, the operational events and the limitations.
+- [G2 v3 post-hoc analysis plan](protocols/g2-v3-posthoc-plan.md): ten exploratory analyses, frozen before they ran; they add evidence and change no preregistered result.
 - [Predictor r3 specification](predictor-v2/r3-specification.md): the main run's predictor (crop count, codec bytes and time, warm network, C3 and tenant load), the pooling check and the G5 sensing rules.
 - [G4 specification on r3](predictor-v2/g4-r3-specification.md): the main run's selector evaluation and scenario criteria, frozen before the evaluation cells were opened.
 - Test run: the [G2 v2 protocol](protocols/g2-v2-protocol.md) (with amendments A1, A2a and A2b inside it), amendments [A3](protocols/g2-v2-amendment-a3.md) (exposure of the validation and evaluation cells), [A4](protocols/g2-v2-amendment-a4.md) (G5), [A4a](protocols/g2-v2-amendment-a4a.md) (edge-probe shape) and [A4b](protocols/g2-v2-amendment-a4b.md) (background cloud sensing); the [r2 specification](predictor-v2/r2-specification.md) and the [G4 specification](predictor-v2/g4-specification.md). On `main`, passages of the G2 v2 protocol about an earlier testbed were removed; the tags record the version the test run used.
@@ -91,5 +93,6 @@ Each main-run record is a folder under [`results/`](../results/) with its own RE
 | [g2v3-r3-final-20261128](../results/g2v3-r3-final-20261128/README.md) | r3-final | The deployment model |
 | [g2v3-final-analysis-20261201](../results/g2v3-final-analysis-20261201/README.md) | Final analysis | SC1–SC7, quality, cell tables, costs, predictions, scenarios, the thesis figures |
 | [archive-g2v3-20261201](../results/archive-g2v3-20261201/README.md) | Archive and teardown | The verified data mirror, backup tarballs, restore test, AWS cost and teardown |
+| [g2v3-posthoc-20261202](../results/g2v3-posthoc-20261202/README.md) | Post-hoc analyses | PH1–PH10: baseline policies, workload mix, int8 long-answer quality, cloud capacity, ablations, error tolerance, sensing errors, extrapolation, the analytical model, robustness |
 
 The testbed folder keeps its original name `g2v3-phase8-setup-20261125` because a frozen dataset contract refers to it by path.

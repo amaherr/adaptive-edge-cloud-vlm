@@ -198,6 +198,21 @@ Every change made after a rule was frozen, and every failed criterion, is in the
 
 The full tables and the six thesis figures are in the [final analysis](../results/g2v3-final-analysis-20261201/README.md).
 
+## Post-hoc analyses
+
+After the final analysis, ten exploratory analyses ran once from a [plan](protocols/g2-v3-posthoc-plan.md) committed before any of them ([record](../results/g2v3-posthoc-20261202/README.md)). They change no preregistered result. What they add:
+
+- **Load sensing is what matters.** On the evaluation cells, a network-blind lookup by load state, task and crop class matches the r3 selector, and the simpler `r3_additive` model is 0.7 ms better. Every policy that ignores cloud load does no better than always-cloud. Without its cloud-load terms, r3's regret rises from 2.7 to 65 ms.
+- **The gain depends on how often the cloud is loaded.** With the 21 ms decision overhead counted, adaptation pays once the cloud is loaded 15% of the time (with C3 among the loads); with moderate C2 load only, it needs 82%.
+- **int8's long answers change content.** Of the 12 long answers int8 alters, 8 change a factual detail (a licence plate, a sign, a colour). Lossy split wins are therefore claimed without qualification for the short task only; the lossless split's wins, long task included, are unaffected.
+- **The split doubles a shared GPU's capacity** (model): about 10 split requests per second against 4.7 cloud requests on the short task, and the split becomes faster than always-cloud above about 3.3 requests per second per GPU.
+- **Selection is robust:**
+  - it tolerates about three times r3's own prediction error before mean relative regret reaches 5%;
+  - sensing errors cost 0.2 ms of G5's 24.7 ms mean regret, against 23 ms for executing the decision;
+  - the network model extrapolates to unseen fast links;
+  - the additive win-condition model names the measured winner in 313 of 316 cells;
+  - the two repetitions agree on the winner in 98.4% of cells.
+
 ## Cost and teardown
 
 The main run cost USD 52.41 before tax (24–30 November), within the USD 180 ceiling; the whole project, both runs and tax included, USD 127.62. After the archive was verified, every AWS resource was destroyed on 1 December 2026 ([archive record](../results/archive-g2v3-20261201/README.md), [infrastructure](infrastructure.md#cost-control-and-actual-cost)).
