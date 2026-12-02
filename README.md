@@ -168,4 +168,7 @@ Every G2 v3 table and figure can be regenerated from the archived campaign data 
 
 ## License
 
-No open-source license has been chosen yet, so the default copyright applies. VQA v2 and COCO data are not redistributed; the scripts fetch the referenced subset from the official sources.
+The code and documentation are released under the [MIT License](LICENSE). Third-party material keeps its own terms:
+- **Data:** VQA v2 questions and annotations and COCO images are not redistributed; the scripts fetch the referenced subset from the official sources.
+- **Model:** Moondream2 weights are downloaded from their pinned source under their own license, never committed.
+- **AWS icons:** the [deployment figure](docs/figures/aws-deployment.svg) embeds icons from the official [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), used under AWS's terms for architecture diagrams.

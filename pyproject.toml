@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,15 +7,17 @@ name = "adaptive-edge-cloud-vlm"
 version = "0.1.0"
 description = "Reproducible edge-cloud execution baselines for vision-language models."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
   { name = "Abdelrahman Maher" },
 ]
 dependencies = [
   "PyYAML>=6.0,<7.0",
-  # Lossless bf16 payload codec (transport.codecs, G2 v3 phase 3).
+  # Lossless bf16 payload codec (transport.codecs, G2 v3 gate L1).
   "zstandard>=0.23,<1",
-  # Lossy payload codecs: PCA, pooling, int4 (G2 v3 phase 4).
+  # Lossy payload codecs: PCA, pooling, int4 (G2 v3 gate Q1 screen).
   "numpy>=2.0,<3",
 ]
 
