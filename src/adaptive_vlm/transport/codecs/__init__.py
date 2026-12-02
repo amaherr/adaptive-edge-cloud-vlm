@@ -8,7 +8,7 @@ up by name; the name travels in the tensor request's ``codec`` field
 
 Registered names:
 
-- ``bf16-planes-zstd-v1``: lossless byte-plane split + zstd (gate L1);
+- ``bf16-planes-zstd-v1``: lossless byte-plane split + zstd (phase 3);
 - ``int8-rowwise-v1``: the pilot's per-row int8 (amendment A2a rule 3);
 - ``lossy-<stages>-v1``: pooling, PCA, int8/int4 and zstd stages
   (``codecs.lossy``, amendment A2), for example ``lossy-pca256-int4-v1``.

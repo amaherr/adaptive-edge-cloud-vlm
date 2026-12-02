@@ -42,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     compare_parser.add_argument("--output", type=Path)
 
     profile_parser = subcommands.add_parser(
-        "profile-runs", help="Validate benchmark runs and emit versioned profile rows"
+        "profile-runs", help="Validate benchmark runs and emit Phase 2 profile rows"
     )
     profile_parser.add_argument("run_dirs", nargs="+", type=Path)
     profile_parser.add_argument("--specification", required=True, type=Path)

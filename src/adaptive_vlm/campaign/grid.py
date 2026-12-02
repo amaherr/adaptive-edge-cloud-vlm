@@ -173,7 +173,7 @@ class Grid:
     def tenant_load(self) -> TenantLevel | None:
         """The calibrated tenant level Q, if the grid has Q cells.
 
-        Raises until the tenant count and think time are calibrated (before the pilot).
+        Raises until the tenant count and think time are calibrated (phase 8).
         """
 
         if TENANT_LOAD not in self.cloud_load_levels:

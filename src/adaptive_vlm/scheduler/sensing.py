@@ -73,10 +73,9 @@ class SensingConfig:
     # probe on the decision path.
     cloud_poll_interval_s: float = 1.0
     # G2 v3: rules checked in order before the C2 power rule; the first match
-    # names the level. Thresholds are fixed on training data (r3
-    # specification section 9).
+    # names the level. Thresholds are fixed on training data (phase 10).
     cloud_rules: tuple[CloudLevelRule, ...] = field(default=())
-    # A cloud state older than this (server sample age plus time
+    # Phase 7: a cloud state older than this (server sample age plus time
     # since it arrived) is marked ``stale_state``; the level is still the
     # last sensed one, and the analysis counts these decisions.
     max_cloud_state_age_s: float | None = None

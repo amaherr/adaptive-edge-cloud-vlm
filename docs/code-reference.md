@@ -358,3 +358,4 @@ All of it is described in [infrastructure](infrastructure.md) and the [container
 - **Single-pass outputs.** Sealed partitions are mode 000 until their single use; `validate` and `evaluate` refuse a second run.
 - **Atomic writes.** JSON is written to a temporary file and renamed; journals are appended and fsynced per attempt.
 - **No outcome in a decision.** Predictors read only pre-execution features and sensed state.
+- **`src/` is frozen.** Every file under `src/adaptive_vlm/` is byte-identical to the G5 campaign source and is pinned by SHA-256: ten files by the [G4 specification](../results/g2v3-g4-20261127/g4_specification.json), and all of them by the G5 reference bundles (`results/g2v3-g5-20261128/references/`). `run_g4_r3.py evaluate` refuses to run after any change to a pinned file. New analysis code therefore lives in `scripts/`, and even comment-only edits to `src/` need a new reference build.

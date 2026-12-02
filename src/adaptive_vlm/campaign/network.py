@@ -407,9 +407,9 @@ class ClassifiedNetwork:
         for name, run, interface in self._peers():
             if self._is_ours(all_entries[name]):
                 # The kernel refuses to "replace" an existing flower filter at
-                # the same priority (found on AWS during the test run's setup).
-                # Remove our root, and its filters with it, then build the new
-                # condition. The supervisor only reshapes between sub-blocks.
+                # the same priority (found on AWS, phase D4). Remove our root,
+                # and its filters with it, then build the new condition. The
+                # supervisor only reshapes between sub-blocks.
                 run([*self.privilege, "tc", "qdisc", "del", "dev", interface, "root"])
             for command in classified_commands(
                 interface=interface,

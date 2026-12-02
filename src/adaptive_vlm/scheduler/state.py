@@ -1,4 +1,4 @@
-"""Typed manual state recorded with the prototype's configuration decisions."""
+"""Typed manual state recorded with Phase 1 configuration decisions."""
 
 from __future__ import annotations
 

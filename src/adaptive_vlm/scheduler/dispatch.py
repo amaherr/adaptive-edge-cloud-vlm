@@ -1,4 +1,4 @@
-"""Manual selection (local prototype) and single-policy dispatch."""
+"""Manual Phase 1 selection and single-policy dispatch."""
 
 from __future__ import annotations
 

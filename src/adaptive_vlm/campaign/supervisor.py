@@ -93,7 +93,7 @@ _DEFAULTS: dict[str, Any] = {
     "min_host_available_ram_mib": 0,
     "min_runtime_host_available_ram_mib": 0,
     "smoke_requests": 6,
-    # Fault drill on the real pair before the references exist: the
+    # Phase D6 fault drill on the real pair before the references exist: the
     # reference checks are skipped, the plan says so, and the dataset builder
     # refuses the campaign. Never set for a measurement.
     "acceptance_drill": False,

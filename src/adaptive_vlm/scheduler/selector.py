@@ -146,7 +146,7 @@ def select(
     """Filter unsafe/unknown candidates, then choose minimum predicted latency.
 
     ``configurations`` is the candidate set in its stable order: the three
-    prototype configurations by default, or ``ALL_CONFIGURATIONS`` (G2 v2+).
+    Phase 5-7 configurations by default, or ``ALL_CONFIGURATIONS`` (G2 v2+).
     The stable order breaks exact ties. SLA is a preference among feasible
     candidates; when none meets it, the fastest safe candidate is logged with
     ``sla_unmet``. No inference or measured outcomes enter this function.

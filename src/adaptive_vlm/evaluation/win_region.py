@@ -1,4 +1,4 @@
-"""Win-region simulator for G2 v3 scenario design (gate W1).
+"""Win-region simulator for G2 v3 scenario design (roadmap phase 2).
 
 Predicts each configuration's end-to-end latency for a declared scenario from
 the frozen r2 component terms (edge stage, cloud server, network, residual;
@@ -76,12 +76,11 @@ PILOT_CONFIGURATIONS = (
 def g2v3_configurations(
     compact_bytes: float = 150_000.0, compact_codec_ms: float = 10.0
 ) -> tuple[Configuration, ...]:
-    """The G2 v3 configurations that scenario design can predict.
+    """The G2 v3 configurations that phase 2 can predict.
 
-    ``bf16_zstd`` and ``cloud/jpeg_lossy`` need transport and codec-screen
-    measurements and are left out. The compact codec is the protocol's
-    at-most-150 KB lossy payload with an assumed codec time, predicted from the
-    int8 terms.
+    ``bf16_zstd`` and ``cloud/jpeg_lossy`` need phase 3 and 4 measurements and
+    are left out. The compact codec is the protocol's at-most-150 KB lossy
+    payload with an assumed codec time, predicted from the int8 terms.
     """
 
     return (
@@ -350,7 +349,7 @@ def margin_threshold_ms(
     error_multiple: float = 3.0,
     floor_ms: float = 50.0,
 ) -> float:
-    """The scenario-design rule: 3x the predictor's P90 error, and at least 50 ms.
+    """The phase 2 rule: 3x the predictor's P90 error, and at least 50 ms.
 
     The P90 error is the validation P90 absolute percentage error of each of
     the two configurations applied to its predicted latency; the larger one
