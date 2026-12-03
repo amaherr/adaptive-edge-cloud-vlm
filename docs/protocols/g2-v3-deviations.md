@@ -52,7 +52,7 @@ All are in the [campaign](../../results/g2v3-campaign-20261127/README.md) and [G
 - **Quality:**
   - lossless configurations are token-identical everywhere;
   - int8 is identical on all 80 short answers;
-  - int8 differs from lossless on 12 of 40 long-task answers, which are not quality-scored. A post-hoc rating ([PH3](../../results/g2v3-posthoc-20261202/README.md#ph3-quality-of-the-int8-splits-long-answers-ph3_int8_long_answersjson-ratings)) finds that 8 of them change a factual detail, so lossy split wins are claimed without qualification for the short task only;
+  - int8 differs from lossless on 12 of 40 long-task answers, which are not quality-scored. A post-hoc rating ([PH3](../../results/g2v3-posthoc-20261202/README.md#ph3-quality-of-the-int8-splits-long-answers-ph3_int8_long_answersjson-ratings)) finds that 6 of them change a factual detail (the author's rating with the images; 8 in the assistant's earlier text-only rating), so lossy split wins are claimed without qualification for the short task only;
   - there is no lossy configuration smaller than 1.5 MB.
 - **Adaptive overhead:** sensing and selection take about 21 ms per request (G5). Where the cloud is already best, the adaptive policy is slower than always-cloud by that much.
 - **Sensing rules are tied to this testbed:** the C3 and Q rules read process count and GPU memory, which identify this testbed's load generators. A deployment needs sensing calibrated to its own tenants.

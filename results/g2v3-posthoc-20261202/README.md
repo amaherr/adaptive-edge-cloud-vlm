@@ -8,7 +8,7 @@ Ten exploratory analyses around the main run's preregistered results, run once f
 | --- | --- | --- |
 | PH1 | Does the r3 predictor beat simpler ways of choosing? | **Not on these evaluation cells.** A network-blind lookup table learned on training data matches it, and the simpler `r3_additive` model is 0.7 ms better. Every policy blind to cloud load is no better than always-cloud. **What matters is sensing the load state, not the fine latency model** |
 | PH2 | Does the gain depend on how often the cloud is loaded? | Yes. Overhead included, adaptation pays once the cloud is loaded **15% of the time** (with C3 among the loads). With moderate load (C2) only, break-even comes at **82%**. At the G5 traces' mix (69% loaded) the expected gain is 163 ms (measured live: 176 ms) |
-| PH3 | Are the int8 split's long-task wins legitimate? | **Only with a qualification.** Of the 12 long answers int8 changes, 8 change a factual detail (rubric class C) and 4 only the wording (B). Per the plan's rule, lossy wins are claimed without qualification for the short task only |
+| PH3 | Are the int8 split's long-task wins legitimate? | **Only with a qualification.** Of the 12 long answers int8 changes, 6 change a factual detail (rubric class C) in the author's rating with the images (8 in the assistant's text-only rating). Against the image, int8 introduced an error the lossless answer did not have in 1 of the 40 long answers. Per the plan's rule, lossy wins are claimed without qualification for the short task only |
 | PH4 | What does the split save at system level? | One cloud GPU serves about **10 split requests per second against 4.7 cloud requests** (short task, model). Above **3.3–3.8 requests per second** per GPU the split is faster than always-cloud even without background load |
 | PH5 | Which parts of r3 matter? | Cloud-load terms most (without them, regret ×24 to 65 ms), then crop count, then edge load and the warm-window network model. Its fitted window was already unlimited, so "bytes ÷ rate" is the model as fitted |
 | PH6 | How accurate must prediction be? | Selection tolerates about **3× r3's own error** before mean relative regret reaches 5%; the median stays under the G4 limit up to σ ≈ 0.75 (r3's own: 0.06) |
@@ -70,6 +70,23 @@ Short task at E03 and E04 (all seven load states, 40 request-cells each), the G5
 - **Lossy split wins:** claimed without qualification only for the short task, where int8's answers are identical to lossless in all 80 requests.
 - **Long-task int8 wins:** reported as faster at a quality cost (8 of 40 answers with a changed factual detail).
 - **Lossless split wins:** unaffected, and they include the long task.
+
+### Human re-rating with the images (3 December 2026)
+
+The thesis author re-rated the 12 differing pairs with the same rubric, looking at each image, in a sheet that hid the assistant's classes until the rating was finished ([ph3_human_ratings.json](ph3_human_ratings.json)). For each pair the author also judged, against the image, which answer is right where the two differ.
+
+| | A | B | C | D |
+| --- | ---: | ---: | ---: | ---: |
+| Assistant, text only | 0 | 4 | 8 | 0 |
+| Author, with the images | 2 | 4 | 6 | 0 |
+
+- **Agreement:** the two ratings agree on 9 of 12 pairs. The three differences are all milder in the author's rating (C to A, B to A, C to B).
+- **Against the image:**
+  - both answers are acceptable in 9 pairs;
+  - int8 is right and lossless wrong in 1 (`vqa-v2-val2014-393093004-long`);
+  - lossless is right and int8 wrong in 1 (`vqa-v2-val2014-577866000-long`, the "EAST BUS" sign read as "EAST MILK");
+  - both are wrong in 1 (`vqa-v2-val2014-499388006-long`, the licence plate).
+- **Consequence:** six pairs remain class C, so the plan's rule is unchanged: lossy split wins are claimed without qualification for the short task only. The author's rating is the record's rating from now on; the assistant's is kept for comparison.
 
 ## PH4. Cloud capacity under multiple clients ([ph4_capacity.json](ph4_capacity.json), [figure](ph4_capacity.svg))
 

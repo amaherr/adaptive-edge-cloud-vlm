@@ -204,7 +204,7 @@ After the final analysis, ten exploratory analyses ran once from a [plan](protoc
 
 - **Load sensing is what matters.** On the evaluation cells, a network-blind lookup by load state, task and crop class matches the r3 selector, and the simpler `r3_additive` model is 0.7 ms better. Every policy that ignores cloud load does no better than always-cloud. Without its cloud-load terms, r3's regret rises from 2.7 to 65 ms.
 - **The gain depends on how often the cloud is loaded.** With the 21 ms decision overhead counted, adaptation pays once the cloud is loaded 15% of the time (with C3 among the loads); with moderate C2 load only, it needs 82%.
-- **int8's long answers change content.** Of the 12 long answers int8 alters, 8 change a factual detail (a licence plate, a sign, a colour). Lossy split wins are therefore claimed without qualification for the short task only; the lossless split's wins, long task included, are unaffected.
+- **int8's long answers change content.** Of the 12 long answers int8 alters, 6 change a factual detail (a licence plate, a sign, a colour) in the author's rating with the images; against the image, int8 introduced an error the lossless answer did not have in 1 of 40. Lossy split wins are therefore claimed without qualification for the short task only; the lossless split's wins, long task included, are unaffected.
 - **The split doubles a shared GPU's capacity** (model): about 10 split requests per second against 4.7 cloud requests on the short task, and the split becomes faster than always-cloud above about 3.3 requests per second per GPU.
 - **Selection is robust:**
   - it tolerates about three times r3's own prediction error before mean relative regret reaches 5%;

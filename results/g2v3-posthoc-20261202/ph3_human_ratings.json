@@ -1,0 +1,67 @@
+{
+  "rater": "maher",
+  "rated_at": "2026-12-03",
+  "images_viewed": true,
+  "ratings": {
+    "vqa-v2-val2014-132024007-long": {
+      "class": "A",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-250870014-long": {
+      "class": "A",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-256601002-long": {
+      "class": "C",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-307892005-long": {
+      "class": "B",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-331692021-long": {
+      "class": "B",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-345881017-long": {
+      "class": "C",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-393093004-long": {
+      "class": "B",
+      "correct": "int8",
+      "notes": ""
+    },
+    "vqa-v2-val2014-423617001-long": {
+      "class": "C",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-483311001-long": {
+      "class": "B",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-498381001-long": {
+      "class": "C",
+      "correct": "both",
+      "notes": ""
+    },
+    "vqa-v2-val2014-499388006-long": {
+      "class": "C",
+      "correct": "neither",
+      "notes": ""
+    },
+    "vqa-v2-val2014-577866000-long": {
+      "class": "C",
+      "correct": "lossless",
+      "notes": ""
+    }
+  }
+}
